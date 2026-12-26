@@ -1,0 +1,34 @@
+﻿l_simp_chinese:
+ # ---- 收复山河主线 ----
+ je_day_reclaim_china: "收复山河"
+ je_day_reclaim_china_desc: "自崖山之后，神州陆沉已五百六十余载。今汉洲已据周饶而望中原，欲光复故疆者，非独求其地，乃求其名、求其统、求其可以告于先人者。"
+ je_day_reclaim_china_reason: "汉洲既在周饶大陆立国五百余载，所蓄之财货、所练之甲兵、所育之人才，皆为此一朝所用。所谓收复山河，不在一战之胜败，而在一州一府之归籍——凡中国本土二十七州尽入版图，则自崖山以来未有之大业可成。此间，水师入珠江、新军溯长江西进、大将北渡黄河，每一处城头换旗，皆有其人其事可记。\n\n#italic 版图只计中原与江南本体；漠北、满洲、西域、藏地另作区处，不入此数。#!"
+
+ je_day_reclaim_china_possible_tt: "须使[concept_state]#bold 中国本土#!二十七州尽入汉洲版籍——自开局即列于案上，随时可见进度"
+ je_day_reclaim_china_complete_tt: "中国本土（[GetGeographicRegion('geographic_region_day_zhongguo').GetName]）二十七[concept_state]#bold 州#!尽入汉洲版籍\n\n#italic 须在和谈中正式取得；仅军事占领不计。#!"
+
+ # ---- 收复山河终局 ----
+ day_reclaim.1.t: "天下定"
+ day_reclaim.1.d: "最后一封捷报传入汉洲朝堂：中国本土二十七州尽树汉洲之旗。国会召开特别会议，议长登台宣读《统一宣言》，声音微颤：“今日之汉洲，非复海外流亡之邦，乃承宋室之统、据中原之实、为天下所共认者也。”\n\n府库已备好三份文书，呈于[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]案前——清室余部尚据满洲、蒙古、西域、藏地，如何区处，惟[ROOT.GetCountry.GetRuler.GetPrimaryRoleTitle]一言而定。\n\n#italic 三策之别，只在清室余土与两国名分，三者皆可让汉洲成就「中华霸权」。#!"
+ day_reclaim.1.f: "五百六十年，足以使一个王朝兴亡三次，足以使一代人的语言变成另一种方言——却终于不足使汉家忘记自己从哪里来。"
+ day_reclaim.1.a: "尽收其地，一统寰宇"
+ day_reclaim.1.b: "存其宗祀，列为藩属"
+ day_reclaim.1.c: "留其残喘，界上相安"
+
+
+ # ---- 日志面板上的推进按钮 ----
+ day_reclaim_advance_south_button: "再启战端，索还江南"
+ day_reclaim_advance_south_button_desc: "解除与[concept_country]#bold 清室#!的停战，并由清廷发起战端，我军顺势索还[concept_state]#bold 江南#!诸州。\n\n凡先前已宣示宗主权之地，[concept_war]#bold 和议#!一成即可立即整合，无须再等五年。\n\n#italic 若清廷已无力再战，此按钮至少会解除两国停战，你可自行宣战。#!"
+ day_reclaim_advance_north_button: "挥师北上，进取中原"
+ day_reclaim_advance_north_button_desc: "解除与[concept_country]#bold 清室#!的停战，由清廷再启战端，我军挥师北上取[concept_state]#bold 燕云#!诸州。\n\n#italic 须先行控制江南；若清廷已无力再战，此按钮至少会解除两国停战。#!"
+ day_reclaim_eradicate_qing_button: "扫清残氛，终结清室"
+ day_reclaim_eradicate_qing_button_desc: "解除与[concept_country]#bold 清室#!的停战，作最后一战。此战若成，清室名号自此不存，中国本土尽归汉洲。\n\n#italic 须已控制燕云诸州；若清廷已无力再战，此按钮至少会解除两国停战。#!"
+
+ # ---- 按钮的灰显原因（visible 只判是否已处理，下面这些是 possible，未满足时灰显并说明）----
+ day_reclaim_advance_north_req_tt: "须已控制[concept_state]#bold 江南#!诸州——据有[GetStateRegion('STATE_NANJING').GetName]（江宁）即可，亦即完成#v 舆图重光#!"
+ day_reclaim_eradicate_req_tt: "须已触发#v $shoufushanhe.9.t$#!事件，或据有[GetStateRegion('STATE_BEIJING').GetName]（幽州）"
+ je_day_reclaim_china_complete_desc: "#header $day_reclaim.1.t$#!：\n$event_effect_choose_one$\n•#bold 尽收其地#!：满洲、蒙古、西域、藏地尽归汉洲版籍\n•#bold 存其宗祀#!：清室降为汉洲藩属，疆土仍归其自理\n•#bold 界上相安#!：不取其地，只以既得之疆为界\n\n$event_effect_all_of_the_following$\n•获得#tooltippable #tooltip:day_reclaim_hegemon_tooltip 中华霸权#!#!永久修正：#bold [concept_prestige]#! #green+50%#!、附庸自由欲 #green-5#!\n•各派系获#v 收复失地#!声望，全国忠诚派大增\n•对东北亚、西伯利亚、中亚、喜马拉雅诸邦宣示宗主权\n•若南洋线尚未起步，将由中原终局接续"
+ day_reclaim_south_still_open_tt: "江南尚有未归之州——若十七州已尽入版籍，此战便无须再启"
+ day_reclaim_north_still_open_tt: "燕云尚有未归之州——若十州已尽入版籍，此战便无须再启"
+ day_reclaim_qing_still_open_tt: "中国本土尚有未归之州——若二十七州尽入版籍，清室便已成空名，无须再战"
+ day_reclaim_hegemon_tooltip: "永久修正：威望 +50%、附庸自由欲 -5"

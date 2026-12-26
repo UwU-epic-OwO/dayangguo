@@ -1,0 +1,9 @@
+﻿dw_is_revolt = {
+	OR = {
+		has_variable = day_civil_war_country_var
+		AND = {
+			civil_war_origin_country ?= c:DAY
+			c:DAY ?= { has_civil_war_from_movement_type = movement_type:movement_taoyuan }
+		}
+	}
+}

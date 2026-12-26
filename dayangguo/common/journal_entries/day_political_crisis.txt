@@ -1,0 +1,413 @@
+﻿je_day_political_crisis = {
+	widget = {
+		gui = "gui/journal_entry_widgets/day_register.gui"
+		name = "widget_day_register_je_day_political_crisis"
+		container = "custom_widget_container_1"
+	}
+	activation_description = {
+		always = yes
+	}
+	group = je_group_day_court
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	scripted_button = je_grant_rural_folk_privilege_button
+	is_shown_in_lobby = {
+		exists = c:DAY
+		this ?= c:DAY
+	}
+	modifiers_while_active = {
+		modifier_day_political_crisis
+	}
+
+
+
+
+
+
+
+
+
+	on_monthly_pulse = {
+		random_events = {
+			100 = 0
+			10 = day_political_crisis.41
+			10 = day_political_crisis.43
+		}
+	}
+	weight = 10000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			active_law:lawgroup_land_reform = {
+				has_amendment = amendment_type:amendment_juntianzhi
+			}
+			OR = {
+				OR = {
+					active_law:lawgroup_distribution_of_power = {
+						has_amendment = amendment_type:amendment_rural_folk_representative
+					}
+					has_law = law_type:law_census_voting
+					has_law = law_type:law_universal_suffrage
+				}
+				AND = {
+					OR = {
+						has_law = law_type:law_monarchy
+						has_law = law_type:law_social_monarchy
+					}
+					active_law:lawgroup_governance_principles = {
+						has_amendment = amendment_type:amendment_zhengtong
+					}
+				}
+			}
+
+		}
+		effect = {
+			custom_tooltip = compromise_on_complete_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						OR = {
+							has_law = law_type:law_monarchy
+							has_law = law_type:law_social_monarchy
+						}
+					}
+					trigger_event = {
+						id = day_political_crisis.2
+						popup = yes
+					}
+				}
+				else = {
+					trigger_event = {
+						id = day_political_crisis.1
+						popup = yes
+					}
+				}
+			}
+
+
+		}
+		event_outcome_effect_desc = {
+			header = day_political_crisis.1.t
+			effect = {
+				add_loyalists = {
+					pop_type = peasants
+					value = 0.25
+				}
+				ig:ig_rural_folk = {
+					if = {
+						limit = {
+							has_modifier = modifier_historical_anger
+						}
+						remove_modifier = modifier_historical_anger
+					}
+					add_modifier = {
+						name = modifier_political_victory
+						days = 1825
+						is_decaying = yes
+					}
+				}
+				trigger_event = {
+					id = day_political_crisis.21
+					popup = yes
+				}
+			}
+
+		}
+		event_outcome_effect_desc = {
+			header = day_political_crisis.2.t
+			effect = {
+				every_political_movement = {
+					limit = {
+						has_modifier = modifier_popular_support
+					}
+					remove_modifier = modifier_popular_support
+				}
+				ig:ig_devout = {
+					add_modifier = {
+						name = modifier_political_victory
+						days = 1825
+						is_decaying = yes
+					}
+				}
+				ig:ig_landowners = {
+					if = {
+						limit = {
+							has_ideology = ideology:ideology_republican_paternalistic
+						}
+						remove_ideology = ideology_republican_paternalistic
+						add_ideology = ideology_scholar_paternalistic
+					}
+					add_modifier = {
+						name = modifier_political_victory
+						days = 1825
+						is_decaying = yes
+					}
+				}
+				ig:ig_rural_folk = {
+					if = {
+						limit = {
+							has_modifier = modifier_historical_anger
+						}
+						remove_modifier = modifier_historical_anger
+					}
+					leader = {
+						set_ideology = ideology:ideology_humanitarian_royalist
+					}
+				}
+				trigger_event = {
+					id = day_political_crisis.21
+					popup = yes
+				}
+			}
+
+		}
+	}
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			OR = {
+				has_civil_war_from_movement_type = movement_type:movement_taoyuan
+				ig:ig_rural_folk = {
+					has_modifier = abolished_juntianzhi
+				}
+				AND = {
+					NOT = {
+						has_law = law_type:law_agrarianism
+					}
+					OR = {
+						has_law = law_type:law_autocracy
+						has_law = law_type:law_oligarchy
+						has_law = law_type:law_technocracy
+						AND = {
+							OR = {
+								has_law = law_type:law_wealth_voting
+								has_law = law_type:law_landed_voting
+							}
+							NOT = {
+								active_law:lawgroup_distribution_of_power = {
+									has_amendment = amendment_type:amendment_rural_folk_representative
+								}
+							}
+						}
+					}
+				}
+			}
+
+
+		}
+		effect = {
+			custom_tooltip = civil_war_on_fail_tt
+			hidden_effect = {
+				trigger_event = {
+					id = day_political_crisis.11
+					popup = yes
+				}
+			}
+
+
+		}
+		event_outcome_effect_desc = {
+			header = day_political_crisis.3.t
+			effect = {
+				every_political_movement = {
+					limit = {
+						has_modifier = modifier_popular_support
+					}
+					remove_modifier = modifier_popular_support
+				}
+				ig:ig_devout = {
+					add_modifier = {
+						name = modifier_political_victory
+						days = 1825
+						is_decaying = yes
+					}
+				}
+				ig:ig_landowners = {
+					add_modifier = {
+						name = modifier_political_victory
+						days = 1825
+						is_decaying = yes
+					}
+				}
+				add_modifier = {
+					name = modifier_peasant_tears
+					days = 3650
+					is_decaying = yes
+				}
+				trigger_event = {
+					id = day_political_crisis.31
+					popup = yes
+				}
+			}
+
+		}
+		event_outcome_effect_desc = {
+			header = day_political_crisis.4.t
+			effect = {
+				change_tag = DAY
+				add_loyalists = {
+					pop_type = peasants
+					value = 0.25
+				}
+				ig:ig_rural_folk = {
+					if = {
+						limit = {
+							has_modifier = modifier_historical_anger
+						}
+						remove_modifier = modifier_historical_anger
+					}
+					add_modifier = {
+						name = modifier_political_victory
+						days = 1825
+						is_decaying = yes
+					}
+				}
+				add_modifier = {
+					name = modifier_beaten_but_not_defeated
+					days = 3650
+					is_decaying = yes
+				}
+				trigger_event = {
+					id = day_political_crisis.31
+					popup = yes
+				}
+			}
+
+		}
+		event_outcome_effect_desc = {
+			header = day_political_crisis.5.t
+			effect = {
+				every_political_movement = {
+					limit = {
+						has_modifier = modifier_popular_support
+					}
+					remove_modifier = modifier_popular_support
+				}
+				ig:ig_industrialists = {
+					add_modifier = {
+						name = modifier_political_victory
+						days = 1825
+						is_decaying = yes
+					}
+				}
+				add_modifier = {
+					name = modifier_unrestricted_expansion
+					days = 3650
+					is_decaying = yes
+				}
+				trigger_event = {
+					id = day_political_crisis.31
+					popup = yes
+				}
+			}
+
+		}
+	}
+
+
+}
+
+je_day_civil_war = {
+	widget = {
+		gui = "gui/journal_entry_widgets/day_register.gui"
+		name = "widget_day_register_je_day_civil_war"
+		container = "custom_widget_container_4"
+	}
+	activation_description = {
+		always = yes
+	}
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	group = je_group_day_court
+
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	can_revolution_inherit = no
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			is_at_war = no
+			is_diplomatic_play_committed_participant = no
+			owns_entire_state_region = STATE_XUNXI
+
+		}
+		effect = {
+			if = {
+				limit = {
+					c:DAY ?= this
+					has_variable = side_with_government_var
+				}
+				trigger_event = {
+					id = day_political_crisis.3
+					popup = yes
+				}
+			}
+			else_if = {
+				limit = {
+					c:DAY ?= this
+					has_variable = side_with_capitalist_var
+				}
+				trigger_event = {
+					id = day_political_crisis.5
+					popup = yes
+				}
+			}
+			else_if = {
+				limit = {
+					has_variable = day_civil_war_country_var
+				}
+				trigger_event = {
+					id = day_political_crisis.4
+					popup = yes
+				}
+			}
+
+		}
+	}
+}
+
+je_day_civil_war_rebuild = {
+	widget = {
+		gui = "gui/journal_entry_widgets/day_register.gui"
+		name = "widget_day_register_je_day_civil_war_rebuild"
+		container = "custom_widget_container_4"
+	}
+	activation_description = {
+		always = yes
+	}
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	group = je_group_day_court
+	modifiers_while_active = {
+		modifier_civil_war_rebuild
+	}
+
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_state_in_zhourao = {
+				is_incorporated = yes
+				turmoil <= 0.25
+				percent = 1
+			}
+		}
+		effect = {
+			trigger_event = {
+				id = day_political_crisis.21
+			}
+
+		}
+	}
+}

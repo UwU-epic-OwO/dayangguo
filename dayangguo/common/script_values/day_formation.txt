@@ -1,0 +1,161 @@
+﻿day_found_xja_count = {
+	value = 0
+	if = { limit = { s:STATE_WEST_BORNEO = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_EAST_BORNEO = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_NORTH_BORNEO = { day_found_region = yes } } add = 1 }
+}
+day_found_xjc_count = {
+	value = 0
+	if = { limit = { s:STATE_LUZON = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_VISAYAS = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_MINDANAO = { day_found_region = yes } } add = 1 }
+}
+day_found_xjd_count = {
+	value = 0
+	if = { limit = { s:STATE_CELEBES = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_MOLUCCAS = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_SUNDA_ISLANDS = { day_found_region = yes } } add = 1 }
+}
+day_found_xje_count = {
+	value = 0
+	if = { limit = { s:STATE_WEST_JAVA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_EAST_JAVA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_CENTRAL_JAVA = { day_found_region = yes } } add = 1 }
+}
+day_found_xjf_count = {
+	value = 0
+	if = { limit = { s:STATE_NORTH_SUMATRA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_SOUTH_SUMATRA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_ACEH = { day_found_region = yes } } add = 1 }
+}
+day_found_hzn_count = {
+	value = 0
+	if = { limit = { s:STATE_WEST_BORNEO = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_EAST_BORNEO = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_NORTH_BORNEO = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_LUZON = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_VISAYAS = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_MINDANAO = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_CELEBES = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_MOLUCCAS = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_SUNDA_ISLANDS = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_WEST_JAVA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_EAST_JAVA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_CENTRAL_JAVA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_NORTH_SUMATRA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_SOUTH_SUMATRA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_ACEH = { day_found_region = yes } } add = 1 }
+}
+day_found_hza_count = {
+	value = 0
+	if = { limit = { s:STATE_CAMBODIA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_MEKONG = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_TONKIN = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_ANNAM = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_LAOS = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_CHIANG_MAI = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_NAKHON_RATCHASIMA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_MALAYA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_TENASSERIM = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_BANGKOK = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_KACHIN = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_SHAN_STATES = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_MANDALAY = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_PEGU = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_ARAKAN = { day_found_region = yes } } add = 1 }
+}
+day_found_xjs_count = {
+	value = 0
+	if = { limit = { s:STATE_HAWAIIAN_ISLANDS = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_WEST_MICRONESIA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_EAST_MICRONESIA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_SOLOMON_ISLANDS = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_BOUGAINVILLE = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_TONGA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_TAHITI = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_KANAK = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_FIJI = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_VANUATU = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_NAURU = { day_found_region = yes } } add = 1 }
+}
+day_found_xjb_count = {
+	value = 0
+	if = { limit = { s:STATE_CEYLON = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_SOUTH_MADAGASCAR = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_NORTH_MADAGASCAR = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_INDIAN_OCEAN_TERRITORY = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_SINAI = { day_found_region = yes } } add = 1 }
+}
+day_found_tza_count = {
+	value = 0
+	if = { limit = { s:STATE_MADRAS = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_TRAVANCORE = { day_found_region = yes } } add = 1 }
+}
+day_found_tzb_count = {
+	value = 0
+	if = { limit = { s:STATE_WEST_BENGAL = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_EAST_BENGAL = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_BIHAR = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_ORISSA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_ASSAM = { day_found_region = yes } } add = 1 }
+}
+day_found_tzc_count = {
+	value = 0
+	if = { limit = { s:STATE_RAJPUTANA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_GUJARAT = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_MALWA = { day_found_region = yes } } add = 1 }
+}
+day_found_tzd_count = {
+	value = 0
+	if = { limit = { s:STATE_CENTRAL_PROVINCES = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_BOMBAY = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_HYDERABAD = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_MYSORE = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_KURNOOL = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_CIRCARS = { day_found_region = yes } } add = 1 }
+}
+day_found_tze_count = {
+	value = 0
+	if = { limit = { s:STATE_SINDH = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_PUNJAB = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_HILL_PUNJAB = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_PASHTUNISTAN = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_QUETTA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_BALUCHISTAN = { day_found_region = yes } } add = 1 }
+}
+day_found_tzf_count = {
+	value = 0
+	if = { limit = { s:STATE_DELHI = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_AGRA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_AWADH = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_BUNDELKHAND = { day_found_region = yes } } add = 1 }
+}
+day_found_hzy_count = {
+	value = 0
+	if = { limit = { s:STATE_MADRAS = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_TRAVANCORE = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_WEST_BENGAL = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_EAST_BENGAL = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_BIHAR = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_ORISSA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_ASSAM = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_RAJPUTANA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_GUJARAT = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_MALWA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_CENTRAL_PROVINCES = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_BOMBAY = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_HYDERABAD = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_MYSORE = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_KURNOOL = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_CIRCARS = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_SINDH = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_PUNJAB = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_HILL_PUNJAB = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_PASHTUNISTAN = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_QUETTA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_BALUCHISTAN = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_DELHI = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_AGRA = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_AWADH = { day_found_region = yes } } add = 1 }
+	if = { limit = { s:STATE_BUNDELKHAND = { day_found_region = yes } } add = 1 }
+}

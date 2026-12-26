@@ -1,0 +1,50 @@
+﻿# 中国本土州数（燕云 10 + 江南 17 = 27 州）
+# 供主线 JE 的进度与目标值共用。
+#
+# 两次教训，都记在这里：
+#  1. 不要用 every_state_in_china —— 原版 geographic_region_china 由
+#     strategic_regions = { sr:region_south_china  sr:region_north_china } 组成，
+#     其中 region_north_china 的 14 州含蒙古四州（ALXA / HINGGAN / ULIASTAI / URGA）。
+#     用它计数会虚高，玩家在蒙古用兵也能推进中原主线。
+#  2. 因此这里改为显式列举州，不依赖任何 geographic_region 能否被迭代。
+#     地理区域仍保留（day_zhongguo），只用于本地化里显示地名与地图高亮；
+#     一旦迭代名或加载出问题，也只会影响文本，不会影响进度。
+day_china_state_count = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			OR = {
+				# 燕云十州
+				state_region = s:STATE_BEIJING
+				state_region = s:STATE_ZHILI
+				state_region = s:STATE_SHANDONG
+				state_region = s:STATE_SHANXI
+				state_region = s:STATE_XIAN
+				state_region = s:STATE_GANSU
+				state_region = s:STATE_NINGXIA
+				state_region = s:STATE_HENAN
+				state_region = s:STATE_JIANGSU
+				state_region = s:STATE_NORTHERN_ANHUI
+				# 江南十七州
+				state_region = s:STATE_NANJING
+				state_region = s:STATE_JIANGXI
+				state_region = s:STATE_GUANGXI
+				state_region = s:STATE_SUZHOU
+				state_region = s:STATE_SICHUAN
+				state_region = s:STATE_YUNNAN
+				state_region = s:STATE_GUIZHOU
+				state_region = s:STATE_FUJIAN
+				state_region = s:STATE_FORMOSA
+				state_region = s:STATE_HUNAN
+				state_region = s:STATE_EASTERN_HUBEI
+				state_region = s:STATE_WESTERN_HUBEI
+				state_region = s:STATE_SOUTHERN_ANHUI
+				state_region = s:STATE_GUANGDONG
+				state_region = s:STATE_SHAOZHOU
+				state_region = s:STATE_ZHEJIANG
+				state_region = s:STATE_CHONGQING
+			}
+		}
+		add = 1
+	}
+}

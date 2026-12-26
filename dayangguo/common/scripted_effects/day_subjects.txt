@@ -1,0 +1,432 @@
+﻿day_sumatra_agreement_effect = {
+	set_variable = british_sumatra_deal_var
+	# Earlier chartered dependencies must honour the agreement as well.
+	every_subject_or_below = {
+		limit = { day_manageable = yes day_chartered = yes has_law_or_variant = law_type:law_debt_slavery }
+		activate_law = law_type:law_slavery_banned
+	}
+}
+
+day_restore_effect = {
+	if = {
+		limit = { day_can_restore = yes }
+		if = { limit = { enacting_any_law = yes } cancel_enactment = yes }
+		DAY_subject_laws_effect = yes
+	}
+}
+day_transport_effect = {
+	every_scope_state = {
+		every_scope_building = {
+			limit = { is_building_type = building_railway is_subsidized = no }
+			set_subsidized = yes
+		}
+	}
+}
+
+# One tenth of a real peasant pop, capped at 5,000 people per order.
+day_move_batch = {
+	save_temporary_scope_as = day_workers
+	move_partial_pop = {
+		state = scope:day_destination
+		population = { value = scope:day_workers.day_auto_people }
+	}
+}
+
+day_send_java_effect = {
+	ordered_scope_state = {
+		limit = { day_java_source = yes }
+		order_by = day_pressure
+		position = 0
+		save_temporary_scope_as = day_origin
+		ordered_scope_pop = {
+			limit = { day_available_farmers = yes }
+			order_by = total_size
+			position = 0
+			day_move_batch = yes
+		}
+	}
+}
+
+day_receive_effect = {
+	if = {
+		limit = { any_scope_state = { day_java_target = yes } }
+		ordered_scope_state = {
+			order_by = day_priority
+			position = 0
+			limit = { day_java_target = yes }
+			save_scope_as = day_destination
+		}
+		# A busy but already populous plantation state must not block
+		# settlement in a different, less populated state.
+		if = {
+			limit = {
+				scope:day_destination = { OR = { day_open_jobs = yes available_jobs > 0 } }
+				NOT = { any_scope_state = { day_java_source = yes } }
+				OR = {
+					c:HZN ?= this
+					c:DAY = { NOT = { any_subject_or_below = { day_donor = yes } } }
+				}
+			}
+			ordered_scope_state = {
+				order_by = { value = day_pressure multiply = -1 }
+				position = 0
+				limit = { day_java_target = yes }
+				save_scope_as = day_destination
+			}
+		}
+		if = {
+			limit = { any_scope_state = { day_java_source = yes } }
+			day_send_java_effect = yes
+		}
+		else_if = {
+			limit = { NOT = { c:HZN ?= this } }
+			c:DAY ?= {
+				random_subject_or_below = {
+					limit = { day_donor = yes }
+					day_send_java_effect = yes
+				}
+			}
+		}
+	}
+}
+
+day_toggle_lock_effect = {
+	if = { limit = { has_variable = day_lock } remove_variable = day_lock remove_modifier = day_statutes }
+	else = {
+		set_variable = day_lock
+		set_variable = day_admin
+		add_modifier = { name = day_statutes } if = { limit = { enacting_any_law = yes } cancel_enactment = yes }
+	}
+}
+
+day_toggle_prod_effect = {
+	if = { limit = { has_variable = day_prod } remove_variable = day_prod  }
+	else = {
+		set_variable = day_prod
+		set_variable = day_admin
+		day_production_effect = yes
+	}
+}
+
+day_toggle_rail_effect = {
+	if = { limit = { has_variable = day_rail } remove_variable = day_rail  }
+	else = {
+		set_variable = day_rail
+		set_variable = day_admin
+		day_transport_effect = yes
+	}
+}
+
+day_toggle_trade_effect = {
+	if = { limit = { has_variable = day_trade } remove_variable = day_trade remove_modifier = day_trade_links }
+	else = {
+		set_variable = day_trade
+		set_variable = day_admin
+		add_modifier = { name = day_trade_links }
+	}
+}
+
+day_toggle_send_effect = {
+	if = { limit = { has_variable = day_send } remove_variable = day_send  }
+	else = {
+		set_variable = day_send
+		set_variable = day_admin
+		if = { limit = { has_variable = day_receive } remove_variable = day_receive }
+	}
+}
+
+day_toggle_receive_effect = {
+	if = { limit = { has_variable = day_receive } remove_variable = day_receive  }
+	else = {
+		set_variable = day_receive
+		set_variable = day_admin
+		if = { limit = { has_variable = day_send } remove_variable = day_send }
+	}
+}
+
+day_release_effect = {
+	day_clear_regional = yes
+	if = { limit = { has_variable = day_lock } remove_variable = day_lock remove_modifier = day_statutes }
+	if = { limit = { has_variable = day_prod } remove_variable = day_prod  }
+	if = { limit = { has_variable = day_rail } remove_variable = day_rail  }
+	if = { limit = { has_variable = day_trade } remove_variable = day_trade remove_modifier = day_trade_links }
+	if = { limit = { has_variable = day_send } remove_variable = day_send  }
+	if = { limit = { has_variable = day_receive } remove_variable = day_receive  }
+	if = { limit = { has_variable = day_auto_large } remove_variable = day_auto_large }
+	if = { limit = { has_variable = day_auto_medium } remove_variable = day_auto_medium }
+	if = { limit = { has_variable = day_admin } remove_variable = day_admin }
+}
+
+day_settle_han_effect = {
+	ordered_scope_state = {
+		order_by = day_priority
+		position = 0
+		save_scope_as = day_destination
+	}
+	c:DAY = {
+		random_scope_state = {
+			limit = { any_scope_pop = { day_han_cohort = yes } }
+			ordered_scope_pop = {
+				order_by = total_size
+				position = 0
+				limit = { day_han_cohort = yes }
+				day_manual_move = yes
+			}
+		}
+	}
+}
+
+day_settle_hua_effect = {
+	ordered_scope_state = {
+		order_by = day_priority
+		position = 0
+		save_scope_as = day_destination
+	}
+	c:DAY = {
+		random_scope_state = {
+			limit = { any_scope_pop = { day_hua_cohort = yes } }
+			ordered_scope_pop = {
+				order_by = total_size
+				position = 0
+				limit = { day_hua_cohort = yes }
+				day_manual_move = yes
+			}
+		}
+	}
+}
+
+day_settle_other_effect = {
+	ordered_scope_state = {
+		order_by = day_priority
+		position = 0
+		save_scope_as = day_destination
+	}
+	c:DAY = {
+		random_scope_state = {
+			limit = { any_scope_pop = { day_other_cohort = yes } }
+			ordered_scope_pop = {
+				order_by = total_size
+				position = 0
+				limit = { day_other_cohort = yes }
+				day_manual_move = yes
+			}
+		}
+	}
+}
+
+day_admin_tick = {
+	if = {
+		limit = { has_variable = day_admin }
+		if = {
+			limit = { day_manageable = no }
+			day_release_effect = yes
+		}
+		else = {
+			if = { limit = { has_variable = day_prod } day_production_effect = yes }
+			if = { limit = { has_variable = day_rail } day_transport_effect = yes }
+			if = { limit = { day_area_nanyang = yes has_variable = day_receive } day_receive_effect = yes }
+		}
+	}
+}
+
+day_order_lock = {
+	if = { limit = { day_manageable = yes } day_toggle_lock_effect = yes }
+}
+
+day_order_prod = {
+	if = { limit = { day_manageable = yes } day_toggle_prod_effect = yes }
+}
+
+day_order_rail = {
+	if = { limit = { day_manageable = yes } day_toggle_rail_effect = yes }
+}
+
+day_order_trade = {
+	if = { limit = { day_manageable = yes } day_toggle_trade_effect = yes }
+}
+
+day_order_send = {
+	if = { limit = { day_manageable = yes day_area_nanyang = yes NOT = { c:HZN ?= this } } day_toggle_send_effect = yes }
+}
+
+day_order_receive = {
+	if = { limit = { day_manageable = yes day_area_nanyang = yes } day_toggle_receive_effect = yes }
+}
+
+day_order_restore = {
+	if = { limit = { day_manageable = yes day_can_restore = yes } day_restore_effect = yes }
+}
+
+day_order_refresh = {
+	if = { limit = { day_manageable = yes } day_production_effect = yes }
+}
+
+day_order_release = {
+	if = { limit = { day_manageable = yes has_variable = day_admin } day_release_effect = yes }
+}
+
+day_order_han = {
+	if = { limit = { day_manageable = yes day_area_india = no day_can_han = yes } day_settle_han_effect = yes }
+}
+
+day_order_hua = {
+	if = { limit = { day_manageable = yes day_area_india = no day_can_hua = yes } day_settle_hua_effect = yes }
+}
+
+day_order_other = {
+	if = { limit = { day_manageable = yes day_area_india = no day_can_other = yes } day_settle_other_effect = yes }
+}
+
+day_cycle_size = {
+	if = { limit = { has_variable = day_size_large } remove_variable = day_size_large }
+	else_if = {
+		limit = { has_variable = day_size_medium }
+		remove_variable = day_size_medium
+		set_variable = day_size_large
+	}
+	else = { set_variable = day_size_medium }
+}
+
+day_order_size = {
+	if = { limit = { day_manageable = yes } c:DAY = { day_cycle_size = yes } }
+}
+
+day_manual_move = {
+	save_temporary_scope_as = day_manual_workers
+	c:DAY = { set_variable = { name = day_manual_count value = scope:day_manual_workers.total_size } }
+	move_partial_pop = {
+		state = scope:day_destination
+		population = { value = scope:day_manual_workers.day_batch_people }
+	}
+	c:DAY = {
+		set_variable = { name = day_mig_batch value = { value = var:day_manual_count subtract = scope:day_manual_workers.total_size } }
+		if = {
+			limit = { var:day_mig_batch > 0 }
+			day_record_arrival = { WORKERS = day_manual_workers PRICE = 0 }
+		}
+		remove_variable = day_manual_count
+	}
+}
+
+day_order_auto = {
+	if = {
+		limit = { day_manageable = yes day_area_nanyang = yes }
+		set_variable = day_admin
+		if = { limit = { has_variable = day_auto_large } remove_variable = day_auto_large }
+		else_if = {
+			limit = { has_variable = day_auto_medium }
+			remove_variable = day_auto_medium
+			set_variable = day_auto_large
+		}
+		else = { set_variable = day_auto_medium }
+	}
+}
+
+day_move_indian = {
+	ordered_scope_state = {
+		limit = { NOT = { is_in_geographic_region = geographic_region_india } }
+		order_by = day_priority
+		position = 0
+		save_scope_as = day_destination
+	}
+	c:DAY = {
+		random_subject_or_below = {
+			limit = { day_indian_source = yes }
+			ordered_scope_state = {
+				limit = { day_indian_origin = yes }
+				order_by = state_population
+				position = 0
+				ordered_scope_pop = {
+					limit = { day_available_farmers = yes }
+					order_by = total_size
+					position = 0
+					day_manual_move = yes
+				}
+			}
+		}
+	}
+}
+day_breach_effect = {
+	if = {
+		limit = { day_can_breach = yes }
+		remove_variable = british_sumatra_deal_var
+		if = { limit = { exists = c:GBR } change_relations = { country = c:GBR value = -80 } }
+		every_subject_or_below = {
+			limit = { day_manageable = yes day_chartered = yes }
+			activate_law = law_type:law_day_zhanqi
+		}
+	}
+}
+day_clear_regional = {
+	if = { limit = { has_variable = day_recruit } remove_variable = day_recruit }
+	if = { limit = { has_variable = day_integration } remove_variable = day_integration }
+	if = { limit = { has_variable = day_preparation } remove_variable = day_preparation }
+	if = { limit = { has_modifier = day_joint_council } remove_modifier = day_joint_council }
+	if = { limit = { has_modifier = day_guano } remove_modifier = day_guano }
+	if = { limit = { has_modifier = day_charter_ports } remove_modifier = day_charter_ports }
+	if = { limit = { has_modifier = day_plantation_office } remove_modifier = day_plantation_office }
+}
+
+day_reg_rubber = {
+	if = {
+		limit = { day_manageable = yes day_plantation_area = yes }
+		if = { limit = { has_modifier = day_plantation_office } remove_modifier = day_plantation_office }
+		else = { set_variable = day_admin add_modifier = { name = day_plantation_office } }
+	}
+}
+day_reg_ports = {
+	if = {
+		limit = { day_manageable = yes day_area_ocean = yes }
+		if = { limit = { has_modifier = day_charter_ports } remove_modifier = day_charter_ports }
+		else = { set_variable = day_admin add_modifier = { name = day_charter_ports } }
+	}
+}
+day_reg_embassy = {
+	if = {
+		limit = { day_manageable = yes day_can_embassy = yes }
+		c:DAY = {
+			set_variable = { name = day_embassy_wait days = 730 }
+			every_country = {
+				limit = { day_west_partner = yes }
+				change_relations = { country = c:DAY value = 10 }
+			}
+		}
+	}
+}
+day_reg_guano = {
+	if = {
+		limit = { day_manageable = yes day_area_pacific = yes }
+		if = { limit = { has_modifier = day_guano } remove_modifier = day_guano }
+		else = { set_variable = day_admin add_modifier = { name = day_guano } }
+	}
+}
+day_reg_recruit = {
+	if = {
+		limit = { day_manageable = yes day_area_india = yes }
+		if = { limit = { has_variable = day_recruit } remove_variable = day_recruit }
+		else = { set_variable = day_admin set_variable = day_recruit }
+	}
+}
+day_reg_hire = {
+	if = {
+		limit = { day_manageable = yes day_indian_target = yes }
+		day_move_indian = yes
+	}
+}
+day_reg_council = {
+	if = {
+		limit = { day_manageable = yes day_can_integrate = yes }
+		set_variable = day_admin
+		set_variable = day_integration
+		set_variable = { name = day_preparation days = 1095 }
+		add_modifier = { name = day_joint_council }
+	}
+}
+day_reg_absorb = {
+	if = {
+		limit = { day_manageable = yes day_can_absorb = yes }
+		save_scope_as = day_merging
+		day_release_effect = yes
+		c:DAY = { annex = scope:day_merging }
+	}
+}

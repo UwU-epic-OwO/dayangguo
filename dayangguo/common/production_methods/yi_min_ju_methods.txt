@@ -1,0 +1,23 @@
+﻿pm_default_building_yimin = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+#		workforce_scaled = {
+#		}
+
+		level_scaled = {
+			building_employment_bureaucrats_add = 200
+			building_employment_clerks_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			country_mass_migration_attraction_mult = 0.25 #大规模移民吸引力
+			state_colony_growth_speed_mult = 0.25 #非本土地区的殖民地发展速度
+			state_assimilation_mult = 1.00 #同化
+			state_conversion_mult = 1.00 #皈依
+			state_radicalism_increases_violent_hostility_mult = -0.25 #歧视人口激进度加成
+			state_radicalism_increases_cultural_erasure_mult = -0.25
+			state_radicalism_increases_open_prejudice_mult = -0.25
+		}
+	}
+}#生产方式1

@@ -1,0 +1,144 @@
+﻿day_found_xja_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_xja_show = yes }
+}
+day_found_xja = {
+	scope = country
+	is_valid = { day_found_xja_ready = yes }
+	effect = { day_found_xja = yes }
+}
+day_found_xjc_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_xjc_show = yes }
+}
+day_found_xjc = {
+	scope = country
+	is_valid = { day_found_xjc_ready = yes }
+	effect = { day_found_xjc = yes }
+}
+day_found_xjd_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_xjd_show = yes }
+}
+day_found_xjd = {
+	scope = country
+	is_valid = { day_found_xjd_ready = yes }
+	effect = { day_found_xjd = yes }
+}
+day_found_xje_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_xje_show = yes }
+}
+day_found_xje = {
+	scope = country
+	is_valid = { day_found_xje_ready = yes }
+	effect = { day_found_xje = yes }
+}
+day_found_xjf_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_xjf_show = yes }
+}
+day_found_xjf = {
+	scope = country
+	is_valid = { day_found_xjf_ready = yes }
+	effect = { day_found_xjf = yes }
+}
+day_found_hzn_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_hzn_show = yes }
+}
+day_found_hzn = {
+	scope = country
+	is_valid = { day_found_hzn_ready = yes }
+	effect = { day_found_hzn = yes }
+}
+day_found_hza_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_hza_show = yes }
+}
+day_found_hza = {
+	scope = country
+	is_valid = { day_found_hza_ready = yes }
+	effect = { day_found_hza = yes }
+}
+day_found_xjs_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_xjs_show = yes }
+}
+day_found_xjs = {
+	scope = country
+	is_valid = { day_found_xjs_ready = yes }
+	effect = { day_found_xjs = yes }
+}
+day_found_xjb_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_xjb_show = yes }
+}
+day_found_xjb = {
+	scope = country
+	is_valid = { day_found_xjb_ready = yes }
+	effect = { day_found_xjb = yes }
+}
+day_found_tza_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_tza_show = yes }
+}
+day_found_tza = {
+	scope = country
+	is_valid = { day_found_tza_ready = yes }
+	effect = { day_found_tza = yes }
+}
+day_found_tzb_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_tzb_show = yes }
+}
+day_found_tzb = {
+	scope = country
+	is_valid = { day_found_tzb_ready = yes }
+	effect = { day_found_tzb = yes }
+}
+day_found_tzc_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_tzc_show = yes }
+}
+day_found_tzc = {
+	scope = country
+	is_valid = { day_found_tzc_ready = yes }
+	effect = { day_found_tzc = yes }
+}
+day_found_tzd_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_tzd_show = yes }
+}
+day_found_tzd = {
+	scope = country
+	is_valid = { day_found_tzd_ready = yes }
+	effect = { day_found_tzd = yes }
+}
+day_found_tze_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_tze_show = yes }
+}
+day_found_tze = {
+	scope = country
+	is_valid = { day_found_tze_ready = yes }
+	effect = { day_found_tze = yes }
+}
+day_found_tzf_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_tzf_show = yes }
+}
+day_found_tzf = {
+	scope = country
+	is_valid = { day_found_tzf_ready = yes }
+	effect = { day_found_tzf = yes }
+}
+day_found_hzy_visible = {
+	scope = country
+	is_valid = { c:DAY ?= this day_found_hzy_show = yes }
+}
+day_found_hzy = {
+	scope = country
+	is_valid = { day_found_hzy_ready = yes }
+	effect = { day_found_hzy = yes }
+}

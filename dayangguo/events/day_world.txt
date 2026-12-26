@@ -1,0 +1,55 @@
+﻿namespace = day_world
+
+day_world.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = dw_war
+	title = day_world.1.t
+	desc = day_world.1.d
+	flavor = day_world.1.f
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { is_player = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { play_music_cue = mx_day_world_civil }
+	option = {
+		name = day_world.1.a
+		default_option = yes
+	}
+}
+
+day_world.2 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = dw_north
+	title = day_world.2.t
+	desc = day_world.2.d
+	flavor = day_world.2.f
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { is_player = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { play_music_cue = mx_day_world_north }
+	option = {
+		name = day_world.2.a
+		default_option = yes
+	}
+}
+
+day_world.3 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = dw_victory
+	title = day_world.3.t
+	desc = day_world.3.d
+	flavor = day_world.3.f
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { is_player = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { play_music_cue = mx_day_world_united }
+	option = {
+		name = day_world.3.a
+		default_option = yes
+	}
+}

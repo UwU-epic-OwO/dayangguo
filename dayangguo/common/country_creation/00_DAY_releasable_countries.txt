@@ -1,0 +1,232 @@
+﻿XJS = {
+	states = {
+		STATE_HAWAIIAN_ISLANDS
+		STATE_WEST_MICRONESIA
+		STATE_EAST_MICRONESIA
+		STATE_SOLOMON_ISLANDS
+		STATE_BOUGAINVILLE
+		STATE_TONGA
+		STATE_TAHITI
+		STATE_KANAK
+		STATE_FIJI
+		STATE_VANUATU
+		STATE_NAURU
+	}
+	required_num_states = 10
+	ai_will_do = {
+		always = no
+	}
+}
+
+XJB = {
+	states = {
+		STATE_CEYLON
+		STATE_SOUTH_MADAGASCAR
+		STATE_NORTH_MADAGASCAR
+		STATE_INDIAN_OCEAN_TERRITORY
+		STATE_SINAI
+	}
+	required_num_states = 2
+	ai_will_do = {
+		always = no
+	}
+}
+
+XJA = {
+	states = {
+		STATE_WEST_BORNEO
+		STATE_EAST_BORNEO
+		STATE_NORTH_BORNEO
+	}
+	required_num_states = 3
+	ai_will_do = {
+		always = no
+	}
+}
+
+XJC = {
+	states = {
+		STATE_LUZON
+		STATE_VISAYAS
+		STATE_MINDANAO
+	}
+	required_num_states = 3
+	ai_will_do = {
+		always = no
+	}
+}
+
+XJD = {
+	states = {
+		STATE_CELEBES
+		STATE_MOLUCCAS
+		STATE_SUNDA_ISLANDS
+	}
+	required_num_states = 3
+	ai_will_do = {
+		always = no
+	}
+}
+
+XJE = {
+	states = {
+		STATE_WEST_JAVA
+		STATE_EAST_JAVA
+		STATE_CENTRAL_JAVA
+	}
+	required_num_states = 3
+	ai_will_do = {
+		always = no
+	}
+}
+
+XJF = {
+	states = {
+		STATE_NORTH_SUMATRA
+		STATE_SOUTH_SUMATRA
+		STATE_ACEH
+	}
+	required_num_states = 3
+	ai_will_do = {
+		always = no
+	}
+}
+
+HZA = {
+	states = {
+		STATE_CAMBODIA
+		STATE_MEKONG
+		STATE_TONKIN
+		STATE_ANNAM
+		STATE_LAOS
+		STATE_CHIANG_MAI
+		STATE_NAKHON_RATCHASIMA
+		STATE_MALAYA
+		STATE_TENASSERIM
+		STATE_BANGKOK
+		STATE_KACHIN
+		STATE_SHAN_STATES
+		STATE_MANDALAY
+		STATE_PEGU
+		STATE_ARAKAN
+	}
+	required_num_states = 15
+	ai_will_do = {
+		always = no
+	}
+}
+
+TZA = {
+	states = {
+		STATE_MADRAS
+		STATE_TRAVANCORE
+	}
+	required_num_states = 2
+	ai_will_do = {
+		always = no
+	}
+}
+
+TZB = {
+	states = {
+		STATE_WEST_BENGAL
+		STATE_EAST_BENGAL
+		STATE_BIHAR
+		STATE_ORISSA
+		STATE_ASSAM
+	}
+	required_num_states = 5
+	ai_will_do = {
+		always = no
+	}
+}
+
+TZC = {
+	states = {
+		STATE_RAJPUTANA
+		STATE_GUJARAT
+		STATE_MALWA
+	}
+	required_num_states = 3
+	ai_will_do = {
+		always = no
+	}
+}
+
+TZD = {
+	states = {
+		STATE_CENTRAL_PROVINCES
+		STATE_BOMBAY
+		STATE_HYDERABAD
+		STATE_MYSORE
+		STATE_KURNOOL
+		STATE_CIRCARS
+	}
+	required_num_states = 6
+	ai_will_do = {
+		always = no
+	}
+}
+
+TZE = {
+	states = {
+		STATE_SINDH
+		STATE_PUNJAB
+		STATE_HILL_PUNJAB
+		STATE_PASHTUNISTAN
+		STATE_QUETTA
+		STATE_BALUCHISTAN
+	}
+	required_num_states = 6
+	ai_will_do = {
+		always = no
+	}
+}
+
+TZF = {
+	states = {
+		STATE_DELHI
+		STATE_AGRA
+		STATE_AWADH
+		STATE_BUNDELKHAND
+	}
+	required_num_states = 4
+	ai_will_do = {
+		always = no
+	}
+}
+
+HZY = {
+	states = {
+		STATE_MADRAS
+		STATE_TRAVANCORE
+		STATE_WEST_BENGAL
+		STATE_EAST_BENGAL
+		STATE_BIHAR
+		STATE_ORISSA
+		STATE_ASSAM
+		STATE_RAJPUTANA
+		STATE_GUJARAT
+		STATE_MALWA
+		STATE_CENTRAL_PROVINCES
+		STATE_BOMBAY
+		STATE_HYDERABAD
+		STATE_MYSORE
+		STATE_KURNOOL
+		STATE_CIRCARS
+		STATE_SINDH
+		STATE_PUNJAB
+		STATE_HILL_PUNJAB
+		STATE_PASHTUNISTAN
+		STATE_QUETTA
+		STATE_BALUCHISTAN
+		STATE_DELHI
+		STATE_AGRA
+		STATE_AWADH
+		STATE_BUNDELKHAND
+	}
+	required_num_states = 26
+	ai_will_do = {
+		always = no
+	}
+}

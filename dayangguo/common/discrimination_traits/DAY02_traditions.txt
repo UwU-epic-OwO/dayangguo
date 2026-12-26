@@ -1,0 +1,7 @@
+﻿# This list is alphabetically sorted. Please keep it so.
+
+tradition_zhourao = {
+	type = tradition
+}
+
+

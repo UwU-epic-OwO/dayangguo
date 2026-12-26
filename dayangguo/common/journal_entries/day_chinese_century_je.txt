@@ -1,0 +1,118 @@
+﻿# 中华世纪 —— 本 mod 的终局日志
+#
+# 一个「打完这条线才看得到」的收束型目标，取代原先两个直接吞并国家的
+# 娱乐事件（day_end_game.1 / .2，已归档到 docs/_archive/easter_eggs/）。
+#
+# 激活（缺一不可）：
+#   统一中华      china_unified_var
+#   南洋砥柱完成  day_nanyang_pillar_done_var
+#
+# 完成（四项全中）：
+#   世界排名第 1 / 平均生活水平 >= 20 / 识字率 >= 90% / 世界第一 GDP
+#   四条写在下面 outcome.trigger 里，全部是原生 trigger 或原生数值比较，
+#   引擎会自己渲染成一行一条的 ✓/✗ 清单。
+#   本 JE **不设进度条** —— 四项布尔条件没有连续进度可画，理由见 outcome 上方注释。
+#
+# 激活由 on_actions 的每月脉冲驱动（day_chinese_century_activate），
+# 不放在本 JE 的 on_monthly_pulse 里 —— 那个钩子只在 JE 已激活时才跑。
+
+je_day_chinese_century = {
+	widget = {
+		gui = "gui/journal_entry_widgets/day_register.gui"
+		name = "widget_day_register_je_day_chinese_century"
+		container = "custom_widget_container_4"
+	}
+	group = je_group_day_homeland
+	highlight = yes
+	activation_description = {
+		always = yes
+	}
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	# 只在汉洲身上成立。c:DAY ?= this 是保险：万一某条路径把它挂到了
+	# 别的国家身上，possible 不成立，日志不会显示成一条无解的卡片。
+	possible = {
+		c:DAY ?= this
+		has_variable = china_unified_var
+		has_variable = day_nanyang_pillar_done_var
+		NOT = {
+			has_variable = day_chinese_century_done_var
+		}
+	}
+
+	# 不设进度条。
+	#
+	# 原先用 current_value = day_chinese_century_progress（0–4 计数）+ goal_add_value = 4
+	# 做进度条，实测显示成 (30/7)，原因见 §「goal_add_value 的语义」：
+	#   goal_add_value 是**激活时的当前值 + 这个数**，不是目标值。
+	#   激活那一刻已有 3 项达标，于是 goal = 3 + 4 = 7，而 current 仍在动，
+	#   百分比自然崩掉。四项布尔条件本来也没有「连续进度」可画。
+	#
+	# 四项条件在下面的 outcome.trigger 里是四条原生 trigger，
+	# 引擎会渲染成一行一条的 ✓/✗ 清单 —— 那本身就是进度反馈，不需要再画一根条。
+
+	# 终局卡永远排在最上面
+	weight = 9999
+	should_be_pinned_by_default_uninvolved_or_context = yes
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		# 完成条件用**原版 trigger 原样写**，不要包 custom_tooltip。
+		# 引擎会把每条渲染成独立一行、带 ✓/✗，玩家能直接看出还差哪一项。
+		#
+		# 四条各自的本地化来源：
+		#   global_country_ranking        TRIGGER_GLOBAL_COUNTRY_RANKING
+		#   literacy_rate                 TRIGGER_LITERACY_RATE
+		#   has_global_highest_gdp        TRIGGER_HAS_GLOBAL_HIGHEST_GDP
+		#   average_sol                   ← **没有原生 loc**，名字直接取 loc key
+		#                                   `average_sol`，所以在本地化文件里补了一条。
+		#
+		# ⚠ average_sol 为什么不能用 country_average_sol_greater_or_equal：
+		#   那个 trigger 在 00_trigger_localization.txt 里有三个变体条目，
+		#   但**原版脚本里一次都没用过**（0 处）。实测写进 JE 的 trigger 后，
+		#   整行被引擎丢掉 —— 不报错、不显示，玩家看到的是「少了一条条件」。
+		#   average_sol 是原版 JE 自己就在用的国家平均生活水平数值
+		#   （00_standard_of_living.txt：current_value = { value = root.average_sol }），
+		#   也在成就算法里被直接比较过（average_sol > 20）。
+		trigger = {
+			global_country_ranking = 1
+			average_sol >= 20
+			literacy_rate >= 0.9
+			has_global_highest_gdp = yes
+		}
+		effect = {
+			set_variable = day_chinese_century_done_var
+			# 结算走事件：这条路要做的事情（全世界重新排队）太大，
+			# 不能在玩家看不到的地方悄悄发生。
+			trigger_event = {
+				id = day_century.1
+				popup = yes
+			}
+		}
+
+		event_outcome_desc = {
+			first_valid = {
+				triggered_desc = {
+					desc = je_day_chinese_century_complete_desc
+				}
+			}
+		}
+		event_outcome_effect_desc = {
+			header = je_day_chinese_century_reward_header
+			effect = {
+				# 用原生 effect 描述「结算会弹出哪个事件」。
+				# 文档明确写了这个块里的 effect **只用于生成 tooltip、不会真的执行**
+				# （见 journal_entries.md），所以这里写 trigger_event 不会提前触发事件。
+				# 原版没在这个块里用过 trigger_event，用的是 add_journal_entry /
+				# activate_law 这类 —— 但 trigger_event 有原生 effect 本地化
+				# （00_misc_effects_loc.txt），所以不需要 custom_tooltip。
+				trigger_event = {
+					id = day_century.1
+				}
+			}
+		}
+	}
+}

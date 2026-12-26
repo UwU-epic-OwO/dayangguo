@@ -1,0 +1,100 @@
+﻿db_tick = {
+	if = {
+		limit = { db_victories = yes NOT = { has_variable = db_ruling } }
+		if = {
+			limit = { is_at_war = yes }
+			if = { limit = { has_variable = db_recess_started } remove_variable = db_recess_started }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = db_recess_started } }
+			set_variable = db_recess_started
+			set_variable = { name = db_recess days = 365 }
+		}
+	}
+	if = {
+		limit = { NOT = { has_variable = db_book } has_global_variable = marx_happened NOT = { has_variable = db_seen } }
+		set_variable = db_seen
+		set_variable = { name = db_press_wait days = 45 }
+	}
+	if = {
+		limit = { is_at_war = no NOR = { has_variable = db_busy has_variable = db_gap has_variable = dx_busy has_variable = dx_spacing } }
+		if = {
+			limit = { has_variable = db_ruling NOT = { has_variable = db_report } NOT = { has_variable = db_return_wait } }
+			db_dispatch = yes
+			trigger_event = { id = day_debates.20 popup = yes }
+		}
+		else_if = {
+			limit = { has_variable = db_book NOT = { has_variable = db_edition } NOT = { has_variable = db_type_wait } }
+			db_dispatch = yes
+			trigger_event = { id = day_debates.2 popup = yes }
+		}
+		else_if = {
+			limit = { db_rostrum = yes }
+			db_dispatch = yes
+			trigger_event = { id = day_debates.5 popup = yes }
+		}
+		else_if = {
+			limit = { has_variable = db_editor NOT = { has_variable = db_strike } NOT = { has_variable = db_strike_wait } }
+			db_dispatch = yes
+			trigger_event = { id = day_debates.4 popup = yes }
+		}
+		else_if = {
+			limit = { db_victories = yes has_variable = db_recess_started NOT = { has_variable = db_recess } NOT = { has_variable = db_ruling } db_two_shores = no NOT = { has_variable = db_refuge } }
+			db_dispatch = yes
+			trigger_event = { id = day_debates.9 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = db_docket } db_can_hear = yes }
+			db_dispatch = yes
+			trigger_event = { id = day_debates.10 popup = yes }
+		}
+		else_if = {
+			limit = { has_variable = db_docket has_variable = da_settlement var:da_settlement = 1 db_can_hear = yes }
+			db_dispatch = yes
+			trigger_event = { id = day_debates.11 popup = yes }
+		}
+		else_if = {
+			limit = { has_variable = db_docket has_variable = da_settlement var:da_settlement = 2 db_can_hear = yes }
+			db_dispatch = yes
+			trigger_event = { id = day_debates.12 popup = yes }
+		}
+		else_if = {
+			limit = { has_variable = db_docket has_variable = da_settlement var:da_settlement = 3 db_can_hear = yes }
+			db_dispatch = yes
+			trigger_event = { id = day_debates.13 popup = yes }
+		}
+		else_if = {
+			limit = { has_variable = db_docket has_variable = da_settlement var:da_settlement = 4 db_can_hear = yes }
+			db_dispatch = yes
+			trigger_event = { id = day_debates.14 popup = yes }
+		}
+		else_if = {
+			limit = { has_variable = db_docket has_variable = da_settlement var:da_settlement = 5 db_can_hear = yes }
+			db_dispatch = yes
+			trigger_event = { id = day_debates.15 popup = yes }
+		}
+		else_if = {
+			limit = { has_variable = db_docket NOT = { has_variable = da_settlement } db_can_hear = yes }
+			db_dispatch = yes
+			trigger_event = { id = day_debates.16 popup = yes }
+		}
+		else_if = {
+			limit = { has_variable = db_seen NOT = { has_variable = db_book } NOT = { has_variable = db_press_wait } }
+			db_dispatch = yes
+			if = {
+				limit = { db_print_trace = no any_country = { db_print_trace = yes } }
+				set_variable = db_abroad
+			}
+			trigger_event = { id = day_debates.1 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = db_editor } game_date >= 1863.1.1 game_date < 1889.1.1 OR = { has_variable = db_edition AND = { has_technology_researched = socialism NOT = { has_global_variable = marx_happened } } } }
+			db_dispatch = yes
+			trigger_event = { id = day_debates.3 popup = yes }
+		}
+	}
+}
+
+db_dispatch = {
+	set_variable = { name = db_busy days = 125 }
+}

@@ -1,0 +1,34 @@
+﻿day_JAP_banner = {
+	pattern = "pattern_border_of_4.dds"
+	color1 = "day_vermilion"
+	color2 = "day_vermilion"
+	colored_emblem = {
+		texture = "ce_wreath.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.78 0.78 } }
+	}
+	colored_emblem = {
+		texture = "ce_chrysanthemum_japan.dds"
+		color1 = "yellow"
+		color2 = "blue"
+		instance = { position = { 0.5 0.5 } scale = { 0.54 0.54 } }
+	}
+}
+day_KOR_banner = {
+	pattern = "pattern_border_of_4.dds"
+	color1 = "day_jade"
+	color2 = "day_jade"
+	colored_emblem = {
+		texture = "ce_wreath.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.78 0.78 } }
+	}
+	colored_emblem = {
+		texture = "ce_korea_taegeuk.dds"
+		color1 = "red"
+		color2 = "blue"
+		instance = { position = { 0.5 0.5 } scale = { 0.54 0.54 } }
+	}
+}

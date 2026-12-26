@@ -1,0 +1,7 @@
+﻿# This list is alphabetically sorted. Please keep it so.
+
+heritage_aus_euro_settler = {
+	type = heritage
+	trait_group = heritage_group_european
+}
+

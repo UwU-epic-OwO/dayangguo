@@ -1,0 +1,6 @@
+﻿day_breach_decision = {
+	is_shown = { day_policy_in_journal = no c:DAY ?= this has_variable = british_sumatra_deal_var }
+	possible = { day_can_breach = yes }
+	when_taken = { day_breach_effect = yes }
+	ai_chance = { value = 0 }
+}

@@ -1,0 +1,67 @@
+﻿# AI 覆盖：玩家经营汉洲时，列强不再判定「应该瓜分中国」。
+#
+# 原版 common/scripted_triggers/00_ai_triggers.txt 里的 should_carve_up_china，
+# 在 00_default_strategy.txt 的两处被用来给 AI 的战争目标权重 +100：
+#   L2124  conquer_state（征服中国某州）
+#   L3294  annex_country（吞并中国）
+# 这是列强瓜分中国的核心驱动，会直接与玩家的中原主线抢地。
+#
+# 这里整体重定义该 trigger（同名 key 后加载覆盖），
+# 在原版条件之外加一条：只要玩家正在玩汉洲（c:DAY 是玩家），就不再判定为「应瓜分」。
+# 于是列强对中国州的战争目标权重回落到普通水平，不再有 +100 的掠夺倾向。
+#
+# 文件名 zz_ 开头：common 下的脚本按文件名字母正序加载，越晚越优先，zz 最后应用。
+#
+# 必须用 REPLACE_OR_CREATE: 前缀。
+# 只写 should_carve_up_china = { } 会被引擎判为「Duplicated key」并整段丢弃
+# （见 error.log: Duplicated key should_carve_up_china will not be created from
+#   file: common/scripted_triggers/zz_day_ai_overrides.txt），覆盖静默失效。
+
+REPLACE_OR_CREATE:should_carve_up_china = {
+	country_rank >= rank_value:great_power
+
+	# 自己在中国没有任何立足点（原版条件）
+	NOT = {
+		any_scope_state = {
+			OR = {
+				is_in_geographic_region = geographic_region_manchuria_old
+				region = sr:region_north_china
+				region = sr:region_south_china
+			}
+		}
+	}
+
+	# 中国境内已存在别国（非清廷、非未受认可）的条约港（原版条件）
+	OR = {
+		sr:region_north_china = {
+			any_scope_state = {
+				is_treaty_port = yes
+				owner = {
+					NOT = { this = root }
+					NOT = { is_country_type = unrecognized }
+				}
+			}
+		}
+		sr:region_south_china = {
+			any_scope_state = {
+				is_treaty_port = yes
+				owner = {
+					NOT = { this = root }
+					NOT = { is_country_type = unrecognized }
+				}
+			}
+		}
+		any_state_in_manchuria_old = {
+			is_treaty_port = yes
+			owner = {
+				NOT = { this = root }
+				NOT = { is_country_type = unrecognized }
+			}
+		}
+	}
+
+	# 新增：玩家正在玩汉洲时，不触发瓜分逻辑，避免与主线抢地
+	NOT = {
+		c:DAY ?= { is_player = yes }
+	}
+}

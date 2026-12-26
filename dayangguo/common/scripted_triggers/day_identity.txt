@@ -1,0 +1,93 @@
+﻿day_id_mainland = {
+	s:STATE_BEIJING.region_state:DAY ?= { owner = c:DAY }
+	day_china_state_count >= 27
+}
+day_id_dependency = {
+	exists = c:DAY
+	is_direct_subject_of = c:DAY
+}
+day_id_free = {
+	has_law = law_type:law_anarchy
+}
+day_id_military = {
+	has_law = law_type:law_jiangjunfu
+	NOR = { day_id_free = yes }
+}
+day_id_song = {
+	OR = { has_law = law_type:law_monarchy has_law = law_type:law_social_monarchy } OR = { has_variable = zhengtong_var active_law:lawgroup_governance_principles ?= { has_amendment = amendment_type:amendment_zhengtong } }
+	NOR = { day_id_free = yes day_id_military = yes }
+}
+day_id_social = {
+	has_law = law_type:law_social_monarchy
+	NOR = { day_id_free = yes day_id_military = yes day_id_song = yes }
+}
+day_id_charter = {
+	OR = { has_law = law_type:law_monarchy has_law = law_type:law_social_monarchy } country_has_voting_franchise = yes
+	NOR = { day_id_free = yes day_id_military = yes day_id_song = yes day_id_social = yes }
+}
+day_id_crown = {
+	OR = { has_law = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	NOR = { day_id_free = yes day_id_military = yes day_id_song = yes day_id_social = yes day_id_charter = yes }
+}
+day_id_faith = {
+	has_law = law_type:law_theocracy
+	NOR = { day_id_free = yes }
+}
+day_id_company = {
+	has_law = law_type:law_corporate_state
+	NOR = { day_id_free = yes }
+}
+day_id_party = {
+	has_law = law_type:law_council_republic has_law = law_type:law_single_party_state
+	NOR = { day_id_free = yes }
+}
+day_id_syndicate = {
+	has_law = law_type:law_council_republic has_law = law_type:law_technocracy
+	NOR = { day_id_free = yes }
+}
+day_id_council = {
+	has_law = law_type:law_council_republic
+	NOR = { day_id_free = yes day_id_party = yes day_id_syndicate = yes }
+}
+day_id_directorate = {
+	OR = { has_law = law_type:law_presidential_republic has_law = law_type:law_parliamentary_republic } has_law = law_type:law_single_party_state
+	NOR = { day_id_free = yes }
+}
+day_id_technate = {
+	OR = { has_law = law_type:law_presidential_republic has_law = law_type:law_parliamentary_republic } has_law = law_type:law_technocracy
+	NOR = { day_id_free = yes }
+}
+day_id_autocrat = {
+	OR = { has_law = law_type:law_presidential_republic has_law = law_type:law_parliamentary_republic } OR = { has_law = law_type:law_autocracy has_law = law_type:law_neo_absolutism }
+	NOR = { day_id_free = yes }
+}
+day_id_oligarchy = {
+	OR = { has_law = law_type:law_presidential_republic has_law = law_type:law_parliamentary_republic } OR = { has_law = law_type:law_oligarchy has_law = law_type:law_keju }
+	NOR = { day_id_free = yes }
+}
+day_id_parliament = {
+	has_law = law_type:law_parliamentary_republic
+	NOR = { day_id_free = yes day_id_directorate = yes day_id_technate = yes day_id_autocrat = yes day_id_oligarchy = yes }
+}
+day_id_president = {
+	has_law = law_type:law_presidential_republic
+	NOR = { day_id_free = yes day_id_directorate = yes day_id_technate = yes day_id_autocrat = yes day_id_oligarchy = yes }
+}
+day_id_colonial = {
+	has_law = law_type:law_colonial_administration
+	NOR = { day_id_free = yes }
+}
+day_id_tribal = {
+	has_law = law_type:law_chiefdom
+	NOR = { day_id_free = yes }
+}
+day_id_fallback = {
+	always = yes
+	NOR = { day_id_free = yes day_id_military = yes day_id_song = yes day_id_social = yes day_id_charter = yes day_id_crown = yes day_id_faith = yes day_id_company = yes day_id_party = yes day_id_syndicate = yes day_id_council = yes day_id_directorate = yes day_id_technate = yes day_id_autocrat = yes day_id_oligarchy = yes day_id_parliament = yes day_id_president = yes day_id_colonial = yes day_id_tribal = yes }
+}
+day_id_dynasty = {
+	OR = { day_id_song = yes day_id_crown = yes day_id_charter = yes day_id_social = yes }
+}
+day_id_collective = {
+	OR = { day_id_council = yes day_id_party = yes day_id_syndicate = yes day_id_free = yes }
+}

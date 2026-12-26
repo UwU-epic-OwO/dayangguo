@@ -1,0 +1,389 @@
+﻿modifier_huayizhibian_integration = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_bureaucracy_population_base_cost_factor_mult = 0.2
+	country_bureaucracy_mult = -0.1
+	country_radicalism_increases_full_acceptance_mult = 0.2
+	country_radicalism_increases_open_prejudice_mult = -0.2
+	country_radicalism_increases_cultural_erasure_mult = -0.2
+}
+
+modifier_huayizhibian_assimilation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_allow_assimilation_violent_hostility_bool = yes
+	country_allow_assimilation_cultural_erasure_bool = yes
+	country_allow_assimilation_open_prejudice_bool = yes
+	country_allow_assimilation_second_rate_citizen_bool = yes
+	country_allow_assimilation_full_acceptance_bool = yes
+
+	country_assimilation_delta_threshold_add = 1
+	country_assimilation_violent_hostility_mult = 1
+	country_assimilation_cultural_erasure_mult = 0.75
+	country_assimilation_open_prejudice_mult = 0.5
+	country_assimilation_second_rate_citizen_mult = 0.25
+
+	state_allow_assimilation_in_homeland_bool = yes
+	state_allow_assimilation_without_presence_bool = yes
+
+	state_assimilation_mult = 0.75
+	state_conversion_mult = 0.75
+
+	country_radicalism_increases_violent_hostility_mult = 0.4
+	country_radicalism_increases_cultural_erasure_mult = 0.3
+	country_radicalism_increases_open_prejudice_mult = 0.2
+	country_radicalism_increases_second_rate_citizen_mult = 0.1
+	country_radicalism_increases_full_acceptance_mult = -0.1
+
+	state_incorporation_speed_mult = 3
+}
+
+rejected_yuejiajun = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	interest_group_approval_add = -2
+}
+
+dislike_liangshuifa = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	interest_group_approval_add = -5
+}
+
+like_liangshuifa = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	interest_group_approval_add = 5
+}
+
+rejected_liangshuifa = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	interest_group_approval_add = -2
+}
+
+rejected_nanyangshuishi = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	interest_group_approval_add = -2
+}
+
+modifier_return_of_the_song = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 10
+	country_loyalists_from_legitimacy_mult = 0.25
+	state_pop_support_movement_radical_mult = -0.5
+}
+
+modifier_a_new_dynasty = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = -10
+	country_radicals_from_legitimacy_mult = 0.25
+	country_loyalists_from_legitimacy_mult = 0.25
+	country_law_enactment_success_add = 0.1
+	country_law_enactment_speed_mult = 0.1
+	state_pop_support_movement_royalist_constitutional_mult = 0.25
+	state_pop_support_movement_liberal_mult = 0.25
+	state_pop_support_movement_radical_mult = 0.25
+}
+
+abolished_juntianzhi = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -10
+}
+
+modifier_prepare_army = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_goods_cost_mult = 0.5
+	building_naval_administration_training_rate_mult = 1
+	building_training_rate_mult = 1
+	country_military_tech_research_speed_mult = 0.5
+}
+
+modifier_prepared_army = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_naval_invasion_efficiency_mult = 0.25
+	unit_offense_add = 10
+	unit_kill_rate_add = 0.1
+	unit_occupation_mult = 0.25
+}
+
+modifier_rebuilding_qiongzhou = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_construction_mult = 0.5
+	state_radicals_and_loyalists_from_sol_change_mult = 1
+}
+
+modifier_window_of_a_new_world = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_migration_pull_mult = 1
+	state_trade_capacity_mult = 1
+	building_throughput_add = 0.1
+}
+
+modifier_reclaimed_land = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	interest_group_approval_add = 3
+}
+
+modifier_unite_china = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_infamy_generation_against_unrecognized_mult = -0.5
+	country_diplomatic_play_maneuvers_mult = 0.5
+}
+
+modifier_choice_of_the_people = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 10
+	country_loyalists_from_legitimacy_mult = 0.5
+}
+
+modifier_mandate_of_heaven = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 10
+	country_revolution_progress_mult = -0.25
+}
+
+modifier_hegemon_of_china = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.5
+	country_liberty_desire_of_subjects_add = -5
+}
+
+modifier_capital_of_ten_dynasties = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_migration_pull_mult = 1
+	state_infrastructure_mult = 1
+	building_government_administration_throughput_add = 0.5
+	state_tax_capacity_mult = 1
+}
+
+modifier_bianjing_secondary_capital = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_bureaucracy_population_base_cost_factor_mult = -0.1
+	state_tax_capacity_mult = 0.1
+}
+
+modifier_moving_capital = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.1
+}
+
+modifier_discriminate_manchu_and_mongol = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_manchu_cultural_acceptance_add = -30
+	country_mongol_cultural_acceptance_add = -30
+}
+
+modifier_song_supremacy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_acceptance_shared_tradition_trait_add = -20
+	country_wage_full_acceptance_mult = 0.2
+}
+
+modifier_chongyangguizhou = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_migration_pull_mult = 1
+}
+
+modifier_migration_cooldown = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+}
+
+modifier_hua_uprising_support = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_conscription_rate_mult = 1
+	unit_kill_rate_add = 1
+	unit_army_offense_add = 20
+	unit_army_defense_add = 20
+}
+
+modifier_day_political_crisis = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_radicals_from_political_movements_mult = 0.5
+	country_prestige_mult = -0.25
+	country_legitimacy_base_add = -10
+	country_law_enactment_speed_mult = -0.25
+	country_law_enactment_success_add = -0.1
+}
+
+modifier_popular_support = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	political_movement_pop_attraction_mult = 2
+	political_movement_radicalism_add = 0.2
+}
+
+modifier_historical_anger = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -10
+}
+
+modifier_political_victory = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	interest_group_approval_add = 5
+	interest_group_pol_str_mult = 0.25
+}
+
+modifier_political_defeat = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	interest_group_approval_add = -2
+	interest_group_pol_str_mult = -0.25
+}
+
+modifier_removed_from_power = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_pol_str_mult = -3
+	interest_group_pop_attraction_mult = -1
+}
+
+modifier_champion_of_progress = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_approval_add = 10
+	interest_group_pol_str_mult = 1
+	interest_group_pop_attraction_mult = 1
+}
+
+modifier_uprised_movement = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	political_movement_pop_attraction_mult = -3
+	political_movement_radicalism_add = -3
+}
+
+modifier_peasant_tears = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	building_farmers_standard_of_living_add = -1.5
+	building_peasants_standard_of_living_add = -3
+	state_radicals_from_political_movements_mult = -0.75
+}
+
+modifier_beaten_but_not_defeated = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_aristocrats_pol_str_mult = -0.75
+	country_coup_resistance_mult = -0.5
+}
+
+modifier_unrestricted_expansion = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.25
+	state_construction_mult = 0.1
+	building_minimum_wage_mult = -0.25
+}
+
+modifier_hegemon_of_south_china_sea = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_advantage_mult = 0.5
+	state_trade_quantity_mult = 0.5
+	state_trade_capacity_mult = 0.5
+	country_no_advantage_loss_from_lack_of_interest_bool = yes
+}
+
+modifier_intelligentsia_support = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	political_movement_pop_attraction_mult = 0.5
+	political_movement_radicalism_add = -0.1
+}
+
+modifier_banned_discussion = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+	political_movement_pop_attraction_mult = -0.5
+	political_movement_radicalism_add = 0.1
+}
+
+modifier_student_petition = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_law_enactment_success_add = 0.1
+	country_law_enactment_speed_mult = 0.1
+}
+
+modifier_received_petition = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	interest_group_approval_add = 3
+}
+
+modifier_rejected_petition = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_negative.dds
+	interest_group_approval_add = -3
+}
+
+modifier_corruption_scandal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	character_popularity_add = -50
+}
+
+modifier_corruption_scandal_ig = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	interest_group_pop_attraction_mult = -0.25
+}
+
+modifier_corruption_scandal_reduced = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	character_popularity_add = -25
+}
+
+modifier_civil_war_rebuild = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_turmoil_effects_mult = -0.5
+	state_incorporation_speed_mult = 1
+}
+
+# 勒石以铭十碑全立：全国文教之气大成
+modifier_day_monuments_complete = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.15
+	country_legitimacy_govt_total_clout_add = 25
+	state_education_access_add = 0.1
+}
+
+# 电影艺术：汉洲影戏自成一家
+
+# ============================================================
+# C1 桃源结局修正（正统之争相关的修正随该玩法一起归档）
+# ============================================================
+
+# 回守桃源：弃中原，国力受损但人心安定
+modifier_taoyuan_return = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_govt_total_clout_add = 20
+	state_standard_of_living_add = 2
+	country_prestige_add = -50
+	country_military_tech_research_speed_mult = -0.1
+}
+
+# 羁縻桃源：两国分立，各安其位
+modifier_taoyuan_autonomy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_govt_total_clout_add = 10
+	state_education_access_add = 0.03
+	country_infamy_decay_mult = 0.1
+}
+
+# ============================================================
+# 终局：中华世纪
+#
+# 一个给赢家、一个给输家。赢家的那份不写得太夸张——真正的奖励是
+# 「全世界重新排队」这件事本身；输家的那份才要疼到骨子里。
+# ============================================================
+
+# 汉洲：万邦来朝（永久）
+modifier_day_chinese_century = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_add = 150
+	country_legitimacy_govt_total_clout_add = 25
+	country_radicals_from_conquest_mult = -0.5
+	state_standard_of_living_add = 1
+}
+
+# 其他国家：耻辱的世纪（100 年）
+#
+# 「大幅降低威望」→ 平减 -100 再乘 -50%，基本清空；
+# 「增加贷款利率」→ 国家借钱的成本直接抬一档；
+# 「降低军队士气」→ 两条：
+#     unit_morale_damage_mult 是「**对敌军造成的**士气打击」（原版 desc：
+#     「一支单位对敌军造成的士气打击」），所以负数才是削弱——正数会是白送一个增益。
+#     unit_morale_recovery_mult 是「遭受打击后恢复得多快」，负数即恢复变慢。
+# 另外三条是我加的：科研停滞、建设乏力、国家权威受损。
+# 目的是让这些国家在一百年里**确实做不了什么**，而不只是数字难看。
+modifier_day_century_of_humiliation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_add = -100
+	country_prestige_mult = -0.5
+	country_loan_interest_rate_add = 0.05
+	unit_morale_damage_mult = -0.25
+	unit_morale_recovery_mult = -0.3
+	country_tech_research_speed_mult = -0.15
+	state_construction_mult = -0.25
+	country_authority_mult = -0.2
+}

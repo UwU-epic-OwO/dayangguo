@@ -1,0 +1,85 @@
+﻿db_frame = {
+	type = country
+	text = { trigger = { has_variable = dr_p_union } localization_key = db_frame_0 }
+	text = { trigger = { has_variable = dr_p_federal } localization_key = db_frame_1 }
+	text = { trigger = { has_variable = dr_p_dual } localization_key = db_frame_2 }
+	text = { trigger = { has_variable = dr_p_status } localization_key = db_frame_3 }
+	text = { localization_key = db_frame_4 }
+}
+db_origin = {
+	type = country
+	text = { trigger = { has_variable = da_settlement var:da_settlement = 1 } localization_key = db_origin_0 }
+	text = { trigger = { has_variable = da_settlement var:da_settlement = 2 } localization_key = db_origin_1 }
+	text = { trigger = { has_variable = da_settlement var:da_settlement = 3 } localization_key = db_origin_2 }
+	text = { trigger = { has_variable = da_settlement var:da_settlement = 4 } localization_key = db_origin_3 }
+	text = { trigger = { has_variable = da_settlement var:da_settlement = 5 } localization_key = db_origin_4 }
+	text = { localization_key = db_origin_5 }
+}
+db_record = {
+	type = country
+	text = { trigger = { has_variable = da_had_zhao } localization_key = db_record_0 }
+	text = { trigger = { has_variable = da_had_elected_reps } localization_key = db_record_1 }
+	text = { trigger = { has_variable = da_vote var:da_vote = 4 } localization_key = db_record_2 }
+	text = { trigger = { has_variable = da_vote var:da_vote = 3 } localization_key = db_record_3 }
+	text = { trigger = { has_variable = da_rebuilt } localization_key = db_record_4 }
+	text = { localization_key = db_record_5 }
+}
+db_pledge = {
+	type = country
+	text = { trigger = { has_variable = da_route var:da_route = 1 } localization_key = db_pledge_0 }
+	text = { trigger = { has_variable = da_route var:da_route = 2 } localization_key = db_pledge_1 }
+	text = { trigger = { has_variable = da_route var:da_route = 3 } localization_key = db_pledge_2 }
+	text = { localization_key = db_pledge_3 }
+}
+db_petition = {
+	type = country
+	text = { trigger = { has_variable = da_petition var:da_petition = 1 } localization_key = db_petition_0 }
+	text = { trigger = { has_variable = da_petition var:da_petition = 2 } localization_key = db_petition_1 }
+	text = { trigger = { has_variable = da_petition var:da_petition = 3 } localization_key = db_petition_2 }
+	text = { localization_key = db_petition_3 }
+}
+db_opinion = {
+	type = country
+	text = { trigger = { has_variable = db_book var:db_book = 1 } localization_key = db_opinion_0 }
+	text = { trigger = { has_variable = db_book var:db_book = 2 } localization_key = db_opinion_1 }
+	text = { trigger = { has_variable = db_book var:db_book = 3 } localization_key = db_opinion_2 }
+	text = { localization_key = db_opinion_3 }
+}
+db_tide = {
+	type = country
+	text = { trigger = { has_variable = db_strike var:db_strike = 1 } localization_key = db_tide_0 }
+	text = { trigger = { has_variable = db_strike var:db_strike = 2 } localization_key = db_tide_1 }
+	text = { trigger = { has_variable = db_speaker var:db_speaker = 1 } localization_key = db_tide_2 }
+	text = { trigger = { has_variable = db_speaker var:db_speaker = 2 } localization_key = db_tide_3 }
+	text = { trigger = { has_variable = db_editor var:db_editor = 1 } localization_key = db_tide_4 }
+	text = { trigger = { has_variable = db_editor var:db_editor = 2 } localization_key = db_tide_5 }
+	text = { localization_key = db_tide_6 }
+}
+db_step = {
+	type = country
+	text = { trigger = { has_variable = db_returned } localization_key = db_step_0 }
+	text = { trigger = { has_variable = db_report } localization_key = db_step_1 }
+	text = { trigger = { has_variable = db_ruling } localization_key = db_step_2 }
+	text = { trigger = { db_victories = no } localization_key = db_step_3 }
+	text = { trigger = { is_at_war = yes } localization_key = db_step_4 }
+	text = { trigger = { db_two_shores = no } localization_key = db_step_5 }
+	text = { trigger = { has_variable = db_docket } localization_key = db_step_6 }
+	text = { localization_key = db_step_7 }
+}
+db_conclusion = {
+	type = country
+	text = { trigger = { has_variable = db_ruling var:db_ruling = 11 } localization_key = db_conclusion_0 }
+	text = { trigger = { has_variable = db_ruling var:db_ruling = 12 } localization_key = db_conclusion_1 }
+	text = { trigger = { has_variable = db_ruling var:db_ruling = 13 } localization_key = db_conclusion_2 }
+	text = { trigger = { has_variable = db_ruling var:db_ruling = 21 } localization_key = db_conclusion_3 }
+	text = { trigger = { has_variable = db_ruling var:db_ruling = 22 } localization_key = db_conclusion_4 }
+	text = { trigger = { has_variable = db_ruling var:db_ruling = 31 } localization_key = db_conclusion_5 }
+	text = { trigger = { has_variable = db_ruling var:db_ruling = 32 } localization_key = db_conclusion_6 }
+	text = { trigger = { has_variable = db_ruling var:db_ruling = 41 } localization_key = db_conclusion_7 }
+	text = { trigger = { has_variable = db_ruling var:db_ruling = 42 } localization_key = db_conclusion_8 }
+	text = { trigger = { has_variable = db_ruling var:db_ruling = 51 } localization_key = db_conclusion_9 }
+	text = { trigger = { has_variable = db_ruling var:db_ruling = 52 } localization_key = db_conclusion_10 }
+	text = { trigger = { has_variable = db_ruling var:db_ruling = 61 } localization_key = db_conclusion_11 }
+	text = { trigger = { has_variable = db_ruling var:db_ruling = 62 } localization_key = db_conclusion_12 }
+	text = { localization_key = db_conclusion_13 }
+}

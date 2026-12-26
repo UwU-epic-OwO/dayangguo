@@ -1,0 +1,70 @@
+﻿# 主线风味脉冲：每月检查一次"新到手的州"，第一次达成即触发对应叙事事件。
+# 不依赖任何前置 JE 完成，因此控制台 annex、事件割让、和谈割让都能正常触发。
+# 每个节点用独立变量防重。
+
+day_reclaim_flavor_pulse = {
+	# 广州 + 韶州到手 → 登临广州
+	if = {
+		limit = {
+			NOT = { has_variable = day_flavor_guangzhou_var }
+			# 广州易帜已接管剧情，含旧存档等待裂帛绝交的十四天。
+			NOR = { has_variable = guangdong_changed_flag_var has_variable = treaty_of_qiongzhou_signed_var has_journal_entry = je_rebuild_qiongzhou }
+			any_scope_state = {
+				state_region = s:STATE_GUANGDONG
+			}
+			any_scope_state = {
+				state_region = s:STATE_SHAOZHOU
+			}
+		}
+		set_variable = day_flavor_guangzhou_var
+		trigger_event = {
+			id = shoufushanhe.5
+			popup = yes
+		}
+	}
+
+	# 江宁（南京）到手 → 舆图重光
+	# 旧判定是「华南十六州」，玩家走常规吃地时会拖很久才看到这段文字；
+	# 文案里写的本来就是「及至长江南岸，汉洲前锋已临江宁城下」，所以直接改在江宁判定。
+	if = {
+		limit = {
+			NOT = { has_variable = day_flavor_huadong_var }
+			any_scope_state = {
+				state_region = s:STATE_NANJING
+			}
+		}
+		set_variable = day_flavor_huadong_var
+		trigger_event = {
+			id = shoufushanhe.8
+			popup = yes
+		}
+	}
+
+	# 幽州（北京）到手 → 燕云归汉
+	# 旧判定是「燕云十州」，同上；文案写的是「前锋已抵幽州城下」，改在幽州判定。
+	if = {
+		limit = {
+			NOT = { has_variable = day_flavor_yanbei_var }
+			any_scope_state = {
+				state_region = s:STATE_BEIJING
+			}
+		}
+		set_variable = day_flavor_yanbei_var
+		trigger_event = {
+			id = shoufushanhe.9
+			popup = yes
+		}
+	}
+}
+
+# Guangzhou and Jiangnan each renew one ten-year mandate.
+day_renew_unite_china = {
+	if = {
+		limit = { has_modifier = modifier_unite_china }
+		remove_modifier = modifier_unite_china
+	}
+	add_modifier = {
+		name = modifier_unite_china
+		days = 3650
+	}
+}

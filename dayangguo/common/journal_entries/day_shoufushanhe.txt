@@ -1,0 +1,241 @@
+﻿je_collaborate_with_gbr = {
+	widget = {
+		gui = "gui/journal_entry_widgets/day_register.gui"
+		name = "widget_day_register_je_collaborate_with_gbr"
+		container = "custom_widget_container_1"
+	}
+	group = je_group_day_seas
+	activation_description = {
+		always = yes
+	}
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+	scripted_button = je_sign_treaty_of_qiongzhou_button
+	immediate = {
+		c:GBR = {
+			save_scope_as = gbr_scope
+		}
+		c:CHI = {
+			save_scope_as = chi_scope
+		}
+	}
+
+
+
+
+	weight = 10000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = treaty_of_qiongzhou_signed_tt
+				has_variable = treaty_of_qiongzhou_signed_var
+			}
+
+
+		}
+		effect = {
+			trigger_event = {
+				id = shoufushanhe.2
+				popup = yes
+			}
+
+		}
+	}
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = qing_won_opium_war_tt
+				da_qiongzhou_talks_possible = no
+			}
+
+
+		}
+		effect = {
+			trigger_event = {
+				id = shoufushanhe.3
+				popup = yes
+			}
+
+		}
+	}
+}
+
+je_prepare_army = {
+	widget = {
+		gui = "gui/journal_entry_widgets/day_register.gui"
+		name = "widget_day_register_je_prepare_army"
+		container = "custom_widget_container_1"
+	}
+	group = je_group_day_homeland
+	activation_description = {
+		always = yes
+	}
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	modifiers_while_active = {
+		modifier_prepare_army
+	}
+	scripted_button = je_rush_the_war_button
+
+
+	weight = 10000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = je_prepare_army_complete_tt
+				OR = {
+					hidden_trigger = {
+						has_variable = rush_the_war_var
+					}
+					AND = {
+						has_technology_researched = general_staff
+						any_scope_building = {
+							filter = {
+								is_building_type = building_barrack
+							}
+							NOT = {
+								has_active_production_method = pm_no_organization
+							}
+							percent = 1
+						}
+						any_scope_building = {
+							filter = {
+								OR = {
+									is_building_type = building_army_logistics_center
+									is_building_type = building_naval_logistics_center
+								}
+							}
+							building_has_goods_shortage = no
+							percent = 1
+						}
+						any_military_formation = {
+							filter = {
+								is_army = yes
+							}
+							OR = {
+								formation_army_unit_type_fraction = {
+									target = unit_type:combat_unit_type_irregular_infantry
+									value > 0
+								}
+								formation_army_unit_type_fraction = {
+									target = unit_type:combat_unit_type_line_infantry
+									value > 0
+								}
+							}
+							percent = 0
+						}
+						custom_tooltip = {
+							text = more_than_40_crewed_ships_tt
+							# filter 必须配 percent 或 count = all。这里要的是
+							# 「满足 crew_percent = 1 的船至少 40 艘」，所以把条件
+							# 直接写在迭代器里，用 count 比较。
+							any_scope_ship = {
+								count >= 40
+								crew_percent = 1
+							}
+						}
+						has_technology_researched = screw_frigate
+					}
+				}
+			}
+
+
+		}
+		effect = {
+			# 结算改由事件呈现：原来直接挂修正，玩家只看到日志消失，
+			# 不知道军队已备妥、开战按钮已亮。
+			trigger_event = {
+				id = shoufushanhe.11
+				popup = yes
+			}
+
+		}
+	}
+}
+
+je_rebuild_qiongzhou = {
+	widget = {
+		gui = "gui/journal_entry_widgets/day_register.gui"
+		name = "widget_day_register_je_rebuild_qiongzhou"
+		container = "custom_widget_container_4"
+	}
+	group = je_group_day_homeland
+	activation_description = {
+		always = yes
+	}
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	immediate = {
+		s:STATE_GUANGDONG = {
+			region_state:DAY = {
+				add_modifier = {
+					name = modifier_rebuilding_qiongzhou
+					days = 1825
+				}
+			}
+		}
+	}
+
+
+	weight = 10000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			s:STATE_GUANGDONG.region_state:DAY = {
+				turmoil < 0.2
+				state_has_building_group_levels = {
+					type = bg_heavy_industry
+					value >= 10
+				}
+				state_has_building_group_levels = {
+					type = bg_light_industry
+					value >= 20
+				}
+				state_has_building_type_levels = {
+					target = bt:building_university
+					value >= 10
+				}
+				state_unemployment_rate < 0.1
+				any_scope_pop = {
+					standard_of_living >= 11
+					percent >= 0.5
+				}
+			}
+		}
+		effect = {
+			trigger_event = {
+				id = shoufushanhe.6
+				popup = yes
+			}
+			# 裂帛绝交依赖上一条事件设置的 guangdong_changed_flag_var，
+			# 原先要等月度池抽中才弹，现改为紧随其后自动触发
+			trigger_event = {
+				id = shoufushanhe.7
+				days = 14
+				popup = yes
+			}
+			s:STATE_GUANGDONG.region_state:DAY = {
+				add_modifier = {
+					name = modifier_window_of_a_new_world
+					days = never_fire_again_modifier_time
+				}
+			}
+
+		}
+	}
+}

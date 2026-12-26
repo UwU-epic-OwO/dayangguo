@@ -1,0 +1,367 @@
+﻿gov_day_empire = {
+	transfer_of_power = hereditary
+	male_ruler = "RULER_TITLE_DAY_EMPEROR"
+	female_ruler = "RULER_TITLE_DAY_EMPRESS"
+	male_heir = "RULER_TITLE_DAY_PRINCE"
+	female_heir = "RULER_TITLE_DAY_PRINCESS"
+	possible = {
+		has_law = law_type:law_monarchy
+		exists = c:DAY
+		c:DAY = ROOT
+	}
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_day_theocracy = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_TITLE_DAY_THEOCRACY"
+	female_ruler = "RULER_TITLE_DAY_THEOCRACY"
+	possible = {
+		has_law = law_type:law_theocracy
+		exists = c:DAY
+		c:DAY = ROOT
+	}
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+gov_day_presidential_dictatorship = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_TITLE_DAY_PRESIDENT"
+	female_ruler = "RULER_TITLE_DAY_PRESIDENT"
+	possible = {
+		has_law = law_type:law_presidential_republic
+		country_has_voting_franchise = no
+		exists = c:DAY
+		c:DAY = ROOT
+	}
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+gov_day_presidential_democracy = {
+	transfer_of_power = presidential_elective
+	new_leader_on_reform_government = no
+	male_ruler = "RULER_TITLE_DAY_PRESIDENT"
+	female_ruler = "RULER_TITLE_DAY_PRESIDENT"
+	possible = {
+		has_law = law_type:law_presidential_republic
+		country_has_voting_franchise = yes
+		exists = c:DAY
+		c:DAY = ROOT
+	}
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+gov_day_parliamentary_dictatorship = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_TITLE_DAY_CHANCELLOR"
+	female_ruler = "RULER_TITLE_DAY_CHANCELLOR"
+	possible = {
+		has_law = law_type:law_parliamentary_republic
+		country_has_voting_franchise = no
+		exists = c:DAY
+		c:DAY = ROOT
+	}
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+gov_day_parliamentary_democracy = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+	male_ruler = "RULER_TITLE_DAY_ZONGLI"
+	female_ruler = "RULER_TITLE_DAY_ZONGLI"
+	possible = {
+		has_law = law_type:law_parliamentary_republic
+		country_has_voting_franchise = yes
+		exists = c:DAY
+		c:DAY = ROOT
+	}
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+gov_day_council_dictatorship = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_GENERAL_SECRETARY"
+	female_ruler = "RULER_DAY_GENERAL_SECRETARY"
+	possible = {
+		has_law = law_type:law_council_republic
+		OR = {
+			has_law = law_type:law_autocracy
+			has_law = law_type:law_oligarchy
+		}
+		exists = c:DAY
+		c:DAY = ROOT
+	}
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+gov_day_council_republic = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+	male_ruler = "RULER_DAY_CHAIRMAN"
+	female_ruler = "RULER_DAY_CHAIRMAN"
+	possible = {
+		has_law = law_type:law_council_republic
+		country_has_voting_franchise = yes
+		exists = c:DAY
+		c:DAY = ROOT
+		NOT = {
+			has_law = law_type:law_single_party_state
+		}
+	}
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+gov_day_anarchist_commune = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+	male_ruler = "RULER_DAY_REPRESENTATIVE"
+	female_ruler = "RULER_DAY_REPRESENTATIVE"
+	possible = {
+		has_law = law_type:law_council_republic
+		has_law = law_type:law_anarchy
+		exists = c:DAY
+		c:DAY = ROOT
+	}
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+gov_day_council_single_party_state = {
+	transfer_of_power = presidential_elective
+	male_ruler = "RULER_DAY_GENERAL_SECRETARY"
+	female_ruler = "RULER_DAY_GENERAL_SECRETARY"
+	possible = {
+		has_law = law_type:law_council_republic
+		has_law = law_type:law_single_party_state
+		exists = c:DAY
+		c:DAY = ROOT
+	}
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+gov_day_cybernetic_state = {
+	transfer_of_power = presidential_elective
+	male_ruler = "RULER_DAY_FOREMAN"
+	female_ruler = "RULER_DAY_FOREWOMAN"
+	possible = {
+		has_law = law_type:law_council_republic
+		has_law = law_type:law_technocracy
+		exists = c:DAY
+		c:DAY = ROOT
+	}
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+gov_day_duhufu = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_XJSA"
+	female_ruler = "RULER_DAY_XJSA"
+	possible = {
+		country_has_voting_franchise = no
+		OR = {
+			has_variable = day_is_special_subject_var
+			AND = {
+				exists = c:XJS
+				c:XJS = ROOT
+			}
+			AND = {
+				exists = c:XJB
+				c:XJB = ROOT
+			}
+			AND = {
+				exists = c:XJA
+				c:XJA = ROOT
+			}
+			AND = {
+				exists = c:XJC
+				c:XJC = ROOT
+			}
+			AND = {
+				exists = c:XJD
+				c:XJD = ROOT
+			}
+			AND = {
+				exists = c:XJE
+				c:XJE = ROOT
+			}
+			AND = {
+				exists = c:XJF
+				c:XJF = ROOT
+			}
+		}
+	}
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+gov_day_xuanweisi = {
+	transfer_of_power = presidential_elective
+	male_ruler = "RULER_DAY_XJSB"
+	female_ruler = "RULER_DAY_XJSB"
+	possible = {
+		country_has_voting_franchise = yes
+		OR = {
+			has_variable = day_is_special_subject_var
+			AND = {
+				exists = c:XJS
+				c:XJS = ROOT
+			}
+			AND = {
+				exists = c:XJB
+				c:XJB = ROOT
+			}
+			AND = {
+				exists = c:XJA
+				c:XJA = ROOT
+			}
+			AND = {
+				exists = c:XJC
+				c:XJC = ROOT
+			}
+			AND = {
+				exists = c:XJD
+				c:XJD = ROOT
+			}
+			AND = {
+				exists = c:XJE
+				c:XJE = ROOT
+			}
+			AND = {
+				exists = c:XJF
+				c:XJF = ROOT
+			}
+		}
+	}
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
+gov_day_daduhu = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DH"
+	female_ruler = "RULER_DAY_DH"
+	possible = {
+		OR = {
+			AND = {
+				exists = c:HZN
+				c:HZN = ROOT
+			}
+			AND = {
+				exists = c:HZY
+				c:HZY = ROOT
+			}
+			AND = {
+				exists = c:HZA
+				c:HZA = ROOT
+			}
+		}
+	}
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+gov_day_zongdu = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_ZD"
+	female_ruler = "RULER_DAY_ZD"
+	possible = {
+		OR = {
+			AND = {
+				exists = c:TZA
+				c:TZA = ROOT
+			}
+			AND = {
+				exists = c:TZB
+				c:TZB = ROOT
+			}
+			AND = {
+				exists = c:TZC
+				c:TZC = ROOT
+			}
+			AND = {
+				exists = c:TZD
+				c:TZD = ROOT
+			}
+			AND = {
+				exists = c:TZE
+				c:TZE = ROOT
+			}
+			AND = {
+				exists = c:TZF
+				c:TZF = ROOT
+			}
+		}
+	}
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}

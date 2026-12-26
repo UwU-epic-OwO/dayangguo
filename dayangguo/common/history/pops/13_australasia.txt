@@ -1,0 +1,354 @@
+﻿POPS = {
+	s:STATE_HUIJING = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 910000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 10000
+			}
+			create_pop = {
+				culture = australian
+				size = 175800
+			}
+		}
+	}
+	s:STATE_VICTORIA = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 1180000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 25000
+			}
+			create_pop = {
+				culture = australian
+				size = 100000
+			}
+		}
+	}
+	s:STATE_XUNXI = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 1563000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 21000
+			}
+			create_pop = {
+				culture = australian
+				size = 168000
+			}
+		}
+	}
+	s:STATE_XUNBEI = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 711000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 25000
+			}
+			create_pop = {
+				culture = australian
+				size = 25800
+			}
+		}
+	}
+	s:STATE_QIANXI = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 1280000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 24000
+			}
+			create_pop = {
+				culture = australian
+				size = 111000
+			}
+		}
+	}
+	s:STATE_QIANDONG = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 599000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 31000
+			}
+			create_pop = {
+				culture = australian
+				size = 21000
+			}
+		}
+	}
+	s:STATE_NEW_SOUTH_WALES = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 1382000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 20000
+			}
+			create_pop = {
+				culture = australian
+				size = 152000
+			}
+		}
+	}
+	s:STATE_QUEENSLAND = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 1060000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 37000
+			}
+			create_pop = {
+				culture = australian
+				size = 126000
+			}
+		}
+	}
+	s:STATE_SUBEI = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 508000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 30000
+			}
+			create_pop = {
+				culture = australian
+				size = 24000
+			}
+		}
+	}
+	s:STATE_SUNAN = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 486000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 50000
+			}
+			create_pop = {
+				culture = australian
+				size = 20000
+			}
+		}
+	}
+	s:STATE_FENGYI = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 556600
+			}
+			create_pop = {
+				culture = aborigine
+				size = 70000
+			}
+			create_pop = {
+				culture = australian
+				size = 68000
+			}
+		}
+	}
+	s:STATE_HAIJIAO = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 486000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 90000
+			}
+			create_pop = {
+				culture = australian
+				size = 50000
+			}
+		}
+	}
+	s:STATE_SOUTH_AUSTRALIA = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 543000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 50000
+			}
+			create_pop = {
+				culture = australian
+				size = 32000
+			}
+		}
+	}
+	s:STATE_WUXI = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 546000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 50000
+			}
+			create_pop = {
+				culture = australian
+				size = 52000
+			}
+		}
+	}
+	s:STATE_WESTERN_AUSTRALIA = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 1197000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 30000
+			}
+			create_pop = {
+				culture = australian
+				size = 160000
+			}
+		}
+	}
+	s:STATE_JINLI = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 390000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 80000
+			}
+			create_pop = {
+				culture = australian
+				size = 18000
+			}
+		}
+	}
+	s:STATE_CHILING = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 505000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 88000
+			}
+			create_pop = {
+				culture = australian
+				size = 15000
+			}
+		}
+	}
+	s:STATE_JINSHA = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 235000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 100000
+			}
+			create_pop = {
+				culture = australian
+				size = 10000
+			}
+		}
+	}
+	s:STATE_NORTHERN_TERRITORY = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 232000
+			}
+			create_pop = {
+				culture = aborigine
+				size = 100000
+			}
+			create_pop = {
+				culture = australian
+				size = 6000
+			}
+		}
+	}
+	s:STATE_NORTH_ISLAND = {
+		region_state:DAY = {
+			create_pop = {
+				culture = maori
+				size = 240000
+			}
+			create_pop = {
+				culture = hua
+				size = 629000
+			}
+			create_pop = {
+				culture = australian
+				size = 62000
+			}
+		}
+	}
+	s:STATE_SOUTH_ISLAND = {
+		region_state:DAY = {
+			create_pop = {
+				culture = hua
+				size = 431000
+			}
+			create_pop = {
+				culture = maori
+				size = 164000
+			}
+			create_pop = {
+				culture = australian
+				size = 36000
+			}
+		}
+	}
+	s:STATE_TASMANIA = {
+		region_state:DAY = {
+			create_pop = {
+				culture = aborigine
+				size = 56000
+			}
+			create_pop = {
+				culture = hua
+				size = 420000
+			}
+			create_pop = {
+				culture = australian
+				size = 51000
+			}
+		}
+	}
+}

@@ -1,0 +1,82 @@
+﻿release_special_subjects_decision_on = {
+	is_shown = {
+		day_policy_in_journal = no
+		exists = c:DAY
+		c:DAY ?= ROOT
+		NOT = {
+			has_variable = day_special_subject_var
+		}
+	}
+	possible = {
+		always = yes
+	}
+	when_taken = {
+		set_variable = day_special_subject_var
+		custom_tooltip = release_special_subject_tt
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+release_special_subjects_decision_off = {
+	is_shown = {
+		day_policy_in_journal = no
+		exists = c:DAY
+		c:DAY ?= ROOT
+		has_variable = day_special_subject_var
+	}
+	possible = {
+		always = yes
+	}
+	when_taken = {
+		remove_variable = day_special_subject_var
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+add_han_primary_culture_decision = {
+	is_shown = {
+		exists = c:DAY
+		c:DAY ?= ROOT
+		NOT = {
+			has_variable = day_han_culture_var
+		}
+	}
+	possible = {
+		custom_tooltip = {
+			text = add_han_primary_culture_decision_possible_tt
+			OR = {
+				has_variable = control_south_china_var
+				any_state_in_south_china = {
+					OR = {
+						owner = root
+						owner = {
+							is_subject_of = root
+						}
+					}
+					percent >= 0.9
+				}
+				any_state_in_china = {
+					OR = {
+						owner = root
+						owner = {
+							is_subject_of = root
+						}
+					}
+					percent >= 0.5
+				}
+			}
+		}
+	}
+	when_taken = {
+		add_primary_culture = cu:han
+		set_variable = day_han_culture_var
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+

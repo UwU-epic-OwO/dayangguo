@@ -1,0 +1,39 @@
+﻿da_war = {
+	type = country
+	text = { trigger = { has_variable = day_civil_war_country_var } localization_key = da_war_r }
+	text = { trigger = { has_variable = side_with_capitalist_var } localization_key = da_war_i }
+	text = { localization_key = da_war_g }
+}
+da_prepare = {
+	type = country
+	text = { trigger = { has_variable = da_negotiations_failed } localization_key = da_prepare_b }
+	text = { localization_key = da_prepare_a }
+}
+da_waiting = {
+	type = country
+	text = { trigger = { has_variable = da_throne var:da_throne = 2 } localization_key = da_waiting }
+	text = { localization_key = da_empty }
+}
+da_dynasty = {
+	type = country
+	text = { trigger = { NOR = { has_law_or_variant = law_type:law_monarchy has_law_or_variant = law_type:law_social_monarchy } } localization_key = da_dynasty_required }
+	text = { trigger = { has_variable = da_settlement var:da_settlement = 2 } localization_key = da_dynasty_late }
+	text = { localization_key = da_dynasty_open }
+}
+da_paper = {
+	type = country
+	text = { trigger = { has_variable = da_route var:da_route = 1 } localization_key = da_north }
+	text = { trigger = { has_variable = da_route var:da_route = 2 } localization_key = da_south }
+	text = { trigger = { has_variable = da_route var:da_route = 3 } localization_key = da_both }
+	text = { localization_key = da_empty }
+}
+
+da_mandate = {
+	type = country
+	text = { trigger = { has_variable = da_settlement var:da_settlement = 1 } localization_key = da_mandate_1 }
+	text = { trigger = { has_variable = da_settlement var:da_settlement = 2 } localization_key = da_mandate_2 }
+	text = { trigger = { has_variable = da_settlement var:da_settlement = 3 } localization_key = da_mandate_3 }
+	text = { trigger = { has_variable = da_settlement var:da_settlement = 4 } localization_key = da_mandate_4 }
+	text = { trigger = { has_variable = da_settlement var:da_settlement = 5 } localization_key = da_mandate_5 }
+	text = { localization_key = da_mandate_unknown }
+}

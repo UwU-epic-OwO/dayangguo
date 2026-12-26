@@ -1,0 +1,117 @@
+﻿dx_present = {
+	is_character_alive = yes
+	is_in_exile_pool = no
+	NOT = { has_variable = character_counts_as_dead }
+}
+dx_liang_speaking = {
+	has_variable = dx_e23 var:dx_e23 = 2
+	any_scope_character = {
+		has_template = day_liang_zhen_duo_character_template
+		dx_present = yes
+		has_role_of_type = agitator
+		has_ideology = ideology:ideology_fascist
+	}
+}
+dx_shen_speaking = {
+	has_variable = db_speaker var:db_speaker = 1
+	any_scope_character = {
+		has_template = day_shen_yan_qiu_character_template
+		dx_present = yes
+		has_role_of_type = agitator
+	}
+}
+dx_black = {
+	OR = {
+		ruler ?= { dx_present = yes has_ideology = ideology:ideology_fascist }
+		AND = {
+			any_interest_group = {
+				is_in_government = yes
+				leader ?= { dx_present = yes has_ideology = ideology:ideology_fascist }
+			}
+			OR = {
+				has_law_or_variant = law_type:law_autocracy
+				has_law_or_variant = law_type:law_single_party_state
+				has_law_or_variant = law_type:law_secret_police
+				has_law_or_variant = law_type:law_militarized_police
+			}
+		}
+	}
+}
+dx_red = {
+	OR = {
+		has_law_or_variant = law_type:law_council_republic
+		AND = {
+			db_public = yes
+			any_interest_group = {
+				is_in_government = yes
+				leader ?= { dx_present = yes has_socialist_ideology = yes }
+			}
+		}
+	}
+}
+dx_civic = {
+	OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic }
+	country_has_voting_franchise = yes
+	NOT = { has_law_or_variant = law_type:law_single_party_state }
+	NOT = { has_law_or_variant = law_type:law_outlawed_dissent }
+}
+dx_left_news = {
+	OR = {
+		has_journal_entry = je_communism_1
+		has_journal_entry = je_communism_2
+		has_journal_entry = je_state_and_revolution
+		has_journal_entry = je_extraordinary_commission
+		has_journal_entry = je_five_year_plan
+		any_political_movement = { is_political_movement_type = movement_socialist }
+		dx_red = yes
+		has_technology_researched = socialism
+	}
+}
+dx_right_news = {
+	OR = {
+		has_journal_entry = je_fascism_1
+		has_journal_entry = je_fascism_2
+		has_variable = completed_fascism_1_var
+		any_political_movement = { is_political_movement_type = movement_fascist }
+		dx_black = yes
+	}
+}
+dx_liang_ready = {
+	has_variable = dx_e22 var:dx_e22 = 2
+	game_date < 1930.1.1
+	has_technology_researched = mass_propaganda
+	any_political_movement = { is_political_movement_type = movement_fascist }
+	empty_agitator_slots >= 1
+	NOT = { any_scope_character = { has_template = day_liang_zhen_duo_character_template } }
+}
+dx_forum = {
+	OR = {
+		has_variable = db_report
+		has_variable = day_chinese_century_done_var
+		AND = { game_date >= 1910.1.1 country_rank >= rank_value:great_power }
+		game_date >= 1920.1.1
+	}
+}
+dx_live_37 = { has_variable = dx_e37 dx_black = yes }
+dx_live_35 = { has_variable = dx_e35 dx_red = yes }
+dx_live_33 = { has_variable = dx_e33 db_crown = yes }
+dx_live_31 = { has_variable = dx_e31 dx_civic = yes }
+dx_constitution_changed = {
+	OR = {
+		AND = { has_variable = dx_constitution var:dx_constitution = 1 NOT = { has_law_or_variant = law_type:law_presidential_republic } }
+		AND = { has_variable = dx_constitution var:dx_constitution = 2 NOT = { has_law_or_variant = law_type:law_parliamentary_republic } }
+		AND = { has_variable = dx_constitution var:dx_constitution = 3 NOT = { has_law_or_variant = law_type:law_monarchy } }
+		AND = { has_variable = dx_constitution var:dx_constitution = 4 NOT = { has_law_or_variant = law_type:law_social_monarchy } }
+		AND = { has_variable = dx_constitution var:dx_constitution = 5 NOT = { has_law_or_variant = law_type:law_council_republic } }
+		AND = { has_variable = dx_constitution var:dx_constitution = 6 NOT = { has_law_or_variant = law_type:law_theocracy } }
+	}
+}
+dx_dispatch_lapsed = {
+	OR = {
+		AND = { has_variable = dx_dispatch var:dx_dispatch = 37 dx_live_37 = no }
+		AND = { has_variable = dx_dispatch var:dx_dispatch = 35 dx_live_35 = no }
+		AND = { has_variable = dx_dispatch var:dx_dispatch = 33 dx_live_33 = no }
+		AND = { has_variable = dx_dispatch var:dx_dispatch = 31 dx_live_31 = no }
+		AND = { NOT = { has_variable = dx_dispatch } NOR = { dx_live_37 = yes dx_live_35 = yes dx_live_33 = yes dx_live_31 = yes } }
+	}
+}

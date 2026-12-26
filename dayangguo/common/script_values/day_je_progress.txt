@@ -1,0 +1,18 @@
+﻿# JE 进度条的动态目标：分母 = 激活时基线 + 本值 = 真实目标
+# 由 harden_je_progress.py 生成，配合各 JE 的 immediate 记录基线变量。
+
+day_china_reclaim_remaining = {
+	value = 27
+	if = {
+		limit = { has_variable = day_china_reclaim_baseline }
+		subtract = var:day_china_reclaim_baseline
+	}
+}
+
+day_nanyang_pillar_remaining = {
+	value = 2
+	if = {
+		limit = { has_variable = day_nanyang_pillar_baseline }
+		subtract = var:day_nanyang_pillar_baseline
+	}
+}

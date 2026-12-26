@@ -1,0 +1,476 @@
+﻿#汉洲联合开发公司
+company_jianshe = {
+	icon = "gfx/interface/icons/company_icons/historical_company_icons/jianshe.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+	flavored_company = yes
+	preferred_headquarters = {
+		STATE_HUIJING
+	}
+	building_types = {
+		building_railway
+		building_port
+		building_trade_center
+		building_art_academy
+		building_power_plant
+		building_automotive_industry
+	}
+	possible_prestige_goods = {
+		prestige_good_qiche
+		#prestige_good_zhouraotanke
+		#prestige_good_zhouraofeiji
+		prestige_good_gaoyadian
+		#prestige_good_nanyangyishuping
+		prestige_good_zhouraoqichuan
+		#prestige_good_zhouraolianyun
+	}
+	potential = {
+		c:DAY ?= this
+	}
+	attainable = {
+		hidden_trigger = {
+			# Hide attainable if it's always fulfilled by possible
+			any_scope_state = {
+				state_region = s:STATE_HUIJING
+			}
+		}
+	}
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_HUIJING
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_port
+				level >= 2
+			}
+		}
+	}
+	prosperity_modifier = {
+		building_goods_input_mult = -0.1		#商品投入
+		country_max_companies_add = 3		#最大公司上限
+		building_group_bg_service_throughput_add = 0.1		#服务业吞吐量
+	}
+	# companies.md: 没有 ai_will_do 时 AI 永远不会尝试成立这家公司。
+	# 这里让它与 potential 同口径——汉洲（无论是玩家还是 AI 控制）都会主动争取。
+	ai_will_do = {
+		c:DAY ?= this
+	}
+	ai_weight = {
+		value = 10		# Higher base value for flavored companies
+	}
+}
+
+#汉洲制造总局
+company_gongye1 = {
+	icon = "gfx/interface/icons/company_icons/historical_company_icons/diyi.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
+	flavored_company = yes
+	preferred_headquarters = {
+		STATE_XUNXI
+	}
+	building_types = {
+		building_textile_mill
+		building_furniture_manufactory
+		building_glassworks
+		building_tooling_workshop
+		building_paper_mill
+	}
+	possible_prestige_goods = {
+		prestige_good_gongju
+		#prestige_good_generic_clothes
+		#prestige_good_haute_couture
+		prestige_good_moyuanshuijing
+		prestige_good_moyuanciqi
+	}
+	potential = {
+		c:DAY ?= this
+	}
+	attainable = {
+		hidden_trigger = {
+			# Hide attainable if it's always fulfilled by possible
+			any_scope_state = {
+				state_region = s:STATE_XUNXI
+			}
+		}
+	}
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_XUNXI
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_textile_mill
+				level >= 2
+			}
+		}
+	}
+	prosperity_modifier = {
+		country_construction_goods_cost_mult = -0.1		#建造商品花费
+		building_tooling_workshop_throughput_add = 0.1		#工具吞吐量
+		building_group_bg_manufacturing_throughput_add = 0.1		#制造业吞吐量
+	}
+	# companies.md: 没有 ai_will_do 时 AI 永远不会尝试成立这家公司。
+	# 这里让它与 potential 同口径——汉洲（无论是玩家还是 AI 控制）都会主动争取。
+	ai_will_do = {
+		c:DAY ?= this
+	}
+	ai_weight = {
+		value = 10		# Higher base value for flavored companies
+	}
+}
+
+#大洋重工
+company_gongye2 = {
+	icon = "gfx/interface/icons/company_icons/historical_company_icons/dier.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+	flavored_company = yes
+	preferred_headquarters = {
+		STATE_WESTERN_AUSTRALIA
+	}
+	building_types = {
+		building_chemical_plant
+		building_explosives_factory
+		building_synthetics_plant
+		building_steel_mill
+		building_motor_industry
+		building_electrics_industry
+	}
+	possible_prestige_goods = {
+		prestige_good_gang
+		#prestige_good_fengnanfeiliao
+		prestige_good_nanyanggaobaozhayao
+		prestige_good_xuelipairanliao
+		prestige_good_zhouraofadongji
+	}
+	potential = {
+		c:DAY ?= this
+	}
+	attainable = {
+		hidden_trigger = {
+			# Hide attainable if it's always fulfilled by possible
+			any_scope_state = {
+				state_region = s:STATE_WESTERN_AUSTRALIA
+			}
+		}
+	}
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_WESTERN_AUSTRALIA
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_steel_mill
+				level >= 2
+			}
+		}
+	}
+	prosperity_modifier = {
+		country_tech_spread_mult = 0.1		#科技扩散
+		building_motor_industry_throughput_add = 0.1		#发动机厂吞吐量
+		building_group_bg_manufacturing_throughput_add = 0.1		#制造业吞吐量
+	}
+	# companies.md: 没有 ai_will_do 时 AI 永远不会尝试成立这家公司。
+	# 这里让它与 potential 同口径——汉洲（无论是玩家还是 AI 控制）都会主动争取。
+	ai_will_do = {
+		c:DAY ?= this
+	}
+	ai_weight = {
+		value = 10		# Higher base value for flavored companies
+	}
+}
+
+#南洋军械所
+company_gongye3 = {
+	icon = "gfx/interface/icons/company_icons/historical_company_icons/disan.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+	flavored_company = yes
+	preferred_headquarters = {
+		STATE_QIANDONG
+	}
+	building_types = {
+		building_shipyard
+		building_arms_industry
+		building_artillery_foundry
+		building_munition_plant
+	}
+	possible_prestige_goods = {
+		prestige_good_zidan
+		prestige_good_raochuan
+		prestige_good_zhouraotiejian
+		prestige_good_hongxibuqiang
+		prestige_good_hongxihuopao
+	}
+	potential = {
+		c:DAY ?= this
+	}
+	attainable = {
+		hidden_trigger = {
+			# Hide attainable if it's always fulfilled by possible
+			any_scope_state = {
+				state_region = s:STATE_QIANDONG
+			}
+		}
+	}
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_QIANDONG
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_arms_industry
+				level >= 2
+			}
+		}
+	}
+	prosperity_modifier = {
+		unit_offense_mult = 0.1		#进攻
+		unit_kill_rate_add = 0.1		#杀伤率
+		unit_morale_damage_mult = 0.1		#士气打击
+	}
+	# companies.md: 没有 ai_will_do 时 AI 永远不会尝试成立这家公司。
+	# 这里让它与 potential 同口径——汉洲（无论是玩家还是 AI 控制）都会主动争取。
+	ai_will_do = {
+		c:DAY ?= this
+	}
+	ai_weight = {
+		value = 10		# Higher base value for flavored companies
+	}
+}
+
+#新华矿业
+company_kuangye = {
+	icon = "gfx/interface/icons/company_icons/historical_company_icons/jinkuang.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_mining.dds"
+	flavored_company = yes
+	preferred_headquarters = {
+		STATE_NEW_SOUTH_WALES
+	}
+	building_types = {
+		building_gold_mine
+		building_sulfur_mine
+		building_coal_mine
+		building_iron_mine
+		building_copper_mine
+		building_lead_mine
+	}
+	possible_prestige_goods = {
+		prestige_good_mei
+		prestige_good_chilingtie
+		prestige_good_zhouraoliuhuang
+		prestige_good_wumuqian
+		prestige_good_fengshanchitong
+	}
+	potential = {
+		c:DAY ?= this
+	}
+	attainable = {
+		hidden_trigger = {
+			# Hide attainable if it's always fulfilled by possible
+			any_scope_state = {
+				state_region = s:STATE_CHILING
+			}
+		}
+	}
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_CHILING
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_iron_mine
+				level >= 2
+			}
+		}
+	}
+	prosperity_modifier = {
+		building_railway_throughput_add = 0.2		#铁路建筑吞吐量
+		country_max_weekly_construction_progress_add = 10		#每周建造进度
+		building_group_bg_mining_throughput_add = 0.2		#矿井产出
+	}
+	# companies.md: 没有 ai_will_do 时 AI 永远不会尝试成立这家公司。
+	# 这里让它与 potential 同口径——汉洲（无论是玩家还是 AI 控制）都会主动争取。
+	ai_will_do = {
+		c:DAY ?= this
+	}
+	ai_weight = {
+		value = 10		# Higher base value for flavored companies
+	}
+}
+
+#南洋商社
+company_nongye1 = {
+	icon = "gfx/interface/icons/company_icons/historical_company_icons/zhongzhiyuan.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_plantation.dds"
+	flavored_company = yes
+	preferred_headquarters = {
+		STATE_QIANXI
+	}
+	building_types = {
+		building_food_industry
+		building_wheat_farm
+		building_livestock_ranch
+		building_rice_farm
+		building_rye_farm
+		building_maize_farm
+		building_millet_farm
+		building_fishing_wharf
+		building_whaling_station
+	}
+	possible_prestige_goods = {
+		prestige_good_niuroumian
+		#prestige_good_nanyangyoujifei
+		#prestige_good_zhouraoyouzhiroulei
+		prestige_good_nanyangyangmao
+		prestige_good_zhouraoyouzhiguwu
+		prestige_good_yuanyangjingrou
+		prestige_good_nanhaijingyou
+	}
+	potential = {
+		c:DAY ?= this
+	}
+	attainable = {
+		hidden_trigger = {
+			# Hide attainable if it's always fulfilled by possible
+			any_scope_state = {
+				state_region = s:STATE_VICTORIA
+			}
+		}
+	}
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_VICTORIA
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_wheat_farm
+				level >= 2
+			}
+		}
+	}
+	prosperity_modifier = {
+		state_birth_rate_mult = 0.1		#出生率
+		building_group_bg_agriculture_throughput_add = 0.2		#农业吞吐量
+		building_group_bg_ranching_throughput_add = 0.2		#牧场吞吐量
+	}
+	# companies.md: 没有 ai_will_do 时 AI 永远不会尝试成立这家公司。
+	# 这里让它与 potential 同口径——汉洲（无论是玩家还是 AI 控制）都会主动争取。
+	ai_will_do = {
+		c:DAY ?= this
+	}
+	ai_weight = {
+		value = 10		# Higher base value for flavored companies
+	}
+}
+
+#瀚海商社
+company_nongye2 = {
+	icon = "gfx/interface/icons/company_icons/historical_company_icons/zhongzhi.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_plantation.dds"
+	flavored_company = yes
+	preferred_headquarters = {
+		STATE_QUEENSLAND
+	}
+	building_types = {
+		building_cotton_plantation
+		building_dye_plantation
+		building_sugar_plantation
+		building_banana_plantation
+		building_silk_plantation
+		building_tobacco_plantation
+		building_tea_plantation
+		building_opium_plantation
+		building_coffee_plantation
+		building_vineyard
+		building_logging_camp
+	}
+	possible_prestige_goods = {
+		prestige_good_mucai
+		prestige_good_beikeshan
+		prestige_good_liangjiangpendiyangmao
+		prestige_good_zhouraodianlan
+		prestige_good_haijiaopaixuejia
+		prestige_good_fengshangongfucha
+		#prestige_good_huaidaokafei
+		prestige_good_xinfuhongjiu
+	}
+	potential = {
+		c:DAY ?= this
+	}
+	attainable = {
+		hidden_trigger = {
+			# Hide attainable if it's always fulfilled by possible
+			any_scope_state = {
+				state_region = s:STATE_XUNBEI
+			}
+		}
+	}
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_XUNBEI
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_cotton_plantation
+				level >= 2
+			}
+		}
+	}
+	prosperity_modifier = {
+		building_group_bg_plantations_throughput_add = 0.2		#种植园吞吐量
+		building_group_bg_logging_throughput_add = 0.2		#伐木吞吐量
+		state_infrastructure_mult = 0.1		#10%基础设施
+	}
+	# companies.md: 没有 ai_will_do 时 AI 永远不会尝试成立这家公司。
+	# 这里让它与 potential 同口径——汉洲（无论是玩家还是 AI 控制）都会主动争取。
+	ai_will_do = {
+		c:DAY ?= this
+	}
+	ai_weight = {
+		value = 10		# Higher base value for flavored companies
+	}
+}
+
+#大洋石化
+company_shiyou = {
+	icon = "gfx/interface/icons/company_icons/historical_company_icons/shiyou.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_oil_drills.dds"
+	flavored_company = yes
+	preferred_headquarters = {
+		STATE_VICTORIA
+	}
+	building_types = {
+		building_oil_rig
+		building_rubber_plantation
+	}
+	possible_prestige_goods = {
+		prestige_good_luntai
+		prestige_good_dayangshiyou
+	}
+	potential = {
+		c:DAY ?= this
+	}
+	attainable = {
+		hidden_trigger = {
+			# Hide attainable if it's always fulfilled by possible
+			any_scope_state = {
+				state_region = s:STATE_VICTORIA
+			}
+		}
+	}
+	possible = {
+		any_scope_state = {
+			state_region = s:STATE_VICTORIA
+			is_incorporated = yes
+			any_scope_building = {
+				is_building_type = building_oil_rig
+				level >= 2
+			}
+		}
+	}
+	prosperity_modifier = {
+		country_resource_discovery_chance_mult = 0.2		#资源发现率
+		building_group_bg_rubber_throughput_add = 0.2		#橡胶业吞吐量
+		building_group_bg_oil_extraction_throughput_add = 0.2		#石油业吞吐量
+	}
+	# companies.md: 没有 ai_will_do 时 AI 永远不会尝试成立这家公司。
+	# 这里让它与 potential 同口径——汉洲（无论是玩家还是 AI 控制）都会主动争取。
+	ai_will_do = {
+		c:DAY ?= this
+	}
+	ai_weight = {
+		value = 10		# Higher base value for flavored companies
+	}
+}

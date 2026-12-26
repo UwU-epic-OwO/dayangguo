@@ -1,0 +1,12 @@
+﻿namespace = day_subjects
+day_subjects.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	title = day_subjects.1.t
+	desc = day_subjects.1.d
+	flavor = day_subjects.1.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = { name = day_subjects.1.a default_option = yes }
+}

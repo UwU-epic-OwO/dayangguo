@@ -1,0 +1,19 @@
+﻿pm_default_building_shangwu = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+#		workforce_scaled = {
+#		}
+
+		level_scaled = {
+			building_employment_bureaucrats_add = 200
+			building_employment_clerks_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			state_trade_capacity_mult = 0.1 #贸易能力
+			country_company_construction_efficiency_bonus_add = 0.1 #公司建造增益
+			country_company_throughput_bonus_add = 0.1 #公司吞吐量增益
+		}
+	}
+}#生产方式1

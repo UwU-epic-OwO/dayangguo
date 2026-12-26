@@ -1,0 +1,57 @@
+﻿# 分会战的州计数：用于判断「这一战还需不需要打」。
+# 全部用显式列举，不依赖 geographic_region（原因见 day_china_values.txt 顶部注释）。
+#
+# 与 day_china_state_count 的区别：
+#   day_china_state_count = 27 州总数（主线进度）
+#   这两个 = 单条战线的完成度（按钮显示与否）
+
+# 江南十七州已归汉的数量
+day_jiangnan_owned = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_NANJING
+				state_region = s:STATE_JIANGXI
+				state_region = s:STATE_GUANGXI
+				state_region = s:STATE_SUZHOU
+				state_region = s:STATE_SICHUAN
+				state_region = s:STATE_YUNNAN
+				state_region = s:STATE_GUIZHOU
+				state_region = s:STATE_FUJIAN
+				state_region = s:STATE_FORMOSA
+				state_region = s:STATE_HUNAN
+				state_region = s:STATE_EASTERN_HUBEI
+				state_region = s:STATE_WESTERN_HUBEI
+				state_region = s:STATE_SOUTHERN_ANHUI
+				state_region = s:STATE_GUANGDONG
+				state_region = s:STATE_SHAOZHOU
+				state_region = s:STATE_ZHEJIANG
+				state_region = s:STATE_CHONGQING
+			}
+		}
+		add = 1
+	}
+}
+
+# 燕云十州已归汉的数量
+day_yanbei_owned = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_BEIJING
+				state_region = s:STATE_ZHILI
+				state_region = s:STATE_SHANDONG
+				state_region = s:STATE_SHANXI
+				state_region = s:STATE_XIAN
+				state_region = s:STATE_GANSU
+				state_region = s:STATE_NINGXIA
+				state_region = s:STATE_HENAN
+				state_region = s:STATE_JIANGSU
+				state_region = s:STATE_NORTHERN_ANHUI
+			}
+		}
+		add = 1
+	}
+}

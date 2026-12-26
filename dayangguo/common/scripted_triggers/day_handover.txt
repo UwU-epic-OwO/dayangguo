@@ -1,0 +1,438 @@
+﻿day_handover_land = {
+	day_found_land = yes
+	NOT = { owner = $TO$ }
+	owner = { is_at_war = no }
+}
+day_handover_charter = { OR = { c:XJS ?= this c:XJB ?= this c:XJA ?= this c:XJC ?= this c:XJD ?= this c:XJE ?= this c:XJF ?= this c:HZA ?= this c:TZA ?= this c:TZB ?= this c:TZC ?= this c:TZD ?= this c:TZE ?= this c:TZF ?= this c:HZY ?= this c:HZN ?= this } }
+day_give_aceh_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJF ?= this s:STATE_ACEH = { any_scope_state = { day_handover_land = { TO = c:XJF } } } } AND = { c:HZN ?= this s:STATE_ACEH = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_agra_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZF ?= this s:STATE_AGRA = { any_scope_state = { day_handover_land = { TO = c:TZF } } } } AND = { c:HZY ?= this s:STATE_AGRA = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_annam_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_ANNAM = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_arakan_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_ARAKAN = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_assam_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZB ?= this s:STATE_ASSAM = { any_scope_state = { day_handover_land = { TO = c:TZB } } } } AND = { c:HZY ?= this s:STATE_ASSAM = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_awadh_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZF ?= this s:STATE_AWADH = { any_scope_state = { day_handover_land = { TO = c:TZF } } } } AND = { c:HZY ?= this s:STATE_AWADH = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_baluchistan_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZE ?= this s:STATE_BALUCHISTAN = { any_scope_state = { day_handover_land = { TO = c:TZE } } } } AND = { c:HZY ?= this s:STATE_BALUCHISTAN = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_bangkok_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_BANGKOK = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_bihar_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZB ?= this s:STATE_BIHAR = { any_scope_state = { day_handover_land = { TO = c:TZB } } } } AND = { c:HZY ?= this s:STATE_BIHAR = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_bombay_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZD ?= this s:STATE_BOMBAY = { any_scope_state = { day_handover_land = { TO = c:TZD } } } } AND = { c:HZY ?= this s:STATE_BOMBAY = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_bougainville_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJS ?= this s:STATE_BOUGAINVILLE = { any_scope_state = { day_handover_land = { TO = c:XJS } } } } }
+}
+day_give_bundelkhand_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZF ?= this s:STATE_BUNDELKHAND = { any_scope_state = { day_handover_land = { TO = c:TZF } } } } AND = { c:HZY ?= this s:STATE_BUNDELKHAND = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_cambodia_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_CAMBODIA = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_celebes_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJD ?= this s:STATE_CELEBES = { any_scope_state = { day_handover_land = { TO = c:XJD } } } } AND = { c:HZN ?= this s:STATE_CELEBES = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_central_java_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJE ?= this s:STATE_CENTRAL_JAVA = { any_scope_state = { day_handover_land = { TO = c:XJE } } } } AND = { c:HZN ?= this s:STATE_CENTRAL_JAVA = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_central_provinces_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZD ?= this s:STATE_CENTRAL_PROVINCES = { any_scope_state = { day_handover_land = { TO = c:TZD } } } } AND = { c:HZY ?= this s:STATE_CENTRAL_PROVINCES = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_ceylon_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJB ?= this s:STATE_CEYLON = { any_scope_state = { day_handover_land = { TO = c:XJB } } } } }
+}
+day_give_chiang_mai_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_CHIANG_MAI = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_circars_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZD ?= this s:STATE_CIRCARS = { any_scope_state = { day_handover_land = { TO = c:TZD } } } } AND = { c:HZY ?= this s:STATE_CIRCARS = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_delhi_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZF ?= this s:STATE_DELHI = { any_scope_state = { day_handover_land = { TO = c:TZF } } } } AND = { c:HZY ?= this s:STATE_DELHI = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_east_bengal_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZB ?= this s:STATE_EAST_BENGAL = { any_scope_state = { day_handover_land = { TO = c:TZB } } } } AND = { c:HZY ?= this s:STATE_EAST_BENGAL = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_east_borneo_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJA ?= this s:STATE_EAST_BORNEO = { any_scope_state = { day_handover_land = { TO = c:XJA } } } } AND = { c:HZN ?= this s:STATE_EAST_BORNEO = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_east_java_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJE ?= this s:STATE_EAST_JAVA = { any_scope_state = { day_handover_land = { TO = c:XJE } } } } AND = { c:HZN ?= this s:STATE_EAST_JAVA = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_east_micronesia_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJS ?= this s:STATE_EAST_MICRONESIA = { any_scope_state = { day_handover_land = { TO = c:XJS } } } } }
+}
+day_give_fiji_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJS ?= this s:STATE_FIJI = { any_scope_state = { day_handover_land = { TO = c:XJS } } } } }
+}
+day_give_gujarat_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZC ?= this s:STATE_GUJARAT = { any_scope_state = { day_handover_land = { TO = c:TZC } } } } AND = { c:HZY ?= this s:STATE_GUJARAT = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_hawaiian_islands_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJS ?= this s:STATE_HAWAIIAN_ISLANDS = { any_scope_state = { day_handover_land = { TO = c:XJS } } } } }
+}
+day_give_hill_punjab_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZE ?= this s:STATE_HILL_PUNJAB = { any_scope_state = { day_handover_land = { TO = c:TZE } } } } AND = { c:HZY ?= this s:STATE_HILL_PUNJAB = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_hyderabad_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZD ?= this s:STATE_HYDERABAD = { any_scope_state = { day_handover_land = { TO = c:TZD } } } } AND = { c:HZY ?= this s:STATE_HYDERABAD = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_indian_ocean_territory_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJB ?= this s:STATE_INDIAN_OCEAN_TERRITORY = { any_scope_state = { day_handover_land = { TO = c:XJB } } } } }
+}
+day_give_kachin_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_KACHIN = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_kanak_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJS ?= this s:STATE_KANAK = { any_scope_state = { day_handover_land = { TO = c:XJS } } } } }
+}
+day_give_kurnool_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZD ?= this s:STATE_KURNOOL = { any_scope_state = { day_handover_land = { TO = c:TZD } } } } AND = { c:HZY ?= this s:STATE_KURNOOL = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_laos_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_LAOS = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_luzon_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJC ?= this s:STATE_LUZON = { any_scope_state = { day_handover_land = { TO = c:XJC } } } } AND = { c:HZN ?= this s:STATE_LUZON = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_madras_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZA ?= this s:STATE_MADRAS = { any_scope_state = { day_handover_land = { TO = c:TZA } } } } AND = { c:HZY ?= this s:STATE_MADRAS = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_malaya_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_MALAYA = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_malwa_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZC ?= this s:STATE_MALWA = { any_scope_state = { day_handover_land = { TO = c:TZC } } } } AND = { c:HZY ?= this s:STATE_MALWA = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_mandalay_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_MANDALAY = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_mekong_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_MEKONG = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_mindanao_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJC ?= this s:STATE_MINDANAO = { any_scope_state = { day_handover_land = { TO = c:XJC } } } } AND = { c:HZN ?= this s:STATE_MINDANAO = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_moluccas_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJD ?= this s:STATE_MOLUCCAS = { any_scope_state = { day_handover_land = { TO = c:XJD } } } } AND = { c:HZN ?= this s:STATE_MOLUCCAS = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_mysore_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZD ?= this s:STATE_MYSORE = { any_scope_state = { day_handover_land = { TO = c:TZD } } } } AND = { c:HZY ?= this s:STATE_MYSORE = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_nakhon_ratchasima_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_NAKHON_RATCHASIMA = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_nauru_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJS ?= this s:STATE_NAURU = { any_scope_state = { day_handover_land = { TO = c:XJS } } } } }
+}
+day_give_north_borneo_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJA ?= this s:STATE_NORTH_BORNEO = { any_scope_state = { day_handover_land = { TO = c:XJA } } } } AND = { c:HZN ?= this s:STATE_NORTH_BORNEO = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_north_madagascar_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJB ?= this s:STATE_NORTH_MADAGASCAR = { any_scope_state = { day_handover_land = { TO = c:XJB } } } } }
+}
+day_give_north_sumatra_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJF ?= this s:STATE_NORTH_SUMATRA = { any_scope_state = { day_handover_land = { TO = c:XJF } } } } AND = { c:HZN ?= this s:STATE_NORTH_SUMATRA = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_orissa_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZB ?= this s:STATE_ORISSA = { any_scope_state = { day_handover_land = { TO = c:TZB } } } } AND = { c:HZY ?= this s:STATE_ORISSA = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_pashtunistan_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZE ?= this s:STATE_PASHTUNISTAN = { any_scope_state = { day_handover_land = { TO = c:TZE } } } } AND = { c:HZY ?= this s:STATE_PASHTUNISTAN = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_pegu_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_PEGU = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_punjab_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZE ?= this s:STATE_PUNJAB = { any_scope_state = { day_handover_land = { TO = c:TZE } } } } AND = { c:HZY ?= this s:STATE_PUNJAB = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_quetta_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZE ?= this s:STATE_QUETTA = { any_scope_state = { day_handover_land = { TO = c:TZE } } } } AND = { c:HZY ?= this s:STATE_QUETTA = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_rajputana_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZC ?= this s:STATE_RAJPUTANA = { any_scope_state = { day_handover_land = { TO = c:TZC } } } } AND = { c:HZY ?= this s:STATE_RAJPUTANA = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_shan_states_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_SHAN_STATES = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_sinai_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJB ?= this s:STATE_SINAI = { any_scope_state = { day_handover_land = { TO = c:XJB } } } } }
+}
+day_give_sindh_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZE ?= this s:STATE_SINDH = { any_scope_state = { day_handover_land = { TO = c:TZE } } } } AND = { c:HZY ?= this s:STATE_SINDH = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_solomon_islands_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJS ?= this s:STATE_SOLOMON_ISLANDS = { any_scope_state = { day_handover_land = { TO = c:XJS } } } } }
+}
+day_give_south_madagascar_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJB ?= this s:STATE_SOUTH_MADAGASCAR = { any_scope_state = { day_handover_land = { TO = c:XJB } } } } }
+}
+day_give_south_sumatra_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJF ?= this s:STATE_SOUTH_SUMATRA = { any_scope_state = { day_handover_land = { TO = c:XJF } } } } AND = { c:HZN ?= this s:STATE_SOUTH_SUMATRA = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_sunda_islands_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJD ?= this s:STATE_SUNDA_ISLANDS = { any_scope_state = { day_handover_land = { TO = c:XJD } } } } AND = { c:HZN ?= this s:STATE_SUNDA_ISLANDS = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_tahiti_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJS ?= this s:STATE_TAHITI = { any_scope_state = { day_handover_land = { TO = c:XJS } } } } }
+}
+day_give_tenasserim_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_TENASSERIM = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_tonga_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJS ?= this s:STATE_TONGA = { any_scope_state = { day_handover_land = { TO = c:XJS } } } } }
+}
+day_give_tonkin_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:HZA ?= this s:STATE_TONKIN = { any_scope_state = { day_handover_land = { TO = c:HZA } } } } }
+}
+day_give_travancore_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZA ?= this s:STATE_TRAVANCORE = { any_scope_state = { day_handover_land = { TO = c:TZA } } } } AND = { c:HZY ?= this s:STATE_TRAVANCORE = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_vanuatu_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJS ?= this s:STATE_VANUATU = { any_scope_state = { day_handover_land = { TO = c:XJS } } } } }
+}
+day_give_visayas_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJC ?= this s:STATE_VISAYAS = { any_scope_state = { day_handover_land = { TO = c:XJC } } } } AND = { c:HZN ?= this s:STATE_VISAYAS = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_west_bengal_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:TZB ?= this s:STATE_WEST_BENGAL = { any_scope_state = { day_handover_land = { TO = c:TZB } } } } AND = { c:HZY ?= this s:STATE_WEST_BENGAL = { any_scope_state = { day_handover_land = { TO = c:HZY } } } } }
+}
+day_give_west_borneo_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJA ?= this s:STATE_WEST_BORNEO = { any_scope_state = { day_handover_land = { TO = c:XJA } } } } AND = { c:HZN ?= this s:STATE_WEST_BORNEO = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_west_java_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJE ?= this s:STATE_WEST_JAVA = { any_scope_state = { day_handover_land = { TO = c:XJE } } } } AND = { c:HZN ?= this s:STATE_WEST_JAVA = { any_scope_state = { day_handover_land = { TO = c:HZN } } } } }
+}
+day_give_west_micronesia_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJS ?= this s:STATE_WEST_MICRONESIA = { any_scope_state = { day_handover_land = { TO = c:XJS } } } } }
+}

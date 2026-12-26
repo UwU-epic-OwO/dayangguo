@@ -1,0 +1,14 @@
+﻿# 南洋两块拼图的完成数（东印度 + 吕宋），供 JE 的 current_value 与
+# goal_add_value 共用。两处必须引用同一个 script_value，
+# 否则 goal_add_value 里无法 subtract 激活时的已有进度，分母会虚高。
+day_nanyang_pillar_count = {
+	value = 0
+	if = {
+		limit = { has_variable = completed_east_india_var }
+		add = 1
+	}
+	if = {
+		limit = { has_variable = completed_luzon_var }
+		add = 1
+	}
+}

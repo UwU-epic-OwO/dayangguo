@@ -1,0 +1,165 @@
+﻿# 原先藏在月度随机池里的解锁与里程碑事件，改为自动激活、达成即结算的日志条目
+# 均用 done 变量防止回退后重复触发；对外只暴露玩家能理解的条件文本
+#
+# 注：原 je_leshiyiming_south / je_leshiyiming_north（控制华南、华北各解锁五座纪念碑）
+# 已废弃，改为 je_day_monuments（day_monuments_je.txt）。新方案按「州」判定碑位，
+# 打下哪一州就只能立那一州的碑，不再需要大区解锁。
+
+# 南洋两块拼图皆备（nanyangxinju.31）
+je_nanyang_pillar = {
+	widget = {
+		gui = "gui/journal_entry_widgets/day_register.gui"
+		name = "widget_day_register_je_nanyang_pillar"
+		container = "custom_widget_container_4"
+	}
+	group = je_group_day_seas
+	highlight = yes
+	activation_description = {
+		always = yes
+	}
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	is_shown_when_inactive = {
+		c:DAY ?= this
+
+		has_variable = nanyang_first_var
+	}
+
+	possible = {
+		# 由路线选择门控：day_political_crisis.22 选中「南下」或「双线」才设这个变量。
+		# 进度条用动态目标 day_nanyang_pillar_remaining（2 - 激活时基线），
+		# 分母因此恒等于真实目标 2，提前完成一块拼图也不会让它偏移。
+		custom_tooltip = {
+			text = je_nanyang_pillar_possible_tt
+			has_variable = nanyang_first_var
+		}
+		hidden_trigger = {
+			NOT = {
+				has_variable = day_nanyang_pillar_done_var
+			}
+		}
+	}
+
+
+
+
+
+	current_value = day_nanyang_pillar_count
+
+	# 目标固定为 2。goal_add_value 不支持 subtract（原版无此用法），
+	# 所以靠「开局激活、current 从 0 起算」来保证分母正确。
+	goal_add_value = {
+		value = day_nanyang_pillar_remaining
+	}
+	progressbar = yes
+
+	# 记录激活时的进度基线，供 goal_add_value 的动态目标扣减
+	immediate = {
+		if = {
+			limit = { NOT = { has_variable = day_nanyang_pillar_baseline } }
+			set_variable = {
+				name = day_nanyang_pillar_baseline
+				value = day_nanyang_pillar_count
+			}
+		}
+	}
+	weight = 9200
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = je_nanyang_pillar_complete_tt
+				AND = {
+					has_variable = completed_east_india_var
+					has_variable = completed_luzon_var
+				}
+			}
+
+
+		}
+		effect = {
+			set_variable = day_nanyang_pillar_done_var
+			trigger_event = {
+				id = nanyangxinju.31
+				popup = yes
+			}
+
+		}
+	}
+}
+
+# 重洋归舟：在大陆取得立足之地后（chongyangguizhou.1）
+je_return_home = {
+	widget = {
+		gui = "gui/journal_entry_widgets/day_register.gui"
+		name = "widget_day_register_je_return_home"
+		container = "custom_widget_container_4"
+	}
+	group = je_group_day_seas
+	activation_description = {
+		always = yes
+	}
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	# 不设 is_shown_when_inactive：
+	# 重洋归舟要等 shoufushanhe.5 在广州/韶州入手后才可能激活，
+	# 开局挂着会让玩家困惑「重洋归舟归什么」。possible 满足即自动显示。
+	possible = {
+		custom_tooltip = {
+			text = je_return_home_possible_tt
+			# ready_to_conquer_south_china_var 由 shoufushanhe.5 在广州、韶州入手时设置，
+			# 让「重洋归舟」在玩家刚在大陆站稳脚跟时就激活，不必等到南京或北京。
+			OR = {
+				has_variable = ready_to_conquer_south_china_var
+				has_variable = control_all_of_china_var
+				has_variable = control_north_china_var
+				has_variable = control_south_china_var
+			}
+		}
+		hidden_trigger = {
+			NOT = {
+				has_variable = day_return_home_done_var
+			}
+		}
+	}
+
+
+
+
+
+	weight = 6000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = je_return_home_complete_tt
+				# 必须与 chongyangguizhou.1 的 trigger 保持一致：
+				# 事件那边只认 control_*（南京或北京入手才设置），
+				# 若这里放宽到 ready_to_conquer，会出现「JE 完成但事件被 trigger 挡住」的永久错过。
+				OR = {
+					has_variable = control_all_of_china_var
+					has_variable = control_north_china_var
+					has_variable = control_south_china_var
+				}
+			}
+
+
+		}
+		effect = {
+			set_variable = day_return_home_done_var
+			trigger_event = {
+				id = chongyangguizhou.1
+				popup = yes
+			}
+
+		}
+	}
+}

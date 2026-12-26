@@ -1,0 +1,31 @@
+﻿pdxmesh = {
+    name = "day_hz_female_song_early_formal_mesh"
+    file = "day_hz_female_song_early_formal.mesh"
+    blend_shape = { id = "day_hz_female_song_early_formal_bs_fat" type = "day_hz_female_song_early_formal_bs_fat.mesh" }
+    blend_shape = { id = "day_hz_female_song_early_formal_bs_gaunt" type = "day_hz_female_song_early_formal_bs_gaunt.mesh" }
+    blend_shape = { id = "day_hz_female_song_early_formal_bs_old" type = "day_hz_female_song_early_formal_bs_old.mesh" }
+    blend_shape = { id = "day_hz_female_song_early_formal_bs_thin" type = "day_hz_female_song_early_formal_bs_thin.mesh" }
+    blend_shape = { id = "day_hz_female_song_early_formal_bs_thick" type = "day_hz_female_song_early_formal_bs_thick.mesh" }
+    blend_shape = { id = "day_hz_female_song_early_formal_bs_bustsizemax" type = "day_hz_female_song_early_formal_bs_bustsizemax.mesh" }
+    blend_shape = { id = "day_hz_female_song_early_formal_bs_bustsizemin" type = "day_hz_female_song_early_formal_bs_bustsizemin.mesh" }
+    meshsettings = {
+        name = "day_hz_female_song_early_formalShape"
+        index = 0
+        texture_diffuse = "day_hz_loom_diffuse.dds"
+        texture_normal = "day_hz_loom_normal.dds"
+        texture_specular = "day_hz_loom_properties.dds"
+        shader = "portrait_attachment"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+    }
+}
+entity = {
+    name = "day_hz_female_song_early_formal_entity"
+    pdxmesh = "day_hz_female_song_early_formal_mesh"
+    attribute = { name = "body_bs_fat" blend_shape = "day_hz_female_song_early_formal_bs_fat" }
+    attribute = { name = "body_bs_gaunt" blend_shape = "day_hz_female_song_early_formal_bs_gaunt" }
+    attribute = { name = "body_bs_old" blend_shape = "day_hz_female_song_early_formal_bs_old" }
+    attribute = { name = "body_bs_thin" blend_shape = "day_hz_female_song_early_formal_bs_thin" }
+    attribute = { name = "body_bs_thick" blend_shape = "day_hz_female_song_early_formal_bs_thick" }
+    attribute = { name = "body_bs_bustsizemax" blend_shape = "day_hz_female_song_early_formal_bs_bustsizemax" }
+    attribute = { name = "body_bs_bustsizemin" blend_shape = "day_hz_female_song_early_formal_bs_bustsizemin" }
+}

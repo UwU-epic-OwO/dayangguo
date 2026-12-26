@@ -1,0 +1,64 @@
+﻿dx_labour = {
+	type = country
+	text = { trigger = { has_variable = dx_e13 var:dx_e13 = 1 } localization_key = dx_labour_0 }
+	text = { trigger = { has_variable = dx_e13 var:dx_e13 = 2 } localization_key = dx_labour_1 }
+	text = { trigger = { has_variable = dx_e12 var:dx_e12 = 1 } localization_key = dx_labour_2 }
+	text = { trigger = { has_variable = dx_e12 var:dx_e12 = 2 } localization_key = dx_labour_3 }
+	text = { trigger = { has_variable = dx_e11 var:dx_e11 = 1 } localization_key = dx_labour_4 }
+	text = { trigger = { has_variable = dx_e11 var:dx_e11 = 2 } localization_key = dx_labour_5 }
+	text = { trigger = { has_variable = dx_e10 var:dx_e10 = 1 } localization_key = dx_labour_6 }
+	text = { trigger = { has_variable = dx_e10 var:dx_e10 = 2 } localization_key = dx_labour_7 }
+	text = { localization_key = dx_labour_8 }
+}
+dx_solidarity = {
+	type = country
+	text = { trigger = { has_variable = dx_e35 var:dx_e35 = 1 } localization_key = dx_solidarity_0 }
+	text = { trigger = { has_variable = dx_e35 var:dx_e35 = 2 } localization_key = dx_solidarity_1 }
+	text = { trigger = { has_variable = dx_e34 var:dx_e34 = 1 } localization_key = dx_solidarity_2 }
+	text = { trigger = { has_variable = dx_e34 var:dx_e34 = 2 } localization_key = dx_solidarity_3 }
+	text = { trigger = { dx_red = yes } localization_key = dx_solidarity_4 }
+	text = { localization_key = dx_solidarity_5 }
+}
+dx_port = {
+	type = country
+	text = { trigger = { has_variable = dx_e25 var:dx_e25 = 1 has_variable = dx_e22 var:dx_e22 = 1 } localization_key = dx_port_0 }
+	text = { trigger = { has_variable = dx_e25 var:dx_e25 = 1 } localization_key = dx_port_1 }
+	text = { trigger = { has_variable = dx_e25 var:dx_e25 = 2 } localization_key = dx_port_2 }
+	text = { trigger = { has_variable = dx_e24 var:dx_e24 = 1 } localization_key = dx_port_3 }
+	text = { trigger = { has_variable = dx_e24 var:dx_e24 = 2 } localization_key = dx_port_4 }
+	text = { trigger = { has_variable = dx_e22 var:dx_e22 = 1 } localization_key = dx_port_5 }
+	text = { trigger = { has_variable = dx_e22 var:dx_e22 = 2 } localization_key = dx_port_6 }
+	text = { localization_key = dx_port_7 }
+}
+dx_publisher = {
+	type = country
+	text = { trigger = { has_variable = dx_e23 var:dx_e23 = 1 } localization_key = dx_publisher_0 }
+	text = { trigger = { has_variable = dx_e23 var:dx_e23 = 2 } localization_key = dx_publisher_1 }
+	text = { trigger = { has_variable = dx_e22 var:dx_e22 = 2 game_date < 1930.1.1 } localization_key = dx_publisher_2 }
+	text = { trigger = { dx_right_news = yes } localization_key = dx_publisher_3 }
+	text = { localization_key = dx_publisher_4 }
+}
+dx_desk = {
+	type = country
+	text = { trigger = { has_variable = dx_e50 } localization_key = dx_desk_0 }
+	text = { trigger = { dx_forum = no } localization_key = dx_desk_1 }
+	text = { trigger = { dx_black = yes } localization_key = dx_desk_2 }
+	text = { trigger = { dx_red = yes } localization_key = dx_desk_3 }
+	text = { trigger = { db_crown = yes } localization_key = dx_desk_4 }
+	text = { trigger = { dx_civic = yes } localization_key = dx_desk_5 }
+	text = { localization_key = dx_desk_6 }
+}
+dx_terms = {
+	type = country
+	text = { trigger = { has_variable = dx_e41 } localization_key = dx_terms_0 }
+	text = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 37 AND = { NOT = { has_variable = dx_dispatch } dx_live_37 = yes } } has_variable = dx_e37 var:dx_e37 = 2 } localization_key = dx_terms_1 }
+	text = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 37 AND = { NOT = { has_variable = dx_dispatch } dx_live_37 = yes } } has_variable = dx_e37 var:dx_e37 = 1 } localization_key = dx_terms_2 }
+	text = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 35 AND = { NOT = { has_variable = dx_dispatch } dx_live_35 = yes } } has_variable = dx_e35 var:dx_e35 = 2 } localization_key = dx_terms_3 }
+	text = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 35 AND = { NOT = { has_variable = dx_dispatch } dx_live_35 = yes } } has_variable = dx_e35 var:dx_e35 = 1 } localization_key = dx_terms_4 }
+	text = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 33 AND = { NOT = { has_variable = dx_dispatch } dx_live_33 = yes } } has_variable = dx_e33 var:dx_e33 = 1 } localization_key = dx_terms_5 }
+	text = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 33 AND = { NOT = { has_variable = dx_dispatch } dx_live_33 = yes } } has_variable = dx_e33 var:dx_e33 = 2 } localization_key = dx_terms_6 }
+	text = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 31 AND = { NOT = { has_variable = dx_dispatch } dx_live_31 = yes } } has_variable = dx_e31 var:dx_e31 = 1 } localization_key = dx_terms_7 }
+	text = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 31 AND = { NOT = { has_variable = dx_dispatch } dx_live_31 = yes } } has_variable = dx_e31 var:dx_e31 = 2 } localization_key = dx_terms_8 }
+	text = { trigger = { has_variable = dx_e40 } localization_key = dx_terms_9 }
+	text = { localization_key = dx_terms_10 }
+}

@@ -1,0 +1,347 @@
+﻿on_revolution_start = {
+	on_actions = {
+		DAY_on_action
+	}
+}
+
+on_secession_start = {
+	on_actions = {
+		DAY_on_action
+	}
+}
+
+on_country_released_as_own_subject = {
+	on_actions = {
+		DAY_on_action
+	}
+}
+
+on_country_released_as_overlord_subject = {
+	on_actions = {
+		DAY_on_action
+	}
+}
+
+on_country_released_as_independent = {
+	on_actions = {
+		DAY_on_action
+	}
+}
+
+on_monthly_pulse_country = {
+	on_actions = {
+		DAY_monthly_events
+	}
+}
+
+on_law_activated = {
+	on_actions = {
+		DAY_inherit_amendments
+	}
+}
+
+on_game_started_after_lobby = {
+	on_actions = {
+		DAY_on_game_start
+	}
+}
+
+on_building_built = {
+	on_actions = {
+		DAY_monument_built
+	}
+}
+
+DAY_on_action = {
+	effect = {
+		scope:target ?= {
+			if = {
+				limit = {
+					ROOT = {
+						has_variable = day_special_subject_var
+					}
+				}
+				DAY_apply_laws = yes
+			}
+			else_if = {
+				limit = {
+					OR = {
+						c:HZA ?= this
+						c:HZN ?= this
+						c:HZY ?= this
+						c:XJA ?= this
+						c:XJB ?= this
+						c:XJC ?= this
+						c:XJD ?= this
+						c:XJE ?= this
+						c:XJF ?= this
+						c:XJS ?= this
+						c:TZA ?= this
+						c:TZB ?= this
+						c:TZC ?= this
+						c:TZD ?= this
+						c:TZE ?= this
+						c:TZF ?= this
+					}
+				}
+				DAY_apply_laws = yes
+			}
+			DAY_apply_traits = yes
+		}
+	}
+}
+
+DAY_on_game_start = {
+	effect = {
+		if = {
+			limit = {
+				exists = c:DAY
+			}
+			c:DAY = {
+				trigger_event = {
+					id = nanyangxinju.01
+					popup = yes
+				}
+			}
+		}
+	}
+}
+
+# 纪念碑落成即触发对应纪念事件（原先混在月度随机池里，玩家无法预期也不知情）
+# root = Building；仅在玩家国家建成时触发，并用变量防止拆后重建重复触发
+DAY_monument_built = {
+	effect = {
+		if = {
+			limit = {
+				owner ?= {
+					c:DAY ?= this
+				}
+			}
+			if = {
+				limit = {
+					is_building_type = yashan_monument
+				}
+				owner = {
+					if = {
+						limit = {
+							NOT = { has_variable = day_monument_yashan_var }
+						}
+						set_variable = day_monument_yashan_var
+						trigger_event = {
+							id = leshiyiming.2
+							popup = yes
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_building_type = zhuzi_monument
+				}
+				owner = {
+					if = {
+						limit = {
+							NOT = { has_variable = day_monument_zhuzi_var }
+						}
+						set_variable = day_monument_zhuzi_var
+						trigger_event = {
+							id = leshiyiming.3
+							popup = yes
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_building_type = jiaxuan_monument
+				}
+				owner = {
+					if = {
+						limit = {
+							NOT = { has_variable = day_monument_jiaxuan_var }
+						}
+						set_variable = day_monument_jiaxuan_var
+						trigger_event = {
+							id = leshiyiming.4
+							popup = yes
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_building_type = wenshan_monument
+				}
+				owner = {
+					if = {
+						limit = {
+							NOT = { has_variable = day_monument_wenshan_var }
+						}
+						set_variable = day_monument_wenshan_var
+						trigger_event = {
+							id = leshiyiming.5
+							popup = yes
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_building_type = lugong_monument
+				}
+				owner = {
+					if = {
+						limit = {
+							NOT = { has_variable = day_monument_lugong_var }
+						}
+						set_variable = day_monument_lugong_var
+						trigger_event = {
+							id = leshiyiming.6
+							popup = yes
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_building_type = yuewang_monument
+				}
+				owner = {
+					if = {
+						limit = {
+							NOT = { has_variable = day_monument_yuewang_var }
+						}
+						set_variable = day_monument_yuewang_var
+						trigger_event = {
+							id = leshiyiming.8
+							popup = yes
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_building_type = qiwang_monument
+				}
+				owner = {
+					if = {
+						limit = {
+							NOT = { has_variable = day_monument_qiwang_var }
+						}
+						set_variable = day_monument_qiwang_var
+						trigger_event = {
+							id = leshiyiming.9
+							popup = yes
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_building_type = zonggong_monument
+				}
+				owner = {
+					if = {
+						limit = {
+							NOT = { has_variable = day_monument_zonggong_var }
+						}
+						set_variable = day_monument_zonggong_var
+						trigger_event = {
+							id = leshiyiming.10
+							popup = yes
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_building_type = yanyun_monument
+				}
+				owner = {
+					if = {
+						limit = {
+							NOT = { has_variable = day_monument_yanyun_var }
+						}
+						set_variable = day_monument_yanyun_var
+						trigger_event = {
+							id = leshiyiming.11
+							popup = yes
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_building_type = bianjing_monument
+				}
+				owner = {
+					if = {
+						limit = {
+							NOT = { has_variable = day_monument_bianjing_var }
+						}
+						set_variable = day_monument_bianjing_var
+						trigger_event = {
+							id = leshiyiming.12
+							popup = yes
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# 至此池内只剩真正的随机内容：偷渡潮与两个双霸主彩蛋
+DAY_monthly_events = {
+	# 「条件达成即应发生」的里程碑事件在这里逐月检查。它和下面的 random_events
+	# 互不干扰（原版 on_law_checkpoint_debate、on_battle_won 同为 effect+random_events 并存）。
+	#
+	# 绝不能把这类检查写进目标 JE 自己的 on_monthly_pulse：那个钩子只在
+	# JE 已激活时才按月执行，拿它去触发「激活这个 JE 的事件」是死循环。
+	#
+	# 这里用 effect + trigger_event(popup) 而不是 events = { }，因为华夷之辩是
+	# 二选一的重大抉择，必须强制弹窗；events 列表触发的事件不带 popup 参数。
+	#
+	# 防重变量只在事件自己的 immediate 里设，不在这里设：万一事件被它自己的
+	# trigger 挡下（例如条件刚被第三方改动），这个月就不算数，下个月还能重试，
+	# 而不是「变量已写、事件没来」的永久错过。
+	effect = {
+		if = {
+			limit = {
+				c:DAY ?= this
+				# 只在玩家选了「山河」线之后才跑。山河 JE 现在由路线选择门控，
+				# 若这里不检查，没选这条线的玩家只要拿到中国州也会触发风味叙事。
+				has_variable = china_first_var
+			}
+			# 领土里程碑叙事（广州/江宁/北京）。原先挂在 je_day_reclaim_china 的
+			# on_monthly_pulse 上，那条 JE 一结算脉冲就停，玩家一口气吃完全境后
+			# 「燕云归汉」再也不来，control_north_china_var 于是永远不设，
+			# 定鼎之议（迁都）决策也跟着永不出现。改由本钩子驱动，与 JE 生命周期无关。
+			day_reclaim_flavor_pulse = yes
+		}
+		# 中华世纪（终局日志）的激活检查。同样是「条件达成即应发生」，
+		# 所以放在这个每月钩子里，而不是 JE 自己的 on_monthly_pulse
+		# ——那个只在 JE 已激活后才跑，用它激活自己等于永远不跑。
+		day_chinese_century_activate = yes
+	}
+	random_events = {
+		chance_to_happen = 100
+		50 = huayizhibian.1
+		50 = chongyangguizhou.2
+		50 = nanyangxinju.25
+	}
+}
+
+DAY_inherit_amendments = {
+	effect = {
+		inherit_wuzugonghe1_effect = yes
+		inherit_wuzugonghe2_effect = yes
+		inherit_yuejiajun_effect = yes
+		inherit_liangshuifa_effect = yes
+		inherit_nanyangshuishi_effect = yes
+		inherit_juntianzhi_effect = yes
+		inherit_fast_pop_change_effect = yes
+		inherit_zhengtong_effect = yes
+		inherit_new_dynasty_effect = yes
+	}
+}

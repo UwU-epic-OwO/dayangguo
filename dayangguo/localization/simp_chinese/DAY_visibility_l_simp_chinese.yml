@@ -1,0 +1,22 @@
+﻿l_simp_chinese:
+ day_dingding_decision: "朝议　·　定鼎之议"
+ day_dingding_decision_desc: "#bold 召集廷议，商定国都#!\n周饶为立国之本，汴梁乃故宋旧京。待北方归汉、河南并入版图并修复汴梁故都遗址，再请百官议定迁都之事。"
+ day_dingding_decision_tooltip: "召开迁都廷议，决定汉洲[concept_capital_state]#bold 国都#!所在。"
+ day_dingding_henan_tt: "[GetStateRegion('STATE_HENAN').GetName]全境须已并入汉洲版籍，即[concept_state]#bold 河南#!已整合"
+
+ day_former_dynasty_decision: "史馆　·　前朝论定"
+ day_former_dynasty_decision_desc: "#bold 裁定元、明、清三朝名分#!\n中原全境归汉后，史馆将呈上三案。自崖山至今五百余年的兴亡，当以何种正朔载入国史？"
+ day_former_dynasty_decision_tooltip: "确立汉洲对元、明、清三朝的[concept_culture]#bold 正统史观#!，将影响国内忠诚派与激进派的消长。"
+
+
+ day_lanfang_fate_decision: "兰芳的命运"
+ day_lanfang_fate_decision_desc: "西婆罗洲硝烟散尽，华人聚落自坤甸至三发皆已安堵。然兰芳之地位悬而未决：彻底并入汉洲版图，抑或以宗主之姿遥制其政，抑或还其疆土、结为兄弟之邦？朝堂争论不休，终须一决。"
+ day_lanfang_fate_decision_tooltip: "决定[concept_country]#bold 兰芳共和国#!的最终归属，影响汉洲在[concept_strategic_region]#bold 南洋#!的势力格局。"
+
+
+
+ je_nanyang_pillar: "南洋砥柱"
+ je_nanyang_pillar_desc: "从苏门答腊的锡矿到吕宋的山谷稻田，从马尼拉的港区到爪哇的香料市场——汉洲的旗帜正在这片被西洋人瓜分数百年的海域上扎下根来。待东印度与吕宋两块拼图皆备，汉洲便不再是南洋的过客，而是坐镇一方的区域强权。"
+
+ je_return_home: "重洋归舟"
+ je_return_home_desc: "汉洲之本终在周饶大陆，然今既在大陆取得立足之地，当鼓励新附之民渡海迁居本土，以实边陲、厚国力。户部拟设「归舟司」专理其事：凡愿迁者赐耕具、免船票、划地百亩、五年免赋。"

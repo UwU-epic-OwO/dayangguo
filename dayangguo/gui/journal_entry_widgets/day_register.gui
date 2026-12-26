@@ -1,0 +1,2496 @@
+﻿flowcontainer = {
+    name = "widget_day_register_je_day_chinese_century"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_day_chinese_century"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_chinese_century_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_chinese_century_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_chinese_century_0"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_chinese_century_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_chinese_century_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_chinese_century_1"
+                alwaystransparent = yes
+            }
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_chinese_century_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_chinese_century_2').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_chinese_century_2"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_chinese_century_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_chinese_century_3').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_chinese_century_3"
+                alwaystransparent = yes
+            }
+        }
+    }
+}
+
+flowcontainer = {
+    name = "widget_day_register_je_huayizhibian_integrate"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_huayizhibian_integrate"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 5
+        widget = {
+            size = { 490 32 }
+            tooltip = "day_status_je_huayizhibian_integrate_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_huayizhibian_integrate_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 448
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_huayizhibian_integrate_0"
+                alwaystransparent = yes
+            }
+        }
+    }
+    widget = {
+        size = { 490 24 }
+        textbox = {
+            parentanchor = center
+            autoresize = yes
+            max_width = 470
+            fontsize = 14
+            align = center|nobaseline
+            text = "day_status_je_huayizhibian_integrate_note"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_huayizhibian_integrate_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_huayizhibian_integrate_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_huayizhibian_integrate_1"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_huayizhibian_integrate_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_huayizhibian_integrate_2').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_huayizhibian_integrate_2"
+                alwaystransparent = yes
+            }
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_huayizhibian_integrate_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_huayizhibian_integrate_3').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_huayizhibian_integrate_3"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_huayizhibian_integrate_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_huayizhibian_integrate_4').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_huayizhibian_integrate_4"
+                alwaystransparent = yes
+            }
+        }
+    }
+}
+
+flowcontainer = {
+    name = "widget_day_register_je_day_law_amendments"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_day_law_amendments"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 5
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_day_law_amendments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_law_amendments_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_law_amendments_0"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_day_law_amendments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_law_amendments_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_law_amendments_1"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_day_law_amendments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_law_amendments_2').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_law_amendments_2"
+                alwaystransparent = yes
+            }
+        }
+    }
+    flowcontainer = {
+        spacing = 5
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_day_law_amendments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_law_amendments_3').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_law_amendments_3"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_day_law_amendments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_law_amendments_4').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_law_amendments_4"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_day_law_amendments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_law_amendments_5').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_law_amendments_5"
+                alwaystransparent = yes
+            }
+        }
+    }
+}
+
+flowcontainer = {
+    name = "widget_day_register_je_day_monuments"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_day_monuments"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_monuments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_monuments_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_monuments_0"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_monuments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_monuments_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_monuments_1"
+                alwaystransparent = yes
+            }
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_monuments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_monuments_2').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_monuments_2"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_monuments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_monuments_3').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_monuments_3"
+                alwaystransparent = yes
+            }
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_monuments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_monuments_4').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_monuments_4"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_monuments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_monuments_5').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_monuments_5"
+                alwaystransparent = yes
+            }
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_monuments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_monuments_6').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_monuments_6"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_monuments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_monuments_7').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_monuments_7"
+                alwaystransparent = yes
+            }
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_monuments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_monuments_8').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_monuments_8"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_monuments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_monuments_9').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_monuments_9"
+                alwaystransparent = yes
+            }
+        }
+    }
+}
+
+flowcontainer = {
+    name = "widget_day_register_je_reclaim_luzon"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_reclaim_luzon"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 5
+        widget = {
+            size = { 490 32 }
+            tooltip = "day_status_je_reclaim_luzon_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_reclaim_luzon_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 448
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_reclaim_luzon_0"
+                alwaystransparent = yes
+            }
+        }
+    }
+    widget = {
+        size = { 490 24 }
+        textbox = {
+            parentanchor = center
+            autoresize = yes
+            max_width = 470
+            fontsize = 14
+            align = center|nobaseline
+            text = "day_status_je_reclaim_luzon_note"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 5
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_reclaim_luzon_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_reclaim_luzon_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_reclaim_luzon_1"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_reclaim_luzon_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_reclaim_luzon_2').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_reclaim_luzon_2"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_reclaim_luzon_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_reclaim_luzon_3').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_reclaim_luzon_3"
+                alwaystransparent = yes
+            }
+        }
+    }
+}
+
+flowcontainer = {
+    name = "widget_day_register_je_influence_east_india"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_influence_east_india"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 5
+        widget = {
+            size = { 490 32 }
+            tooltip = "day_status_je_influence_east_india_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_influence_east_india_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 448
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_influence_east_india_0"
+                alwaystransparent = yes
+            }
+        }
+    }
+    widget = {
+        size = { 490 24 }
+        textbox = {
+            parentanchor = center
+            autoresize = yes
+            max_width = 470
+            fontsize = 14
+            align = center|nobaseline
+            text = "day_status_je_influence_east_india_note"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_influence_east_india_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_influence_east_india_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_influence_east_india_1"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_influence_east_india_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_influence_east_india_2').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_influence_east_india_2"
+                alwaystransparent = yes
+            }
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_influence_east_india_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_influence_east_india_3').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_influence_east_india_3"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_influence_east_india_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_influence_east_india_4').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_influence_east_india_4"
+                alwaystransparent = yes
+            }
+        }
+    }
+}
+
+flowcontainer = {
+    name = "widget_day_register_je_day_political_crisis"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_day_political_crisis"
+            alwaystransparent = yes
+        }
+    }
+    widget = {
+        size = { 490 24 }
+        textbox = {
+            parentanchor = center
+            autoresize = yes
+            max_width = 470
+            fontsize = 14
+            align = center|nobaseline
+            text = "day_status_je_day_political_crisis_note"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_political_crisis_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_political_crisis_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_political_crisis_0"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_political_crisis_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_political_crisis_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_political_crisis_1"
+                alwaystransparent = yes
+            }
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_political_crisis_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_political_crisis_2').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_political_crisis_2"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_political_crisis_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_political_crisis_3').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_political_crisis_3"
+                alwaystransparent = yes
+            }
+        }
+    }
+}
+
+flowcontainer = {
+    name = "widget_day_register_je_day_civil_war"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_day_civil_war"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 5
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_day_civil_war_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_civil_war_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_civil_war_0"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_day_civil_war_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_civil_war_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_civil_war_1"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_day_civil_war_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_civil_war_2').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_civil_war_2"
+                alwaystransparent = yes
+            }
+        }
+    }
+}
+
+flowcontainer = {
+    name = "widget_day_register_je_day_civil_war_rebuild"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_day_civil_war_rebuild"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_civil_war_rebuild_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_civil_war_rebuild_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_civil_war_rebuild_0"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_civil_war_rebuild_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_civil_war_rebuild_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_civil_war_rebuild_1"
+                alwaystransparent = yes
+            }
+        }
+    }
+}
+
+flowcontainer = {
+    name = "widget_day_register_je_day_reclaim_china"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_day_reclaim_china"
+            alwaystransparent = yes
+        }
+    }
+    widget = {
+        size = { 490 32 }
+        visible = "[GetScriptedGui('da_show_paper').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+        tooltip = "da_paper_tt"
+        background = { using = dark_area }
+        textbox = {
+            parentanchor = center
+            autoresize = yes
+            fontsize = 16
+            text = "da_paper_heading"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_reclaim_china_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_reclaim_china_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_reclaim_china_0"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_day_reclaim_china_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_reclaim_china_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_reclaim_china_1"
+                alwaystransparent = yes
+            }
+        }
+    }
+}
+
+flowcontainer = {
+    name = "widget_day_register_je_collaborate_with_gbr"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_collaborate_with_gbr"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 5
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_collaborate_with_gbr_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_collaborate_with_gbr_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_collaborate_with_gbr_0"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_collaborate_with_gbr_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_collaborate_with_gbr_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_collaborate_with_gbr_1"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_collaborate_with_gbr_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_collaborate_with_gbr_2').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_collaborate_with_gbr_2"
+                alwaystransparent = yes
+            }
+        }
+    }
+}
+
+flowcontainer = {
+    name = "widget_day_register_je_prepare_army"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_prepare_army"
+            alwaystransparent = yes
+        }
+    }
+    widget = {
+        size = { 490 24 }
+        textbox = {
+            parentanchor = center
+            autoresize = yes
+            max_width = 470
+            fontsize = 14
+            align = center|nobaseline
+            text = "day_status_je_prepare_army_note"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 5
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_prepare_army_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_prepare_army_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_prepare_army_0"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_prepare_army_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_prepare_army_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_prepare_army_1"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_prepare_army_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_prepare_army_2').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_prepare_army_2"
+                alwaystransparent = yes
+            }
+        }
+    }
+}
+
+flowcontainer = {
+    name = "widget_day_register_je_rebuild_qiongzhou"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_rebuild_qiongzhou"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_rebuild_qiongzhou_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_rebuild_qiongzhou_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_rebuild_qiongzhou_0"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_rebuild_qiongzhou_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_rebuild_qiongzhou_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_rebuild_qiongzhou_1"
+                alwaystransparent = yes
+            }
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_rebuild_qiongzhou_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_rebuild_qiongzhou_2').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_rebuild_qiongzhou_2"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_rebuild_qiongzhou_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_rebuild_qiongzhou_3').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_rebuild_qiongzhou_3"
+                alwaystransparent = yes
+            }
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_rebuild_qiongzhou_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_rebuild_qiongzhou_4').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_rebuild_qiongzhou_4"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_rebuild_qiongzhou_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_rebuild_qiongzhou_5').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_rebuild_qiongzhou_5"
+                alwaystransparent = yes
+            }
+        }
+    }
+}
+
+flowcontainer = {
+    name = "widget_day_register_je_nanyang_pillar"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_nanyang_pillar"
+            alwaystransparent = yes
+        }
+    }
+    widget = {
+        size = { 490 32 }
+        visible = "[GetScriptedGui('da_show_paper').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+        tooltip = "da_paper_tt"
+        background = { using = dark_area }
+        textbox = {
+            parentanchor = center
+            autoresize = yes
+            fontsize = 16
+            text = "da_paper_heading"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 4
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_nanyang_pillar_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_nanyang_pillar_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_nanyang_pillar_0"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 243 32 }
+            tooltip = "day_status_je_nanyang_pillar_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_nanyang_pillar_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 201
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_nanyang_pillar_1"
+                alwaystransparent = yes
+            }
+        }
+    }
+}
+
+flowcontainer = {
+    name = "widget_day_register_je_return_home"
+    direction = vertical
+    spacing = 3
+    visible = "[JournalEntry.GetCountry.IsValid]"
+    widget = {
+        size = { 490 36 }
+        icon = {
+            size = { 490 36 }
+            texture = "gfx/interface/day_chart/register_fret.dds"
+            alwaystransparent = yes
+        }
+        textbox = {
+            parentanchor = center
+            position = { 0 0 }
+            autoresize = yes
+            max_width = 154
+            fontsize = 16
+            fontsize_min = 12
+            align = center|nobaseline
+            text = "day_register_je_return_home"
+            alwaystransparent = yes
+        }
+    }
+    widget = {
+        size = { 490 24 }
+        textbox = {
+            parentanchor = center
+            autoresize = yes
+            max_width = 470
+            fontsize = 14
+            align = center|nobaseline
+            text = "day_status_je_return_home_note"
+            alwaystransparent = yes
+        }
+    }
+    flowcontainer = {
+        spacing = 5
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_return_home_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_return_home_0').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_return_home_0"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_return_home_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_return_home_1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_return_home_1"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_return_home_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_return_home_2').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_return_home_2"
+                alwaystransparent = yes
+            }
+        }
+    }
+}

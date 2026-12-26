@@ -1,0 +1,566 @@
+﻿STATE_HUIJING = {
+	id = 5000
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x20201C" "x2BD326" "x37807C" "x3D22B3" "x4696AD" "x5CAC91" "x68E6E2" "xAFEC31" "xB6943C" "xB905E5" "xBEA265" "xCFB449" "xE86E1F" "xFDFB3F" }
+	traits = { "state_trait_FengShan" "state_trait_XingHengGangQu" "state_trait_FengShanMeiTian" "state_trait_XunJiang" }
+	city = "xFDFB3F"
+	port = "x4696AD"
+	farm = "xBEA265"
+	mine = "xB6943C"
+	wood = "x5CAC91"
+	arable_land = 130
+	arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_tea_plantation" "building_cotton_plantation" "building_sugar_plantation" "building_tobacco_plantation" "building_dye_plantation" "building_vineyard" }
+	capped_resources = {
+		building_copper_mine = 50
+		building_coal_mine = 86
+		building_iron_mine = 45
+		building_logging_camp = 31
+		building_whaling_station = 3
+		building_fishing_wharf = 7
+	}
+	resource = {
+		type = "building_oil_rig"
+		undiscovered_amount = 20
+	}
+	naval_exit_id = 3122
+}
+
+STATE_NEW_SOUTH_WALES = {
+	id = 5001
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x027214" "x045603" "x0E3317" "x0EA2A3" "x234F3B" "x254626" "x26EEF1" "x276C93" "x33409C" "x3354DD" "x467A72" "x4FF662" "x5060D0" "x51E0D0" "x53F27D" "x54F665" "x628CE9" "x6576A8" "x6C0833" "x6FB312" "x740B78" "x7E02ED" "x821BC4" "x83B57F" "x91A2E2" "xA39D9A" "xAEFFEB" "xB15C6D" "xC1F3AD" "xCB67EC" "xCF4030" "xD060D0" "xD2EE80" "xD65CBB" "xD74DB9" "xE7D61A" "xE8CAF7" "xEDA242" "xEF1DE2" "xF22CA8" "xFD1F91" "xFDDBE1" }
+	traits = { "state_trait_FengShan" "state_trait_JiangZhouGangQu" "state_trait_qianjiang" "state_trait_FengShanMeiTian" }
+	city = "xAEFFEB"
+	port = "xD65CBB"
+	farm = "x628CE9"
+	mine = "x5060D0"
+	wood = "xFD1F91"
+	arable_land = 290
+	arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_dye_plantation" "building_tobacco_plantation" "building_opium_plantation" "building_cotton_plantation" "building_tea_plantation" "building_sugar_plantation" "building_vineyard" }
+	capped_resources = {
+		building_copper_mine = 60
+		building_coal_mine = 195
+		building_sulfur_mine = 38
+		building_logging_camp = 46
+		building_whaling_station = 5
+		building_fishing_wharf = 13
+	}
+	naval_exit_id = 3122
+}
+
+STATE_VICTORIA = {
+	id = 5002
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x02DB56" "x068859" "x086D7B" "x0AA399" "x11C030" "x1F3DBB" "x267585" "x2D0386" "x2FC68B" "x36A22E" "x3AC189" "x3ADE63" "x3EB730" "x4AAA58" "x533071" "x562717" "x5BE1A4" "x617C46" "x687ABB" "x6B877D" "x70E720" "x75A793" "x7E0DF6" "x86A5AA" "x880696" "x8C4823" "x8FD0F0" "x9907A8" "x9AFA6A" "xAF3A01" "xB01F74" "xB9104E" "xBA0D99" "xBC29F3" "xBE99E0" "xC21B54" "xC312BF" "xC41B96" "xC47E1B" "xC60700" "xCA6547" "xDBD9ED" "xE02F70" "xE0D3F9" "xE15846" "xE85D89" "xEA051E" "xF4CF14" }
+	traits = { "state_trait_XunJiang" "state_trait_JiangNanPenDi" "state_trait_XunJiangMeiKuang" "state_trait_XuFuGangQu" "state_trait_HanZhouWanYouTian" }
+	city = "x3EB730"
+	port = "x11C030"
+	farm = "x6B877D"
+	mine = "x617C46"
+	wood = "xBA0D99"
+	arable_land = 300
+	arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_tea_plantation" "building_cotton_plantation" "building_sugar_plantation" "building_tobacco_plantation" "building_dye_plantation" "building_vineyard" "building_silk_plantation" }
+	capped_resources = {
+		building_copper_mine = 20
+		building_coal_mine = 105
+		building_iron_mine = 48
+		building_logging_camp = 34
+		building_whaling_station = 6
+		building_fishing_wharf = 8
+	}
+	resource = {
+		type = "building_oil_rig"
+		undiscovered_amount = 50
+	}
+	naval_exit_id = 3122
+}
+
+STATE_XUNXI = {
+	id = 5003
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x0A244B" "x0AE686" "x0B39E0" "x0F45F1" "x0FB84C" "x157463" "x16ADA2" "x1B76C4" "x1BC4A6" "x225917" "x30B20D" "x3127E5" "x3AEC95" "x3C498D" "x49E501" "x4F1BC4" "x506E5E" "x5BCE47" "x5DBF9E" "x7091EC" "x749129" "x7A4A07" "x7EEBE6" "x85CB5B" "x86C79A" "x904030" "x983247" "x983611" "xA01399" "xA03BDF" "xA0BAD0" "xA674B5" "xA6F6C3" "xA72C70" "xAB42CE" "xADAFB1" "xAF3598" "xB6C06E" "xBD6CF3" "xC04012" "xC0CE2A" "xC67774" "xCC9C60" "xCCBB53" "xCDE174" "xE0D9AF" "xE4ADFB" "xE94E09" "xEB1C69" "xEEF3B9" "xF21007" "xF4CEF3" "xF835BF" }
+	traits = { "state_trait_XunJiang" "state_trait_JiangNanPenDi" "state_trait_XunJiangMeiKuang" "state_trait_HanZhouWanYouTian" "state_trait_JiuZhouGangQu" }
+	city = "x1BC4A6"
+	port = "xCC9C60"
+	farm = "x157463"
+	mine = "xADAFB1"
+	wood = "x225917"
+	arable_land = 385
+	arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_silk_plantation" "building_dye_plantation" "building_tobacco_plantation" "building_banana_plantation" "building_cotton_plantation" "building_tea_plantation" "building_sugar_plantation" "building_vineyard" }
+	capped_resources = {
+		building_copper_mine = 22
+		building_coal_mine = 85
+		building_iron_mine = 40
+		building_logging_camp = 32
+		building_whaling_station = 6
+		building_fishing_wharf = 9
+	}
+	resource = {
+		type = "building_oil_rig"
+		undiscovered_amount = 40
+	}
+	naval_exit_id = 3121
+}
+
+STATE_XUNBEI = {
+	id = 5004
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x0274E2" "x0285F6" "x116050" "x1160CF" "x11FF8C" "x18E220" "x19D5E4" "x1A3E4E" "x20093A" "x237F0D" "x24BF23" "x279D6E" "x27A4C5" "x28BA60" "x2ACD80" "x31FF16" "x391526" "x3A6A72" "x3D5CE8" "x40E057" "x44CFBA" "x45975E" "x4866D3" "x5A4740" "x5E0692" "x5E4B6A" "x6334E0" "x698A94" "x6CBE17" "x6FD80D" "x704E84" "x768B4D" "x798FE7" "x799B34" "x840C5D" "x8B56F5" "x90F3AF" "x9453C1" "x95B28A" "x97B2F0" "x996B4B" "x9A8050" "x9D5FB1" "x9D61D1" "xA6D562" "xA98344" "xAEC58F" "xB48C62" "xB9E4F4" "xBDF73B" "xBE5235" "xC193DA" "xC24514" "xC42012" "xC7A584" "xC7BC96" "xCBED4E" "xCDE6CE" "xCEDA26" "xD9170D" "xDF754A" "xE18B8E" "xE4FF76" "xE6B9A2" "xE7C856" "xED82D9" "xF4A6F5" "xF4CF93" "xF6ABF7" "xFA57CA" "xFB3077" "xFDD3E6" }
+	traits = { "state_trait_qianjiang" "state_trait_JiangNanPenDi" "state_trait_XunJiangMeiKuang" }
+	city = "x95B28A"
+	farm = "x6FD80D"
+	mine = "x768B4D"
+	wood = "x5E4B6A"
+	arable_land = 280
+	arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_opium_plantation" "building_cotton_plantation" "building_tea_plantation" "building_tobacco_plantation" "building_sugar_plantation" "building_vineyard" }
+	capped_resources = {
+		building_copper_mine = 12
+		building_coal_mine = 90
+		building_logging_camp = 22
+	}
+	resource = {
+		type = "building_oil_rig"
+		undiscovered_amount = 5
+	}
+}
+
+STATE_QIANXI = {
+	id = 5005
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x0515C9" "x0C8D77" "x14788A" "x1AD5E0" "x239C93" "x24AEFA" "x2FE431" "x329F07" "x3B4AD8" "x4064E2" "x413343" "x45A37A" "x4A7137" "x4C87B3" "x502784" "x54AE30" "x621622" "x62317E" "x73D224" "x8D65DF" "x9060CF" "x90DF50" "x9EB5BD" "xBD0F2C" "xC15B4F" "xC24AAA" "xC58F87" "xC7963D" "xCBE0D5" "xCD17C3" "xD0A0D0" "xD18B39" "xD471D4" "xD53092" "xD67B75" "xDAAAF4" "xE5B909" "xEA6027" "xF19096" "xFA184F" "xFB0B72" }
+	traits = { "state_trait_qianjiang" "state_trait_JiangNanPenDi" "state_trait_HanZhouWanYouTian" "state_trait_TianMenGangQu" "state_trait_NanHaiKuangQu" "state_trait_XunJiangMeiKuang" }
+	city = "x90DF50"
+	port = "xE5B909"
+	farm = "xD471D4"
+	mine = "x73D224"
+	wood = "x0515C9"
+	arable_land = 270
+	arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_silk_plantation" "building_dye_plantation" "building_banana_plantation" "building_tobacco_plantation" "building_cotton_plantation" "building_tea_plantation" "building_sugar_plantation" "building_vineyard" }
+	capped_resources = {
+		building_copper_mine = 28
+		building_coal_mine = 62
+		building_iron_mine = 75
+		building_lead_mine = 59
+		building_logging_camp = 20
+		building_whaling_station = 4
+		building_fishing_wharf = 8
+	}
+	resource = {
+		type = "building_oil_rig"
+		undiscovered_amount = 55
+	}
+	naval_exit_id = 3121
+}
+
+STATE_QIANDONG = {
+	id = 5006
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x04E566" "x073897" "x091063" "x0D243F" "x0E9C9B" "x10DF50" "x14B847" "x16D521" "x1AE650" "x1C487B" "x23506A" "x2D0A5B" "x30D9E5" "x320BB8" "x34AC46" "x3A93C0" "x3C7D82" "x3D423C" "x3DC464" "x3E23FF" "x416D6A" "x433866" "x447C79" "x451B40" "x458A2B" "x468CAB" "x482C38" "x4B1B8E" "x4F8D9C" "x511174" "x518D32" "x52D3F3" "x57456E" "x598BB6" "x5C07F8" "x5C1563" "x612486" "x64560F" "x681CC6" "x6BCCB4" "x6D4E14" "x6E5393" "x722808" "x75776E" "x75B796" "x769A25" "x77BC54" "x848438" "x85E2DE" "x87087C" "x8A6B46" "x8BDBC2" "x8CAAE6" "x92DACD" "x94099D" "x99526E" "x9B6A3F" "x9D8ACB" "xA29E79" "xA681A6" "xA70E88" "xA8E040" "xAA5781" "xAEAC5B" "xB62ED1" "xB73390" "xB8A539" "xB96167" "xBD185E" "xC345CF" "xC51FF8" "xCC48C7" "xDA4137" "xDB180D" "xDC539B" "xE20B97" "xE4BD1F" "xE6C282" "xE8C984" "xF17F79" "xF26535" "xF36A13" "xF440A0" "xF494CE" "xFAC1B2" "xFB9C27" "xFEFF41" "xFFBB74" }
+	traits = { "state_trait_qianjiang" "state_trait_XunJiangMeiKuang" "state_trait_SuChuanPenDi" }
+	city = "x57456E"
+	farm = "xA8E040"
+	mine = "x518D32"
+	wood = "xA70E88"
+	arable_land = 225
+	arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_opium_plantation" "building_tobacco_plantation" "building_cotton_plantation" "building_tea_plantation" "building_sugar_plantation" "building_vineyard" }
+	capped_resources = {
+		building_copper_mine = 12
+		building_coal_mine = 89
+		building_sulfur_mine = 27
+		building_lead_mine = 35
+		building_logging_camp = 17
+	}
+}
+
+STATE_SUNAN = {
+	id = 5007
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x030668" "x03BC98" "x04FFCF" "x056D19" "x05E8EE" "x06EBA8" "x082F85" "x086AD9" "x088C65" "x0CA414" "x0D95D3" "x0F081C" "x10255F" "x11283A" "x14513F" "x1884FF" "x1BC7E5" "x1CBAC8" "x21C18C" "x223677" "x2A72BE" "x2AB1CA" "x2CEDD8" "x2F466F" "x3138C1" "x320892" "x35E19E" "x365482" "x37ACCC" "x3B2946" "x3BEF21" "x3EADD5" "x40A620" "x4555A7" "x49A63C" "x4CE2E1" "x4D6E12" "x4FC069" "x508090" "x51BCDB" "x5412EE" "x55DD2E" "x56C7FA" "x5B668E" "x5D7E2A" "x658155" "x65BB95" "x667BD0" "x6A6AAF" "x6AE1B7" "x6B9290" "x6C4125" "x6E6F4A" "x6ECAF6" "x7027B6" "x702E01" "x7235B5" "x764380" "x76FE54" "x7BE420" "x7D6AE4" "x7F5004" "x817D98" "x81E539" "x8690D0" "x87227F" "x8AB7AF" "x8ACD73" "x8BB416" "x906050" "x931230" "x93A7A7" "x959AF8" "x96153F" "x9660AF" "x980FFD" "x9A0386" "xA231C0" "xA26F58" "xA2BDDD" "xA2CA8B" "xA70984" "xA94B9B" "xB0E403" "xB13E10" "xB20855" "xB4A4CB" "xB67EC8" "xB6EF7D" "xBA50D8" "xC0038F" "xC69F69" "xC6BF06" "xC79752" "xC93259" "xCA6EB3" "xCA9ECC" "xD05EAC" "xD590F3" "xD5D3B9" "xDA95EF" "xDB7B09" "xE02385" "xE0ACA2" "xE7E32B" "xEB5A47" "xED907C" "xEFE9EC" "xF01D20" "xF2D053" "xF6D69D" "xF8A76F" "xF921FF" "xF95672" "xFE8162" }
+	traits = { "state_trait_SuChuanPenDi" "state_trait_SuChuanKuangQu" "state_trait_ZhongYangYouTian" }
+	city = "xDA95EF"
+	farm = "x81E539"
+	mine = "xEFE9EC"
+	wood = "x056D19"
+	arable_land = 190
+	arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_cotton_plantation" "building_vineyard" }
+	capped_resources = {
+		building_copper_mine = 22
+		building_sulfur_mine = 64
+		building_lead_mine = 63
+		building_logging_camp = 12
+	}
+	resource = {
+		type = "building_oil_rig"
+		undiscovered_amount = 40
+	}
+}
+
+STATE_SUBEI = {
+	id = 5008
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x006045" "x0063DE" "x03274B" "x0AC914" "x0C61A7" "x0DEB9B" "x10277B" "x1237B6" "x13B15E" "x143382" "x1648A3" "x175BE8" "x199615" "x1BC96C" "x20D086" "x237A57" "x237FF4" "x238B31" "x24EEC6" "x273D8C" "x274B60" "x286EC0" "x2B02A4" "x2B8106" "x2DF912" "x2E1935" "x2F51DB" "x3295D4" "x385E23" "x39336B" "x3D6EEF" "x3F54E6" "x43E2BC" "x44ECD1" "x4990C2" "x4B0B2E" "x4C2001" "x4C2C14" "x4D7947" "x4DB30B" "x4FD378" "x500090" "x513568" "x5248FC" "x53E34D" "x540175" "x55B443" "x570979" "x57C43E" "x583AF3" "x5AC798" "x5CDBBF" "x5DF332" "x5FA620" "x606069" "x630920" "x637F22" "x637FD0" "x6D6E60" "x6E17D0" "x73113C" "x74802F" "x74823F" "x7756C0" "x79517E" "x79FDC9" "x7A7357" "x7D8762" "x8238CA" "x827088" "x830A18" "x83DC85" "x852349" "x85332D" "x8559BF" "x8573EA" "x8AD942" "x8F6654" "x8F751D" "x8FF2E7" "x915750" "x95BACF" "x99166D" "x9C347D" "xA111C7" "xA1185F" "xA2D91A" "xA3594A" "xA6A3AB" "xA704BC" "xA86BE7" "xAA0A88" "xAC4B4D" "xAD3D94" "xAED46D" "xB0BB1D" "xB1D29B" "xB2ABD6" "xB393C6" "xB819F3" "xB88D8F" "xC41008" "xC9417B" "xCA2E25" "xCC88A6" "xD33C28" "xD4046E" "xD7B893" "xDB7DF4" "xDBBA9A" "xDE14BD" "xDE2599" "xDF11DE" "xE098B0" "xE2B899" "xE47449" "xE6D2DA" "xEBA4D4" "xEED0BD" "xEFE51C" "xF16F23" "xF399B4" }
+	traits = { "state_trait_SuChuanPenDi" "state_trait_SuChuanKuangQu" "state_trait_BeiBuGangQu" "state_trait_ZhongYangYouTian" }
+	city = "xAD3D94"
+	port = "xB88D8F"
+	farm = "x852349"
+	mine = "x6D6E60"
+	wood = "x85332D"
+	arable_land = 195
+	arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_cotton_plantation" "building_vineyard" }
+	capped_resources = {
+		building_copper_mine = 28
+		building_sulfur_mine = 82
+		building_lead_mine = 109
+		building_logging_camp = 14
+		building_whaling_station = 5
+		building_fishing_wharf = 25
+	}
+	resource = {
+		type = "building_oil_rig"
+		undiscovered_amount = 55
+	}
+	naval_exit_id = 3125
+}
+
+STATE_QUEENSLAND = {
+	id = 5009
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x047B8C" "x076BF7" "x0B10DD" "x0C0C08" "x0D99B2" "x173CA7" "x19ADC5" "x1A44CA" "x1ECBB6" "x1F935D" "x22ED18" "x236C5E" "x2461DC" "x292260" "x2BD67D" "x359233" "x36426C" "x37EEF5" "x3A7017" "x4064E3" "x4873BB" "x488D94" "x49AC45" "x4DC956" "x4E7523" "x50DF50" "x548092" "x54C1A3" "x5729BE" "x599830" "x5D218A" "x5F2014" "x5F7A37" "x607AEA" "x6132A9" "x6149D2" "x620ED9" "x66AC1F" "x692E65" "x6A41FC" "x6BC5A8" "x6EB426" "x6F2868" "x735CE8" "x7B8612" "x7C9922" "x7CF31A" "x7D8B91" "x7DBCC0" "x7EF4B9" "x7FA1F5" "x8450E6" "x8904F0" "x899B12" "x8CF04D" "x8CFC4E" "x8EB71A" "x98D7CA" "x99A48C" "x9DC493" "xA0DD82" "xA668BB" "xA84E71" "xA8EECE" "xAA9C80" "xB4557E" "xB59A00" "xB9ABB2" "xBA98FB" "xBAC3A2" "xBED565" "xC621A4" "xC6C93D" "xC8D2DF" "xCF6050" "xCFDF50" "xD0E0D0" "xD19221" "xDABA4E" "xDB0974" "xE16635" "xE1A3DA" "xE6289F" "xE7CF47" "xEA86E6" "xEEA313" "xEEC767" "xF1E8D4" "xF5C551" "xFC6230" "xFDD521" "xFED977" "xFFA6E3" }
+	traits = { "state_trait_FengShan" "state_trait_qianjiang" "state_trait_XingAnGangQu" "state_trait_FengShanYuChang" "state_trait_FengShanMeiTian" }
+	city = "x692E65"
+	port = "xFC6230"
+	farm = "xD0E0D0"
+	mine = "xB9ABB2"
+	wood = "x98D7CA"
+	arable_land = 275
+	arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_dye_plantation" "building_opium_plantation" "building_tobacco_plantation" "building_cotton_plantation" "building_tea_plantation" "building_sugar_plantation" "building_vineyard" }
+	capped_resources = {
+		building_copper_mine = 70
+		building_coal_mine = 213
+		building_sulfur_mine = 30
+		building_logging_camp = 51
+		building_whaling_station = 18
+		building_fishing_wharf = 38
+	}
+	naval_exit_id = 3129
+}
+
+STATE_HAIJIAO = {
+	id = 5010
+	subsistence_building = "building_subsistence_rice_farm"
+	provinces = { "x00EDB9" "x01D6CB" "x02E0C6" "x06DEFA" "x0B0598" "x0B471A" "x0B8CF8" "x0E58D6" "x172083" "x1D6986" "x20EA47" "x2339D5" "x294808" "x2C1A95" "x2F6347" "x2FC0F4" "x36B47F" "x374801" "x38D758" "x3A3D7F" "x4431EE" "x478B69" "x4BDFCB" "x4FF147" "x517D4A" "x599386" "x64A565" "x68CF3C" "x70383D" "x71759D" "x726C12" "x79700B" "x7BBC98" "x85A1F5" "x8888B1" "x90C010" "x98087C" "xA2A3FE" "xA6F837" "xA73D1A" "xA819A3" "xAAB401" "xB04905" "xB223E8" "xB45D74" "xB4B7AD" "xBA3299" "xBFE85C" "xC1C94E" "xC45E8A" "xD3F9DE" "xD4ED37" "xD51EBF" "xD8A26B" "xDBBEB1" "xDBE68B" "xDD454C" "xE3519E" "xE522DF" "xE5B9EA" "xE9761F" "xEBCFD4" "xEE919B" "xEEBF12" "xF1CC64" "xFE1FE7" }
+	traits = { "state_trait_BeiBuGangQu" "state_trait_DAY_soils" "state_trait_BeiBuYuLin" "state_trait_BeihaiKuangQu" "state_trait_FengShanYuChang" }
+	city = "xC45E8A"
+	port = "xB45D74"
+	farm = "x68CF3C"
+	mine = "x90C010"
+	wood = "xE5B9EA"
+	arable_land = 135
+	arable_resources = { "building_opium_plantation" "building_tea_plantation" "building_rice_farm" "building_livestock_ranch" "building_coffee_plantation" "building_dye_plantation" "building_tobacco_plantation" "building_banana_plantation" "building_sugar_plantation" }
+	capped_resources = {
+		building_copper_mine = 20
+		building_coal_mine = 74
+		building_iron_mine = 53
+		building_lead_mine = 70
+		building_logging_camp = 41
+		building_whaling_station = 8
+		building_fishing_wharf = 17
+	}
+	resource = {
+		type = "building_rubber_plantation"
+		undiscovered_amount = 30
+	}
+	naval_exit_id = 3125
+}
+
+STATE_FENGYI = {
+	id = 5011
+	subsistence_building = "building_subsistence_rice_farm"
+	provinces = { "x01BF32" "x01D4D4" "x044521" "x053DF1" "x0628FD" "x0BC60B" "x184431" "x1A8F1A" "x1B7DC9" "x1D1BC2" "x22DF3C" "x237938" "x272FAE" "x274A30" "x27E1A1" "x2A1C9C" "x2A320F" "x2C0C71" "x2E031D" "x30DCC6" "x3345D6" "x35DA70" "x360826" "x365248" "x3741F7" "x3F942C" "x422FAA" "x466A3B" "x46F374" "x48E0B1" "x496C63" "x4CAA7B" "x4F8DCC" "x59F241" "x5B7E31" "x5CCBB8" "x610097" "x61DBEC" "x62251B" "x65AA63" "x691D84" "x6C9D8A" "x6EC633" "x6F014A" "x72E33A" "x73585F" "x7538FA" "x753DF5" "x7BA5C9" "x7CF5FD" "x7ED764" "x83B260" "x8544DF" "x889B16" "x8A2EAD" "x921743" "x95B834" "x994323" "xA12F44" "xA3F0FE" "xA4B8B3" "xA9C0EB" "xAF33F5" "xAFB08D" "xB05FF0" "xB87182" "xBBC1EA" "xBC6ADA" "xC0F9AF" "xC22623" "xCC3266" "xCDF796" "xCF0090" "xCF9C8D" "xCFF671" "xD40E0B" "xD8B060" "xD90230" "xDBCFD4" "xDC3CFD" "xDC5C1F" "xE199D0" "xE1EF33" "xE5A5C5" "xE91BDA" "xE9FEAE" "xEB33E0" "xEE18D8" "xEF2A2F" "xF596F4" "xF5ABF9" "xF943B8" "xF9805E" "xFA63AB" "xFB6039" "xFF6BD0" "xFF6CAB" }
+	traits = { "state_trait_BeiBuGangQu" "state_trait_BeiBuYuLin" "state_trait_DAY_soils" "state_trait_BeihaiKuangQu" "state_trait_BeiHaiYouTian" }
+	city = "xE1EF33"
+	port = "x7ED764"
+	farm = "x27E1A1"
+	mine = "xF943B8"
+	wood = "xA3F0FE"
+	arable_land = 170
+	arable_resources = { "building_opium_plantation" "building_tea_plantation" "building_rice_farm" "building_livestock_ranch" "building_coffee_plantation" "building_dye_plantation" "building_tobacco_plantation" "building_banana_plantation" "building_sugar_plantation" }
+	capped_resources = {
+		building_copper_mine = 20
+		building_coal_mine = 45
+		building_iron_mine = 85
+		building_lead_mine = 88
+		building_logging_camp = 38
+		building_whaling_station = 6
+		building_fishing_wharf = 13
+	}
+	resource = {
+		type = "building_oil_rig"
+		undiscovered_amount = 35
+	}
+	resource = {
+		type = "building_rubber_plantation"
+		undiscovered_amount = 45
+	}
+	naval_exit_id = 3110
+}
+
+STATE_JINLI = {
+	id = 5012
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x05E9A3" "x0A596B" "x0E09B6" "x11D6C6" "x144C03" "x15D1EB" "x1C77E8" "x1CEB93" "x1D08B4" "x1F4A13" "x205223" "x218BBD" "x233910" "x257DB3" "x29FEE7" "x2A57EB" "x30CE5D" "x31CB62" "x331CEC" "x3629E1" "x3792B5" "x38E1A0" "x3B8960" "x3BB29D" "x3BC659" "x3C120C" "x3DC542" "x498C4D" "x4D5E6F" "x51112B" "x5523AE" "x58815F" "x591A6B" "x59C38A" "x5CB6A6" "x5FDD52" "x67B9F6" "x6D3800" "x6E9D7E" "x6FE500" "x77AAC9" "x7BFC4F" "x8243B6" "x84BD99" "x8801DC" "x8AF782" "x8B93A1" "x8FABAE" "x960E36" "x97EA84" "x9A4EC8" "x9CE386" "x9DAD1C" "x9EF9EC" "xA01FD3" "xA4673C" "xA536D2" "xAF2FA3" "xAF8AED" "xB08392" "xB0CF98" "xB4DB27" "xB71B01" "xC50D40" "xC7969F" "xCD18DF" "xCE9CDA" "xD0BD98" "xD4581D" "xD7BB7E" "xDB670E" "xDB6CF9" "xDFA754" "xE6161D" "xE769EA" "xE7EDAB" "xEFD2A3" "xF0FDB8" "xF52936" "xF7CD9A" "xF9A92C" "xFB41E8" "xFD5004" "xFD9276" }
+	traits = { "state_trait_NingHaiZuanShi" "state_trait_BeiHaiYouTian" "state_trait_ChiLingKuangQu" }
+	city = "x84BD99"
+	port = "x8801DC"
+	farm = "xE769EA"
+	mine = "x58815F"
+	wood = "x498C4D"
+	arable_land = 125
+	arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_vineyard" "building_cotton_plantation" "building_tobacco_plantation" "building_opium_plantation" }
+	capped_resources = {
+		building_copper_mine = 20
+		building_coal_mine = 51
+		building_iron_mine = 71
+		building_lead_mine = 32
+		building_whaling_station = 5
+		building_fishing_wharf = 11
+	}
+	resource = {
+		type = "building_oil_rig"
+		undiscovered_amount = 48
+	}
+	resource = {
+		type = "building_gold_field"
+		depleted_type = "building_gold_mine"
+		undiscovered_amount = 60
+	}
+	naval_exit_id = 3110
+}
+
+STATE_CHILING = {
+	id = 5013
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x012091" "x014F3C" "x02A390" "x044F96" "x084C37" "x0995B2" "x0C6867" "x104005" "x114406" "x13B802" "x143599" "x155E62" "x15F5F9" "x1BF848" "x1E2FF7" "x1EA03F" "x2387F1" "x276F7C" "x277237" "x278D9B" "x284007" "x295344" "x2B4652" "x2D2CB5" "x2F445C" "x33D287" "x34A8F2" "x350FB8" "x39961A" "x3C4EEC" "x3CBBDF" "x3EE357" "x4074D0" "x4556D7" "x46B4A2" "x482DC8" "x4971FB" "x4B4AFE" "x4EEA59" "x503691" "x516F90" "x540320" "x56EAC5" "x57A2F9" "x57D4B4" "x584506" "x659543" "x65BEE3" "x66C92E" "x6C9985" "x6FF0BB" "x79C4FB" "x7B4749" "x7C135B" "x8405E9" "x85C28A" "x86480B" "x877EB7" "x8815CD" "x89D49C" "x8C50CE" "x8CADA4" "x8D829F" "x92408E" "x93816D" "x93C0A3" "x974764" "x9ACC1E" "x9BB90C" "x9BCAA1" "xA42007" "xA433B3" "xA5176D" "xA555E2" "xA79A53" "xAB5D53" "xAD5FB0" "xB1D916" "xB4684F" "xB706D3" "xB7E9D7" "xBCFFEB" "xBD1290" "xBFE517" "xC284C1" "xC49303" "xC5CAFA" "xC61B3B" "xC6C641" "xC83EA2" "xCA0C39" "xCBAACD" "xCC421F" "xCD9EE2" "xD4BD14" "xD72D53" "xD919FA" "xDA5D0D" "xDF065E" "xE05AB9" "xE0B43D" "xE2DB48" "xE3A476" "xE3DE71" "xE87A5A" "xEAE670" "xF06D7F" "xF0B35F" "xF19FA2" "xF292E5" "xF2D452" "xF545E7" "xF59CE1" "xFA96C2" "xFC2727" "xFD3E4C" "xFEE57D" }
+	traits = { "state_trait_XiHaiYouTian" "state_trait_ChiLingKuangQu" }
+	city = "x79C4FB"
+	port = "x9BB90C"
+	farm = "xE05AB9"
+	mine = "x8D829F"
+	wood = "x8CADA4"
+	arable_land = 135
+	arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_vineyard" "building_cotton_plantation" }
+	capped_resources = {
+		building_copper_mine = 40
+		building_coal_mine = 60
+		building_iron_mine = 194
+		building_sulfur_mine = 40
+		building_lead_mine = 66
+		building_whaling_station = 5
+		building_fishing_wharf = 14
+	}
+	resource = {
+		type = "building_oil_rig"
+		undiscovered_amount = 65
+	}
+	naval_exit_id = 3110
+}
+
+STATE_WESTERN_AUSTRALIA = {
+	id = 5014
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x23885D" "x3036B4" "x3627C6" "x37918F" "x39C49D" "x3C8900" "x485C96" "x48D70F" "x4B85E9" "x5418FA" "x569B91" "x61287F" "x696F26" "x6CACF6" "x74551C" "x75F34C" "x7816AE" "x7F8010" "x835810" "x8B2C89" "x8D9F50" "x8E874D" "x960633" "x98FA26" "x9EDC21" "x9F8D50" "xA8C32D" "xAB1D74" "xAE9278" "xB63314" "xB99F16" "xBDEEFE" "xC13DF2" "xC47E44" "xC84F3C" "xD020D0" "xD6461D" "xE013EA" "xE425DB" "xE4CE91" "xE70D7F" "xE80050" "xF54ED3" }
+	traits = { "state_trait_XiHaiYouTian" "state_trait_YaoWanGangQu" "state_trait_ChiLingKuangQu" }
+	city = "x835810"
+	port = "xD020D0"
+	farm = "x98FA26"
+	mine = "x6CACF6"
+	wood = "x8D9F50"
+	arable_land = 245
+	arable_resources = { "building_silk_plantation" "building_wheat_farm" "building_livestock_ranch" "building_dye_plantation" "building_banana_plantation" "building_sugar_plantation" "building_tobacco_plantation" "building_cotton_plantation" "building_vineyard" "building_tea_plantation" }
+	capped_resources = {
+		building_copper_mine = 55
+		building_coal_mine = 88
+		building_iron_mine = 93
+		building_sulfur_mine = 45
+		building_lead_mine = 35
+		building_logging_camp = 21
+		building_whaling_station = 5
+		building_fishing_wharf = 15
+	}
+	resource = {
+		type = "building_oil_rig"
+		undiscovered_amount = 80
+	}
+	naval_exit_id = 3110
+}
+
+STATE_WUXI = {
+	id = 5015
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x028A41" "x0663FD" "x09245C" "x0BD4F3" "x0F1DD1" "x1B2E41" "x1B443D" "x25124E" "x25EE74" "x321392" "x3623BB" "x417A4D" "x4F83AE" "x5121D0" "x51884E" "x51A0D0" "x53C09A" "x5592F8" "x5DE8D3" "x6C7FEE" "x7009CA" "x72E965" "x79DB16" "x7A2159" "x7B0287" "x8353FE" "x8631B0" "x870746" "x88377F" "x898700" "x9B47E9" "x9DD644" "x9F3E78" "xA1A7D7" "xA33DDE" "xA62873" "xABA067" "xB371BA" "xB3A58A" "xB3B830" "xB722B2" "xB938DB" "xBC825C" "xBE3FCE" "xBE68E8" "xC2AE36" "xC36A88" "xC9B5D0" "xCA456A" "xE47E30" "xE5ACDB" "xE763BC" "xEBDA66" "xF8AFCE" "xFDEEFC" "xFE1601" }
+	traits = { "state_trait_NanHaiKuangQu" }
+	city = "x25EE74"
+	port = "x53C09A"
+	farm = "x51A0D0"
+	mine = "x25124E"
+	wood = "xFE1601"
+	arable_land = 200
+	arable_resources = { "building_wheat_farm" "building_sugar_plantation" "building_silk_plantation" "building_tea_plantation" "building_banana_plantation" "building_cotton_plantation" "building_livestock_ranch" "building_tobacco_plantation" "building_dye_plantation" "building_vineyard" }
+	capped_resources = {
+		building_copper_mine = 20
+		building_iron_mine = 40
+		building_lead_mine = 93
+		building_logging_camp = 16
+		building_whaling_station = 5
+		building_fishing_wharf = 12
+	}
+	naval_exit_id = 3121
+}
+
+STATE_SOUTH_AUSTRALIA = {
+	id = 5016
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x000A74" "x034AED" "x0387DD" "x0ADA39" "x0F611D" "x11DFCF" "x13FCCF" "x170D7B" "x1A3774" "x1E1B36" "x27B268" "x2DD2D5" "x31B22C" "x3458BA" "x36CF71" "x3811BC" "x39A6C9" "x39DBC4" "x3FACBE" "x488015" "x4DAD39" "x540341" "x55E395" "x57BC85" "x5A10AA" "x5C62A7" "x5CDC4E" "x668EAE" "x66EEA6" "x6E4619" "x6EEB36" "x74D3E6" "x7C42A3" "x7D830B" "x7FE76C" "x83A20F" "x847715" "x854A14" "x85A009" "x867863" "x90A049" "x95B9BE" "x971496" "xBAA4BE" "xBCF86D" "xC15F2D" "xC52B90" "xC53983" "xC6D0A0" "xC9E461" "xCE802D" "xD4AFDA" "xD8FB8A" "xED145F" "xF11F8E" "xF683D5" }
+	traits = { "state_trait_NanHaiKuangQu" }
+	city = "x5C62A7"
+	port = "x1E1B36"
+	farm = "x11DFCF"
+	mine = "xC53983"
+	wood = "x83A20F"
+	arable_land = 190
+	arable_resources = { "building_wheat_farm" "building_sugar_plantation" "building_silk_plantation" "building_banana_plantation" "building_tea_plantation" "building_cotton_plantation" "building_livestock_ranch" "building_tobacco_plantation" "building_dye_plantation" "building_vineyard" }
+	capped_resources = {
+		building_copper_mine = 80
+		building_coal_mine = 40
+		building_iron_mine = 85
+		building_lead_mine = 96
+		building_logging_camp = 14
+		building_whaling_station = 7
+		building_fishing_wharf = 14
+	}
+	naval_exit_id = 3121
+}
+
+STATE_NORTHERN_TERRITORY = {
+	id = 5017
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x0193B4" "x01CCC2" "x01CEDD" "x01E1CA" "x0204AB" "x0272A3" "x02A1A2" "x039645" "x048DBF" "x08102F" "x08A271" "x0B16CD" "x0CE4E6" "x0D1965" "x0E41FD" "x0F120F" "x0F866A" "x109D07" "x110166" "x118272" "x11D74E" "x1202AB" "x12193D" "x13F69B" "x143312" "x143C50" "x154426" "x1544D6" "x1622EC" "x1629D3" "x16330F" "x19818E" "x1A0031" "x1A48E8" "x1B6F15" "x1BE550" "x1BFD4A" "x1C83B2" "x1D8BC3" "x1E3BA2" "x1F3E04" "x2007B7" "x251E51" "x2525CB" "x25CFF8" "x269611" "x284A61" "x28DA69" "x2CA9B5" "x2D0777" "x2EF6AD" "x32E24B" "x32ECDB" "x33A988" "x35FC10" "x365B98" "x373D37" "x3758C9" "x385E6B" "x398EDD" "x3A562D" "x3AA830" "x3DAE2E" "x3DF472" "x3E5829" "x3F1F28" "x3F7FA7" "x453652" "x46F3D1" "x496C3E" "x4A900E" "x4B8A2B" "x4DF68A" "x4ED3E7" "x4F4743" "x4F5308" "x4FD1EF" "x54DF60" "x552F74" "x55703D" "x55C26A" "x55D915" "x57E5EE" "x5A6066" "x5AD224" "x5BD3F0" "x5C075B" "x5D99CE" "x5F3699" "x61195A" "x62253A" "x628954" "x62C735" "x641326" "x642906" "x64AF7A" "x6592BE" "x66158D" "x68280D" "x69E2E6" "x6A150A" "x6AA092" "x6AED1D" "x6B189C" "x6B377F" "x6BBD1B" "x6C71E5" "x6F472E" "x6F64BA" "x70B8FB" "x715D7F" "x71DA68" "x7260D1" "x7382C7" "x73FE0A" "x742E21" "x74DC69" "x767440" "x7787B6" "x78527F" "x799A39" "x7B06CF" "x7B9D91" "x7BBC20" "x7C6804" "x7D1765" "x7E80AE" "x824886" "x82B73A" "x8311D0" "x835D35" "x83F546" "x84222A" "x8506FC" "x877637" "x87BA64" "x897C46" "x8BA582" "x8F794B" "x93F030" "x95C66B" "x95EBE6" "x967141" "x985058" "x994222" "x9C6A14" "x9C7217" "x9E719E" "x9EC099" "x9F8FB6" "xA00125" "xA14937" "xA17B7A" "xA42747" "xA7BCBF" "xA84343" "xA894CD" "xA91087" "xA9304E" "xA9C949" "xA9CD4E" "xA9E6D1" "xAB255E" "xAB7482" "xABCA91" "xADB94A" "xAE2DAC" "xAE83E3" "xAEDED1" "xB021D1" "xB0B14F" "xB0D529" "xB0FA82" "xB1D531" "xB1E766" "xB24A68" "xB2B040" "xB35C41" "xB403B8" "xB51C26" "xB5C844" "xB6F2EF" "xBA3367" "xBBD87A" "xBC6315" "xBD1087" "xBDFC34" "xBE02BF" "xC132AD" "xC46C16" "xC4B15B" "xC6574D" "xC67EFF" "xC6D5A4" "xC8C159" "xCA91F3" "xCCB60A" "xCD012B" "xCE5663" "xD09353" "xD0ED38" "xD40F63" "xD4AABE" "xD63284" "xD68CD6" "xD70795" "xD83A34" "xD8B872" "xD9D32D" "xDAC75B" "xDD39F0" "xDD8C68" "xDEFE50" "xDF2102" "xDFDDC7" "xE02C6D" "xE048D3" "xE0A589" "xE0D57E" "xE12FDC" "xE1D9B2" "xE2581E" "xE2B88C" "xE361C2" "xE53516" "xE5CBE7" "xE7E1E0" "xE81D8C" "xE85965" "xEA5ACE" "xEB8D6B" "xEC18B4" "xEC6893" "xEDAB39" "xEDCE9B" "xEEEFB7" "xF0194E" "xF099F1" "xF0DDF6" "xF3C44C" "xF568ED" "xF5F6E0" "xF73F36" "xF80151" "xF80313" "xF89C75" "xF96D7E" "xF9715F" "xFA3609" "xFB270B" "xFB6819" "xFE32CD" "xFFDC67" "xFFE893" "xFFFAEA" }
+	traits = { "state_trait_HanHaiJinSha" "state_trait_ZhongYangYouTian" }
+	city = "xB0D529"
+	farm = "x1A0031"
+	mine = "x95C66B"
+	wood = "xBC6315"
+	arable_land = 80
+	arable_resources = { "building_livestock_ranch" }
+	capped_resources = {
+		building_copper_mine = 18
+		building_iron_mine = 34
+		building_sulfur_mine = 72
+		building_lead_mine = 41
+	}
+	resource = {
+		type = "building_oil_rig"
+		undiscovered_amount = 88
+	}
+	resource = {
+		type = "building_gold_field"
+		depleted_type = "building_gold_mine"
+		undiscovered_amount = 57
+	}
+}
+
+STATE_JINSHA = {
+	id = 5018
+	subsistence_building = "building_subsistence_farm"
+	provinces = { "x0054BE" "x02C2F2" "x030E6E" "x032B24" "x03B26C" "x056E33" "x0605C1" "x068EEF" "x084DA5" "x0C1FE4" "x0C9C8D" "x0CBB91" "x0DF415" "x10304F" "x108379" "x1210D5" "x12D179" "x13E0B6" "x14C151" "x154243" "x183A1F" "x194524" "x19AA40" "x1CD314" "x1DBFA7" "x1DD64D" "x1EBE7A" "x213F7C" "x220D4E" "x24AC00" "x25A197" "x26317C" "x283CC9" "x2936D5" "x2C8519" "x2D0B8D" "x2E4285" "x2EF98E" "x30CF22" "x31015A" "x3281E7" "x33BA16" "x33CB5F" "x3402BF" "x357BF0" "x36B60E" "x36CCB2" "x36F14D" "x37048E" "x37C5DC" "x3860A0" "x3864A0" "x3956AF" "x3AC495" "x3BF61B" "x3C5E27" "x3CE576" "x3D8DC4" "x3DFB08" "x3FF3E9" "x41338B" "x415873" "x419CCF" "x438608" "x481DF5" "x48DAE0" "x495A84" "x496FA5" "x4A919E" "x4B40E4" "x4C08C4" "x4D0B06" "x4E9152" "x4FC929" "x4FD5E0" "x507AE8" "x509F50" "x52500D" "x52706E" "x52FC69" "x542F98" "x573CC3" "x576738" "x5DE8A7" "x602930" "x61E781" "x636A4B" "x63B9AD" "x661864" "x67064F" "x67649C" "x6839AE" "x69ADDC" "x6B5B55" "x6C62F6" "x6E8591" "x73F842" "x73F91E" "x74664F" "x755549" "x7A49FA" "x7C3478" "x7C8379" "x7E10D2" "x7E235E" "x7E4A92" "x7F5F60" "x7F5F9E" "x801F5D" "x815A1E" "x833528" "x83420A" "x853586" "x863D3A" "x8698B5" "x86E23B" "x873C4B" "x87A766" "x87D86F" "x87F7DC" "x886388" "x893B0F" "x89745D" "x89905C" "x89D116" "x8C686E" "x8E388F" "x904D0E" "x931760" "x943C0A" "x944AD9" "x94B17B" "x9549B5" "x95B9BD" "x96CF17" "x974FBE" "x9850A6" "x996F74" "x9C763A" "x9CE43F" "x9DEAB9" "x9E23AD" "x9ECECF" "x9FFF57" "xA0F944" "xA35749" "xA4447F" "xAB7F06" "xABDCF1" "xAD76C8" "xB22D3C" "xB36017" "xB77E71" "xB828E8" "xBEECD3" "xBF4CC1" "xC04F4C" "xC21D6E" "xC30E24" "xC5EAAF" "xC7C1A8" "xC9A151" "xCD2C52" "xCE5FFE" "xD00B01" "xD0A051" "xD0BFE1" "xD0D4AC" "xD1D428" "xD26EE0" "xD2CCCA" "xD40581" "xD514AB" "xD5E673" "xD6300D" "xD66BDD" "xD68DC4" "xD7EF8D" "xD98837" "xDA5EA8" "xDC9825" "xDE68FF" "xDF63CF" "xE0E536" "xE13AEF" "xE18E27" "xE37129" "xE3F266" "xE895D3" "xE8B7F7" "xECE8A2" "xED6C3A" "xEDC1F2" "xF0D3A9" "xF1AC0C" "xF2F598" "xF4ECE3" "xF64312" "xF68A34" "xF7EB57" "xF88453" "xF93942" "xF9A2FF" "xFAD69E" "xFB0A6A" "xFCF08A" "xFD5F13" "xFE7A75" "xFFC788" }
+	traits = { "state_trait_HanHaiJinSha" }
+	city = "x6E8591"
+	farm = "x9C763A"
+	mine = "x3281E7"
+	wood = "x602930"
+	arable_land = 90
+	arable_resources = { "building_livestock_ranch" }
+	capped_resources = {
+		building_copper_mine = 12
+		building_iron_mine = 37
+		building_sulfur_mine = 57
+		building_lead_mine = 34
+	}
+	resource = {
+		type = "building_gold_field"
+		depleted_type = "building_gold_mine"
+		undiscovered_amount = 56
+	}
+}
+
+STATE_NORTH_ISLAND = {
+	id = 564
+	naval_exit_id = 3122
+	provinces = { "x08E83A" "x0A9415" "x0AA01A" "x0FDAD6" "x1000F0" "x1080F0" "x160E3F" "x29C0BA" "x2C2C24" "x2C3A6E" "x2D6E8E" "x3BCC0A" "x4D3C57" "x59DF28" "x810EEB" "x8659F7" "x8CEFDA" "x9000F0" "x9080F0" "x91D53E" "x9FCCD9" "xAFF43A" "xB0BC94" "xB2E71F" "xB48ED2" "xB6642B" "xC25D9D" "xC4FF1C" "xC8EC59" "xCCD9EE" "xD0B89C" "xE59D9C" "xEBB583" "xF3D71B" "xFBC4F4" }
+	traits = { "state_trait_ChangYunWoTu" "state_trait_ChangYunXia" "state_trait_DongHaiYuChang" }
+	city = "x1000F0"
+	port = "x0A9415"
+	farm = "xEBB583"
+	mine = "x59DF28"
+	wood = "x0AA01A"
+	subsistence_building = "building_subsistence_farm"
+	arable_land = 250
+	arable_resources = { "building_wheat_farm" "building_tea_plantation" "building_livestock_ranch" "building_sugar_plantation" "building_vineyard" "building_banana_plantation" }
+	capped_resources = {
+		building_copper_mine = 10
+		building_coal_mine = 28
+		building_iron_mine = 27
+		building_logging_camp = 18
+		building_whaling_station = 27
+		building_fishing_wharf = 36
+	}
+	prime_land = { "x1000F0" }
+}
+
+STATE_SOUTH_ISLAND = {
+	id = 565
+	naval_exit_id = 3122
+	provinces = { "x050D8E" "x071CF7" "x0C69F3" "x0E784F" "x102244" "x1C59CC" "x1D5F99" "x21E8F0" "x232E1F" "x2B0CF4" "x396221" "x3B56F3" "x3FE668" "x4122F8" "x5040B0" "x50C0B0" "x50F19B" "x51B446" "x561832" "x586231" "x5A7F48" "x60236D" "x6A5DDE" "x6F5B60" "x733DDF" "x738A48" "x8385E4" "x86A979" "x8749DD" "x8EE07C" "x92A994" "x96DD26" "x998BCA" "x9CAE58" "xA18C1B" "xA1C4D2" "xA1D52F" "xC5AD14" "xD040B0" "xD0FA16" "xD51A40" "xD8C27E" "xDFB440" "xE2064F" "xE353A8" "xE7C924" "xFF586D" }
+	traits = { "state_trait_ChangYunWoTu" "state_trait_ChangYunXia" "state_trait_DongHaiYuChang" }
+	city = "xD8C27E"
+	port = "xC5AD14"
+	farm = "x6A5DDE"
+	mine = "xD040B0"
+	wood = "x50F19B"
+	subsistence_building = "building_subsistence_farm"
+	arable_land = 225
+	arable_resources = { "building_wheat_farm" "building_tea_plantation" "building_livestock_ranch" "building_sugar_plantation" "building_vineyard" "building_banana_plantation" }
+	capped_resources = {
+		building_copper_mine = 10
+		building_coal_mine = 22
+		building_iron_mine = 24
+		building_logging_camp = 17
+		building_whaling_station = 28
+		building_fishing_wharf = 38
+	}
+	impassable = { "x586231" "x60236D" "xE2064F" "x071CF7" "x6F5B60" }
+}
+
+STATE_TASMANIA = {
+	id = 1022
+	naval_exit_id = 3122
+	provinces = { "x05B74C" "x0E4E0B" "x111FE6" "x114030" "x21D238" "x22A709" "x3BE014" "x48D6CE" "x4BBCDF" "x536123" "x5B6491" "x63CEB5" "x9088C7" "x97975E" "x9AD48A" "xABB52D" "xBA7909" "xBB312B" "xCC29B4" "xEBABAC" "xEC439A" }
+	traits = { "state_trait_YaShanLinQu" "state_trait_YaShanKuangQu" }
+	city = "x4BBCDF"
+	port = "x9088C7"
+	farm = "xEC439A"
+	mine = "x05B74C"
+	wood = "xBB312B"
+	subsistence_building = "building_subsistence_farm"
+	arable_land = 125
+	arable_resources = { "building_wheat_farm" "building_livestock_ranch" "building_vineyard" "building_tea_plantation" "building_sugar_plantation" "building_banana_plantation" }
+	capped_resources = {
+		building_copper_mine = 38
+		building_coal_mine = 61
+		building_iron_mine = 51
+		building_lead_mine = 52
+		building_logging_camp = 35
+		building_whaling_station = 17
+		building_fishing_wharf = 13
+	}
+}

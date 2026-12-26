@@ -1,0 +1,141 @@
+﻿day_manageable = {
+	exists = c:DAY
+	is_direct_subject_of = c:DAY
+	is_player = no
+}
+day_chartered = {
+	OR = {
+		has_variable = day_charter
+		has_variable = day_is_special_subject_var
+		has_law = law_type:law_jiangjunfu
+		c:XJA ?= this
+		c:XJB ?= this
+		c:XJC ?= this
+		c:XJD ?= this
+		c:XJE ?= this
+		c:XJF ?= this
+		c:XJS ?= this
+		c:HZN ?= this
+	}
+}
+day_can_restore = {
+	day_manageable = yes
+	OR = {
+		day_chartered = yes
+		c:DAY ?= { has_variable = day_special_subject_var }
+	}
+}
+day_java = {
+	OR = { state_region = s:STATE_WEST_JAVA state_region = s:STATE_CENTRAL_JAVA state_region = s:STATE_EAST_JAVA }
+}
+day_labor_shortage = {
+	available_jobs > 0
+	any_scope_building = {
+		is_subsistence_building = no
+		has_failed_hires = yes
+	}
+}
+day_open_jobs = {
+	any_scope_building = { is_building_type = building_rubber_plantation occupancy < 0.95 }
+}
+day_available_farmers = { is_pop_type = peasants total_size >= 1000 }
+
+day_java_source = {
+	day_java = yes
+	NOT = { day_open_jobs = yes }
+	day_room >= 1
+	any_scope_pop = { day_available_farmers = yes }
+}
+day_java_target = {
+	NOT = { day_java = yes }
+	OR = { day_open_jobs = yes day_rubber_capacity > 0 }
+}
+day_donor = {
+	day_area_nanyang = yes
+	NOT = { c:HZN ?= this }
+	day_manageable = yes
+	has_variable = day_send
+	any_scope_state = { day_java_source = yes }
+}
+
+day_han_cohort = { day_available_farmers = yes culture = cu:han }
+day_can_han = {
+	any_scope_state = { always = yes }
+	c:DAY ?= { any_scope_state = { any_scope_pop = { day_han_cohort = yes } } }
+}
+
+day_hua_cohort = { day_available_farmers = yes culture = cu:hua }
+day_can_hua = {
+	any_scope_state = { always = yes }
+	c:DAY ?= { any_scope_state = { any_scope_pop = { day_hua_cohort = yes } } }
+}
+
+day_other_cohort = { day_available_farmers = yes NOT = { culture = cu:han } NOT = { culture = cu:hua } culture = { NOT = { is_primary_culture_of = c:DAY } } }
+day_can_other = {
+	any_scope_state = { always = yes }
+	c:DAY ?= { any_scope_state = { any_scope_pop = { day_other_cohort = yes } } }
+}
+
+day_plantation_area = { OR = { day_area_nanyang = yes day_area_mainland = yes } }
+day_indian_origin = {
+	is_in_geographic_region = geographic_region_india
+	any_scope_pop = { day_available_farmers = yes }
+}
+day_indian_source = {
+	day_manageable = yes
+	day_area_india = yes
+	has_variable = day_recruit
+	any_scope_state = { day_indian_origin = yes }
+}
+day_indian_target = {
+	day_area_india = no
+	any_scope_state = { NOT = { is_in_geographic_region = geographic_region_india } }
+	c:DAY ?= { any_subject_or_below = { day_indian_source = yes } }
+}
+day_west_partner = {
+	NOT = { c:DAY ?= this }
+	NOT = { is_subject_of = c:DAY }
+	is_at_war = no
+	any_scope_state = {
+		has_building = building_port
+		OR = {
+			is_in_geographic_region = geographic_region_europe
+			is_in_geographic_region = geographic_region_africa
+		}
+	}
+}
+day_can_embassy = {
+	day_area_ocean = yes
+	has_modifier = day_charter_ports
+	any_scope_state = { has_building = building_port }
+	c:DAY ?= { is_at_war = no NOT = { has_variable = day_embassy_wait } }
+	any_country = { day_west_partner = yes }
+}
+day_can_integrate = {
+	day_eastern_dependency = yes
+	NOT = { has_variable = day_integration }
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+}
+day_can_absorb = {
+	day_eastern_dependency = yes
+	has_variable = day_integration
+	NOT = { has_variable = day_preparation }
+	liberty_desire < 25
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+	c:DAY ?= { is_at_war = no is_diplomatic_play_committed_participant = no }
+}
+day_can_breach = {
+	c:DAY ?= this
+	has_variable = british_sumatra_deal_var
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+}
+
+# Keep the global decisions available before the journal opens and for AI.
+day_policy_in_journal = {
+	c:DAY ?= this
+	is_player = yes
+	has_journal_entry = je_day_subjects
+}

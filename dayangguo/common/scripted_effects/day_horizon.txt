@@ -1,0 +1,138 @@
+﻿dx_record_dispatch = {
+	if = { limit = { dx_live_37 = yes } set_variable = { name = dx_dispatch value = 37 } }
+	else_if = { limit = { dx_live_35 = yes } set_variable = { name = dx_dispatch value = 35 } }
+	else_if = { limit = { dx_live_33 = yes } set_variable = { name = dx_dispatch value = 33 } }
+	else_if = { limit = { dx_live_31 = yes } set_variable = { name = dx_dispatch value = 31 } }
+	if = { limit = { has_law_or_variant = law_type:law_presidential_republic } set_variable = { name = dx_constitution value = 1 } }
+	else_if = { limit = { has_law_or_variant = law_type:law_parliamentary_republic } set_variable = { name = dx_constitution value = 2 } }
+	else_if = { limit = { has_law_or_variant = law_type:law_monarchy } set_variable = { name = dx_constitution value = 3 } }
+	else_if = { limit = { has_law_or_variant = law_type:law_social_monarchy } set_variable = { name = dx_constitution value = 4 } }
+	else_if = { limit = { has_law_or_variant = law_type:law_council_republic } set_variable = { name = dx_constitution value = 5 } }
+	else_if = { limit = { has_law_or_variant = law_type:law_theocracy } set_variable = { name = dx_constitution value = 6 } }
+}
+dx_tick = {
+	if = {
+		limit = {
+			NOR = { has_variable = dx_busy has_variable = db_busy }
+			OR = {
+				game_date >= 1935.9.1
+				NOR = { has_variable = dx_gap has_variable = db_busy has_variable = db_gap }
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = dx_e50 } has_variable = dx_e1 game_date >= 1935.9.1 }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.50 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e1 }  }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.1 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e2 } has_variable = dx_e1 has_variable = db_report }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.2 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e23 } has_variable = dx_e22 dx_liang_ready = yes }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.23 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e41 } has_variable = dx_e40 dx_dispatch_lapsed = yes }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.41 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e31 } has_variable = dx_e30 dx_civic = yes }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.31 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e33 } has_variable = dx_e32 db_crown = yes }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.33 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e35 } has_variable = dx_e34 dx_red = yes }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.35 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e37 } has_variable = dx_e36 dx_black = yes }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.37 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e11 } has_variable = dx_e10 }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.11 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e12 } has_variable = dx_e11 }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.12 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e13 } has_variable = dx_e12 }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.13 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e21 } has_variable = dx_e20 }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.21 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e22 } has_variable = dx_e21 }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.22 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e24 } has_variable = dx_e22 }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.24 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e25 } has_variable = dx_e24 }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.25 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e10 } has_variable = dx_e1 dx_left_news = yes }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.10 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e20 } has_variable = dx_e1 game_date >= 1903.1.1 game_date < 1930.1.1 }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.20 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e36 } has_variable = dx_e1 game_date >= 1900.1.1 dx_forum = yes dx_black = yes }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.36 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e34 } has_variable = dx_e1 game_date >= 1900.1.1 dx_forum = yes dx_red = yes has_variable = dx_e13 }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.34 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e32 } has_variable = dx_e1 game_date >= 1900.1.1 dx_forum = yes db_crown = yes }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.32 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e30 } has_variable = dx_e1 game_date >= 1900.1.1 dx_forum = yes dx_civic = yes }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.30 popup = yes }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = dx_e40 } game_date >= 1912.1.1 OR = { dx_live_37 = yes dx_live_35 = yes dx_live_33 = yes dx_live_31 = yes } }
+			set_variable = { name = dx_busy days = 125 }
+			trigger_event = { id = day_horizon.40 popup = yes }
+		}
+	}
+}

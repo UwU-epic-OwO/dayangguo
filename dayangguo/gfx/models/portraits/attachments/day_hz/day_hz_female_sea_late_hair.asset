@@ -1,0 +1,17 @@
+﻿pdxmesh = {
+    name = "day_hz_female_sea_late_hair_mesh"
+    file = "day_hz_female_sea_late_hair.mesh"
+    meshsettings = {
+        name = "day_hz_female_sea_late_hairShape"
+        index = 0
+        texture_diffuse = "day_hz_loom_diffuse.dds"
+        texture_normal = "day_hz_loom_normal.dds"
+        texture_specular = "day_hz_loom_properties.dds"
+        shader = "portrait_attachment"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+    }
+}
+entity = {
+    name = "day_hz_female_sea_late_hair_entity"
+    pdxmesh = "day_hz_female_sea_late_hair_mesh"
+}

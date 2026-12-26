@@ -1,0 +1,270 @@
+﻿day_zhao_jing_lan_character_template = {
+	dna = dna_day_zhao_jing_lan
+	first_name = Jinglan
+	last_name = HX177
+	historical = yes
+	culture = cu:hua
+	female = no
+	religion = rel:confucian
+	ideology = ideology_humanitarian_royalist
+	interest_group = ig_devout
+	age = 24
+	home_region = STATE_HUIJING
+	ruler = yes
+	ig_leader = yes
+	traits = {
+		inexperienced
+		ambitious
+		cautious
+		charismatic
+		meticulous
+	}
+}
+
+day_chu_tian_ge_character_template = {
+	dna = dna_day_chu_tian_ge
+	first_name = Tiange
+	last_name = HX016
+	historical = yes
+	culture = cu:hua
+	female = no
+	religion = rel:confucian
+	ideology = ideology_utopian
+	interest_group = ig_rural_folk
+	age = 38
+	home_region = STATE_XUNXI
+	is_agitator = yes
+	traits = {
+		firebrand
+		charismatic
+		meticulous
+	}
+}
+
+day_chu_tian_xiao_character_template = {
+	dna = dna_day_chu_tian_xiao
+	first_name = Tianxiao
+	last_name = HX016
+	historical = yes
+	culture = cu:hua
+	female = no
+	religion = rel:confucian
+	ideology = ideology_radical
+	interest_group = ig_rural_folk
+	age = 36
+	home_region = STATE_XUNXI
+	is_agitator = yes
+	traits = {
+		expert_political_operator
+		charismatic
+		brave
+	}
+}
+
+day_chen_shou_cheng_character_template = {
+	dna = dna_day_chen_shou_cheng
+	first_name = Shoucheng
+	last_name = HX015
+	historical = yes
+	culture = cu:hua
+	female = no
+	religion = rel:confucian
+	ideology = ideology_moderate
+	interest_group = ig_landowners
+	age = 45
+	home_region = STATE_HUIJING
+	ig_leader = yes
+	traits = {
+		master_bureaucrat
+		imperious
+		tactful
+	}
+}
+
+day_zheng_wen_han_character_template = {
+	dna = dna_day_zheng_wen_han
+	first_name = Wenhan
+	last_name = HX178
+	historical = yes
+	culture = cu:hua
+	female = no
+	religion = rel:confucian
+	ideology = ideology_modernizer_leader
+	interest_group = ig_devout
+	age = 42
+	home_region = STATE_HUIJING
+	ig_leader = yes
+	ruler = yes
+	traits = {
+		erudite
+		honorable
+		pious
+	}
+}
+
+day_hong_wan_yang_character_template = {
+	dna = dna_day_hong_wan_yang
+	first_name = Wanyang
+	last_name = HM0566
+	historical = yes
+	culture = cu:hua
+	female = no
+	religion = rel:confucian
+	ideology = ideology_market_liberal
+	interest_group = ig_industrialists
+	age = 38
+	home_region = STATE_HUIJING
+	ig_leader = yes
+	traits = {
+		expert_entrepreneur
+		expensive_tastes
+		hedonist
+		innovative
+	}
+	executive_usage = {
+		country_trigger = {
+			c:DAY ?= this
+		}
+		company_trigger = {
+			is_company_type = company_type:company_kuangye
+		}
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1887.1.1
+		chance = 100
+	}
+}
+
+day_lu_huai_shang_character_template = {
+	dna = dna_day_lu_huai_shang
+	first_name = Huaishang
+	last_name = HX087
+	historical = yes
+	culture = cu:hua
+	female = no
+	religion = rel:confucian
+	ideology = ideology_market_liberal
+	interest_group = ig_petty_bourgeoisie
+	age = 41
+	home_region = STATE_HUIJING
+	ig_leader = yes
+	traits = {
+		experienced_entrepreneur
+		inspirational_orator
+		compliant
+		alcoholic
+	}
+	executive_usage = {
+		country_trigger = {
+			c:DAY ?= this
+		}
+		company_trigger = {
+			is_company_type = company_type:company_jianshe
+		}
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1887.1.1
+		chance = 100
+	}
+}
+
+day_wang_shou_tian_character_template = {
+	dna = dna_day_wang_shou_tian
+	first_name = Shoutian
+	last_name = HX142
+	historical = yes
+	culture = cu:hua
+	female = no
+	religion = rel:confucian
+	ideology = ideology_taoyuan_utopian
+	interest_group = ig_rural_folk
+	age = 43
+	home_region = STATE_HUIJING
+	ig_leader = yes
+	traits = {
+		demagogue
+		charismatic
+		grifter
+	}
+}
+
+day_tie_zhen_wei_character_template = {
+	dna = dna_day_tie_zhen_wei
+	first_name = Zhenwei
+	last_name = HM1478
+	historical = yes
+	culture = cu:hua
+	female = no
+	religion = rel:confucian
+	ideology = ideology_jingoist_leader
+	interest_group = ig_armed_forces
+	age = 40
+	home_region = STATE_HUIJING
+	ig_leader = yes
+	is_admiral = yes
+	traits = {
+		expert_naval_commander
+		dockyard_master
+		celebrity_commander
+		brave
+		direct
+	}
+}
+
+day_su_zi_you_character_template = {
+	dna = dna_day_su_zi_you
+	first_name = Ziyou
+	last_name = HX131
+	historical = yes
+	culture = cu:hua
+	female = no
+	religion = rel:confucian
+	ideology = ideology_liberal_leader
+	interest_group = ig_intelligentsia
+	age = 38
+	home_region = STATE_HUIJING
+	ig_leader = yes
+	traits = {
+		expert_political_operator
+		literary
+		aesthete
+	}
+}
+
+day_shen_yan_qiu_character_template = {
+	dna = dna_day_shen_yan_qiu
+	first_name = db_Yanqiu
+	last_name = db_Shen
+	historical = yes
+	culture = cu:hua
+	religion = rel:confucian
+	female = no
+	birth_date = 1839.1.1
+	home_region = STATE_XUNXI
+	interest_group = ig_trade_unions
+	ideology = ideology_communist_leader
+	is_agitator = yes
+	traits = {
+		literary
+		persistent
+		ambitious
+	}
+}
+
+day_liang_zhen_duo_character_template = {
+	dna = dna_day_liang_zhen_duo
+	first_name = dx_Zhenduo
+	last_name = dx_Liang
+	historical = yes
+	culture = cu:hua
+	religion = rel:confucian
+	female = no
+	birth_date = 1875.1.1
+	home_region = STATE_XUNXI
+	interest_group = ig_petty_bourgeoisie
+	ideology = ideology_fascist
+	is_agitator = yes
+	traits = {
+		demagogue
+		ambitious
+		wrathful
+	}
+}

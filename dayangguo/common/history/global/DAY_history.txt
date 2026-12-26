@@ -1,0 +1,5 @@
+﻿GLOBAL = {
+	every_country = {
+		DAY_apply_traits = yes
+	}
+}

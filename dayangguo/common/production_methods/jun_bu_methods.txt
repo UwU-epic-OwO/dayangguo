@@ -1,0 +1,20 @@
+﻿pm_default_building_junbu = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+#		workforce_scaled = {
+#		}
+
+		level_scaled = {
+			building_employment_bureaucrats_add = 200
+			building_employment_officers_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			building_training_rate_mult = 0.2 #训练率
+			unit_experience_gain_mult = 0.25 #陆军与海军每周单位经验获得
+			unit_supply_consumption_mult = -0.25 #补给消耗
+			country_military_goods_cost_mult = -0.15 #军用商品花费
+		}
+	}
+}#生产方式1

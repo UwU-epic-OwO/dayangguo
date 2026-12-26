@@ -1,0 +1,163 @@
+﻿pm_default_building_yashan = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+
+		level_scaled = {
+			building_employment_clergymen_add = 200
+			building_employment_bureaucrats_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			# 1.15.0 把 War Exhaustion 整个重做成 War Support，
+			# country_war_exhaustion_casualties_mult 已被
+			# country_war_support_casualties_mult 取代（旧名不再被识别）。
+			country_war_support_casualties_mult = -0.2
+		}
+	}
+}
+
+pm_default_building_zhuzi = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+
+		level_scaled = {
+			building_employment_clergymen_add = 200
+			building_employment_bureaucrats_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			country_weekly_innovation_max_add = 25
+		}
+	}
+}
+
+pm_default_building_jiaxuan = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+
+		level_scaled = {
+			building_employment_clergymen_add = 200
+			building_employment_bureaucrats_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			battle_casualties_mult = -0.1
+		}
+	}
+}
+
+pm_default_building_wenshan = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+
+		level_scaled = {
+			building_employment_clergymen_add = 200
+			building_employment_bureaucrats_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			unit_morale_loss_mult = -0.1
+		}
+	}
+}
+
+pm_default_building_lugong = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+
+		level_scaled = {
+			building_employment_clergymen_add = 200
+			building_employment_bureaucrats_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			state_migration_pull_mult = 0.25
+		}
+	}
+}
+
+pm_default_building_yuewang = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+
+		level_scaled = {
+			building_employment_clergymen_add = 200
+			building_employment_bureaucrats_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			battle_offense_owned_province_mult = 0.25
+		}
+	}
+}
+
+pm_default_building_qiwang = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+
+		level_scaled = {
+			building_employment_clergymen_add = 200
+			building_employment_bureaucrats_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			ship_suffered_crew_damage_mult = -0.1
+			ship_crew_damage_mult = 0.1
+		}
+	}
+}
+
+pm_default_building_zonggong = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+
+		level_scaled = {
+			building_employment_clergymen_add = 200
+			building_employment_bureaucrats_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			unit_occupation_mult = 0.25
+		}
+	}
+}
+
+pm_default_building_yanyun = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+
+		level_scaled = {
+			building_employment_clergymen_add = 200
+			building_employment_bureaucrats_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			unit_defense_mult = 0.1
+		}
+	}
+}
+
+pm_default_building_bianjing = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+
+		level_scaled = {
+			building_employment_clergymen_add = 200
+			building_employment_bureaucrats_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			country_bureaucracy_mult = 0.1
+		}
+	}
+}

@@ -1,0 +1,68 @@
+﻿flowcontainer = {
+	name = "widget_db_debates"
+	direction = vertical
+	spacing = 6
+	widget = {
+		size = { 490 36 }
+		icon = { size = { 490 36 } texture = "gfx/interface/day_chart/register_fret.dds" alwaystransparent = yes }
+		textbox = { parentanchor = center autoresize = yes fontsize = 17 text = "db_albums" alwaystransparent = yes }
+	}
+	flowcontainer = {
+		spacing = 5
+		button = {
+			size = { 160 34 }
+			using = glow_button
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[Not(Or(GetVariableSystem.HasValue('db_volume', 'papers'),GetVariableSystem.HasValue('db_volume', 'now')))]" }
+			text = "db_tab_past"
+			onclick = "[GetVariableSystem.Set('db_volume', 'past')]"
+		}
+		button = {
+			size = { 160 34 }
+			using = glow_button
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('db_volume', 'papers')]" }
+			text = "db_tab_papers"
+			onclick = "[GetVariableSystem.Set('db_volume', 'papers')]"
+		}
+		button = {
+			size = { 160 34 }
+			using = glow_button
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('db_volume', 'now')]" }
+			text = "db_tab_now"
+			onclick = "[GetVariableSystem.Set('db_volume', 'now')]"
+		}
+	}
+	widget = {
+		size = { 490 196 }
+		background = { using = entry_bg_fancy_dark }
+		textbox = {
+			visible = "[Not(Or(GetVariableSystem.HasValue('db_volume', 'papers'),GetVariableSystem.HasValue('db_volume', 'now')))]"
+			position = { 16 12 }
+			size = { 458 172 }
+			multiline = yes
+			fontsize = 17
+			align = top|left
+			text = "db_past"
+		}
+		textbox = {
+			visible = "[GetVariableSystem.HasValue('db_volume', 'papers')]"
+			position = { 16 12 }
+			size = { 458 172 }
+			multiline = yes
+			fontsize = 17
+			align = top|left
+			text = "db_papers"
+		}
+		textbox = {
+			visible = "[GetVariableSystem.HasValue('db_volume', 'now')]"
+			position = { 16 12 }
+			size = { 458 172 }
+			multiline = yes
+			fontsize = 17
+			align = top|left
+			text = "db_now"
+		}
+	}
+}

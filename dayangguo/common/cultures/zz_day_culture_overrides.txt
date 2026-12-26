@@ -1,0 +1,550 @@
+﻿# 汉洲世界：覆盖两个原版已有文化
+#
+# 为什么单独成文件：
+#   common/cultures/ 的同名 key 是「先到先得」。原版 00_cultures.txt 先加载，
+#   所以写在 DAY_cultures.txt 里的同名文化会被判为
+#     "Duplicated key ... will not be created from file: .../DAY_cultures.txt"
+#   并整段丢弃 —— 汉洲版设定（汉洲话、大洋洲移民传承、饮烈酒）从未生效。
+#
+# 用 REPLACE_OR_CREATE: 显式声明「替换已有的」，才能盖过原版。
+# 若将来引擎改动导致该前缀在 cultures 目录失效，本文件会自动退回无效状态，
+# 不会破坏 DAY_cultures.txt 里的其它自定义文化。
+
+REPLACE_OR_CREATE:australian = {
+	color = rgb{ 203 151 102 }
+	religion = protestant
+	heritage = heritage_oceanic_settler
+	language = language_zhouraohanyu
+	obsessions = {
+		liquor
+	}
+	traditions = { }
+	male_common_first_names = {
+
+		Abraham Adolf Adriaan Alexander Andreas Andries Antonius Antoon
+		Barthout Balthazar
+		Casimir Christiaan Christoffel Constantijn Cornelis
+		Daniel Daniel_2 David Dirk Dominicus Drikus
+		Eduardus Eise Elias Ernst Erwin
+		Frans Frederik
+		Gabriel Gaspar Gerard Gerben Gijsbert Godfried Gustaaf Gualtherus
+		Hans Hendrik Hugo
+		Isaac
+		Jacob Jan Jeroen Johan Joost Jurgen_2
+		Karel Kasper
+		Laurens Lodewijk Luuk
+		Marius Matthijs Maurits Maximiliaan Merkus Moritz
+		Nikolaas
+		Paul Pauwel Pieter
+		Quinten
+		Rafael Richardus Roeland Rogier Ruben Rudolf Rutger
+		Simon Stefan Sebald
+		Thomas
+		Victor Vincent
+		Willem
+		Zacharias
+
+		Abraham
+		Adrianus
+		Andries
+		Charl
+		Christiaan
+		Cornelis
+		Danie
+		Dirkie
+		Drikus
+		Eugene_2
+		Francois_2
+		Hendrik
+		Hermanus
+		Jacobus
+		Jan
+		Johannes
+		Joachim
+		Joubert
+		Koos
+		Louis
+		Martinus
+		Paul
+		Petrus
+		Piet
+		Pieter
+		Racheltjie
+		Rudolf
+		Sarel
+		Siener
+		Simeon
+		Stephanus
+		Willem
+
+
+		Adolf
+		Adolphe
+		Adriaan
+		Albert
+		Alexander
+		Alexandre
+		Alfons
+		Alphonse
+		Andries
+		Antoine
+		Auguste
+		Bonifaas
+		Boudewijn
+		Camille
+		Charles
+		Constant
+		David
+		Diederik
+		Desire
+		Edmond
+		Emmanuel
+		Etienne
+		Eugene
+		Ferdinand
+		Filip
+		Frans
+		Francois
+		Frederik
+		Felix
+		Guillaume
+		Gustave
+		Hendrik
+		Henri
+		Herman
+		Ignaas
+		Ignace
+		Jan
+		Jean
+		Jean-Baptiste
+		Jean_Francois
+		Jean-Jacques
+		Jean-Louis
+		Jochem
+		Joseph
+		Josse
+		Jozef
+		Jules
+		Karel
+		Laurens
+		Leopold
+		Louis
+		Lucien
+		Leon
+		LE_onard
+		Manfred
+		Mathias
+		Nicolas
+		Nikolaas
+		Olivier
+		Paul
+		Philippe
+		Philippe-Joseph
+		Pierre
+		Pieter
+		Robert
+		Sylvain
+		Theodoor
+		Victor
+		Vincent
+		Werner
+		Willem
+
+	}
+	female_common_first_names = {
+
+		Aletta Annewies Anna Anna_Louisa
+		Beatrix
+		Cornelie Christina Catharina Constantia
+		Diderika
+		Emma Eufemia
+		Felicia
+		Goverdine
+		Henrieette Hester
+		Ida
+		Juliana Johanna Jacoba Jannetje
+		Louise Lessina
+		Maria Martha Margaretha
+		Pauline Petronella
+		Roosje
+		Suzanna Sjoukje Sara
+		Wilhelmina
+
+	Adriana
+		Anna
+		Belinda
+		Brenda
+		Cezanne
+		Charlise
+		Cornelia
+		Danelle
+		Elizabeth
+		Elmarie
+		Elsje
+		Evelyn
+		Gezina
+		Heiletje
+		Jacoba
+		Lizelle
+		Maria
+		Norma
+		Rachel
+		Saartjie
+		Sarah
+		Sophia
+		Wilhelmina
+		Yolandi
+
+		Clementine Charlotte Christine
+		Hendrika Henrieette
+		Josepha Josephine
+		Leocadie Louise
+		Marie Mathilde
+		Nathalie
+		Stefanie
+
+	}
+	noble_last_names = {
+
+		Altes Abbing Ameshoff Arntzenius Andreae Alberdingk
+		Boddaert van_Boetzelaer Backer Baud Batenburg Buma Banga
+		Cleveringa van_Coeverden Crommelin Calkoen Cats ten_Cate Collard Croockewit
+		DO_lleman van_Doorn Diemont Donker_Curtius Dirkzwager Driessen
+		Egter van_Egmont Engelbrecht Eyck EnschedE_ Elout van_der_Elst
+		Graafland Gaymans De_Geer Gericke Gunning de_Gaay_Fortman Gockinga Greidanus Grevelink Gildemeester
+		Heldring Hacke Hasselman Heldewier Hintzen Honsewijk
+		Idenburg Immink van_Iddekinge Insinger
+		Jordaan s_Jacob
+		Keunen Kist Kolff Kymmell van_Kerkwijk Kruseman Kip
+		Lampsins van_Lynden van_Lyere van_Lennep Lycklama_A__Nijeholt Laan Lambrechtsen Lenshoek
+		Melvill_van_Carnbee Mulier Mazel Maas Montijn Mutsaerts Muys_van_Holy
+		Nijsingh Netscher Nepveu Noyon Nolthenius
+		Onderwater van_Oranje-Nassau Oudemans Oijens
+		Paehlig Pelinck Penning Palthe Perk Pichot
+		Roell de_Ranitz Rahder Receveur Rijcken Royaards
+		Schimmelpenninck_van_der_Oye van_Saksen-Weimar Smits_van_Oyen Smits_van_Eckart van_Slijpe Schimmelpenninck_van_Nijenhuis van_Scheltinga Saltet Scheidius Scheltema Scheurleer Stratenus Stroink
+		Tak_van_Poortvliet Trip van_Tets Tonckens den_Tex Telders Tellegen Tetrode Titsingh toe_Water des_Tombe
+		Verspyck van_den_Velden de_Vos_van_Steenwijk van_Valkenburg Vlielander Verhagen Verschuir Vriesendorp
+		Winckel van_Wassenaer Willinge Wagtho Wentholt Wierdsma Wttewaall
+		Ypeij
+		Zaaijer
+
+		Burger
+		Kruger
+		Pretorius
+		Retief
+		van_der_Merwe
+		Wessels
+
+		van_Asseliers
+		van_Boisschot du_Bois_de_Vroylande
+		Coomans_de_Brachene de_Croeser Coopieters_-t_Wallant
+		De_Duerwaerder
+		Goddyn
+		Van_Huele
+		de_Jaegher
+		de_Kerchove_de_Denterghem
+		De_Munck_Moerman
+		van_der_Noot Van_Naemen
+		De_Smedt
+		de_Watervliet
+		van_Zuylen_van_Nyevelt
+		Quarles_van_Ufford
+
+		Annez_de_Zillebroeck
+		Boucqueau_de_Villeraye
+		Desmanet_de_Biesme
+		Surlet_de_Chokier
+		Surmont_de_Volsberghe
+		de_Jonghe_d_Ardoye
+		de_Meer_de_Moorsel
+		de_Theux_de_Meylandt
+		Vilain_XIIII
+
+	}
+	common_last_names = {
+			Asser van_Assendelft
+		Batenburg Bentinck Boetge Boreel Boumeester Brandt Brouwer Buyskes Broekhof Brugmans Borgesius den_Beer_Poortugael van_Braam_Houckgeest van_Brederode van_Bronkhorst Bruggink
+		Chasse Cleerens Cochius Coehoorn Coen Coops Cort-Heyligers Crijnssen de_Casembroot de_Constant_Rebecque van_Culemborg
+		Daendels Deijkerhoff Duycker van_Dambenoy van_Diemen van_Duivenvoorde
+		Ellis Engels Engelvaart Evertzen Esser de_Eerens
+		Fabius
+		Gunning de_Grouwe van_Galen van_Geen
+		Hugenholtz de_Houtman van_Ham van_Haren van_Heemskerck van_Heutsz van_Hoensbroeck van_Huchtenbroek van_der_Hoop
+		Immink van_Ilpendam
+		Janssens Jacobs de_Jongh
+		Kater Kool Kortenaer Kruys Kohler Kuiper de_Kock van_Keppel
+		List Lucas
+		Martena Michiels de_Meester de_Moor van_Marnix
+		Nachtegaal Nahuys Nepveu van_Nieuwenaar van_Noort
+		Ongerboer
+		van_Pallandt
+		Reijersen Rijk Roell de_Rijk van_Raephorst van_Rechteren van_Renesse van_Riebeeck van_Rossum Rugge van_Roijen
+		Sabron Schenk Schouten Spiegel Staal Steltman Stokhuyzen Stuyvesant van_Spilbergen van_Swieten de_Sitter
+		Tasman Trip van_Troyen
+		Uiterwijk
+		Verspijck Van_Utenhove Vetter van_Vredenburch
+		Weitzel Wolterbeek de_Winter van_Walbeeck van_Wesembeke van_Wijngaarden van_Wingle Walravens
+
+		van_den_Bosch
+		van_der_Aa
+		van_der_Capellen
+		van_der_Does
+		van_der_Heijden
+		van_der_Werff van_der_Wijck
+
+		Bosman
+		Botha
+		Cilliers
+		Coetzee
+		Cronje
+		Duquesne
+		Erasmus
+		Joubert
+		Greeff
+		Potgieter
+		Theron
+		Uys
+		de_Beer
+		de_Wet
+		de_la_Rey
+		van_Rensburg
+		Du_Plessis
+		du_Toit
+		du_Preez
+		de_Villiers
+		de_Bruyn
+		de_Kock
+		de_Klerk
+		Malan
+		Rossouw
+		Conradie
+		Schoeman
+		Jacobszoon
+		Burgers
+		Smit
+		Struben
+		Maritz
+		Steyn
+		Sauer
+		Swart
+		Pienaar
+		van_den_Berg
+		van_der_Westhuizen
+		van_Niekerk
+		van_Wyk
+		van_Zyl
+		Viljoen
+
+		Andries
+		Barbanson
+		Barthelemy
+		Beaucarne
+		Beernaert
+		Berthels
+		Bethune
+		Beyts
+		Bischoff
+		Blomme
+		Bosmans
+		Buylaert
+		Buyse
+		Claes
+		Claus
+		Cogels
+		Cols
+		Coppens
+		Coppieters
+		Corten
+		Cruts
+		Dayeneux
+		Delberke
+		Delehaye
+		Delwarde
+		Destouvelles
+		Deswert
+		Devaux
+		Dhanis
+		Domis
+		Fransman
+		Gelders
+		Geudens
+		Goethals
+		Hennequin
+		Huysman_d_Annecroix
+		Jacobs
+		Janssens
+		Joos
+		Jottrand
+		Kockaert
+		Ledeganck
+		Lefebvre
+		Liedts
+		Marcq
+		Meeus
+		Morel
+		Moyersoen
+		Mulle
+		Nypels
+		Ooms
+		Osy
+		Peemans
+		Peeters
+		Petens
+		Rodenbach
+		Roels
+		Rosseuw
+		Rouppe
+		Rutten
+		Schollaert
+		Serruys
+		Simons
+		Speelman
+		Struye
+		Terlinden
+		Teuwens
+		Thienpont
+		Tilkens
+		Vandive
+		Verbeke
+		Vercruysse
+		Verduyn
+		Vergauwen
+		Verseyden_de_Varick
+		Verwilghen
+		Wallaert
+		Wannaar
+		Werbrouck
+		Wyvekens
+		d_Ansembourg
+		d_Arschot_Schoonhoven
+		d_Hanens
+		de_Brouckere
+		de_Celles
+		de_Coninck
+		de_Decker
+		de_Foere
+		de_Gaesebeke
+		de_Ghellink
+		de_Grez
+		de_Haerne
+		de_Jonghe
+		de_Langhe
+		de_Leeuw
+		de_Leuze
+		de_Man
+		de_Meester
+		de_Muelenaere
+		de_Merode
+		de_Pelichy
+		de_Renesse
+		de_Robiano
+		de_Rodes
+		de_Roo
+		de_Ryckere
+		de_Smet
+		de_Tiecken
+		de_Viron
+		de_Woelmont
+		du_Bois
+		van_Caloen
+		van_Casteel
+		van_Crombrugghe
+		van_Dievoet
+		van_Dorpe
+		van_Havre
+		van_Hoobrouck
+		van_Innis
+		van_Meenen
+		van_Neste
+		van_Snick
+		van_Tongerloo
+		van_Volden_de_Lombeke
+		van_Zeeland
+		van_de_Kerchove
+		van_de_Werve_de_Vorselaar
+		van_de_Weyer
+		van_den_Broucke
+		van_den_Hove
+		van_der_Belen
+		van_der_Bruggen
+		van_der_Burch
+		van_der_Eecken
+		van_der_Linden
+		van_der_Linden_d_Hooghvorst
+		van_der_Looy
+
+
+
+	}
+	graphics = european
+	ethnicities = {
+
+		1 = caucasian
+	}
+}
+
+REPLACE_OR_CREATE:aborigine = { # Aboriginal
+	color = hsv{ 0.08 0.28 0.61 }
+	religion = animist
+	heritage = heritage_australian
+	language = language_aboriginal
+	traditions = {  }
+	male_common_first_names = {
+		Bennelong
+		Billibellary
+		Calyute
+		Derrimut
+		Ellemarra
+		Jandamarra
+		Loongkoonan
+		Mokare
+		Morndi
+		Midgegooroo
+		Nemarluk
+		Pemulwy
+		Tollamareena
+		Tjyllyungoo
+		Umbarra
+		Wylie
+		Yagan
+		Yellagonga
+	}
+	female_common_first_names = {
+		Mindup
+		Naata
+		Yamup
+	}
+	noble_last_names = {
+		Agwamin
+		Ayabakan
+		Badjiri
+		Bigambul
+		Bunuba
+		Dhiraila
+		Giabal Gulngay
+		Injinoo
+		Jarowair
+		Kooma
+		Kutjal
+		Quandamooka
+		Rakaya
+		Tepiti
+		Totj
+	}
+	common_last_names = {
+		Bunurong
+		Lanne
+		Mullagh
+		Noongar
+		Nannup
+		Nungurray
+		Windich
+		Wonga
+		Wangkatha
+	}
+	ethnicities = {
+		1 = polynesian
+	}
+	graphics = polynesian
+}

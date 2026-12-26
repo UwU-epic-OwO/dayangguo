@@ -1,0 +1,108 @@
+﻿# 收复山河终局：控制中国本土 27 州后触发。
+#
+# 三个选项的差别只在清室余土的归属；「中国已定」的共同后果
+# （派系声望、忠诚派、周边宗主权、南洋线接续）统一走 day_reclaim_finale_rewards。
+#
+# 注意：c 选项过去漏了「中华霸权」修正，而 tooltip 却写着三策皆得，已补齐。
+namespace = day_reclaim
+
+day_reclaim.1 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = day_reclaim.1.t
+	desc = day_reclaim.1.d
+	flavor = day_reclaim.1.f
+	event_image = {
+		video = "day_hz_assembly"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+	trigger = {
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = day_reclaim.1.a
+		default_option = yes
+		# 附庸一并归汉。清室若被吞并，其附庸会直接独立。
+		# transfer_subject 不在官方 effect 列表里，实测不生效，改用三步：
+		#   1. 先给清廷的附庸打标记
+		#   2. 正常吞并清廷（它们此时会独立）
+		#   3. 独立后按标记把它们收为汉洲附庸
+		every_country = {
+			limit = {
+				is_subject_of = c:CHI
+				NOT = { is_subject_of = c:DAY }
+			}
+			set_variable = day_former_chi_subject_var
+		}
+		# 清室残部領土（滿洲、蒙古、西域、藏地）一併歸漢
+		every_state = {
+			limit = {
+				owner = c:CHI
+			}
+			set_state_owner = c:DAY
+		}
+		# 清廷已亡，其旧附庸此时是独立国——按标记收为汉洲附庸
+		every_country = {
+			limit = {
+				has_variable = day_former_chi_subject_var
+				NOT = { is_subject_of = c:DAY }
+				NOT = { c:CHI ?= this }
+			}
+			save_scope_as = former_subject_scope
+			remove_variable = day_former_chi_subject_var
+			ROOT = {
+				create_diplomatic_pact = {
+					country = scope:former_subject_scope
+					# vassal 要求「宗主」是未受认可国家；汉洲是受认可国，
+					# 因此对它建 vassal 会在一两周内自动解除。这里要抓紧，
+					# 用 puppet（常规国家形态，无自主外交权）。
+					type = puppet
+				}
+			}
+		}
+		add_modifier = {
+			name = modifier_hegemon_of_china
+			days = never_fire_again_modifier_time
+		}
+		# 记录「天下定时选了尽收其地」，作为三个选项的分化标记，供日后其它判定使用。
+		set_variable = day_aftermath_annex_var
+		set_variable = china_unified_var
+		set_variable = control_all_of_china_var
+		day_reclaim_finale_rewards = yes
+	}
+	option = {
+		name = day_reclaim.1.b
+		if = {
+			limit = {
+				exists = c:CHI
+			}
+			create_diplomatic_pact = {
+				country = c:CHI
+				# vassal 要求宗主是未受认可国家，汉洲不满足；
+				# 改列傀儡：常规国家形态，且无自主外交权，关系稳定。
+				type = puppet
+			}
+		}
+		add_modifier = {
+			name = modifier_hegemon_of_china
+			days = never_fire_again_modifier_time
+		}
+		set_variable = china_unified_var
+		set_variable = control_all_of_china_var
+		day_reclaim_finale_rewards = yes
+	}
+	option = {
+		name = day_reclaim.1.c
+		add_modifier = {
+			name = modifier_hegemon_of_china
+			days = never_fire_again_modifier_time
+		}
+		set_variable = china_unified_var
+		set_variable = control_all_of_china_var
+		day_reclaim_finale_rewards = yes
+	}
+}

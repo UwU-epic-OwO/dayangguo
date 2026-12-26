@@ -1,0 +1,70 @@
+﻿# DAY owns the last three manual orders. Regions survive changes of ownership.
+day_record_arrival = {
+	if = { limit = { NOT = { has_variable = day_log_serial } } set_variable = { name = day_log_serial value = 0 } }
+	change_variable = { name = day_log_serial add = 1 }
+	if = {
+		limit = { has_variable = day_log_2_people }
+		set_variable = { name = day_log_3_serial value = var:day_log_2_serial }
+		set_variable = { name = day_log_3_origin value = var:day_log_2_origin }
+		set_variable = { name = day_log_3_target value = var:day_log_2_target }
+		set_variable = { name = day_log_3_culture value = var:day_log_2_culture }
+		set_variable = { name = day_log_3_people value = var:day_log_2_people }
+		set_variable = { name = day_log_3_bill value = var:day_log_2_bill }
+	}
+	if = {
+		limit = { has_variable = day_log_1_people }
+		set_variable = { name = day_log_2_serial value = var:day_log_1_serial }
+		set_variable = { name = day_log_2_origin value = var:day_log_1_origin }
+		set_variable = { name = day_log_2_target value = var:day_log_1_target }
+		set_variable = { name = day_log_2_culture value = var:day_log_1_culture }
+		set_variable = { name = day_log_2_people value = var:day_log_1_people }
+		set_variable = { name = day_log_2_bill value = var:day_log_1_bill }
+	}
+	set_variable = { name = day_log_1_serial value = var:day_log_serial }
+	set_variable = { name = day_log_1_origin value = scope:$WORKERS$.state.state_region }
+	set_variable = { name = day_log_1_target value = scope:day_destination.state_region }
+	set_variable = { name = day_log_1_culture value = scope:$WORKERS$.culture }
+	set_variable = { name = day_log_1_people value = var:day_mig_batch }
+	set_variable = { name = day_log_1_bill value = { value = var:day_mig_batch multiply = $PRICE$ } }
+}
+
+# Pop scope. The engine copies the source attributes during the split, then
+# immediately merges compatible arrivals. Never modify the destination pop.
+day_grant_move = {
+	c:DAY = {
+		set_variable = { name = day_grant_count value = scope:day_frontier_workers.total_size }
+		set_variable = { name = day_grant_lit value = scope:day_frontier_workers.literacy_rate }
+		set_variable = { name = day_grant_wealth value = scope:day_frontier_workers.wealth }
+		set_variable = { name = day_mig_batch value = scope:day_frontier_workers.day_mig_people }
+	}
+	# Only the departing slice keeps this one-off grant. Select the tier before splitting.
+	add_pop_wealth = { wealth_distribution = { value = day_settlement_wealth } }
+	set_pop_literacy = { literacy_rate = { value = c:DAY.var:day_grant_lit add = 0.10 max = 1 } }
+	move_partial_pop = {
+		state = scope:day_destination
+		population = { value = c:DAY.var:day_mig_batch }
+	}
+	add_pop_wealth = { wealth_distribution = { value = c:DAY.var:day_grant_wealth subtract = wealth } }
+	# Script values truncate at five decimals. Correct one unit of downward
+	# drift only if necessary and never leave the donors above their old rate.
+	set_pop_literacy = { literacy_rate = c:DAY.var:day_grant_lit }
+	if = {
+		limit = { literacy_rate < c:DAY.var:day_grant_lit }
+		set_pop_literacy = { literacy_rate = { value = c:DAY.var:day_grant_lit add = 0.00001 max = 1 } }
+		if = {
+			limit = { literacy_rate > c:DAY.var:day_grant_lit }
+			set_pop_literacy = { literacy_rate = c:DAY.var:day_grant_lit }
+		}
+	}
+	c:DAY = {
+		set_variable = { name = day_mig_batch value = { value = var:day_grant_count subtract = scope:day_frontier_workers.total_size } }
+		if = {
+			limit = { var:day_mig_batch > 0 }
+			add_treasury = { value = var:day_mig_batch multiply = -25 }
+			day_record_arrival = { WORKERS = day_frontier_workers PRICE = 25 }
+		}
+		remove_variable = day_grant_count
+		remove_variable = day_grant_lit
+		remove_variable = day_grant_wealth
+	}
+}

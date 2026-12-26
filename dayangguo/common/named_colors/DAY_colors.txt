@@ -1,0 +1,9 @@
+﻿colors = {
+	DAY_empire_blue = hsv360 	{ 231 100 98 }
+	DAY_republic_blue = hsv360 	{ 211 80 100 }
+	DAY_communist_red = hsv360 	{ 0 83 86 }
+	DAY_ming_red = hsv360 	{ 0 44 63 }
+	DAY_anarchy_black = hsv360 	{ 5 6 26 }
+	DAY_theocracy_purple = hsv360 	{ 299 97 21 }
+	DAY_fatuan_brown = hsv360 	{ 23 72 48 }
+}

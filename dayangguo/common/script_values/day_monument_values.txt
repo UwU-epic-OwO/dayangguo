@@ -1,0 +1,86 @@
+﻿# 勒石以铭：所有计数都按「州」而不是按「大区」，玩家收复一块就能立一块的碑。
+# 十座纪念碑的碑位分布（state_region）：
+#   崖山英烈祠 = GUANGDONG、朱子祠 = FUJIAN、稼轩祠 = JIANGXI、文山祠 = JIANGXI、
+#   陆公祠 = ZHEJIANG、岳王庙 = HENAN、蕲王祠 = XIAN、宗公祠 = ZHEJIANG、
+#   燕云归汉纪念碑 = BEIJING、汴梁故都遗址 = HENAN。
+# 去重后共 7 个州：江西、浙江、河南各承载两座碑。
+#
+# 计数一律要求 level >= 1，以免把「施工中」的碑算作已落成。
+
+# 已归汉的碑位州数量（用于判断「有碑可立了」）
+day_monument_site_owned_count = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_GUANGDONG
+				state_region = s:STATE_FUJIAN
+				state_region = s:STATE_JIANGXI
+				state_region = s:STATE_ZHEJIANG
+				state_region = s:STATE_HENAN
+				state_region = s:STATE_XIAN
+				state_region = s:STATE_BEIJING
+			}
+		}
+		add = 1
+	}
+}
+
+# 已落成的纪念碑总数（十座奇观，每座唯一）
+day_monument_built_count = {
+	value = 0
+	every_scope_building = {
+		limit = {
+			level >= 1
+			OR = {
+				is_building_type = yashan_monument
+				is_building_type = zhuzi_monument
+				is_building_type = jiaxuan_monument
+				is_building_type = wenshan_monument
+				is_building_type = lugong_monument
+				is_building_type = yuewang_monument
+				is_building_type = qiwang_monument
+				is_building_type = zonggong_monument
+				is_building_type = yanyun_monument
+				is_building_type = bianjing_monument
+			}
+		}
+		add = 1
+	}
+}
+
+# 南渡篇五碑：崖山、朱子、稼轩、文山、陆公
+day_monument_south_built_count = {
+	value = 0
+	every_scope_building = {
+		limit = {
+			level >= 1
+			OR = {
+				is_building_type = yashan_monument
+				is_building_type = zhuzi_monument
+				is_building_type = jiaxuan_monument
+				is_building_type = wenshan_monument
+				is_building_type = lugong_monument
+			}
+		}
+		add = 1
+	}
+}
+
+# 北顾篇五碑：岳王、蕲王、宗公、燕云、汴梁
+day_monument_north_built_count = {
+	value = 0
+	every_scope_building = {
+		limit = {
+			level >= 1
+			OR = {
+				is_building_type = yuewang_monument
+				is_building_type = qiwang_monument
+				is_building_type = zonggong_monument
+				is_building_type = yanyun_monument
+				is_building_type = bianjing_monument
+			}
+		}
+		add = 1
+	}
+}

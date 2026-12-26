@@ -1,0 +1,4 @@
+﻿colors = {
+	day_vermilion = hsv360 { 10 73 85 }
+	day_jade = hsv360 { 168 68 66 }
+}

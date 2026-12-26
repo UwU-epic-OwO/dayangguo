@@ -1,0 +1,286 @@
+﻿DAY = {
+	flag_definition = {
+		coa = day_standard_free
+		subject_canton = day_standard_free
+		allow_overlord_canton = yes
+		priority = 9000
+		trigger = { scope:target ?= { c:DAY ?= this day_id_free = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_free_united
+		subject_canton = day_standard_free_united
+		allow_overlord_canton = yes
+		priority = 9001
+		trigger = { scope:target ?= { c:DAY ?= this day_id_free = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_military
+		subject_canton = day_standard_military
+		allow_overlord_canton = yes
+		priority = 8990
+		trigger = { scope:target ?= { c:DAY ?= this day_id_military = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_military_united
+		subject_canton = day_standard_military_united
+		allow_overlord_canton = yes
+		priority = 8991
+		trigger = { scope:target ?= { c:DAY ?= this day_id_military = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_song
+		subject_canton = day_standard_song
+		allow_overlord_canton = yes
+		priority = 8980
+		trigger = { scope:target ?= { c:DAY ?= this day_id_song = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_song_united
+		subject_canton = day_standard_song_united
+		allow_overlord_canton = yes
+		priority = 8981
+		trigger = { scope:target ?= { c:DAY ?= this day_id_song = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_social
+		subject_canton = day_standard_social
+		allow_overlord_canton = yes
+		priority = 8970
+		trigger = { scope:target ?= { c:DAY ?= this day_id_social = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_social_united
+		subject_canton = day_standard_social_united
+		allow_overlord_canton = yes
+		priority = 8971
+		trigger = { scope:target ?= { c:DAY ?= this day_id_social = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_charter
+		subject_canton = day_standard_charter
+		allow_overlord_canton = yes
+		priority = 8960
+		trigger = { scope:target ?= { c:DAY ?= this day_id_charter = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_charter_united
+		subject_canton = day_standard_charter_united
+		allow_overlord_canton = yes
+		priority = 8961
+		trigger = { scope:target ?= { c:DAY ?= this day_id_charter = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_crown
+		subject_canton = day_standard_crown
+		allow_overlord_canton = yes
+		priority = 8950
+		trigger = { scope:target ?= { c:DAY ?= this day_id_crown = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_crown_united
+		subject_canton = day_standard_crown_united
+		allow_overlord_canton = yes
+		priority = 8951
+		trigger = { scope:target ?= { c:DAY ?= this day_id_crown = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_faith
+		subject_canton = day_standard_faith
+		allow_overlord_canton = yes
+		priority = 8940
+		trigger = { scope:target ?= { c:DAY ?= this day_id_faith = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_faith_united
+		subject_canton = day_standard_faith_united
+		allow_overlord_canton = yes
+		priority = 8941
+		trigger = { scope:target ?= { c:DAY ?= this day_id_faith = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_company
+		subject_canton = day_standard_company
+		allow_overlord_canton = yes
+		priority = 8930
+		trigger = { scope:target ?= { c:DAY ?= this day_id_company = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_company_united
+		subject_canton = day_standard_company_united
+		allow_overlord_canton = yes
+		priority = 8931
+		trigger = { scope:target ?= { c:DAY ?= this day_id_company = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_party
+		subject_canton = day_standard_party
+		allow_overlord_canton = yes
+		priority = 8920
+		trigger = { scope:target ?= { c:DAY ?= this day_id_party = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_party_united
+		subject_canton = day_standard_party_united
+		allow_overlord_canton = yes
+		priority = 8921
+		trigger = { scope:target ?= { c:DAY ?= this day_id_party = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_syndicate
+		subject_canton = day_standard_syndicate
+		allow_overlord_canton = yes
+		priority = 8910
+		trigger = { scope:target ?= { c:DAY ?= this day_id_syndicate = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_syndicate_united
+		subject_canton = day_standard_syndicate_united
+		allow_overlord_canton = yes
+		priority = 8911
+		trigger = { scope:target ?= { c:DAY ?= this day_id_syndicate = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_council
+		subject_canton = day_standard_council
+		allow_overlord_canton = yes
+		priority = 8900
+		trigger = { scope:target ?= { c:DAY ?= this day_id_council = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_council_united
+		subject_canton = day_standard_council_united
+		allow_overlord_canton = yes
+		priority = 8901
+		trigger = { scope:target ?= { c:DAY ?= this day_id_council = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_directorate
+		subject_canton = day_standard_directorate
+		allow_overlord_canton = yes
+		priority = 8890
+		trigger = { scope:target ?= { c:DAY ?= this day_id_directorate = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_directorate_united
+		subject_canton = day_standard_directorate_united
+		allow_overlord_canton = yes
+		priority = 8891
+		trigger = { scope:target ?= { c:DAY ?= this day_id_directorate = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_technate
+		subject_canton = day_standard_technate
+		allow_overlord_canton = yes
+		priority = 8880
+		trigger = { scope:target ?= { c:DAY ?= this day_id_technate = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_technate_united
+		subject_canton = day_standard_technate_united
+		allow_overlord_canton = yes
+		priority = 8881
+		trigger = { scope:target ?= { c:DAY ?= this day_id_technate = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_autocrat
+		subject_canton = day_standard_autocrat
+		allow_overlord_canton = yes
+		priority = 8870
+		trigger = { scope:target ?= { c:DAY ?= this day_id_autocrat = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_autocrat_united
+		subject_canton = day_standard_autocrat_united
+		allow_overlord_canton = yes
+		priority = 8871
+		trigger = { scope:target ?= { c:DAY ?= this day_id_autocrat = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_oligarchy
+		subject_canton = day_standard_oligarchy
+		allow_overlord_canton = yes
+		priority = 8860
+		trigger = { scope:target ?= { c:DAY ?= this day_id_oligarchy = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_oligarchy_united
+		subject_canton = day_standard_oligarchy_united
+		allow_overlord_canton = yes
+		priority = 8861
+		trigger = { scope:target ?= { c:DAY ?= this day_id_oligarchy = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_parliament
+		subject_canton = day_standard_parliament
+		allow_overlord_canton = yes
+		priority = 8850
+		trigger = { scope:target ?= { c:DAY ?= this day_id_parliament = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_parliament_united
+		subject_canton = day_standard_parliament_united
+		allow_overlord_canton = yes
+		priority = 8851
+		trigger = { scope:target ?= { c:DAY ?= this day_id_parliament = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_president
+		subject_canton = day_standard_president
+		allow_overlord_canton = yes
+		priority = 8840
+		trigger = { scope:target ?= { c:DAY ?= this day_id_president = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_president_united
+		subject_canton = day_standard_president_united
+		allow_overlord_canton = yes
+		priority = 8841
+		trigger = { scope:target ?= { c:DAY ?= this day_id_president = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_colonial
+		subject_canton = day_standard_colonial
+		allow_overlord_canton = yes
+		priority = 8830
+		trigger = { scope:target ?= { c:DAY ?= this day_id_colonial = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_colonial_united
+		subject_canton = day_standard_colonial_united
+		allow_overlord_canton = yes
+		priority = 8831
+		trigger = { scope:target ?= { c:DAY ?= this day_id_colonial = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_tribal
+		subject_canton = day_standard_tribal
+		allow_overlord_canton = yes
+		priority = 8820
+		trigger = { scope:target ?= { c:DAY ?= this day_id_tribal = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_tribal_united
+		subject_canton = day_standard_tribal_united
+		allow_overlord_canton = yes
+		priority = 8821
+		trigger = { scope:target ?= { c:DAY ?= this day_id_tribal = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_fallback
+		subject_canton = day_standard_fallback
+		allow_overlord_canton = yes
+		priority = 8810
+		trigger = { scope:target ?= { c:DAY ?= this day_id_fallback = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_fallback_united
+		subject_canton = day_standard_fallback_united
+		allow_overlord_canton = yes
+		priority = 8811
+		trigger = { scope:target ?= { c:DAY ?= this day_id_fallback = yes day_id_mainland = yes } }
+	}
+	flag_definition = {
+		coa = day_standard_president
+		priority = 1
+	}
+}

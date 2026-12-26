@@ -1,0 +1,32 @@
+﻿je_day_subjects = {
+	group = je_group_day_seas
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	activation_description = { always = yes }
+	is_shown_when_inactive = { c:DAY ?= this }
+	possible = {
+		c:DAY ?= this
+		custom_tooltip = {
+			text = day_subject_access_tt
+			OR = {
+				any_subject_or_below = { day_manageable = yes }
+				day_district_india = yes
+				day_district_mainland = yes
+				day_district_nanyang = yes
+				day_district_ocean = yes
+				day_district_pacific = yes
+			}
+		}
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/day_subjects.gui"
+		name = "widget_day_subjects"
+		container = "custom_widget_container_3"
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { has_variable = day_subject_notice } }
+			set_variable = day_subject_notice
+			trigger_event = { id = day_subjects.1 popup = yes }
+		}
+	}
+}

@@ -1,0 +1,2936 @@
+﻿day_found_xja = {
+	if = {
+		limit = { day_found_xja_ready = yes }
+		if = {
+			limit = { s:STATE_WEST_BORNEO = { day_found_region = yes } }
+			s:STATE_WEST_BORNEO = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_WEST_BORNEO = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_EAST_BORNEO = { day_found_region = yes } }
+			s:STATE_EAST_BORNEO = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_EAST_BORNEO = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_NORTH_BORNEO = { day_found_region = yes } }
+			s:STATE_NORTH_BORNEO = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_NORTH_BORNEO = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = XJA state = scope:day_seat }
+		if = {
+			limit = { exists = c:XJA }
+			create_diplomatic_pact = { country = c:XJA type = colony }
+			if = {
+				limit = { c:XJA = { day_manageable = yes } }
+				s:STATE_WEST_BORNEO = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJA }
+						}
+					}
+				}
+				s:STATE_EAST_BORNEO = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJA }
+						}
+					}
+				}
+				s:STATE_NORTH_BORNEO = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJA }
+						}
+					}
+				}
+				c:XJA = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_xjc = {
+	if = {
+		limit = { day_found_xjc_ready = yes }
+		if = {
+			limit = { s:STATE_LUZON = { day_found_region = yes } }
+			s:STATE_LUZON = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_LUZON = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_VISAYAS = { day_found_region = yes } }
+			s:STATE_VISAYAS = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_VISAYAS = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_MINDANAO = { day_found_region = yes } }
+			s:STATE_MINDANAO = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_MINDANAO = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = XJC state = scope:day_seat }
+		if = {
+			limit = { exists = c:XJC }
+			create_diplomatic_pact = { country = c:XJC type = colony }
+			if = {
+				limit = { c:XJC = { day_manageable = yes } }
+				s:STATE_LUZON = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJC ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJC = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJC }
+						}
+					}
+				}
+				s:STATE_VISAYAS = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJC ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJC = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJC }
+						}
+					}
+				}
+				s:STATE_MINDANAO = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJC ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJC = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJC }
+						}
+					}
+				}
+				c:XJC = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_xjd = {
+	if = {
+		limit = { day_found_xjd_ready = yes }
+		if = {
+			limit = { s:STATE_CELEBES = { day_found_region = yes } }
+			s:STATE_CELEBES = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_CELEBES = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_MOLUCCAS = { day_found_region = yes } }
+			s:STATE_MOLUCCAS = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_MOLUCCAS = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_SUNDA_ISLANDS = { day_found_region = yes } }
+			s:STATE_SUNDA_ISLANDS = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_SUNDA_ISLANDS = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = XJD state = scope:day_seat }
+		if = {
+			limit = { exists = c:XJD }
+			create_diplomatic_pact = { country = c:XJD type = colony }
+			if = {
+				limit = { c:XJD = { day_manageable = yes } }
+				s:STATE_CELEBES = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJD ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJD = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJD }
+						}
+					}
+				}
+				s:STATE_MOLUCCAS = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJD ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJD = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJD }
+						}
+					}
+				}
+				s:STATE_SUNDA_ISLANDS = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJD ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJD = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJD }
+						}
+					}
+				}
+				c:XJD = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_xje = {
+	if = {
+		limit = { day_found_xje_ready = yes }
+		if = {
+			limit = { s:STATE_WEST_JAVA = { day_found_region = yes } }
+			s:STATE_WEST_JAVA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_WEST_JAVA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_EAST_JAVA = { day_found_region = yes } }
+			s:STATE_EAST_JAVA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_EAST_JAVA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_CENTRAL_JAVA = { day_found_region = yes } }
+			s:STATE_CENTRAL_JAVA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_CENTRAL_JAVA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = XJE state = scope:day_seat }
+		if = {
+			limit = { exists = c:XJE }
+			create_diplomatic_pact = { country = c:XJE type = colony }
+			if = {
+				limit = { c:XJE = { day_manageable = yes } }
+				s:STATE_WEST_JAVA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJE ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJE = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJE }
+						}
+					}
+				}
+				s:STATE_EAST_JAVA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJE ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJE = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJE }
+						}
+					}
+				}
+				s:STATE_CENTRAL_JAVA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJE ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJE = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJE }
+						}
+					}
+				}
+				c:XJE = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_xjf = {
+	if = {
+		limit = { day_found_xjf_ready = yes }
+		if = {
+			limit = { s:STATE_NORTH_SUMATRA = { day_found_region = yes } }
+			s:STATE_NORTH_SUMATRA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_NORTH_SUMATRA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_SOUTH_SUMATRA = { day_found_region = yes } }
+			s:STATE_SOUTH_SUMATRA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_SOUTH_SUMATRA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_ACEH = { day_found_region = yes } }
+			s:STATE_ACEH = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_ACEH = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = XJF state = scope:day_seat }
+		if = {
+			limit = { exists = c:XJF }
+			create_diplomatic_pact = { country = c:XJF type = colony }
+			if = {
+				limit = { c:XJF = { day_manageable = yes } }
+				s:STATE_NORTH_SUMATRA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJF ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJF = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJF }
+						}
+					}
+				}
+				s:STATE_SOUTH_SUMATRA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJF ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJF = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJF }
+						}
+					}
+				}
+				s:STATE_ACEH = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJF ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJF = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJF }
+						}
+					}
+				}
+				c:XJF = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_hzn = {
+	if = {
+		limit = { day_found_hzn_ready = yes }
+		if = {
+			limit = { s:STATE_WEST_BORNEO = { day_found_region = yes } }
+			s:STATE_WEST_BORNEO = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_WEST_BORNEO = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_EAST_BORNEO = { day_found_region = yes } }
+			s:STATE_EAST_BORNEO = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_EAST_BORNEO = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_NORTH_BORNEO = { day_found_region = yes } }
+			s:STATE_NORTH_BORNEO = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_NORTH_BORNEO = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_LUZON = { day_found_region = yes } }
+			s:STATE_LUZON = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_LUZON = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_VISAYAS = { day_found_region = yes } }
+			s:STATE_VISAYAS = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_VISAYAS = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_MINDANAO = { day_found_region = yes } }
+			s:STATE_MINDANAO = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_MINDANAO = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_CELEBES = { day_found_region = yes } }
+			s:STATE_CELEBES = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_CELEBES = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_MOLUCCAS = { day_found_region = yes } }
+			s:STATE_MOLUCCAS = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_MOLUCCAS = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_SUNDA_ISLANDS = { day_found_region = yes } }
+			s:STATE_SUNDA_ISLANDS = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_SUNDA_ISLANDS = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_WEST_JAVA = { day_found_region = yes } }
+			s:STATE_WEST_JAVA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_WEST_JAVA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_EAST_JAVA = { day_found_region = yes } }
+			s:STATE_EAST_JAVA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_EAST_JAVA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_CENTRAL_JAVA = { day_found_region = yes } }
+			s:STATE_CENTRAL_JAVA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_CENTRAL_JAVA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_NORTH_SUMATRA = { day_found_region = yes } }
+			s:STATE_NORTH_SUMATRA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_NORTH_SUMATRA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_SOUTH_SUMATRA = { day_found_region = yes } }
+			s:STATE_SOUTH_SUMATRA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_SOUTH_SUMATRA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_ACEH = { day_found_region = yes } }
+			s:STATE_ACEH = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_ACEH = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = HZN state = scope:day_seat }
+		if = {
+			limit = { exists = c:HZN }
+			create_diplomatic_pact = { country = c:HZN type = dominion }
+			if = {
+				limit = { c:HZN = { day_manageable = yes } }
+				s:STATE_WEST_BORNEO = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				s:STATE_EAST_BORNEO = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				s:STATE_NORTH_BORNEO = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				s:STATE_LUZON = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				s:STATE_VISAYAS = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				s:STATE_MINDANAO = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				s:STATE_CELEBES = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				s:STATE_MOLUCCAS = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				s:STATE_SUNDA_ISLANDS = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				s:STATE_WEST_JAVA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				s:STATE_EAST_JAVA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				s:STATE_CENTRAL_JAVA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				s:STATE_NORTH_SUMATRA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				s:STATE_SOUTH_SUMATRA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				s:STATE_ACEH = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZN = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZN }
+						}
+					}
+				}
+				c:HZN = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_hza = {
+	if = {
+		limit = { day_found_hza_ready = yes }
+		if = {
+			limit = { s:STATE_CAMBODIA = { day_found_region = yes } }
+			s:STATE_CAMBODIA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_CAMBODIA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_MEKONG = { day_found_region = yes } }
+			s:STATE_MEKONG = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_MEKONG = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_TONKIN = { day_found_region = yes } }
+			s:STATE_TONKIN = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_TONKIN = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_ANNAM = { day_found_region = yes } }
+			s:STATE_ANNAM = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_ANNAM = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_LAOS = { day_found_region = yes } }
+			s:STATE_LAOS = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_LAOS = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_CHIANG_MAI = { day_found_region = yes } }
+			s:STATE_CHIANG_MAI = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_CHIANG_MAI = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_NAKHON_RATCHASIMA = { day_found_region = yes } }
+			s:STATE_NAKHON_RATCHASIMA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_NAKHON_RATCHASIMA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_MALAYA = { day_found_region = yes } }
+			s:STATE_MALAYA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_MALAYA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_TENASSERIM = { day_found_region = yes } }
+			s:STATE_TENASSERIM = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_TENASSERIM = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_BANGKOK = { day_found_region = yes } }
+			s:STATE_BANGKOK = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_BANGKOK = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_KACHIN = { day_found_region = yes } }
+			s:STATE_KACHIN = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_KACHIN = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_SHAN_STATES = { day_found_region = yes } }
+			s:STATE_SHAN_STATES = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_SHAN_STATES = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_MANDALAY = { day_found_region = yes } }
+			s:STATE_MANDALAY = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_MANDALAY = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_PEGU = { day_found_region = yes } }
+			s:STATE_PEGU = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_PEGU = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_ARAKAN = { day_found_region = yes } }
+			s:STATE_ARAKAN = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_ARAKAN = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = HZA state = scope:day_seat }
+		if = {
+			limit = { exists = c:HZA }
+			create_diplomatic_pact = { country = c:HZA type = dominion }
+			if = {
+				limit = { c:HZA = { day_manageable = yes } }
+				s:STATE_CAMBODIA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				s:STATE_MEKONG = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				s:STATE_TONKIN = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				s:STATE_ANNAM = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				s:STATE_LAOS = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				s:STATE_CHIANG_MAI = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				s:STATE_NAKHON_RATCHASIMA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				s:STATE_MALAYA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				s:STATE_TENASSERIM = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				s:STATE_BANGKOK = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				s:STATE_KACHIN = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				s:STATE_SHAN_STATES = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				s:STATE_MANDALAY = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				s:STATE_PEGU = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				s:STATE_ARAKAN = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZA }
+						}
+					}
+				}
+				c:HZA = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_xjs = {
+	if = {
+		limit = { day_found_xjs_ready = yes }
+		if = {
+			limit = { s:STATE_HAWAIIAN_ISLANDS = { day_found_region = yes } }
+			s:STATE_HAWAIIAN_ISLANDS = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_HAWAIIAN_ISLANDS = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_WEST_MICRONESIA = { day_found_region = yes } }
+			s:STATE_WEST_MICRONESIA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_WEST_MICRONESIA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_EAST_MICRONESIA = { day_found_region = yes } }
+			s:STATE_EAST_MICRONESIA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_EAST_MICRONESIA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_SOLOMON_ISLANDS = { day_found_region = yes } }
+			s:STATE_SOLOMON_ISLANDS = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_SOLOMON_ISLANDS = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_BOUGAINVILLE = { day_found_region = yes } }
+			s:STATE_BOUGAINVILLE = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_BOUGAINVILLE = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_TONGA = { day_found_region = yes } }
+			s:STATE_TONGA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_TONGA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_TAHITI = { day_found_region = yes } }
+			s:STATE_TAHITI = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_TAHITI = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_KANAK = { day_found_region = yes } }
+			s:STATE_KANAK = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_KANAK = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_FIJI = { day_found_region = yes } }
+			s:STATE_FIJI = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_FIJI = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_VANUATU = { day_found_region = yes } }
+			s:STATE_VANUATU = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_VANUATU = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_NAURU = { day_found_region = yes } }
+			s:STATE_NAURU = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_NAURU = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = XJS state = scope:day_seat }
+		if = {
+			limit = { exists = c:XJS }
+			create_diplomatic_pact = { country = c:XJS type = colony }
+			if = {
+				limit = { c:XJS = { day_manageable = yes } }
+				s:STATE_HAWAIIAN_ISLANDS = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJS = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJS }
+						}
+					}
+				}
+				s:STATE_WEST_MICRONESIA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJS = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJS }
+						}
+					}
+				}
+				s:STATE_EAST_MICRONESIA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJS = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJS }
+						}
+					}
+				}
+				s:STATE_SOLOMON_ISLANDS = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJS = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJS }
+						}
+					}
+				}
+				s:STATE_BOUGAINVILLE = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJS = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJS }
+						}
+					}
+				}
+				s:STATE_TONGA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJS = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJS }
+						}
+					}
+				}
+				s:STATE_TAHITI = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJS = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJS }
+						}
+					}
+				}
+				s:STATE_KANAK = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJS = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJS }
+						}
+					}
+				}
+				s:STATE_FIJI = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJS = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJS }
+						}
+					}
+				}
+				s:STATE_VANUATU = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJS = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJS }
+						}
+					}
+				}
+				s:STATE_NAURU = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJS = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJS }
+						}
+					}
+				}
+				c:XJS = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_xjb = {
+	if = {
+		limit = { day_found_xjb_ready = yes }
+		if = {
+			limit = { s:STATE_CEYLON = { day_found_region = yes } }
+			s:STATE_CEYLON = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_CEYLON = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_SOUTH_MADAGASCAR = { day_found_region = yes } }
+			s:STATE_SOUTH_MADAGASCAR = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_SOUTH_MADAGASCAR = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_NORTH_MADAGASCAR = { day_found_region = yes } }
+			s:STATE_NORTH_MADAGASCAR = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_NORTH_MADAGASCAR = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_INDIAN_OCEAN_TERRITORY = { day_found_region = yes } }
+			s:STATE_INDIAN_OCEAN_TERRITORY = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_INDIAN_OCEAN_TERRITORY = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_SINAI = { day_found_region = yes } }
+			s:STATE_SINAI = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_SINAI = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = XJB state = scope:day_seat }
+		if = {
+			limit = { exists = c:XJB }
+			create_diplomatic_pact = { country = c:XJB type = colony }
+			if = {
+				limit = { c:XJB = { day_manageable = yes } }
+				s:STATE_CEYLON = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJB ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJB = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJB }
+						}
+					}
+				}
+				s:STATE_SOUTH_MADAGASCAR = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJB ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJB = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJB }
+						}
+					}
+				}
+				s:STATE_NORTH_MADAGASCAR = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJB ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJB = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJB }
+						}
+					}
+				}
+				s:STATE_INDIAN_OCEAN_TERRITORY = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJB ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJB = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJB }
+						}
+					}
+				}
+				s:STATE_SINAI = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:XJB ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:XJB = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:XJB }
+						}
+					}
+				}
+				c:XJB = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_tza = {
+	if = {
+		limit = { day_found_tza_ready = yes }
+		if = {
+			limit = { s:STATE_MADRAS = { day_found_region = yes } }
+			s:STATE_MADRAS = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_MADRAS = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_TRAVANCORE = { day_found_region = yes } }
+			s:STATE_TRAVANCORE = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_TRAVANCORE = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = TZA state = scope:day_seat }
+		if = {
+			limit = { exists = c:TZA }
+			create_diplomatic_pact = { country = c:TZA type = colony }
+			if = {
+				limit = { c:TZA = { day_manageable = yes } }
+				s:STATE_MADRAS = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZA }
+						}
+					}
+				}
+				s:STATE_TRAVANCORE = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZA ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZA = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZA }
+						}
+					}
+				}
+				c:TZA = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_tzb = {
+	if = {
+		limit = { day_found_tzb_ready = yes }
+		if = {
+			limit = { s:STATE_WEST_BENGAL = { day_found_region = yes } }
+			s:STATE_WEST_BENGAL = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_WEST_BENGAL = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_EAST_BENGAL = { day_found_region = yes } }
+			s:STATE_EAST_BENGAL = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_EAST_BENGAL = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_BIHAR = { day_found_region = yes } }
+			s:STATE_BIHAR = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_BIHAR = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_ORISSA = { day_found_region = yes } }
+			s:STATE_ORISSA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_ORISSA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_ASSAM = { day_found_region = yes } }
+			s:STATE_ASSAM = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_ASSAM = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = TZB state = scope:day_seat }
+		if = {
+			limit = { exists = c:TZB }
+			create_diplomatic_pact = { country = c:TZB type = colony }
+			if = {
+				limit = { c:TZB = { day_manageable = yes } }
+				s:STATE_WEST_BENGAL = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZB ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZB = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZB }
+						}
+					}
+				}
+				s:STATE_EAST_BENGAL = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZB ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZB = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZB }
+						}
+					}
+				}
+				s:STATE_BIHAR = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZB ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZB = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZB }
+						}
+					}
+				}
+				s:STATE_ORISSA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZB ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZB = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZB }
+						}
+					}
+				}
+				s:STATE_ASSAM = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZB ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZB = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZB }
+						}
+					}
+				}
+				c:TZB = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_tzc = {
+	if = {
+		limit = { day_found_tzc_ready = yes }
+		if = {
+			limit = { s:STATE_RAJPUTANA = { day_found_region = yes } }
+			s:STATE_RAJPUTANA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_RAJPUTANA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_GUJARAT = { day_found_region = yes } }
+			s:STATE_GUJARAT = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_GUJARAT = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_MALWA = { day_found_region = yes } }
+			s:STATE_MALWA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_MALWA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = TZC state = scope:day_seat }
+		if = {
+			limit = { exists = c:TZC }
+			create_diplomatic_pact = { country = c:TZC type = colony }
+			if = {
+				limit = { c:TZC = { day_manageable = yes } }
+				s:STATE_RAJPUTANA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZC ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZC = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZC }
+						}
+					}
+				}
+				s:STATE_GUJARAT = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZC ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZC = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZC }
+						}
+					}
+				}
+				s:STATE_MALWA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZC ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZC = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZC }
+						}
+					}
+				}
+				c:TZC = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_tzd = {
+	if = {
+		limit = { day_found_tzd_ready = yes }
+		if = {
+			limit = { s:STATE_CENTRAL_PROVINCES = { day_found_region = yes } }
+			s:STATE_CENTRAL_PROVINCES = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_CENTRAL_PROVINCES = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_BOMBAY = { day_found_region = yes } }
+			s:STATE_BOMBAY = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_BOMBAY = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_HYDERABAD = { day_found_region = yes } }
+			s:STATE_HYDERABAD = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_HYDERABAD = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_MYSORE = { day_found_region = yes } }
+			s:STATE_MYSORE = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_MYSORE = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_KURNOOL = { day_found_region = yes } }
+			s:STATE_KURNOOL = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_KURNOOL = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_CIRCARS = { day_found_region = yes } }
+			s:STATE_CIRCARS = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_CIRCARS = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = TZD state = scope:day_seat }
+		if = {
+			limit = { exists = c:TZD }
+			create_diplomatic_pact = { country = c:TZD type = colony }
+			if = {
+				limit = { c:TZD = { day_manageable = yes } }
+				s:STATE_CENTRAL_PROVINCES = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZD ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZD = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZD }
+						}
+					}
+				}
+				s:STATE_BOMBAY = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZD ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZD = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZD }
+						}
+					}
+				}
+				s:STATE_HYDERABAD = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZD ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZD = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZD }
+						}
+					}
+				}
+				s:STATE_MYSORE = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZD ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZD = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZD }
+						}
+					}
+				}
+				s:STATE_KURNOOL = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZD ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZD = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZD }
+						}
+					}
+				}
+				s:STATE_CIRCARS = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZD ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZD = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZD }
+						}
+					}
+				}
+				c:TZD = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_tze = {
+	if = {
+		limit = { day_found_tze_ready = yes }
+		if = {
+			limit = { s:STATE_SINDH = { day_found_region = yes } }
+			s:STATE_SINDH = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_SINDH = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_PUNJAB = { day_found_region = yes } }
+			s:STATE_PUNJAB = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_PUNJAB = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_HILL_PUNJAB = { day_found_region = yes } }
+			s:STATE_HILL_PUNJAB = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_HILL_PUNJAB = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_PASHTUNISTAN = { day_found_region = yes } }
+			s:STATE_PASHTUNISTAN = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_PASHTUNISTAN = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_QUETTA = { day_found_region = yes } }
+			s:STATE_QUETTA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_QUETTA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_BALUCHISTAN = { day_found_region = yes } }
+			s:STATE_BALUCHISTAN = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_BALUCHISTAN = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = TZE state = scope:day_seat }
+		if = {
+			limit = { exists = c:TZE }
+			create_diplomatic_pact = { country = c:TZE type = colony }
+			if = {
+				limit = { c:TZE = { day_manageable = yes } }
+				s:STATE_SINDH = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZE ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZE = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZE }
+						}
+					}
+				}
+				s:STATE_PUNJAB = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZE ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZE = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZE }
+						}
+					}
+				}
+				s:STATE_HILL_PUNJAB = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZE ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZE = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZE }
+						}
+					}
+				}
+				s:STATE_PASHTUNISTAN = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZE ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZE = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZE }
+						}
+					}
+				}
+				s:STATE_QUETTA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZE ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZE = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZE }
+						}
+					}
+				}
+				s:STATE_BALUCHISTAN = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZE ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZE = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZE }
+						}
+					}
+				}
+				c:TZE = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_tzf = {
+	if = {
+		limit = { day_found_tzf_ready = yes }
+		if = {
+			limit = { s:STATE_DELHI = { day_found_region = yes } }
+			s:STATE_DELHI = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_DELHI = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_AGRA = { day_found_region = yes } }
+			s:STATE_AGRA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_AGRA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_AWADH = { day_found_region = yes } }
+			s:STATE_AWADH = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_AWADH = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_BUNDELKHAND = { day_found_region = yes } }
+			s:STATE_BUNDELKHAND = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_BUNDELKHAND = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = TZF state = scope:day_seat }
+		if = {
+			limit = { exists = c:TZF }
+			create_diplomatic_pact = { country = c:TZF type = colony }
+			if = {
+				limit = { c:TZF = { day_manageable = yes } }
+				s:STATE_DELHI = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZF ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZF = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZF }
+						}
+					}
+				}
+				s:STATE_AGRA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZF ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZF = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZF }
+						}
+					}
+				}
+				s:STATE_AWADH = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZF ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZF = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZF }
+						}
+					}
+				}
+				s:STATE_BUNDELKHAND = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:TZF ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:TZF = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:TZF }
+						}
+					}
+				}
+				c:TZF = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}
+day_found_hzy = {
+	if = {
+		limit = { day_found_hzy_ready = yes }
+		if = {
+			limit = { s:STATE_MADRAS = { day_found_region = yes } }
+			s:STATE_MADRAS = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_MADRAS = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_TRAVANCORE = { day_found_region = yes } }
+			s:STATE_TRAVANCORE = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_TRAVANCORE = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_WEST_BENGAL = { day_found_region = yes } }
+			s:STATE_WEST_BENGAL = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_WEST_BENGAL = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_EAST_BENGAL = { day_found_region = yes } }
+			s:STATE_EAST_BENGAL = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_EAST_BENGAL = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_BIHAR = { day_found_region = yes } }
+			s:STATE_BIHAR = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_BIHAR = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_ORISSA = { day_found_region = yes } }
+			s:STATE_ORISSA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_ORISSA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_ASSAM = { day_found_region = yes } }
+			s:STATE_ASSAM = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_ASSAM = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_RAJPUTANA = { day_found_region = yes } }
+			s:STATE_RAJPUTANA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_RAJPUTANA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_GUJARAT = { day_found_region = yes } }
+			s:STATE_GUJARAT = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_GUJARAT = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_MALWA = { day_found_region = yes } }
+			s:STATE_MALWA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_MALWA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_CENTRAL_PROVINCES = { day_found_region = yes } }
+			s:STATE_CENTRAL_PROVINCES = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_CENTRAL_PROVINCES = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_BOMBAY = { day_found_region = yes } }
+			s:STATE_BOMBAY = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_BOMBAY = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_HYDERABAD = { day_found_region = yes } }
+			s:STATE_HYDERABAD = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_HYDERABAD = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_MYSORE = { day_found_region = yes } }
+			s:STATE_MYSORE = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_MYSORE = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_KURNOOL = { day_found_region = yes } }
+			s:STATE_KURNOOL = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_KURNOOL = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_CIRCARS = { day_found_region = yes } }
+			s:STATE_CIRCARS = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_CIRCARS = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_SINDH = { day_found_region = yes } }
+			s:STATE_SINDH = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_SINDH = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_PUNJAB = { day_found_region = yes } }
+			s:STATE_PUNJAB = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_PUNJAB = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_HILL_PUNJAB = { day_found_region = yes } }
+			s:STATE_HILL_PUNJAB = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_HILL_PUNJAB = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_PASHTUNISTAN = { day_found_region = yes } }
+			s:STATE_PASHTUNISTAN = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_PASHTUNISTAN = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_QUETTA = { day_found_region = yes } }
+			s:STATE_QUETTA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_QUETTA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_BALUCHISTAN = { day_found_region = yes } }
+			s:STATE_BALUCHISTAN = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_BALUCHISTAN = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_DELHI = { day_found_region = yes } }
+			s:STATE_DELHI = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_DELHI = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_AGRA = { day_found_region = yes } }
+			s:STATE_AGRA = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_AGRA = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_AWADH = { day_found_region = yes } }
+			s:STATE_AWADH = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_AWADH = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		else_if = {
+			limit = { s:STATE_BUNDELKHAND = { day_found_region = yes } }
+			s:STATE_BUNDELKHAND = {
+				random_scope_state = {
+					limit = { day_found_land = yes OR = { c:DAY ?= owner NOT = { s:STATE_BUNDELKHAND = { any_scope_state = { c:DAY ?= owner day_found_land = yes } } } } }
+					save_scope_as = day_seat
+					owner = { save_scope_as = day_origin }
+				}
+			}
+		}
+		create_country = { origin = scope:day_origin tag = HZY state = scope:day_seat }
+		if = {
+			limit = { exists = c:HZY }
+			create_diplomatic_pact = { country = c:HZY type = dominion }
+			if = {
+				limit = { c:HZY = { day_manageable = yes } }
+				s:STATE_MADRAS = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_TRAVANCORE = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_WEST_BENGAL = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_EAST_BENGAL = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_BIHAR = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_ORISSA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_ASSAM = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_RAJPUTANA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_GUJARAT = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_MALWA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_CENTRAL_PROVINCES = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_BOMBAY = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_HYDERABAD = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_MYSORE = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_KURNOOL = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_CIRCARS = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_SINDH = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_PUNJAB = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_HILL_PUNJAB = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_PASHTUNISTAN = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_QUETTA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_BALUCHISTAN = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_DELHI = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_AGRA = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_AWADH = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				s:STATE_BUNDELKHAND = {
+					if = {
+						limit = { day_found_region = yes }
+						every_scope_state = {
+							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
+							if = {
+								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+								owner = { save_scope_as = day_last_donor }
+								c:HZY = { annex = scope:day_last_donor }
+							}
+							else = { set_state_owner = c:HZY }
+						}
+					}
+				}
+				c:HZY = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
+			}
+		}
+	}
+}

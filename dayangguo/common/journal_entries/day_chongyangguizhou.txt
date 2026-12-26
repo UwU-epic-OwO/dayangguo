@@ -1,0 +1,69 @@
+﻿je_chongyangguizhou = {
+	group = je_group_day_seas
+	activation_description = {
+		always = yes
+	}
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	scripted_button = je_day_integrate_australia
+
+	is_shown_in_lobby = {
+		exists = c:DAY
+		this ?= c:DAY
+	}
+
+
+
+
+
+	widget = {
+		gui = "gui/journal_entry_widgets/day_settlers.gui"
+		name = "widget_day_settlers"
+		container = "custom_widget_container_3"
+	}
+	weight = 10000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = control_all_of_china_tt
+				has_variable = control_all_of_china_var
+			}
+
+
+		}
+		effect = {
+			add_journal_entry = {
+				type = je_populate_frontiers
+				target = root
+			}
+
+		}
+	}
+}
+
+je_populate_frontiers = {
+	group = je_group_day_seas
+	activation_description = {
+		always = yes
+	}
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	scripted_button = je_day_integrate_manchuria
+	scripted_button = je_day_integrate_mongolia
+	scripted_button = je_day_integrate_dzungaria
+	scripted_button = je_day_integrate_tibet
+	scripted_button = je_day_integrate_australia
+
+	widget = {
+		gui = "gui/journal_entry_widgets/day_settlers.gui"
+		name = "widget_day_settlers"
+		container = "custom_widget_container_3"
+	}
+	weight = 10000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

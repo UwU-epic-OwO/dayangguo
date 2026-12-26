@@ -1,0 +1,29 @@
+﻿l_simp_chinese:
+ # ============================================================
+ # 既有日志条目 / 决策的条件文本（第二批：completion 与 fail 条件）
+ # ============================================================
+
+ # ---- 南洋：收复吕宋 ----
+ je_reclaim_luzon_complete_tt: "使[concept_country]#bold 菲律宾#!成为汉洲附庸；或在菲律宾不复存在后，由汉洲或其附庸控制[GetStateRegion('STATE_LUZON').GetName]、[GetStateRegion('STATE_VISAYAS').GetName]与[GetStateRegion('STATE_MINDANAO').GetName]\n\n#italic 须在和谈中正式取得；仅军事占领不计。#!"
+
+ # ---- 南洋：经略东印度 ----
+ je_influence_east_india_complete_tt: "使[concept_country]#bold 东印度#!成为汉洲附庸；或在东印度不复存在后，控制[GetStateRegion('STATE_WEST_JAVA').GetName]、[GetStateRegion('STATE_CENTRAL_JAVA').GetName]、[GetStateRegion('STATE_WEST_BORNEO').GetName]与[GetStateRegion('STATE_EAST_BORNEO').GetName]\n\n#italic 须在和谈中正式取得；仅军事占领不计。#!"
+
+ # ---- 华夷之辩：诸族整合 ----
+ je_huayizhibian_integrate_complete_tt: "使槐岛土著、澳洲人、原住民与毛利四族的平均[concept_acceptance]#bold 文化接纳度#!均达 50，或通过[concept_law]#bold 多元文化法#!"
+ je_huayizhibian_integrate_fail_tt: "爆发[concept_civil_war]#bold 分离主义内战#!，且内战进度达 75%"
+
+ # ---- 政治危机：妥协 ----
+ je_day_political_crisis_complete_tt: "保留均田制，并落实农民代表、资格性选举、普选或君主制下的赵宋正统。"
+
+ # ---- 内战善后 ----
+ je_day_civil_war_rebuild_complete_tt: "周饶大陆（[GetGeographicRegion('geographic_region_zhourao_region').GetName]）全部州区域均已[concept_incorporated_state]#bold 并入#!，且动乱降至 25% 以下"
+
+ # ---- 备战 ----
+ je_prepare_army_complete_tt: "完成[concept_army]#bold 军备#!：已研究[GetTechnology('general_staff').GetName]与[GetTechnology('screw_frigate').GetName]，全部[concept_building]#bold 兵营#!脱离「无组织」状态，后勤中心不缺货，舰队满编 #bold 40#! 艘——或已选择抢先开战"
+
+ # ---- 重建琼州 ----
+ je_rebuild_qiongzhou_complete_tt: "[GetStateRegion('STATE_GUANGDONG').GetName]动乱低于 #bold 20%#!，重工业 ≥#bold 10#! 级、轻工业 ≥#bold 20#! 级、[concept_building]#bold 大学#! ≥#bold 10#! 级，失业率低于 #bold 10%#!，且半数人口生活水平达 #bold 11#!"
+
+ # ---- 定汉文化为主流 ----
+ add_han_primary_culture_decision_possible_tt: "已完成[concept_journal_entry]#bold 舆图重光#!；或已控制[GetGeographicRegion('geographic_region_day_jiangnan').GetName]九成州区域；或已控制[GetGeographicRegion('geographic_region_china').GetName]半数州区域\n\n#italic 须在和谈中正式取得；仅军事占领不计。#!"

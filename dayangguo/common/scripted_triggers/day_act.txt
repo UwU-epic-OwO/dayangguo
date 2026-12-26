@@ -1,0 +1,49 @@
+﻿# The British proposal requires both signatories and a Qing administration in Guangdong.
+da_qiongzhou_talks_possible = {
+	exists = c:GBR
+	exists = c:CHI
+	exists = s:STATE_GUANGDONG.region_state:CHI
+	c:CHI ?= { NOT = { has_variable = opium_wars_won } }
+}
+
+da_qing_guangdong_targets = {
+	exists = c:CHI
+	OR = { exists = s:STATE_GUANGDONG.region_state:CHI exists = s:STATE_SHAOZHOU.region_state:CHI }
+}
+
+da_qing_south_targets = {
+	exists = c:CHI
+	OR = {
+		exists = s:STATE_GUANGXI.region_state:CHI
+		exists = s:STATE_FUJIAN.region_state:CHI
+		exists = s:STATE_FORMOSA.region_state:CHI
+		exists = s:STATE_ZHEJIANG.region_state:CHI
+		exists = s:STATE_SOUTHERN_ANHUI.region_state:CHI
+		exists = s:STATE_SUZHOU.region_state:CHI
+		exists = s:STATE_NANJING.region_state:CHI
+		exists = s:STATE_EASTERN_HUBEI.region_state:CHI
+		exists = s:STATE_WESTERN_HUBEI.region_state:CHI
+		exists = s:STATE_JIANGXI.region_state:CHI
+		exists = s:STATE_CHONGQING.region_state:CHI
+		exists = s:STATE_SICHUAN.region_state:CHI
+		exists = s:STATE_YUNNAN.region_state:CHI
+		exists = s:STATE_GUIZHOU.region_state:CHI
+		exists = s:STATE_HUNAN.region_state:CHI
+	}
+}
+
+da_qing_north_targets = {
+	exists = c:CHI
+	OR = {
+		exists = s:STATE_XIAN.region_state:CHI
+		exists = s:STATE_SHANXI.region_state:CHI
+		exists = s:STATE_GANSU.region_state:CHI
+		exists = s:STATE_NINGXIA.region_state:CHI
+		exists = s:STATE_NORTHERN_ANHUI.region_state:CHI
+		exists = s:STATE_JIANGSU.region_state:CHI
+		exists = s:STATE_BEIJING.region_state:CHI
+		exists = s:STATE_ZHILI.region_state:CHI
+		exists = s:STATE_SHANDONG.region_state:CHI
+		exists = s:STATE_HENAN.region_state:CHI
+	}
+}

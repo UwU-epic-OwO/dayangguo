@@ -1,0 +1,603 @@
+﻿je_huayizhibian_integrate_huaidaotuzhu_button = {
+	name = je_huayizhibian_integrate_huaidaotuzhu_button
+	desc = je_huayizhibian_integrate_huaidaotuzhu_button_desc
+	visible = {
+		culture_percent_country = {
+			target = cu:huaidaotuzhu
+			value > 0
+		}
+		NOT = {
+			cu:huaidaotuzhu = {
+				shares_tradition_trait_with_any_primary_culture = c:DAY
+			}
+		}
+	}
+	possible = {
+		OR = {
+			has_technology_researched = pan-nationalism
+			average_sol_for_culture = {
+				target = cu:huaidaotuzhu
+				value > 12
+			}
+			any_scope_state = {
+				state_region = {
+					is_homeland = cu:huaidaotuzhu
+				}
+				any_scope_building = {
+					is_building_type = building_urban_center
+					level >= 3
+				}
+				any_scope_building = {
+					OR = {
+						is_building_type = building_university
+						is_building_type = building_art_academy
+					}
+				}
+				count >= 3
+			}
+		}
+	}
+	selected = {
+	}
+	effect = {
+		cu:huaidaotuzhu = {
+			add_tradition_trait = tradition_zhourao
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+je_huayizhibian_integrate_australian_button = {
+	name = je_huayizhibian_integrate_australian_button
+	desc = je_huayizhibian_integrate_australian_button_desc
+	visible = {
+		culture_percent_country = {
+			target = cu:australian
+			value > 0
+		}
+		NOT = {
+			cu:australian = {
+				shares_tradition_trait_with_any_primary_culture = c:DAY
+			}
+		}
+	}
+	possible = {
+		OR = {
+			has_technology_researched = pan-nationalism
+			average_sol_for_culture = {
+				target = cu:australian
+				value > 12
+			}
+			any_scope_state = {
+				state_region = {
+					is_homeland = cu:australian
+				}
+				any_scope_building = {
+					is_building_type = building_urban_center
+					level >= 3
+				}
+				any_scope_building = {
+					OR = {
+						is_building_type = building_university
+						is_building_type = building_art_academy
+					}
+				}
+				percent >= 0.6
+			}
+		}
+	}
+	selected = {
+	}
+	effect = {
+		cu:australian = {
+			add_tradition_trait = tradition_zhourao
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+je_huayizhibian_integrate_aborigine_button = {
+	name = je_huayizhibian_integrate_aborigine_button
+	desc = je_huayizhibian_integrate_aborigine_button_desc
+	visible = {
+		culture_percent_country = {
+			target = cu:aborigine
+			value > 0
+		}
+		NOT = {
+			cu:aborigine = {
+				shares_tradition_trait_with_any_primary_culture = c:DAY
+			}
+		}
+	}
+	possible = {
+		OR = {
+			has_technology_researched = pan-nationalism
+			average_sol_for_culture = {
+				target = cu:aborigine
+				value > 12
+			}
+			any_scope_state = {
+				state_region = {
+					is_homeland = cu:aborigine
+				}
+				any_scope_building = {
+					is_building_type = building_urban_center
+					level >= 3
+				}
+				any_scope_building = {
+					OR = {
+						is_building_type = building_university
+						is_building_type = building_art_academy
+					}
+				}
+				percent >= 0.6
+			}
+		}
+	}
+	selected = {
+	}
+	effect = {
+		cu:aborigine = {
+			add_tradition_trait = tradition_zhourao
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+je_huayizhibian_integrate_maori_button = {
+	name = je_huayizhibian_integrate_maori_button
+	desc = je_huayizhibian_integrate_maori_button_desc
+	visible = {
+		culture_percent_country = {
+			target = cu:maori
+			value > 0
+		}
+		NOT = {
+			cu:maori = {
+				shares_tradition_trait_with_any_primary_culture = c:DAY
+			}
+		}
+	}
+	possible = {
+		OR = {
+			has_technology_researched = pan-nationalism
+			average_sol_for_culture = {
+				target = cu:maori
+				value > 12
+			}
+			any_scope_state = {
+				state_region = {
+					is_homeland = cu:maori
+				}
+				any_scope_building = {
+					is_building_type = building_urban_center
+					level >= 3
+				}
+				any_scope_building = {
+					OR = {
+						is_building_type = building_university
+						is_building_type = building_art_academy
+					}
+				}
+				count >= 2
+			}
+		}
+	}
+	selected = {
+	}
+	effect = {
+		cu:maori = {
+			add_tradition_trait = tradition_zhourao
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+je_sign_treaty_of_qiongzhou_button = {
+	name = je_sign_treaty_of_qiongzhou_button
+	desc = je_sign_treaty_of_qiongzhou_button_desc
+	possible = {
+		hidden_trigger = { da_qiongzhou_talks_possible = yes }
+		OR = {
+			custom_tooltip = {
+				text = gbr_won_opium_war_tt
+				c:CHI = {
+					has_modifier = opium_wars_lost
+				}
+			}
+			custom_tooltip = {
+				text = chi_has_opium_addiction_tt
+				c:CHI = {
+					has_modifier = opium_wars_addiction_modifier
+				}
+			}
+		}
+		AND = {
+			NOT = {
+				c:GBR = {
+					is_owed_obligation_by = c:DAY
+				}
+			}
+			OR = {
+				country_rank = rank_value:great_power
+				AND = {
+					country_rank = rank_value:major_power
+					c:GBR = {
+						relations:ROOT >= 50
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = je_sign_treaty_of_qiongzhou_button_effect_tt
+			s:STATE_GUANGDONG = {
+				set_owner_of_provinces = {
+					country = c:DAY
+					provinces = {
+						xDC137A
+						x30B0E0
+						x62BF42
+						x156AC0
+						xA92B88
+						xCB457A
+					}
+				}
+			}
+		}
+		if = { limit = { NOT = { has_variable = da_signed_qiongzhou } } set_variable = da_signed_qiongzhou }
+		set_variable = treaty_of_qiongzhou_signed_var
+		set_owes_obligation_to = {
+			country = c:GBR
+			setting = yes
+		}
+		create_bidirectional_truce = {
+			country = c:CHI
+			months = 60
+		}
+		create_treaty = {
+			name = treaty_of_qiongzhou
+			first_country = c:DAY
+			second_country = c:GBR
+			is_draft = no
+			binding_period = {
+				years = 10
+			}
+			articles_to_create = {
+				{
+					article = trade_privilege
+					source_country = c:DAY
+					target_country = c:GBR
+				}
+				{
+					article = money_transfer
+					source_country = c:DAY
+					target_country = c:GBR
+					inputs = {
+						{
+							quantity = 2000
+						}
+					}
+				}
+				{
+					article = military_assistance
+					source_country = c:GBR
+					target_country = c:DAY
+				}
+			}
+		}
+		hidden_effect = {
+			s:STATE_GUANGDONG = {
+				region_state:DAY ?= {
+					set_state_name = split_state_qiongzhou
+					set_state_type = incorporated
+				}
+			}
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+je_rush_the_war_button = {
+	name = je_rush_the_war_button
+	desc = je_rush_the_war_button_desc
+	visible = {
+		NOT = {
+			has_variable = rush_the_war_var
+		}
+	}
+	effect = {
+		set_variable = rush_the_war_var
+		custom_tooltip = warning_war_tt
+	}
+	ai_chance = {
+		value = 0
+	}
+}
+
+je_day_integrate_manchuria = {
+	name = je_day_integrate_manchuria
+	desc = day_frontier_integration_desc
+	visible = { c:DAY ?= this is_player = no }
+	possible = {
+		any_state = { day_to_manchuria = yes day_ready_to_integrate = yes }
+	}
+	effect = { day_integrate_region = { REGION = day_to_manchuria } }
+	ai_chance = { value = 1 }
+}
+
+je_day_integrate_mongolia = {
+	name = je_day_integrate_mongolia
+	desc = day_frontier_integration_desc
+	visible = { c:DAY ?= this is_player = no }
+	possible = {
+		any_state = { day_to_mongolia = yes day_ready_to_integrate = yes }
+	}
+	effect = { day_integrate_region = { REGION = day_to_mongolia } }
+	ai_chance = { value = 1 }
+}
+
+je_day_integrate_dzungaria = {
+	name = je_day_integrate_dzungaria
+	desc = day_frontier_integration_desc
+	visible = { c:DAY ?= this is_player = no }
+	possible = {
+		any_state = { day_to_dzungaria = yes day_ready_to_integrate = yes }
+	}
+	effect = { day_integrate_region = { REGION = day_to_dzungaria } }
+	ai_chance = { value = 1 }
+}
+
+je_day_integrate_tibet = {
+	name = je_day_integrate_tibet
+	desc = day_frontier_integration_desc
+	visible = { c:DAY ?= this is_player = no }
+	possible = {
+		any_state = { day_to_tibet = yes day_ready_to_integrate = yes }
+	}
+	effect = { day_integrate_region = { REGION = day_to_tibet } }
+	ai_chance = { value = 1 }
+}
+
+je_day_integrate_australia = {
+	name = je_day_integrate_australia
+	desc = day_frontier_integration_desc
+	visible = { c:DAY ?= this is_player = no }
+	possible = {
+
+		any_state = { day_to_australia = yes day_ready_to_integrate = yes }
+	}
+	effect = { day_integrate_region = { REGION = day_to_australia } }
+	ai_chance = { value = 1 }
+}
+
+je_support_hua_uprising_button = {
+	name = je_support_hua_uprising_button
+	desc = je_support_hua_uprising_button_desc
+	visible = {
+		this ?= c:DAY
+		NOT = {
+			has_variable = supported_hua_var
+		}
+	}
+	possible = {
+		exists = c:PHI
+	}
+	effect = {
+		set_variable = supported_hua_var
+		trigger_event = {
+			id = nanyangxinju.14
+			popup = yes
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+je_reachout_to_lanfang_button = {
+	name = je_reachout_to_lanfang_button
+	desc = je_reachout_to_lanfang_button_desc
+	visible = {
+		this ?= c:DAY
+		NOT = {
+			has_variable = reachedout_to_lanfang_var
+		}
+	}
+	possible = {
+	}
+	effect = {
+		trigger_event = {
+			id = nanyangxinju.24
+			popup = yes
+		}
+		set_variable = reachedout_to_lanfang_var
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+je_contact_the_british_button = {
+	name = je_contact_the_british_button
+	desc = je_contact_the_british_button_desc
+	visible = {
+		this ?= c:DAY
+		NOT = {
+			has_variable = made_a_choice_var
+		}
+	}
+	possible = {
+		c:GBR = {
+			relations:ROOT >= 50
+		}
+	}
+	effect = {
+		set_variable = made_a_choice_var
+		trigger_event = {
+			id = nanyangxinju.26
+			popup = yes
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+je_use_force_button = {
+	name = je_use_force_button
+	desc = je_use_force_button_desc
+	visible = {
+		exists = c:DEI
+		this ?= c:DAY
+		NOT = {
+			has_variable = made_a_choice_var
+		}
+	}
+	possible = {
+		exists = c:DEI
+		army_power_projection > c:DEI.army_power_projection
+		naval_power_projection > c:DEI.naval_power_projection
+	}
+	effect = {
+		set_variable = made_a_choice_var
+		create_diplomatic_play = {
+			target_country = c:DEI
+			escalation = 80
+			type = dp_annex_war
+			add_war_goal = {
+				holder = c:DEI
+				type = humiliation
+				target_country = c:DAY
+			}
+			add_war_goal = {
+				holder = c:DEI
+				type = conquer_state
+				target_state = s:STATE_HUAIBEI.region_state:DAY
+			}
+			add_war_goal = {
+				holder = c:DEI
+				type = conquer_state
+				target_state = s:STATE_HUAIXI.region_state:DAY
+			}
+			add_war_goal = {
+				holder = c:DEI
+				type = conquer_state
+				target_state = s:STATE_HUAINAN.region_state:DAY
+			}
+			add_war_goal = {
+				holder = c:DEI
+				type = conquer_state
+				target_state = s:STATE_HUAIDONG.region_state:DAY
+			}
+		}
+		hidden_effect = {
+			change_infamy = -80
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+je_threaten_using_navy_button = {
+	name = je_threaten_using_navy_button
+	desc = je_threaten_using_navy_button_desc
+	visible = {
+		exists = c:DEI
+		exists = c:NET
+		this ?= c:DAY
+		NOT = {
+			has_variable = made_a_choice_var
+		}
+	}
+	possible = {
+		exists = c:DEI
+		exists = c:NET
+		OR = {
+			naval_power_projection > {
+				add = c:DEI.naval_power_projection
+				add = c:NET.naval_power_projection
+				multiply = 1.5
+			}
+			c:NET = {
+				in_default = yes
+			}
+			c:NET = {
+				has_modifier = declared_bankruptcy
+			}
+		}
+		OR = {
+			country_rank = rank_value:great_power
+			global_country_ranking < c:NET.global_country_ranking
+		}
+	}
+	effect = {
+		set_variable = made_a_choice_var
+		transfer_subject = c:DEI
+		add_treasury = -100000
+		c:NET = {
+			add_treasury = 100000
+		}
+		change_relations = {
+			country = c:NET
+			value = -20
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+je_grant_rural_folk_privilege_button = {
+	name = je_grant_rural_folk_privilege_button
+	desc = je_grant_rural_folk_privilege_button_desc
+	visible = {
+		this ?= c:DAY
+		NOT = {
+			active_law:lawgroup_distribution_of_power = {
+				has_amendment = amendment_type:amendment_rural_folk_representative
+			}
+		}
+	}
+	possible = {
+		legitimacy >= 25
+		OR = {
+			has_ruling_interest_group = ig_rural_folk
+			NOT = {
+				OR = {
+					has_ruling_interest_group = ig_landowners
+					has_ruling_interest_group = ig_industrialists
+				}
+			}
+		}
+		OR = {
+			has_law = law_type:law_wealth_voting
+			has_law = law_type:law_landed_voting
+		}
+	}
+	effect = {
+		set_variable = da_representatives
+		active_law:lawgroup_distribution_of_power = {
+			add_amendment = {
+				type = amendment_rural_folk_representative
+				sponsor = prev.ig:ig_rural_folk
+			}
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}

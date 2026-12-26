@@ -1,0 +1,26 @@
+﻿l_simp_chinese:
+ # ============================================================
+ # 勒石以铭（逐州立碑）
+ # 十座碑祠各绑一州，收复即立，不再按大区解锁
+ # ============================================================
+ je_day_monuments: "勒石以铭"
+ je_day_monuments_desc: "崖山之后五百余年，殉国者无祠可依，守节者无碑可认。今故土渐复，正宜随所在之地逐一勒石——以慰其人，以纪其事，以使后人知此土何以复归。"
+
+ je_day_monuments_reason: "汉洲立国于周饶已五百余载，国中所祭者，唯开国诸公；而宋室南渡、靖康北狩以来之忠魂，则散在故土，无人主祀。国会文化教育委员会与历史档案局联名呈请：凡光复之地，皆宜就地兴工，为殉国者立祠、为守节者树碑。所议十处碑位，各随其人其地而定——\n\n  · 崖山英烈祠 · [GetStateRegion('STATE_GUANGDONG').GetName]\n  · 朱子祠 · [GetStateRegion('STATE_FUJIAN').GetName]\n  · 稼轩祠 · [GetStateRegion('STATE_JIANGXI').GetName]\n  · 文山祠 · [GetStateRegion('STATE_JIANGXI').GetName]\n  · 陆公祠 · [GetStateRegion('STATE_ZHEJIANG').GetName]\n  · 岳王庙 · [GetStateRegion('STATE_HENAN').GetName]\n  · 蕲王祠 · [GetStateRegion('STATE_XIAN').GetName]\n  · 宗公祠 · [GetStateRegion('STATE_ZHEJIANG').GetName]\n  · 燕云归汉纪念碑 · [GetStateRegion('STATE_BEIJING').GetName]\n  · 汴梁故都遗址 · [GetStateRegion('STATE_HENAN').GetName]\n\n碑非可虚立，亦非可遥祭。一处之地未归，则一处之碑不兴——故十碑之成，不在决战之胜负，而在一州一府之渐复。江西、浙江、河南三州各承载两碑，其余诸州各一碑，皆须将此地正式纳入版籍，方可动工。"
+
+ je_day_monuments_possible_tt: "中国本土已有任一碑位[concept_state]#bold 州#!归入汉洲版籍"
+ je_day_monuments_complete_tt: "十座碑祠俱已落成"
+
+ day_monument_site_reclaimed_tt: "此地已归汉洲版籍，可于此兴工立碑"
+ day_monument_south_complete_tt: "#v 勒石以铭·南渡篇#! 五碑俱成，全国文教一时称盛"
+ day_monument_north_complete_tt: "#v 勒石以铭·北顾篇#! 五碑俱成，北伐之功永志于石"
+ je_day_monuments_reward_header: "十碑俱立"
+ je_day_monuments_complete_desc: "$event_effect_all_of_the_following$\n•获得#bold 勒石以铭·文教大成#!永久修正：#bold [concept_prestige]#! #green+15%#!、#bold 合法性#! #green+25#!、受教育机会 #green+10%#!"
+
+# ── 勒石以铭：十碑俱立（JE 完成事件）────────────────────────────────────
+# JE 的奖励改由这个事件发放，日志里只说明「会触发事件」。
+ day_monuments.9.t: "十碑俱立"
+ day_monuments.9.d: "南北十碑次第落成。从雷州的海风到北疆的霜雪，汉家文字第一次以石头的形式，遍布这片大陆。\n\n碑上刻着的不只是功业，还有那些一路走来的名字：渡海的舟子、屯田的农夫、阵亡的兵卒、在灯下校勘经籍的书生。他们中的大多数不会被人记住，但碑会。\n\n自此以后，凡有人行经此地，抬头便知：这片山河，归谁所有。"
+ day_monuments.9.f: "碑者，悲也；亦所以垂久远。"
+ day_monuments.9.a: "勒石燕然，以志不朽。"
+ je_day_monuments_reward_event_tt: "触发#v $day_monuments.9.t$#!事件，#bold 勒石以铭·文教大成#!永久修正由该事件授予。"

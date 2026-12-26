@@ -1,0 +1,21 @@
+﻿je_group_day_court = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_internal_affairs.dds"
+	themed = yes
+}
+
+je_group_day_seas = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_expeditions.dds"
+	themed = yes
+}
+
+je_group_day_homeland = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/je_group_illu_qing.dds"
+	themed = yes
+}
+

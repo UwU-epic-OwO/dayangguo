@@ -1,0 +1,3844 @@
+﻿flowcontainer = {
+	name = "widget_day_settlers"
+	direction = vertical
+	ignoreinvisible = yes
+	spacing = 7
+	flowcontainer = {
+		spacing = 0
+		visible = "[GetScriptedGui('day_mig_late').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		widget = {
+		    size = { 98 42 }
+		    tab_button = {
+		        size = { 98 42 }
+		        tooltip = "day_map_australia_tt"
+		        enabled = "[GetScriptedGui('day_map_australia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		        onclick = "[GetScriptedGui('day_map_australia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		    icon = {
+		        using = selected_tabs
+		        size = { 98 42 }
+		        visible = "[GetScriptedGui('day_map_australia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		        alwaystransparent = yes
+		    }
+		    textbox = {
+		        parentanchor = center
+		        position = { 0 3 }
+		        autoresize = yes
+		        max_width = 88
+		        fontsize = 17
+		        fontsize_min = 12
+		        align = center|nobaseline
+		        text = "day_map_australia"
+		        alwaystransparent = yes
+		    }
+		}
+		widget = {
+		    size = { 98 42 }
+		    tab_button = {
+		        size = { 98 42 }
+		        tooltip = "day_map_manchuria_tt"
+		        enabled = "[GetScriptedGui('day_map_manchuria').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		        onclick = "[GetScriptedGui('day_map_manchuria').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		    icon = {
+		        using = selected_tabs
+		        size = { 98 42 }
+		        visible = "[GetScriptedGui('day_map_manchuria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		        alwaystransparent = yes
+		    }
+		    textbox = {
+		        parentanchor = center
+		        position = { 0 3 }
+		        autoresize = yes
+		        max_width = 88
+		        fontsize = 17
+		        fontsize_min = 12
+		        align = center|nobaseline
+		        text = "day_map_manchuria"
+		        alwaystransparent = yes
+		    }
+		}
+		widget = {
+		    size = { 98 42 }
+		    tab_button = {
+		        size = { 98 42 }
+		        tooltip = "day_map_mongolia_tt"
+		        enabled = "[GetScriptedGui('day_map_mongolia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		        onclick = "[GetScriptedGui('day_map_mongolia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		    icon = {
+		        using = selected_tabs
+		        size = { 98 42 }
+		        visible = "[GetScriptedGui('day_map_mongolia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		        alwaystransparent = yes
+		    }
+		    textbox = {
+		        parentanchor = center
+		        position = { 0 3 }
+		        autoresize = yes
+		        max_width = 88
+		        fontsize = 17
+		        fontsize_min = 12
+		        align = center|nobaseline
+		        text = "day_map_mongolia"
+		        alwaystransparent = yes
+		    }
+		}
+		widget = {
+		    size = { 98 42 }
+		    tab_button = {
+		        size = { 98 42 }
+		        tooltip = "day_map_dzungaria_tt"
+		        enabled = "[GetScriptedGui('day_map_dzungaria').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		        onclick = "[GetScriptedGui('day_map_dzungaria').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		    icon = {
+		        using = selected_tabs
+		        size = { 98 42 }
+		        visible = "[GetScriptedGui('day_map_dzungaria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		        alwaystransparent = yes
+		    }
+		    textbox = {
+		        parentanchor = center
+		        position = { 0 3 }
+		        autoresize = yes
+		        max_width = 88
+		        fontsize = 17
+		        fontsize_min = 12
+		        align = center|nobaseline
+		        text = "day_map_dzungaria"
+		        alwaystransparent = yes
+		    }
+		}
+		widget = {
+		    size = { 98 42 }
+		    tab_button = {
+		        size = { 98 42 }
+		        tooltip = "day_map_tibet_tt"
+		        enabled = "[GetScriptedGui('day_map_tibet').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		        onclick = "[GetScriptedGui('day_map_tibet').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		    icon = {
+		        using = selected_tabs
+		        size = { 98 42 }
+		        visible = "[GetScriptedGui('day_map_tibet_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		        alwaystransparent = yes
+		    }
+		    textbox = {
+		        parentanchor = center
+		        position = { 0 3 }
+		        autoresize = yes
+		        max_width = 88
+		        fontsize = 17
+		        fontsize_min = 12
+		        align = center|nobaseline
+		        text = "day_map_tibet"
+		        alwaystransparent = yes
+		    }
+		}
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[GetScriptedGui('day_map_australia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		widget = {
+			size = { 490 380 }
+			icon = { size = { 490 380 } texture = "gfx/interface/day_chart/settle_australia.dds" alwaystransparent = yes }
+			icon = {
+				position = { 244 241 }
+				size = { 18 21 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huijing_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_huijing_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 244 241 }
+				size = { 18 21 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huijing_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_huijing_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 244 241 }
+				size = { 18 21 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huijing_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_huijing_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 244 241 }
+				size = { 18 21 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huijing_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_huijing_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 244 241 }
+				size = { 18 21 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huijing_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_huijing_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 248 196 }
+				size = { 32 46 }
+				texture = "gfx/interface/day_chart/states/settle_australia_new_south_wales_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_new_south_wales_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 248 196 }
+				size = { 32 46 }
+				texture = "gfx/interface/day_chart/states/settle_australia_new_south_wales_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_new_south_wales_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 248 196 }
+				size = { 32 46 }
+				texture = "gfx/interface/day_chart/states/settle_australia_new_south_wales_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_new_south_wales_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 248 196 }
+				size = { 32 46 }
+				texture = "gfx/interface/day_chart/states/settle_australia_new_south_wales_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_new_south_wales_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 248 196 }
+				size = { 32 46 }
+				texture = "gfx/interface/day_chart/states/settle_australia_new_south_wales_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_new_south_wales_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 218 229 }
+				size = { 32 43 }
+				texture = "gfx/interface/day_chart/states/settle_australia_victoria_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_victoria_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 218 229 }
+				size = { 32 43 }
+				texture = "gfx/interface/day_chart/states/settle_australia_victoria_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_victoria_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 218 229 }
+				size = { 32 43 }
+				texture = "gfx/interface/day_chart/states/settle_australia_victoria_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_victoria_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 218 229 }
+				size = { 32 43 }
+				texture = "gfx/interface/day_chart/states/settle_australia_victoria_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_victoria_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 218 229 }
+				size = { 32 43 }
+				texture = "gfx/interface/day_chart/states/settle_australia_victoria_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_victoria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 190 235 }
+				size = { 42 35 }
+				texture = "gfx/interface/day_chart/states/settle_australia_xunxi_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_xunxi_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 190 235 }
+				size = { 42 35 }
+				texture = "gfx/interface/day_chart/states/settle_australia_xunxi_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_xunxi_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 190 235 }
+				size = { 42 35 }
+				texture = "gfx/interface/day_chart/states/settle_australia_xunxi_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_xunxi_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 190 235 }
+				size = { 42 35 }
+				texture = "gfx/interface/day_chart/states/settle_australia_xunxi_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_xunxi_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 190 235 }
+				size = { 42 35 }
+				texture = "gfx/interface/day_chart/states/settle_australia_xunxi_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_xunxi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 207 199 }
+				size = { 58 42 }
+				texture = "gfx/interface/day_chart/states/settle_australia_xunbei_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_xunbei_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 207 199 }
+				size = { 58 42 }
+				texture = "gfx/interface/day_chart/states/settle_australia_xunbei_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_xunbei_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 207 199 }
+				size = { 58 42 }
+				texture = "gfx/interface/day_chart/states/settle_australia_xunbei_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_xunbei_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 207 199 }
+				size = { 58 42 }
+				texture = "gfx/interface/day_chart/states/settle_australia_xunbei_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_xunbei_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 207 199 }
+				size = { 58 42 }
+				texture = "gfx/interface/day_chart/states/settle_australia_xunbei_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_xunbei_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 174 214 }
+				size = { 38 37 }
+				texture = "gfx/interface/day_chart/states/settle_australia_qianxi_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_qianxi_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 174 214 }
+				size = { 38 37 }
+				texture = "gfx/interface/day_chart/states/settle_australia_qianxi_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_qianxi_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 174 214 }
+				size = { 38 37 }
+				texture = "gfx/interface/day_chart/states/settle_australia_qianxi_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_qianxi_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 174 214 }
+				size = { 38 37 }
+				texture = "gfx/interface/day_chart/states/settle_australia_qianxi_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_qianxi_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 174 214 }
+				size = { 38 37 }
+				texture = "gfx/interface/day_chart/states/settle_australia_qianxi_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_qianxi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 205 165 }
+				size = { 57 57 }
+				texture = "gfx/interface/day_chart/states/settle_australia_qiandong_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_qiandong_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 205 165 }
+				size = { 57 57 }
+				texture = "gfx/interface/day_chart/states/settle_australia_qiandong_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_qiandong_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 205 165 }
+				size = { 57 57 }
+				texture = "gfx/interface/day_chart/states/settle_australia_qiandong_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_qiandong_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 205 165 }
+				size = { 57 57 }
+				texture = "gfx/interface/day_chart/states/settle_australia_qiandong_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_qiandong_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 205 165 }
+				size = { 57 57 }
+				texture = "gfx/interface/day_chart/states/settle_australia_qiandong_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_qiandong_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 154 172 }
+				size = { 72 48 }
+				texture = "gfx/interface/day_chart/states/settle_australia_sunan_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_sunan_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 154 172 }
+				size = { 72 48 }
+				texture = "gfx/interface/day_chart/states/settle_australia_sunan_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_sunan_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 154 172 }
+				size = { 72 48 }
+				texture = "gfx/interface/day_chart/states/settle_australia_sunan_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_sunan_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 154 172 }
+				size = { 72 48 }
+				texture = "gfx/interface/day_chart/states/settle_australia_sunan_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_sunan_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 154 172 }
+				size = { 72 48 }
+				texture = "gfx/interface/day_chart/states/settle_australia_sunan_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_sunan_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 178 119 }
+				size = { 56 61 }
+				texture = "gfx/interface/day_chart/states/settle_australia_subei_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_subei_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 178 119 }
+				size = { 56 61 }
+				texture = "gfx/interface/day_chart/states/settle_australia_subei_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_subei_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 178 119 }
+				size = { 56 61 }
+				texture = "gfx/interface/day_chart/states/settle_australia_subei_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_subei_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 178 119 }
+				size = { 56 61 }
+				texture = "gfx/interface/day_chart/states/settle_australia_subei_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_subei_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 178 119 }
+				size = { 56 61 }
+				texture = "gfx/interface/day_chart/states/settle_australia_subei_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_subei_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 222 132 }
+				size = { 58 68 }
+				texture = "gfx/interface/day_chart/states/settle_australia_queensland_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_queensland_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 222 132 }
+				size = { 58 68 }
+				texture = "gfx/interface/day_chart/states/settle_australia_queensland_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_queensland_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 222 132 }
+				size = { 58 68 }
+				texture = "gfx/interface/day_chart/states/settle_australia_queensland_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_queensland_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 222 132 }
+				size = { 58 68 }
+				texture = "gfx/interface/day_chart/states/settle_australia_queensland_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_queensland_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 222 132 }
+				size = { 58 68 }
+				texture = "gfx/interface/day_chart/states/settle_australia_queensland_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_queensland_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 201 85 }
+				size = { 33 61 }
+				texture = "gfx/interface/day_chart/states/settle_australia_haijiao_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_haijiao_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 201 85 }
+				size = { 33 61 }
+				texture = "gfx/interface/day_chart/states/settle_australia_haijiao_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_haijiao_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 201 85 }
+				size = { 33 61 }
+				texture = "gfx/interface/day_chart/states/settle_australia_haijiao_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_haijiao_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 201 85 }
+				size = { 33 61 }
+				texture = "gfx/interface/day_chart/states/settle_australia_haijiao_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_haijiao_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 201 85 }
+				size = { 33 61 }
+				texture = "gfx/interface/day_chart/states/settle_australia_haijiao_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_haijiao_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 120 88 }
+				size = { 62 47 }
+				texture = "gfx/interface/day_chart/states/settle_australia_fengyi_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_fengyi_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 120 88 }
+				size = { 62 47 }
+				texture = "gfx/interface/day_chart/states/settle_australia_fengyi_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_fengyi_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 120 88 }
+				size = { 62 47 }
+				texture = "gfx/interface/day_chart/states/settle_australia_fengyi_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_fengyi_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 120 88 }
+				size = { 62 47 }
+				texture = "gfx/interface/day_chart/states/settle_australia_fengyi_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_fengyi_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 120 88 }
+				size = { 62 47 }
+				texture = "gfx/interface/day_chart/states/settle_australia_fengyi_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_fengyi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 73 104 }
+				size = { 53 51 }
+				texture = "gfx/interface/day_chart/states/settle_australia_jinli_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_jinli_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 73 104 }
+				size = { 53 51 }
+				texture = "gfx/interface/day_chart/states/settle_australia_jinli_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_jinli_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 73 104 }
+				size = { 53 51 }
+				texture = "gfx/interface/day_chart/states/settle_australia_jinli_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_jinli_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 73 104 }
+				size = { 53 51 }
+				texture = "gfx/interface/day_chart/states/settle_australia_jinli_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_jinli_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 73 104 }
+				size = { 53 51 }
+				texture = "gfx/interface/day_chart/states/settle_australia_jinli_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_jinli_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 31 142 }
+				size = { 57 58 }
+				texture = "gfx/interface/day_chart/states/settle_australia_chiling_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_chiling_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 31 142 }
+				size = { 57 58 }
+				texture = "gfx/interface/day_chart/states/settle_australia_chiling_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_chiling_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 31 142 }
+				size = { 57 58 }
+				texture = "gfx/interface/day_chart/states/settle_australia_chiling_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_chiling_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 31 142 }
+				size = { 57 58 }
+				texture = "gfx/interface/day_chart/states/settle_australia_chiling_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_chiling_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 31 142 }
+				size = { 57 58 }
+				texture = "gfx/interface/day_chart/states/settle_australia_chiling_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_chiling_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 41 189 }
+				size = { 25 55 }
+				texture = "gfx/interface/day_chart/states/settle_australia_western_australia_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_western_australia_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 41 189 }
+				size = { 25 55 }
+				texture = "gfx/interface/day_chart/states/settle_australia_western_australia_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_western_australia_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 41 189 }
+				size = { 25 55 }
+				texture = "gfx/interface/day_chart/states/settle_australia_western_australia_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_western_australia_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 41 189 }
+				size = { 25 55 }
+				texture = "gfx/interface/day_chart/states/settle_australia_western_australia_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_western_australia_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 41 189 }
+				size = { 25 55 }
+				texture = "gfx/interface/day_chart/states/settle_australia_western_australia_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_western_australia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 62 212 }
+				size = { 63 30 }
+				texture = "gfx/interface/day_chart/states/settle_australia_wuxi_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_wuxi_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 62 212 }
+				size = { 63 30 }
+				texture = "gfx/interface/day_chart/states/settle_australia_wuxi_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_wuxi_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 62 212 }
+				size = { 63 30 }
+				texture = "gfx/interface/day_chart/states/settle_australia_wuxi_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_wuxi_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 62 212 }
+				size = { 63 30 }
+				texture = "gfx/interface/day_chart/states/settle_australia_wuxi_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_wuxi_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 62 212 }
+				size = { 63 30 }
+				texture = "gfx/interface/day_chart/states/settle_australia_wuxi_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_wuxi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 123 205 }
+				size = { 65 37 }
+				texture = "gfx/interface/day_chart/states/settle_australia_south_australia_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_south_australia_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 123 205 }
+				size = { 65 37 }
+				texture = "gfx/interface/day_chart/states/settle_australia_south_australia_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_south_australia_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 123 205 }
+				size = { 65 37 }
+				texture = "gfx/interface/day_chart/states/settle_australia_south_australia_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_south_australia_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 123 205 }
+				size = { 65 37 }
+				texture = "gfx/interface/day_chart/states/settle_australia_south_australia_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_south_australia_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 123 205 }
+				size = { 65 37 }
+				texture = "gfx/interface/day_chart/states/settle_australia_south_australia_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_south_australia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 116 124 }
+				size = { 66 91 }
+				texture = "gfx/interface/day_chart/states/settle_australia_northern_territory_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_northern_territory_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 116 124 }
+				size = { 66 91 }
+				texture = "gfx/interface/day_chart/states/settle_australia_northern_territory_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_northern_territory_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 116 124 }
+				size = { 66 91 }
+				texture = "gfx/interface/day_chart/states/settle_australia_northern_territory_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_northern_territory_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 116 124 }
+				size = { 66 91 }
+				texture = "gfx/interface/day_chart/states/settle_australia_northern_territory_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_northern_territory_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 116 124 }
+				size = { 66 91 }
+				texture = "gfx/interface/day_chart/states/settle_australia_northern_territory_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_northern_territory_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 52 149 }
+				size = { 74 77 }
+				texture = "gfx/interface/day_chart/states/settle_australia_jinsha_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_jinsha_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 52 149 }
+				size = { 74 77 }
+				texture = "gfx/interface/day_chart/states/settle_australia_jinsha_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_jinsha_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 52 149 }
+				size = { 74 77 }
+				texture = "gfx/interface/day_chart/states/settle_australia_jinsha_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_jinsha_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 52 149 }
+				size = { 74 77 }
+				texture = "gfx/interface/day_chart/states/settle_australia_jinsha_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_jinsha_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 52 149 }
+				size = { 74 77 }
+				texture = "gfx/interface/day_chart/states/settle_australia_jinsha_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_jinsha_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 133 20 }
+				size = { 40 28 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaixi_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_huaixi_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 133 20 }
+				size = { 40 28 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaixi_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_huaixi_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 133 20 }
+				size = { 40 28 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaixi_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_huaixi_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 133 20 }
+				size = { 40 28 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaixi_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_huaixi_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 133 20 }
+				size = { 40 28 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaixi_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_huaixi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 164 24 }
+				size = { 70 38 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaibei_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_huaibei_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 164 24 }
+				size = { 70 38 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaibei_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_huaibei_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 164 24 }
+				size = { 70 38 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaibei_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_huaibei_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 164 24 }
+				size = { 70 38 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaibei_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_huaibei_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 164 24 }
+				size = { 70 38 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaibei_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_huaibei_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 171 44 }
+				size = { 60 42 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huainan_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_huainan_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 171 44 }
+				size = { 60 42 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huainan_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_huainan_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 171 44 }
+				size = { 60 42 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huainan_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_huainan_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 171 44 }
+				size = { 60 42 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huainan_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_huainan_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 171 44 }
+				size = { 60 42 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huainan_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_huainan_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 229 28 }
+				size = { 55 63 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaidong_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_huaidong_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 229 28 }
+				size = { 55 63 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaidong_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_huaidong_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 229 28 }
+				size = { 55 63 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaidong_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_huaidong_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 229 28 }
+				size = { 55 63 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaidong_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_huaidong_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 229 28 }
+				size = { 55 63 }
+				texture = "gfx/interface/day_chart/states/settle_australia_huaidong_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_huaidong_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 219 274 }
+				size = { 29 31 }
+				texture = "gfx/interface/day_chart/states/settle_australia_tasmania_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_tasmania_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 219 274 }
+				size = { 29 31 }
+				texture = "gfx/interface/day_chart/states/settle_australia_tasmania_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_tasmania_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 219 274 }
+				size = { 29 31 }
+				texture = "gfx/interface/day_chart/states/settle_australia_tasmania_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_tasmania_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 219 274 }
+				size = { 29 31 }
+				texture = "gfx/interface/day_chart/states/settle_australia_tasmania_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_tasmania_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 219 274 }
+				size = { 29 31 }
+				texture = "gfx/interface/day_chart/states/settle_australia_tasmania_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_tasmania_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 395 238 }
+				size = { 66 72 }
+				texture = "gfx/interface/day_chart/states/settle_australia_north_island_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_north_island_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 395 238 }
+				size = { 66 72 }
+				texture = "gfx/interface/day_chart/states/settle_australia_north_island_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_north_island_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 395 238 }
+				size = { 66 72 }
+				texture = "gfx/interface/day_chart/states/settle_australia_north_island_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_north_island_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 395 238 }
+				size = { 66 72 }
+				texture = "gfx/interface/day_chart/states/settle_australia_north_island_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_north_island_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 395 238 }
+				size = { 66 72 }
+				texture = "gfx/interface/day_chart/states/settle_australia_north_island_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_north_island_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 354 280 }
+				size = { 52 81 }
+				texture = "gfx/interface/day_chart/states/settle_australia_south_island_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_south_island_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 354 280 }
+				size = { 52 81 }
+				texture = "gfx/interface/day_chart/states/settle_australia_south_island_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_south_island_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 354 280 }
+				size = { 52 81 }
+				texture = "gfx/interface/day_chart/states/settle_australia_south_island_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_south_island_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 354 280 }
+				size = { 52 81 }
+				texture = "gfx/interface/day_chart/states/settle_australia_south_island_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_south_island_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 354 280 }
+				size = { 52 81 }
+				texture = "gfx/interface/day_chart/states/settle_australia_south_island_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_south_island_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 237 241 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_huijing_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_huijing"
+			        tooltip = "day_pick_huijing_tt"
+			        enabled = "[GetScriptedGui('day_pick_huijing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_huijing').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 247 209 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_new_south_wales_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_new_south_wales"
+			        tooltip = "day_pick_new_south_wales_tt"
+			        enabled = "[GetScriptedGui('day_pick_new_south_wales').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_new_south_wales').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 202 234 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_victoria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_victoria"
+			        tooltip = "day_pick_victoria_tt"
+			        enabled = "[GetScriptedGui('day_pick_victoria').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_victoria').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 192 256 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_xunxi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_xunxi"
+			        tooltip = "day_pick_xunxi_tt"
+			        enabled = "[GetScriptedGui('day_pick_xunxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_xunxi').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 212 210 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_xunbei_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_xunbei"
+			        tooltip = "day_pick_xunbei_tt"
+			        enabled = "[GetScriptedGui('day_pick_xunbei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_xunbei').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 177 211 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_qianxi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_qianxi"
+			        tooltip = "day_pick_qianxi_tt"
+			        enabled = "[GetScriptedGui('day_pick_qianxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_qianxi').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 216 185 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_qiandong_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_qiandong"
+			        tooltip = "day_pick_qiandong_tt"
+			        enabled = "[GetScriptedGui('day_pick_qiandong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_qiandong').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 174 182 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_sunan_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_sunan"
+			        tooltip = "day_pick_sunan_tt"
+			        enabled = "[GetScriptedGui('day_pick_sunan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_sunan').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 185 145 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_subei_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_subei"
+			        tooltip = "day_pick_subei_tt"
+			        enabled = "[GetScriptedGui('day_pick_subei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_subei').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 234 156 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_queensland_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_queensland"
+			        tooltip = "day_pick_queensland_tt"
+			        enabled = "[GetScriptedGui('day_pick_queensland').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_queensland').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 197 110 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_haijiao_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_haijiao"
+			        tooltip = "day_pick_haijiao_tt"
+			        enabled = "[GetScriptedGui('day_pick_haijiao').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_haijiao').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 133 101 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_fengyi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_fengyi"
+			        tooltip = "day_pick_fengyi_tt"
+			        enabled = "[GetScriptedGui('day_pick_fengyi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_fengyi').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 87 121 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_jinli_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_jinli"
+			        tooltip = "day_pick_jinli_tt"
+			        enabled = "[GetScriptedGui('day_pick_jinli').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_jinli').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 42 158 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_chiling_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_chiling"
+			        tooltip = "day_pick_chiling_tt"
+			        enabled = "[GetScriptedGui('day_pick_chiling').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_chiling').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 36 209 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_western_australia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_western_australia"
+			        tooltip = "day_pick_western_australia_tt"
+			        enabled = "[GetScriptedGui('day_pick_western_australia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_western_australia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 74 214 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_wuxi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_wuxi"
+			        tooltip = "day_pick_wuxi_tt"
+			        enabled = "[GetScriptedGui('day_pick_wuxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_wuxi').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 142 209 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_south_australia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_south_australia"
+			        tooltip = "day_pick_south_australia_tt"
+			        enabled = "[GetScriptedGui('day_pick_south_australia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_south_australia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 131 155 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_northern_territory_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_northern_territory"
+			        tooltip = "day_pick_northern_territory_tt"
+			        enabled = "[GetScriptedGui('day_pick_northern_territory').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_northern_territory').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 77 176 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_jinsha_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_jinsha"
+			        tooltip = "day_pick_jinsha_tt"
+			        enabled = "[GetScriptedGui('day_pick_jinsha').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_jinsha').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 138 22 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_huaixi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_huaixi"
+			        tooltip = "day_pick_huaixi_tt"
+			        enabled = "[GetScriptedGui('day_pick_huaixi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_huaixi').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 184 34 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_huaibei_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_huaibei"
+			        tooltip = "day_pick_huaibei_tt"
+			        enabled = "[GetScriptedGui('day_pick_huaibei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_huaibei').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 185 56 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_huainan_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_huainan"
+			        tooltip = "day_pick_huainan_tt"
+			        enabled = "[GetScriptedGui('day_pick_huainan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_huainan').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 227 59 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_huaidong_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_huaidong"
+			        tooltip = "day_pick_huaidong_tt"
+			        enabled = "[GetScriptedGui('day_pick_huaidong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_huaidong').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 219 281 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_tasmania_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_tasmania"
+			        tooltip = "day_pick_tasmania_tt"
+			        enabled = "[GetScriptedGui('day_pick_tasmania').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_tasmania').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 397 258 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_north_island_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_north_island"
+			        tooltip = "day_pick_north_island_tt"
+			        enabled = "[GetScriptedGui('day_pick_north_island').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_north_island').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 364 298 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_south_island_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_south_island"
+			        tooltip = "day_pick_south_island_tt"
+			        enabled = "[GetScriptedGui('day_pick_south_island').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_south_island').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_huijing_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_huijing_info', 'day_pick_huijing_subject')]"
+		        tooltip = "day_pick_huijing_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_huijing').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_new_south_wales_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_new_south_wales_info', 'day_pick_new_south_wales_subject')]"
+		        tooltip = "day_pick_new_south_wales_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_new_south_wales').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_victoria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_victoria_info', 'day_pick_victoria_subject')]"
+		        tooltip = "day_pick_victoria_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_victoria').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_xunxi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_xunxi_info', 'day_pick_xunxi_subject')]"
+		        tooltip = "day_pick_xunxi_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_xunxi').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_xunbei_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_xunbei_info', 'day_pick_xunbei_subject')]"
+		        tooltip = "day_pick_xunbei_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_xunbei').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_qianxi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_qianxi_info', 'day_pick_qianxi_subject')]"
+		        tooltip = "day_pick_qianxi_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_qianxi').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_qiandong_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_qiandong_info', 'day_pick_qiandong_subject')]"
+		        tooltip = "day_pick_qiandong_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_qiandong').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_sunan_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_sunan_info', 'day_pick_sunan_subject')]"
+		        tooltip = "day_pick_sunan_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_sunan').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_subei_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_subei_info', 'day_pick_subei_subject')]"
+		        tooltip = "day_pick_subei_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_subei').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_queensland_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_queensland_info', 'day_pick_queensland_subject')]"
+		        tooltip = "day_pick_queensland_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_queensland').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_haijiao_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_haijiao_info', 'day_pick_haijiao_subject')]"
+		        tooltip = "day_pick_haijiao_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_haijiao').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_fengyi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_fengyi_info', 'day_pick_fengyi_subject')]"
+		        tooltip = "day_pick_fengyi_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_fengyi').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_jinli_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_jinli_info', 'day_pick_jinli_subject')]"
+		        tooltip = "day_pick_jinli_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_jinli').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_chiling_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_chiling_info', 'day_pick_chiling_subject')]"
+		        tooltip = "day_pick_chiling_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_chiling').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_western_australia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_western_australia_info', 'day_pick_western_australia_subject')]"
+		        tooltip = "day_pick_western_australia_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_western_australia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_wuxi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_wuxi_info', 'day_pick_wuxi_subject')]"
+		        tooltip = "day_pick_wuxi_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_wuxi').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_south_australia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_south_australia_info', 'day_pick_south_australia_subject')]"
+		        tooltip = "day_pick_south_australia_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_south_australia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_northern_territory_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_northern_territory_info', 'day_pick_northern_territory_subject')]"
+		        tooltip = "day_pick_northern_territory_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_northern_territory').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_jinsha_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_jinsha_info', 'day_pick_jinsha_subject')]"
+		        tooltip = "day_pick_jinsha_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_jinsha').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_huaixi_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_huaixi_info', 'day_pick_huaixi_subject')]"
+		        tooltip = "day_pick_huaixi_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_huaixi').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_huaibei_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_huaibei_info', 'day_pick_huaibei_subject')]"
+		        tooltip = "day_pick_huaibei_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_huaibei').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_huainan_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_huainan_info', 'day_pick_huainan_subject')]"
+		        tooltip = "day_pick_huainan_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_huainan').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_huaidong_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_huaidong_info', 'day_pick_huaidong_subject')]"
+		        tooltip = "day_pick_huaidong_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_huaidong').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_tasmania_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_tasmania_info', 'day_pick_tasmania_subject')]"
+		        tooltip = "day_pick_tasmania_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_tasmania').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_north_island_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_north_island_info', 'day_pick_north_island_subject')]"
+		        tooltip = "day_pick_north_island_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_north_island').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_south_island_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_south_island_info', 'day_pick_south_island_subject')]"
+		        tooltip = "day_pick_south_island_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_south_island').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[GetScriptedGui('day_map_manchuria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		widget = {
+			size = { 490 304 }
+			icon = { size = { 490 304 } texture = "gfx/interface/day_chart/settle_manchuria.dds" alwaystransparent = yes }
+			icon = {
+				position = { 183 88 }
+				size = { 123 123 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_outer_manchuria_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_outer_manchuria_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 183 88 }
+				size = { 123 123 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_outer_manchuria_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_outer_manchuria_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 183 88 }
+				size = { 123 123 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_outer_manchuria_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_outer_manchuria_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 183 88 }
+				size = { 123 123 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_outer_manchuria_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_outer_manchuria_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 183 88 }
+				size = { 123 123 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_outer_manchuria_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_outer_manchuria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 19 84 }
+				size = { 169 102 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_northern_manchuria_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_northern_manchuria_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 19 84 }
+				size = { 169 102 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_northern_manchuria_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_northern_manchuria_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 19 84 }
+				size = { 169 102 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_northern_manchuria_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_northern_manchuria_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 19 84 }
+				size = { 169 102 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_northern_manchuria_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_northern_manchuria_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 19 84 }
+				size = { 169 102 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_northern_manchuria_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_northern_manchuria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 107 143 }
+				size = { 125 83 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_southern_manchuria_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_southern_manchuria_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 107 143 }
+				size = { 125 83 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_southern_manchuria_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_southern_manchuria_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 107 143 }
+				size = { 125 83 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_southern_manchuria_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_southern_manchuria_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 107 143 }
+				size = { 125 83 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_southern_manchuria_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_southern_manchuria_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 107 143 }
+				size = { 125 83 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_southern_manchuria_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_southern_manchuria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 66 201 }
+				size = { 65 47 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_shengjing_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_shengjing_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 66 201 }
+				size = { 65 47 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_shengjing_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_shengjing_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 66 201 }
+				size = { 65 47 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_shengjing_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_shengjing_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 66 201 }
+				size = { 65 47 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_shengjing_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_shengjing_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 66 201 }
+				size = { 65 47 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_shengjing_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_shengjing_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 54 56 }
+				size = { 251 96 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_amur_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_amur_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 54 56 }
+				size = { 251 96 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_amur_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_amur_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 54 56 }
+				size = { 251 96 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_amur_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_amur_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 54 56 }
+				size = { 251 96 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_amur_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_amur_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 54 56 }
+				size = { 251 96 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_amur_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_amur_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 307 73 }
+				size = { 165 127 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_sakhalin_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_sakhalin_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 307 73 }
+				size = { 165 127 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_sakhalin_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_sakhalin_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 307 73 }
+				size = { 165 127 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_sakhalin_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_sakhalin_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 307 73 }
+				size = { 165 127 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_sakhalin_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_sakhalin_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 307 73 }
+				size = { 165 127 }
+				texture = "gfx/interface/day_chart/states/settle_manchuria_sakhalin_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_sakhalin_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 232 147 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_outer_manchuria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_outer_manchuria"
+			        tooltip = "day_pick_outer_manchuria_tt"
+			        enabled = "[GetScriptedGui('day_pick_outer_manchuria').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_outer_manchuria').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 92 125 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_northern_manchuria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_northern_manchuria"
+			        tooltip = "day_pick_northern_manchuria_tt"
+			        enabled = "[GetScriptedGui('day_pick_northern_manchuria').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_northern_manchuria').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 149 175 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_southern_manchuria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_southern_manchuria"
+			        tooltip = "day_pick_southern_manchuria_tt"
+			        enabled = "[GetScriptedGui('day_pick_southern_manchuria').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_southern_manchuria').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 84 212 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_shengjing_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_shengjing"
+			        tooltip = "day_pick_shengjing_tt"
+			        enabled = "[GetScriptedGui('day_pick_shengjing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_shengjing').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 183 89 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_amur_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_amur"
+			        tooltip = "day_pick_amur_tt"
+			        enabled = "[GetScriptedGui('day_pick_amur').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_amur').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 315 117 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_sakhalin_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_sakhalin"
+			        tooltip = "day_pick_sakhalin_tt"
+			        enabled = "[GetScriptedGui('day_pick_sakhalin').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_sakhalin').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_outer_manchuria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_outer_manchuria_info', 'day_pick_outer_manchuria_subject')]"
+		        tooltip = "day_pick_outer_manchuria_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_outer_manchuria').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_northern_manchuria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_northern_manchuria_info', 'day_pick_northern_manchuria_subject')]"
+		        tooltip = "day_pick_northern_manchuria_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_northern_manchuria').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_southern_manchuria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_southern_manchuria_info', 'day_pick_southern_manchuria_subject')]"
+		        tooltip = "day_pick_southern_manchuria_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_southern_manchuria').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_shengjing_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_shengjing_info', 'day_pick_shengjing_subject')]"
+		        tooltip = "day_pick_shengjing_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_shengjing').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_amur_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_amur_info', 'day_pick_amur_subject')]"
+		        tooltip = "day_pick_amur_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_amur').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_sakhalin_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_sakhalin_info', 'day_pick_sakhalin_subject')]"
+		        tooltip = "day_pick_sakhalin_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_sakhalin').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[GetScriptedGui('day_map_mongolia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		widget = {
+			size = { 490 304 }
+			icon = { size = { 490 304 } texture = "gfx/interface/day_chart/settle_mongolia.dds" alwaystransparent = yes }
+			icon = {
+				position = { 206 94 }
+				size = { 222 104 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_urga_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_urga_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 206 94 }
+				size = { 222 104 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_urga_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_urga_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 206 94 }
+				size = { 222 104 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_urga_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_urga_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 206 94 }
+				size = { 222 104 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_urga_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_urga_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 206 94 }
+				size = { 222 104 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_urga_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_urga_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 69 79 }
+				size = { 197 109 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_uliastai_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_uliastai_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 69 79 }
+				size = { 197 109 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_uliastai_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_uliastai_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 69 79 }
+				size = { 197 109 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_uliastai_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_uliastai_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 69 79 }
+				size = { 197 109 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_uliastai_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_uliastai_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 69 79 }
+				size = { 197 109 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_uliastai_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_uliastai_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 276 135 }
+				size = { 196 109 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_hinggan_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_hinggan_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 276 135 }
+				size = { 196 109 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_hinggan_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_hinggan_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 276 135 }
+				size = { 196 109 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_hinggan_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_hinggan_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 276 135 }
+				size = { 196 109 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_hinggan_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_hinggan_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 276 135 }
+				size = { 196 109 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_hinggan_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_hinggan_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 169 186 }
+				size = { 119 56 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_alxa_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_alxa_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 169 186 }
+				size = { 119 56 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_alxa_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_alxa_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 169 186 }
+				size = { 119 56 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_alxa_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_alxa_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 169 186 }
+				size = { 119 56 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_alxa_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_alxa_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 169 186 }
+				size = { 119 56 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_alxa_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_alxa_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 80 60 }
+				size = { 117 48 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_tuva_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_tuva_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 80 60 }
+				size = { 117 48 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_tuva_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_tuva_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 80 60 }
+				size = { 117 48 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_tuva_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_tuva_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 80 60 }
+				size = { 117 48 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_tuva_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_tuva_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 80 60 }
+				size = { 117 48 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_tuva_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_tuva_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 19 68 }
+				size = { 76 48 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_altai_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_altai_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 19 68 }
+				size = { 76 48 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_altai_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_altai_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 19 68 }
+				size = { 76 48 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_altai_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_altai_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 19 68 }
+				size = { 76 48 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_altai_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_altai_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 19 68 }
+				size = { 76 48 }
+				texture = "gfx/interface/day_chart/states/settle_mongolia_altai_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_altai_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 291 134 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_urga_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_urga"
+			        tooltip = "day_pick_urga_tt"
+			        enabled = "[GetScriptedGui('day_pick_urga').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_urga').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 159 124 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_uliastai_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_uliastai"
+			        tooltip = "day_pick_uliastai_tt"
+			        enabled = "[GetScriptedGui('day_pick_uliastai').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_uliastai').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 352 173 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_hinggan_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_hinggan"
+			        tooltip = "day_pick_hinggan_tt"
+			        enabled = "[GetScriptedGui('day_pick_hinggan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_hinggan').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 216 199 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_alxa_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_alxa"
+			        tooltip = "day_pick_alxa_tt"
+			        enabled = "[GetScriptedGui('day_pick_alxa').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_alxa').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 129 76 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_tuva_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_tuva"
+			        tooltip = "day_pick_tuva_tt"
+			        enabled = "[GetScriptedGui('day_pick_tuva').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_tuva').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 42 81 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_altai_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_altai"
+			        tooltip = "day_pick_altai_tt"
+			        enabled = "[GetScriptedGui('day_pick_altai').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_altai').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_urga_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_urga_info', 'day_pick_urga_subject')]"
+		        tooltip = "day_pick_urga_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_urga').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_uliastai_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_uliastai_info', 'day_pick_uliastai_subject')]"
+		        tooltip = "day_pick_uliastai_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_uliastai').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_hinggan_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_hinggan_info', 'day_pick_hinggan_subject')]"
+		        tooltip = "day_pick_hinggan_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_hinggan').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_alxa_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_alxa_info', 'day_pick_alxa_subject')]"
+		        tooltip = "day_pick_alxa_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_alxa').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_tuva_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_tuva_info', 'day_pick_tuva_subject')]"
+		        tooltip = "day_pick_tuva_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_tuva').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_altai_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_altai_info', 'day_pick_altai_subject')]"
+		        tooltip = "day_pick_altai_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_altai').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[GetScriptedGui('day_map_dzungaria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		widget = {
+			size = { 490 304 }
+			icon = { size = { 490 304 } texture = "gfx/interface/day_chart/settle_dzungaria.dds" alwaystransparent = yes }
+			icon = {
+				position = { 189 48 }
+				size = { 280 172 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_dzungaria_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_dzungaria_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 189 48 }
+				size = { 280 172 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_dzungaria_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_dzungaria_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 189 48 }
+				size = { 280 172 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_dzungaria_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_dzungaria_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 189 48 }
+				size = { 280 172 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_dzungaria_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_dzungaria_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 189 48 }
+				size = { 280 172 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_dzungaria_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_dzungaria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 81 160 }
+				size = { 301 130 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_tianshan_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_tianshan_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 81 160 }
+				size = { 301 130 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_tianshan_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_tianshan_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 81 160 }
+				size = { 301 130 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_tianshan_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_tianshan_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 81 160 }
+				size = { 301 130 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_tianshan_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_tianshan_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 81 160 }
+				size = { 301 130 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_tianshan_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_tianshan_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 82 16 }
+				size = { 234 151 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_jetisy_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_jetisy_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 82 16 }
+				size = { 234 151 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_jetisy_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_jetisy_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 82 16 }
+				size = { 234 151 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_jetisy_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_jetisy_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 82 16 }
+				size = { 234 151 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_jetisy_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_jetisy_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 82 16 }
+				size = { 234 151 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_jetisy_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_jetisy_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 22 151 }
+				size = { 173 65 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_kirghizia_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_kirghizia_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 22 151 }
+				size = { 173 65 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_kirghizia_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_kirghizia_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 22 151 }
+				size = { 173 65 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_kirghizia_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_kirghizia_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 22 151 }
+				size = { 173 65 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_kirghizia_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_kirghizia_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 22 151 }
+				size = { 173 65 }
+				texture = "gfx/interface/day_chart/states/settle_dzungaria_kirghizia_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_kirghizia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 313 128 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_dzungaria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_dzungaria"
+			        tooltip = "day_pick_dzungaria_tt"
+			        enabled = "[GetScriptedGui('day_pick_dzungaria').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_dzungaria').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 214 216 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_tianshan_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_tianshan"
+			        tooltip = "day_pick_tianshan_tt"
+			        enabled = "[GetScriptedGui('day_pick_tianshan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_tianshan').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 173 90 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_jetisy_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_jetisy"
+			        tooltip = "day_pick_jetisy_tt"
+			        enabled = "[GetScriptedGui('day_pick_jetisy').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_jetisy').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 84 167 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_kirghizia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_kirghizia"
+			        tooltip = "day_pick_kirghizia_tt"
+			        enabled = "[GetScriptedGui('day_pick_kirghizia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_kirghizia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_dzungaria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_dzungaria_info', 'day_pick_dzungaria_subject')]"
+		        tooltip = "day_pick_dzungaria_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_dzungaria').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_tianshan_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_tianshan_info', 'day_pick_tianshan_subject')]"
+		        tooltip = "day_pick_tianshan_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_tianshan').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_jetisy_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_jetisy_info', 'day_pick_jetisy_subject')]"
+		        tooltip = "day_pick_jetisy_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_jetisy').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_kirghizia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_kirghizia_info', 'day_pick_kirghizia_subject')]"
+		        tooltip = "day_pick_kirghizia_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_kirghizia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[GetScriptedGui('day_map_tibet_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		widget = {
+			size = { 490 304 }
+			icon = { size = { 490 304 } texture = "gfx/interface/day_chart/settle_tibet.dds" alwaystransparent = yes }
+			icon = {
+				position = { 276 68 }
+				size = { 196 101 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_qinghai_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_qinghai_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 276 68 }
+				size = { 196 101 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_qinghai_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_qinghai_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 276 68 }
+				size = { 196 101 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_qinghai_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_qinghai_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 276 68 }
+				size = { 196 101 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_qinghai_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_qinghai_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 276 68 }
+				size = { 196 101 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_qinghai_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_qinghai_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 111 111 }
+				size = { 191 107 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_ngari_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_ngari_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 111 111 }
+				size = { 191 107 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_ngari_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_ngari_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 111 111 }
+				size = { 191 107 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_ngari_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_ngari_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 111 111 }
+				size = { 191 107 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_ngari_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_ngari_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 111 111 }
+				size = { 191 107 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_ngari_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_ngari_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 255 198 }
+				size = { 142 37 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_eastern_himalayas_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_eastern_himalayas_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 255 198 }
+				size = { 142 37 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_eastern_himalayas_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_eastern_himalayas_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 255 198 }
+				size = { 142 37 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_eastern_himalayas_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_eastern_himalayas_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 255 198 }
+				size = { 142 37 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_eastern_himalayas_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_eastern_himalayas_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 255 198 }
+				size = { 142 37 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_eastern_himalayas_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_eastern_himalayas_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 237 148 }
+				size = { 181 78 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_lhasa_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_lhasa_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 237 148 }
+				size = { 181 78 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_lhasa_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_lhasa_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 237 148 }
+				size = { 181 78 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_lhasa_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_lhasa_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 237 148 }
+				size = { 181 78 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_lhasa_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_lhasa_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 237 148 }
+				size = { 181 78 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_lhasa_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_lhasa_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 135 186 }
+				size = { 123 52 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_himalayas_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_himalayas_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 135 186 }
+				size = { 123 52 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_himalayas_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_himalayas_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 135 186 }
+				size = { 123 52 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_himalayas_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_himalayas_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 135 186 }
+				size = { 123 52 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_himalayas_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_himalayas_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 135 186 }
+				size = { 123 52 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_himalayas_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_himalayas_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 20 94 }
+				size = { 107 65 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_kashmir_full.dds"
+				color = { 0.69 0.55 0.37 1 }
+				visible = "[GetScriptedGui('day_pick_kashmir_land').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 20 94 }
+				size = { 107 65 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_kashmir_full.dds"
+				color = { 0.35 0.63 0.44 1 }
+				visible = "[GetScriptedGui('day_pick_kashmir_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 20 94 }
+				size = { 107 65 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_kashmir_full.dds"
+				color = { 0.27 0.48 0.50 1 }
+				visible = "[GetScriptedGui('day_pick_kashmir_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 20 94 }
+				size = { 107 65 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_kashmir_part.dds"
+				color = { 0.92 0.77 0.53 1 }
+				visible = "[GetScriptedGui('day_pick_kashmir_split').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 20 94 }
+				size = { 107 65 }
+				texture = "gfx/interface/day_chart/states/settle_tibet_kashmir_full.dds"
+				color = { 0.95 0.77 0.43 1 }
+				visible = "[GetScriptedGui('day_pick_kashmir_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				alwaystransparent = yes
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 349 104 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_qinghai_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_qinghai"
+			        tooltip = "day_pick_qinghai_tt"
+			        enabled = "[GetScriptedGui('day_pick_qinghai').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_qinghai').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 185 145 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_ngari_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_ngari"
+			        tooltip = "day_pick_ngari_tt"
+			        enabled = "[GetScriptedGui('day_pick_ngari').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_ngari').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 308 209 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_eastern_himalayas_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_eastern_himalayas"
+			        tooltip = "day_pick_eastern_himalayas_tt"
+			        enabled = "[GetScriptedGui('day_pick_eastern_himalayas').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_eastern_himalayas').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 308 177 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_lhasa_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_lhasa"
+			        tooltip = "day_pick_lhasa_tt"
+			        enabled = "[GetScriptedGui('day_pick_lhasa').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_lhasa').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 176 203 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_himalayas_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_himalayas"
+			        tooltip = "day_pick_himalayas_tt"
+			        enabled = "[GetScriptedGui('day_pick_himalayas').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_himalayas').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 34 21 }
+			    position = { 55 118 }
+			    icon = { texture = "gfx/interface/day_chart/settle_pin_34.dds" size = { 34 21 }  alwaystransparent = yes }
+			    icon = { texture = "gfx/interface/day_chart/settle_focus_34.dds" size = { 34 21 } visible = "[GetScriptedGui('day_pick_kashmir_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 34 21 }
+			        using = fontsize_medium
+			        text = "day_pick_kashmir"
+			        tooltip = "day_pick_kashmir_tt"
+			        enabled = "[GetScriptedGui('day_pick_kashmir').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_pick_kashmir').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_qinghai_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_qinghai_info', 'day_pick_qinghai_subject')]"
+		        tooltip = "day_pick_qinghai_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_qinghai').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_ngari_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_ngari_info', 'day_pick_ngari_subject')]"
+		        tooltip = "day_pick_ngari_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_ngari').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_eastern_himalayas_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_eastern_himalayas_info', 'day_pick_eastern_himalayas_subject')]"
+		        tooltip = "day_pick_eastern_himalayas_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_eastern_himalayas').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_lhasa_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_lhasa_info', 'day_pick_lhasa_subject')]"
+		        tooltip = "day_pick_lhasa_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_lhasa').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_himalayas_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_himalayas_info', 'day_pick_himalayas_subject')]"
+		        tooltip = "day_pick_himalayas_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_himalayas').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+		widget = {
+		    size = { 490 30 }
+		    visible = "[GetScriptedGui('day_pick_kashmir_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    icon = { using = entry_bg_fancy_dark size = { 490 30 }  alwaystransparent = yes }
+		    button = {
+		        using = glow_button
+		        size = { 490 30 }
+		        using = fontsize_large
+		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_kashmir_info', 'day_pick_kashmir_subject')]"
+		        tooltip = "day_pick_kashmir_info_tt"
+		        onclick = "[GetScriptedGui('day_pick_kashmir').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		    }
+		}
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		datamodel = "[AccessPlayer.GetSubjects]"
+		item = {
+			widget = {
+			    size = { 490 30 }
+			    visible = "[GetScriptedGui('day_mig_fragment').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+			    icon = { using = dark_area size = { 490 30 }  alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 490 30 }
+			        using = fontsize_medium
+			        raw_text = "[Localize('day_mig_fragment')] · [Country.GetFlagTextIcon] [Country.GetNameNoFlag]"
+			        tooltip = "day_mig_fragment_tt"
+			        enabled = "[GetScriptedGui('day_mig_fragment').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_mig_fragment').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+			    }
+			}
+		}
+	}
+	flowcontainer = {
+	    direction = vertical
+	    spacing = 2
+	    background = { using = entry_bg }
+		flowcontainer = {
+			spacing = 4
+			widget = {
+			    size = { 82 30 }
+			    textbox = {
+			        parentanchor = center
+			        position = { 0 0 }
+			        autoresize = yes
+			        max_width = 76
+			        fontsize = 14
+			        fontsize_min = 12
+			        align = center|nobaseline
+			        text = "day_legend_source"
+			        alwaystransparent = yes
+			    }
+			}
+			widget = {
+			    size = { 132 30 }
+    
+			    icon = { using = dark_area size = { 132 30 }  alwaystransparent = yes }
+			    icon = { using = highlighted_square_selection size = { 132 30 } visible = "[GetScriptedGui('day_choose_source_0_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 132 30 }
+        
+			        text = "day_choose_source_0"
+			        tooltip = "day_choose_source_0_tt"
+			        enabled = "[GetScriptedGui('day_choose_source_0').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_choose_source_0').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 132 30 }
+    
+			    icon = { using = dark_area size = { 132 30 }  alwaystransparent = yes }
+			    icon = { using = highlighted_square_selection size = { 132 30 } visible = "[GetScriptedGui('day_choose_source_1_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 132 30 }
+        
+			        text = "day_choose_source_1"
+			        tooltip = "day_choose_source_1_tt"
+			        enabled = "[GetScriptedGui('day_choose_source_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_choose_source_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 132 30 }
+    
+			    icon = { using = dark_area size = { 132 30 }  alwaystransparent = yes }
+			    icon = { using = highlighted_square_selection size = { 132 30 } visible = "[GetScriptedGui('day_choose_source_2_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 132 30 }
+        
+			        text = "day_choose_source_2"
+			        tooltip = "day_choose_source_2_tt"
+			        enabled = "[GetScriptedGui('day_choose_source_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_choose_source_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+		}
+	}
+	flowcontainer = {
+	    direction = vertical
+	    spacing = 2
+	    background = { using = entry_bg }
+		flowcontainer = {
+			spacing = 4
+			widget = {
+			    size = { 82 30 }
+			    textbox = {
+			        parentanchor = center
+			        position = { 0 0 }
+			        autoresize = yes
+			        max_width = 76
+			        fontsize = 14
+			        fontsize_min = 12
+			        align = center|nobaseline
+			        text = "day_legend_filter"
+			        alwaystransparent = yes
+			    }
+			}
+			widget = {
+			    size = { 132 30 }
+    
+			    icon = { using = dark_area size = { 132 30 }  alwaystransparent = yes }
+			    icon = { using = highlighted_square_selection size = { 132 30 } visible = "[GetScriptedGui('day_choose_filter_0_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 132 30 }
+        
+			        text = "day_choose_filter_0"
+			        tooltip = "day_choose_filter_0_tt"
+			        enabled = "[GetScriptedGui('day_choose_filter_0').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_choose_filter_0').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 132 30 }
+    
+			    icon = { using = dark_area size = { 132 30 }  alwaystransparent = yes }
+			    icon = { using = highlighted_square_selection size = { 132 30 } visible = "[GetScriptedGui('day_choose_filter_1_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 132 30 }
+        
+			        text = "day_choose_filter_1"
+			        tooltip = "day_choose_filter_1_tt"
+			        enabled = "[GetScriptedGui('day_choose_filter_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_choose_filter_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 132 30 }
+    
+			    icon = { using = dark_area size = { 132 30 }  alwaystransparent = yes }
+			    icon = { using = highlighted_square_selection size = { 132 30 } visible = "[GetScriptedGui('day_choose_filter_2_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 132 30 }
+        
+			        text = "day_choose_filter_2"
+			        tooltip = "day_choose_filter_2_tt"
+			        enabled = "[GetScriptedGui('day_choose_filter_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_choose_filter_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+		}
+		flowcontainer = {
+			spacing = 4
+			widget = { size = { 82 30 } }
+			widget = {
+			    size = { 132 30 }
+    
+			    icon = { using = dark_area size = { 132 30 }  alwaystransparent = yes }
+			    icon = { using = highlighted_square_selection size = { 132 30 } visible = "[GetScriptedGui('day_choose_filter_3_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 132 30 }
+        
+			        text = "day_choose_filter_3"
+			        tooltip = "day_choose_filter_3_tt"
+			        enabled = "[GetScriptedGui('day_choose_filter_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_choose_filter_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 132 30 }
+    
+			    icon = { using = dark_area size = { 132 30 }  alwaystransparent = yes }
+			    icon = { using = highlighted_square_selection size = { 132 30 } visible = "[GetScriptedGui('day_choose_filter_4_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 132 30 }
+        
+			        text = "day_choose_filter_4"
+			        tooltip = "day_choose_filter_4_tt"
+			        enabled = "[GetScriptedGui('day_choose_filter_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_choose_filter_4').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 132 30 }
+    
+			    icon = { using = dark_area size = { 132 30 }  alwaystransparent = yes }
+			    icon = { using = highlighted_square_selection size = { 132 30 } visible = "[GetScriptedGui('day_choose_filter_5_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 132 30 }
+        
+			        text = "day_choose_filter_5"
+			        tooltip = "day_choose_filter_5_tt"
+			        enabled = "[GetScriptedGui('day_choose_filter_5').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_choose_filter_5').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+		}
+	}
+	flowcontainer = {
+	    direction = vertical
+	    spacing = 2
+	    background = { using = entry_bg }
+		flowcontainer = {
+			spacing = 4
+			widget = {
+			    size = { 82 30 }
+			    textbox = {
+			        parentanchor = center
+			        position = { 0 0 }
+			        autoresize = yes
+			        max_width = 76
+			        fontsize = 14
+			        fontsize_min = 12
+			        align = center|nobaseline
+			        text = "day_legend_size"
+			        alwaystransparent = yes
+			    }
+			}
+			widget = {
+			    size = { 132 30 }
+    
+			    icon = { using = dark_area size = { 132 30 }  alwaystransparent = yes }
+			    icon = { using = highlighted_square_selection size = { 132 30 } visible = "[GetScriptedGui('day_batch_small_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 132 30 }
+        
+			        text = "day_batch_small"
+			        tooltip = "day_batch_small_tt"
+			        enabled = "[GetScriptedGui('day_batch_small').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_batch_small').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 132 30 }
+    
+			    icon = { using = dark_area size = { 132 30 }  alwaystransparent = yes }
+			    icon = { using = highlighted_square_selection size = { 132 30 } visible = "[GetScriptedGui('day_batch_medium_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 132 30 }
+        
+			        text = "day_batch_medium"
+			        tooltip = "day_batch_medium_tt"
+			        enabled = "[GetScriptedGui('day_batch_medium').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_batch_medium').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+			widget = {
+			    size = { 132 30 }
+    
+			    icon = { using = dark_area size = { 132 30 }  alwaystransparent = yes }
+			    icon = { using = highlighted_square_selection size = { 132 30 } visible = "[GetScriptedGui('day_batch_large_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			    button = {
+			        using = glow_button
+			        size = { 132 30 }
+        
+			        text = "day_batch_large"
+			        tooltip = "day_batch_large_tt"
+			        enabled = "[GetScriptedGui('day_batch_large').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			        onclick = "[GetScriptedGui('day_batch_large').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			    }
+			}
+		}
+	}
+	button = {
+	    using = default_button_action
+	    size = { 490 42 }
+	    text = "[SelectLocalization(GetScriptedGui('day_mig_chosen').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), SelectLocalization(GetScriptedGui('day_route_ready').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), SelectLocalization(GetScriptedGui('day_send_selected').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_send_selected', 'day_no_candidates'), 'day_route_closed'), 'day_choose_port')]"
+	    tooltip = "day_send_selected_tt"
+	    enabled = "[GetScriptedGui('day_send_selected').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	    onclick = "[GetScriptedGui('day_send_selected').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	# BEGIN SETTLEMENT LEDGER
+	widget = {
+	    size = { 490 29 }
+	    visible = "[GetScriptedGui('day_log_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	    icon = { using = dark_area size = { 490 29 }  alwaystransparent = yes }
+	    button = {
+	        using = glow_button
+	        size = { 490 29 }
+	        using = fontsize_medium
+	        text = "day_log_1"
+	        tooltip = "day_log_1_tt"
+	        onclick = "[GetVariableSystem.Toggle('day_show_ledger')]"
+	    }
+	}
+	widget = {
+	    size = { 490 29 }
+	    visible = "[And(GetScriptedGui('day_log_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetVariableSystem.Exists('day_show_ledger'))]"
+	    icon = { using = dark_area size = { 490 29 }  alwaystransparent = yes }
+	    button = {
+	        using = glow_button
+	        size = { 490 29 }
+	        using = fontsize_medium
+	        text = "day_log_2"
+	        tooltip = "day_log_2_tt"
+	        onclick = "[GetVariableSystem.Toggle('day_show_ledger')]"
+	    }
+	}
+	widget = {
+	    size = { 490 29 }
+	    visible = "[And(GetScriptedGui('day_log_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetVariableSystem.Exists('day_show_ledger'))]"
+	    icon = { using = dark_area size = { 490 29 }  alwaystransparent = yes }
+	    button = {
+	        using = glow_button
+	        size = { 490 29 }
+	        using = fontsize_medium
+	        text = "day_log_3"
+	        tooltip = "day_log_3_tt"
+	        onclick = "[GetVariableSystem.Toggle('day_show_ledger')]"
+	    }
+	}
+	# END SETTLEMENT LEDGER
+	widget = {
+	    size = { 490 32 }
+	    visible = "[GetScriptedGui('day_map_australia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	    icon = { using = entry_bg size = { 490 32 }  alwaystransparent = yes }
+	    button = {
+	        using = glow_button
+	        size = { 490 32 }
+        
+	        text = "day_seal_australia"
+	        tooltip = "day_seal_australia_tt"
+	        enabled = "[GetScriptedGui('day_seal_australia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	        onclick = "[GetScriptedGui('day_seal_australia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	    }
+	}
+	widget = {
+	    size = { 490 32 }
+	    visible = "[GetScriptedGui('day_map_manchuria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	    icon = { using = entry_bg size = { 490 32 }  alwaystransparent = yes }
+	    button = {
+	        using = glow_button
+	        size = { 490 32 }
+        
+	        text = "day_seal_manchuria"
+	        tooltip = "day_seal_manchuria_tt"
+	        enabled = "[GetScriptedGui('day_seal_manchuria').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	        onclick = "[GetScriptedGui('day_seal_manchuria').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	    }
+	}
+	widget = {
+	    size = { 490 32 }
+	    visible = "[GetScriptedGui('day_map_mongolia_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	    icon = { using = entry_bg size = { 490 32 }  alwaystransparent = yes }
+	    button = {
+	        using = glow_button
+	        size = { 490 32 }
+        
+	        text = "day_seal_mongolia"
+	        tooltip = "day_seal_mongolia_tt"
+	        enabled = "[GetScriptedGui('day_seal_mongolia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	        onclick = "[GetScriptedGui('day_seal_mongolia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	    }
+	}
+	widget = {
+	    size = { 490 32 }
+	    visible = "[GetScriptedGui('day_map_dzungaria_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	    icon = { using = entry_bg size = { 490 32 }  alwaystransparent = yes }
+	    button = {
+	        using = glow_button
+	        size = { 490 32 }
+        
+	        text = "day_seal_dzungaria"
+	        tooltip = "day_seal_dzungaria_tt"
+	        enabled = "[GetScriptedGui('day_seal_dzungaria').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	        onclick = "[GetScriptedGui('day_seal_dzungaria').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	    }
+	}
+	widget = {
+	    size = { 490 32 }
+	    visible = "[GetScriptedGui('day_map_tibet_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	    icon = { using = entry_bg size = { 490 32 }  alwaystransparent = yes }
+	    button = {
+	        using = glow_button
+	        size = { 490 32 }
+        
+	        text = "day_seal_tibet"
+	        tooltip = "day_seal_tibet_tt"
+	        enabled = "[GetScriptedGui('day_seal_tibet').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	        onclick = "[GetScriptedGui('day_seal_tibet').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	    }
+	}
+}

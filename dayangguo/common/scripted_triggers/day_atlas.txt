@@ -1,0 +1,31 @@
+﻿day_atlas_pinned = {
+	OR = { c:XJA ?= this c:XJC ?= this c:XJD ?= this c:XJE ?= this c:XJF ?= this c:HZN ?= this c:HZA ?= this c:BUR ?= this c:SIA ?= this c:CAM ?= this c:DAI ?= this c:XJS ?= this c:HAW ?= this c:FJI ?= this c:PLY ?= this c:XJB ?= this c:MAD ?= this c:TZA ?= this c:TZB ?= this c:TZC ?= this c:TZD ?= this c:TZE ?= this c:TZF ?= this c:HZY ?= this c:JAP ?= this c:KOR ?= this }
+}
+day_area_nanyang = {
+	OR = { c:XJA ?= this c:XJC ?= this c:XJD ?= this c:XJE ?= this c:XJF ?= this c:HZN ?= this AND = { day_atlas_pinned = no capital ?= { region = sr:region_indonesia } } }
+}
+day_has_nanyang = { any_subject_or_below = { day_manageable = yes day_area_nanyang = yes } }
+day_area_mainland = {
+	OR = { c:HZA ?= this c:BUR ?= this c:SIA ?= this c:CAM ?= this c:DAI ?= this AND = { day_atlas_pinned = no capital ?= { region = sr:region_indochina } } }
+}
+day_has_mainland = { any_subject_or_below = { day_manageable = yes day_area_mainland = yes } }
+day_area_pacific = {
+	OR = { c:XJS ?= this c:HAW ?= this c:FJI ?= this c:PLY ?= this AND = { day_atlas_pinned = no capital ?= { region = sr:region_oceania } } }
+}
+day_has_pacific = { any_subject_or_below = { day_manageable = yes day_area_pacific = yes } }
+day_area_ocean = {
+	OR = { c:XJB ?= this c:MAD ?= this AND = { day_atlas_pinned = no capital ?= { OR = { state_region = s:STATE_SINAI state_region = s:STATE_NORTH_MADAGASCAR state_region = s:STATE_SOUTH_MADAGASCAR state_region = s:STATE_INDIAN_OCEAN_TERRITORY state_region = s:STATE_ZANZIBAR } } } }
+}
+day_has_ocean = { any_subject_or_below = { day_manageable = yes day_area_ocean = yes } }
+day_area_india = {
+	OR = { c:TZA ?= this c:TZB ?= this c:TZC ?= this c:TZD ?= this c:TZE ?= this c:TZF ?= this c:HZY ?= this AND = { day_atlas_pinned = no capital ?= { is_in_geographic_region = geographic_region_india } } }
+}
+day_has_india = { any_subject_or_below = { day_manageable = yes day_area_india = yes } }
+day_area_northeast = {
+	OR = { c:JAP ?= this c:KOR ?= this AND = { day_atlas_pinned = no capital ?= { OR = { is_in_geographic_region = geographic_region_japan is_in_geographic_region = geographic_region_korea } } } }
+}
+day_has_northeast = { any_subject_or_below = { day_manageable = yes day_area_northeast = yes } }
+day_area_other = {
+	day_atlas_pinned = no
+}
+day_has_other = { any_subject_or_below = { day_manageable = yes day_area_other = yes } }

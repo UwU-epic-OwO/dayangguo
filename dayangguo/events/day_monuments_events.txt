@@ -1,0 +1,33 @@
+﻿# 勒石以铭：十碑俱立（JE 完成时的收束事件）
+#
+# 原先奖励直接写在 JE 的 outcome.effect 里（不动声色地加修正），
+# 玩家只看到日志消失、身上多了个 buff，缺少仪式感。
+# 改成弹事件后在事件里给奖励，对话框把「得到了什么」明明白白展示一次。
+namespace = day_monuments
+day_monuments.9 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = day_monuments.9.t
+	desc = day_monuments.9.d
+	flavor = day_monuments.9.f
+	event_image = {
+		video = "day_hz_shrine"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		set_variable = day_monuments_done_var
+	}
+	option = {
+		name = day_monuments.9.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_day_monuments_complete
+			days = never_fire_again_modifier_time
+		}
+	}
+}

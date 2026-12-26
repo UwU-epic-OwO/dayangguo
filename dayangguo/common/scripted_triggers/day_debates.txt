@@ -1,0 +1,49 @@
+﻿db_two_shores = {
+	OR = { dr_held_north = yes dr_held_central = yes dr_held_east = yes dr_held_lake = yes dr_held_west = yes dr_held_south = yes }
+	any_scope_state = { is_treaty_port = no state_region = s:STATE_HUIJING }
+	OR = {
+		any_scope_state = { is_treaty_port = no region = sr:region_indonesia }
+		any_subject_or_below = { any_scope_state = { is_treaty_port = no region = sr:region_indonesia } }
+	}
+}
+db_victories = {
+	has_variable = china_unified_var
+	has_variable = day_nanyang_pillar_done_var
+}
+db_crown = {
+	OR = { has_law_or_variant = law_type:law_monarchy has_law_or_variant = law_type:law_social_monarchy }
+}
+db_press_ban = {
+	OR = { has_law_or_variant = law_type:law_censorship has_law_or_variant = law_type:law_outlawed_dissent }
+}
+db_debt = {
+	any_subject_or_below = {
+		day_area_nanyang = yes
+		has_law_or_variant = law_type:law_debt_slavery
+	}
+}
+db_public = {
+	OR = { has_law_or_variant = law_type:law_cooperative_ownership has_law_or_variant = law_type:law_command_economy }
+}
+db_print_trace = {
+	ig:ig_trade_unions ?= {
+		OR = { has_modifier = modifier_supported_marx has_modifier = modifier_promoted_marx has_modifier = modifier_ditched_marx }
+	}
+}
+db_rostrum = {
+	has_variable = db_editor var:db_editor = 2
+	NOT = { has_variable = db_speaker }
+	game_date < 1900.1.1
+	has_technology_researched = socialism
+	any_political_movement = { is_political_movement_type = movement_socialist }
+	empty_agitator_slots >= 1 db_press_ban = no
+	NOT = { any_scope_character = { has_template = day_shen_yan_qiu_character_template } }
+}
+db_can_hear = {
+	NOT = { has_variable = db_ruling }
+	has_variable = db_recess_started
+	NOT = { has_variable = db_recess }
+	NOT = { has_variable = dr_meet }
+	NOT = { has_variable = dr_pending }
+	db_victories = yes is_at_war = no db_two_shores = yes
+}

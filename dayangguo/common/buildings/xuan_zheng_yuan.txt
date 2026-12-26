@@ -1,0 +1,37 @@
+﻿# 奉天宣政院：立国即有对外交涉，开局可建
+building_waijiao = {
+	building_group = bg_monuments
+	icon = "gfx/interface/icons/building_icons/xuanzhengyuan.png"
+	expandable = no
+	downsizeable = no
+	unique = yes
+	locator = "day_building_waijiao_locator"
+
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_2x2_entity" }
+	entity_constructed = { "day_building_waijiao_entity" }
+
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 2
+	}
+
+	production_method_groups = {
+		pmg_base_building_waijiao
+	}
+
+	potential = {
+		state_region = s:STATE_HUIJING
+	}
+
+	can_build_government = {
+		always = yes
+	}
+
+	# 与原版奇观一致：让 AI 积极争取建造
+	ai_value = 10000
+
+	required_construction = construction_cost_monument
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}

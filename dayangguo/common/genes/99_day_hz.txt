@@ -1,0 +1,152 @@
+﻿special_genes = {
+    accessory_genes = {
+        day_hz_garment = {
+            inheritable = no
+            day_hz_no_garment = { index = 0 male = { 1 = empty } female = male boy = male girl = male }
+            day_hz_song_early_everyday = {
+                index = 1
+                male = { 1 = day_hz_male_song_early_everyday }
+                female = { 1 = day_hz_female_song_early_everyday }
+                boy = male
+                girl = female
+            }
+            day_hz_song_early_formal = {
+                index = 2
+                male = { 1 = day_hz_male_song_early_formal }
+                female = { 1 = day_hz_female_song_early_formal }
+                boy = male
+                girl = female
+            }
+            day_hz_song_early_officer = {
+                index = 3
+                male = { 1 = day_hz_male_song_early_officer }
+                female = { 1 = day_hz_female_song_early_officer }
+                boy = male
+                girl = female
+            }
+            day_hz_song_early_sovereign = {
+                index = 4
+                male = { 1 = day_hz_male_song_early_sovereign }
+                female = { 1 = day_hz_female_song_early_sovereign }
+                boy = male
+                girl = female
+            }
+            day_hz_song_late_everyday = {
+                index = 5
+                male = { 1 = day_hz_male_song_late_everyday }
+                female = { 1 = day_hz_female_song_late_everyday }
+                boy = male
+                girl = female
+            }
+            day_hz_song_late_formal = {
+                index = 6
+                male = { 1 = day_hz_male_song_late_formal }
+                female = { 1 = day_hz_female_song_late_formal }
+                boy = male
+                girl = female
+            }
+            day_hz_song_late_officer = {
+                index = 7
+                male = { 1 = day_hz_male_song_late_officer }
+                female = { 1 = day_hz_female_song_late_officer }
+                boy = male
+                girl = female
+            }
+            day_hz_song_late_sovereign = {
+                index = 8
+                male = { 1 = day_hz_male_song_late_sovereign }
+                female = { 1 = day_hz_female_song_late_sovereign }
+                boy = male
+                girl = female
+            }
+            day_hz_sea_early_everyday = {
+                index = 9
+                male = { 1 = day_hz_male_sea_early_everyday }
+                female = { 1 = day_hz_female_sea_early_everyday }
+                boy = male
+                girl = female
+            }
+            day_hz_sea_early_formal = {
+                index = 10
+                male = { 1 = day_hz_male_sea_early_formal }
+                female = { 1 = day_hz_female_sea_early_formal }
+                boy = male
+                girl = female
+            }
+            day_hz_sea_early_officer = {
+                index = 11
+                male = { 1 = day_hz_male_sea_early_officer }
+                female = { 1 = day_hz_female_sea_early_officer }
+                boy = male
+                girl = female
+            }
+            day_hz_sea_late_everyday = {
+                index = 12
+                male = { 1 = day_hz_male_sea_late_everyday }
+                female = { 1 = day_hz_female_sea_late_everyday }
+                boy = male
+                girl = female
+            }
+            day_hz_sea_late_formal = {
+                index = 13
+                male = { 1 = day_hz_male_sea_late_formal }
+                female = { 1 = day_hz_female_sea_late_formal }
+                boy = male
+                girl = female
+            }
+            day_hz_sea_late_officer = {
+                index = 14
+                male = { 1 = day_hz_male_sea_late_officer }
+                female = { 1 = day_hz_female_sea_late_officer }
+                boy = male
+                girl = female
+            }
+        }
+        day_hz_coiffure = {
+            inheritable = no
+            day_hz_no_coiffure = { index = 0 male = { 1 = empty } female = male boy = male girl = male }
+            day_hz_song_early_hair = {
+                index = 1
+                male = { 1 = day_hz_male_song_early_hair }
+                female = { 1 = day_hz_female_song_early_hair }
+                boy = male
+                girl = female
+            }
+            day_hz_song_late_hair = {
+                index = 2
+                male = { 1 = day_hz_male_song_late_hair }
+                female = { 1 = day_hz_female_song_late_hair }
+                boy = male
+                girl = female
+            }
+            day_hz_sea_early_hair = {
+                index = 3
+                male = { 1 = day_hz_male_sea_early_hair }
+                female = { 1 = day_hz_female_sea_early_hair }
+                boy = male
+                girl = female
+            }
+            day_hz_sea_late_hair = {
+                index = 4
+                male = { 1 = day_hz_male_sea_late_hair }
+                female = { 1 = day_hz_female_sea_late_hair }
+                boy = male
+                girl = female
+            }
+            day_hz_work_early_hair = {
+                index = 5
+                male = { 1 = day_hz_male_work_early_hair }
+                female = { 1 = day_hz_female_work_early_hair }
+                boy = male
+                girl = female
+            }
+            day_hz_work_late_hair = {
+                index = 6
+                male = { 1 = day_hz_male_work_late_hair }
+                female = { 1 = day_hz_female_work_late_hair }
+                boy = male
+                girl = female
+            }
+        }
+    }
+}

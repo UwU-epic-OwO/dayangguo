@@ -1,0 +1,395 @@
+﻿day_hz_lumberpile_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_construction_sector_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_food_industry_mesh = {
+    size = 2
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_textile_mill_mesh = {
+    size = 1
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_furniture_manufactory_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_glassworks_mesh = {
+    size = 1
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_tooling_workshop_mesh = {
+    size = 1
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_paper_mill_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_chemical_plant_mesh = {
+    size = 2
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_steel_mill_mesh = {
+    size = 2
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_artillery_foundry_mesh = {
+    size = 2
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_arms_industry_mesh = {
+    size = 2
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_automotive_industry_mesh = {
+    size = 2
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_motor_industry_mesh = {
+    size = 2
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_munition_plant_mesh = {
+    size = 2
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_synthetics_plant_mesh = {
+    size = 1
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_electrics_industry_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_power_plant_mesh = {
+    size = 2
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_explosives_factory_mesh = {
+    size = 2
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_naval_administration_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_government_administration_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_trade_center_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_university_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_art_academy_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_barrack_mesh = {
+    size = 3
+    construction_entity = "building_construction_6x6_entity"
+}
+
+day_hz_financial_district_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_company_headquarter_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_company_regional_headquarter_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_army_logistics_center_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_rye_farm_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_wheat_farm_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_rice_farm_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_maize_farm_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_millet_farm_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_livestock_ranch_mesh = {
+    size = 4
+    construction_entity = "building_construction_4x4_entity"
+}
+
+day_hz_coffee_plantation_mesh = {
+    size = 4
+    construction_entity = "building_construction_4x4_entity"
+}
+
+day_hz_cotton_plantation_mesh = {
+    size = 4
+    construction_entity = "building_construction_4x4_entity"
+}
+
+day_hz_silk_plantation_mesh = {
+    size = 4
+    construction_entity = "building_construction_4x4_entity"
+}
+
+day_hz_dye_plantation_mesh = {
+    size = 4
+    construction_entity = "building_construction_4x4_entity"
+}
+
+day_hz_opium_plantation_mesh = {
+    size = 4
+    construction_entity = "building_construction_4x4_entity"
+}
+
+day_hz_tea_plantation_mesh = {
+    size = 4
+    construction_entity = "building_construction_4x4_entity"
+}
+
+day_hz_tobacco_plantation_mesh = {
+    size = 4
+    construction_entity = "building_construction_4x4_entity"
+}
+
+day_hz_sugar_plantation_mesh = {
+    size = 4
+    construction_entity = "building_construction_4x4_entity"
+}
+
+day_hz_banana_plantation_mesh = {
+    size = 4
+    construction_entity = "building_construction_4x4_entity"
+}
+
+day_hz_vineyard_mesh = {
+    size = 4
+    construction_entity = "building_construction_4x4_entity"
+}
+
+day_hz_manor_house_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_copper_mine_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_coal_mine_mesh = {
+    size = 2
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_sulfur_mine_mesh = {
+    size = 2
+    particles = { "locator_chimney" = "infrastructure/factory_smoke" }
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_iron_mine_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_lead_mine_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_oil_rig_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_gold_mine_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_gold_field_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_logging_camp_01_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_logging_camp_02_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_rubber_plantation_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_naval_logistics_center_mesh = {
+    size = 2
+    construction_entity = "building_construction_3x3_entity"
+}
+
+day_hz_urban_residential_poor_01_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_urban_residential_poor_02_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_urban_residential_poor_03_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_urban_residential_mid_01_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_urban_residential_mid_02_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_urban_residential_mid_03_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_urban_residential_rich_01_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_urban_residential_rich_02_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_urban_residential_rich_03_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_rural_residential_poor_01_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_rural_residential_poor_02_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_rural_residential_poor_03_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_rural_residential_mid_01_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_rural_residential_mid_02_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_rural_residential_mid_03_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_rural_residential_rich_01_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_rural_residential_rich_02_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}
+
+day_hz_rural_residential_rich_03_mesh = {
+    size = 1
+    construction_entity = "building_construction_2x2_entity"
+}

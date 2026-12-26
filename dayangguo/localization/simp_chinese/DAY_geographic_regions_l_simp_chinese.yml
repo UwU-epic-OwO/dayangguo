@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ # 自定义地理区域名称（悬停时按此范围在地图上高亮）
+ geographic_region_day_yanbei: "燕云"
+ geographic_region_day_jiangnan: "江南"
+ geographic_region_day_zhongguo: "中国本土"

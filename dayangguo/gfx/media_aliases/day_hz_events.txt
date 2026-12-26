@@ -1,0 +1,95 @@
+﻿day_hz_registry = {
+	video = "gfx/event_pictures/day_hz_registry.bk2"
+	audio = "event:/SFX/Events/unspecific/signed_contract"
+	fallback = unspecific_signed_contract
+}
+
+day_hz_quay = {
+	video = "gfx/event_pictures/day_hz_quay.bk2"
+	audio = "event:/SFX/Events/unspecific/steam_ship"
+	fallback = unspecific_steam_ship
+}
+
+day_hz_assembly = {
+	video = "gfx/event_pictures/day_hz_assembly.bk2"
+	audio = "event:/SFX/Events/asia/politician_parliament_motion"
+	fallback = asia_politician_parliament_motion
+}
+
+day_hz_press = {
+	video = "gfx/event_pictures/day_hz_press.bk2"
+	audio = "event:/SFX/Events/unspecific/printing_press"
+	fallback = unspecific_gears_pistons
+}
+
+day_hz_passage = {
+	video = "gfx/event_pictures/day_hz_passage.bk2"
+	audio = "event:/SFX/Events/unspecific/steam_ship"
+	fallback = unspecific_steam_ship
+}
+
+day_hz_council = {
+	video = "gfx/event_pictures/day_hz_council.bk2"
+	audio = "event:/SFX/Events/asia/politician_parliament_motion"
+	fallback = unspecific_politicians_arguing
+}
+
+day_hz_street = {
+	video = "gfx/event_pictures/day_hz_street.bk2"
+	audio = "event:/SFX/Events/asia/union_leader"
+	fallback = asia_union_leader
+}
+
+day_hz_market = {
+	video = "gfx/event_pictures/day_hz_market.bk2"
+	audio = "event:/SFX/Events/asia/farmers_market"
+	fallback = asia_farmers_market
+}
+
+day_hz_shrine = {
+	video = "gfx/event_pictures/day_hz_shrine.bk2"
+	audio = "event:/SFX/Events/asia/confucianism_shinto"
+	fallback = asia_confucianism_shinto
+}
+
+day_hz_muster = {
+	video = "gfx/event_pictures/day_hz_muster.bk2"
+	audio = "event:/SFX/Events/unspecific/military_parade"
+	fallback = unspecific_military_parade
+}
+
+day_hz_treaty = {
+	video = "gfx/event_pictures/day_hz_treaty.bk2"
+	audio = "event:/SFX/Events/unspecific/signed_contract"
+	fallback = unspecific_signed_contract
+}
+
+day_hz_migration = {
+	video = "gfx/event_pictures/day_hz_migration.bk2"
+	audio = "event:/SFX/Events/asia/poor_people_moving"
+	fallback = asia_poor_people_moving
+}
+
+day_hz_court = {
+	video = "gfx/event_pictures/day_hz_court.bk2"
+	audio = "event:/SFX/Events/unspecific/leader_speaking_to_a_group_of_people"
+	fallback = unspecific_ruler_speaking_to_people
+}
+
+day_hz_chart = {
+	video = "gfx/event_pictures/day_hz_chart.bk2"
+	audio = "event:/SFX/Events/unspecific/signed_contract"
+	fallback = unspecific_signed_contract
+}
+
+day_hz_guild = {
+	video = "gfx/event_pictures/day_hz_guild.bk2"
+	audio = "event:/SFX/Events/asia/union_leader"
+	fallback = asia_union_leader
+}
+
+day_hz_school = {
+	video = "gfx/event_pictures/day_hz_school.bk2"
+	audio = "event:/SFX/Events/europenorthamerica/village_school"
+	fallback = africa_prosperous_farm
+}

@@ -1,0 +1,110 @@
+﻿# 原先藏在月度随机池里的重大抉择，改为玩家可主动发起、条件可见的决策
+# is_shown / possible 中的内部变量全部用 custom_tooltip 换成玩家能理解的文本
+
+day_dingding_decision = {
+	is_shown = {
+		# 透明化：开局即显示，玩家一眼能看到有哪些方向可走。
+		# 真正的门槛放在 possible 里（不满足时卡片灰显并写明缺什么），
+		# 而不是用 is_shown 把整张卡片藏起来。
+		exists = c:DAY
+		c:DAY ?= ROOT
+
+		NOT = {
+			has_variable = day_dingding_done_var
+		}
+	}
+	possible = {
+		custom_tooltip = { text = day_dingding_decision_shown_tt  has_variable = control_north_china_var }
+		any_scope_building = { is_building_type = bianjing_monument }
+				custom_tooltip = {
+			text = day_dingding_henan_tt
+			s:STATE_HENAN.region_state:DAY = {
+				is_incorporated = yes
+			}
+		}
+	}
+	when_taken = {
+		set_variable = day_dingding_done_var
+		trigger_event = {
+			id = dindingzhiyi.1
+			popup = yes
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+day_former_dynasty_decision = {
+	is_shown = {
+		# 透明化：开局即显示，玩家一眼能看到有哪些方向可走。
+		# 真正的门槛放在 possible 里（不满足时卡片灰显并写明缺什么），
+		# 而不是用 is_shown 把整张卡片藏起来。
+		exists = c:DAY
+		c:DAY ?= ROOT
+
+		NOT = {
+			has_variable = day_former_dynasty_done_var
+		}
+	}
+	possible = {
+		custom_tooltip = { text = day_former_dynasty_decision_shown_tt  has_variable = control_all_of_china_var }
+	}
+	when_taken = {
+		set_variable = day_former_dynasty_done_var
+		trigger_event = {
+			id = dindingzhiyi.2
+			popup = yes
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+# 一统西藏：中原既定之后，雪域来归。
+# 开局即显示（与其它决议一致，保持透明），possible 不满足时灰显。
+day_integrate_tibet_decision = {
+	is_shown = {
+		exists = c:DAY
+		c:DAY ?= ROOT
+
+		NOT = {
+			has_variable = day_integrate_tibet_done_var
+		}
+	}
+	possible = {
+		exists = c:TIB
+		custom_tooltip = {
+			text = day_integrate_tibet_need_china_tt
+			has_variable = china_unified_var
+		}
+		# 西藏必须是汉洲的附属国 —— 是附庸才谈得上「一统」
+		custom_tooltip = {
+			text = day_integrate_tibet_need_subject_tt
+			c:TIB ?= {
+				is_subject_of = c:DAY
+			}
+		}
+		custom_tooltip = {
+			text = day_integrate_tibet_need_no_truce_tt
+			c:TIB ?= {
+				NOT = {
+					has_truce_with = c:DAY
+				}
+			}
+		}
+	}
+	when_taken = {
+		# 标记完成，决议随即从列表消失（is_shown 里排除了已完成）
+		set_variable = day_integrate_tibet_done_var
+		c:TIB = {
+			every_scope_state = {
+				set_state_owner = c:DAY
+			}
+		}
+	}
+	ai_chance = {
+		value = 0
+	}
+}

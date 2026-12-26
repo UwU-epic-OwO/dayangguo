@@ -1,0 +1,21 @@
+﻿pm_default_building_waijiao = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+#		workforce_scaled = {
+#		}
+
+		level_scaled = {
+			building_employment_bureaucrats_add = 200
+			building_employment_clerks_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			country_diplomatic_play_maneuvers_add = 50 #每次外交博弈的博弈行动力
+			country_infamy_generation_mult = -0.25 #恶名产生
+			country_infamy_decay_mult = 0.25 #恶名衰减
+			country_infamy_generation_against_unrecognized_mult = -0.25 #对未受认可国家的恶名产生
+		}
+	}
+}#生产方式1
+

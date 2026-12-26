@@ -1,0 +1,1005 @@
+﻿namespace = day_horizon
+
+day_horizon.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.1.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 1 } desc = day_horizon.1.d0 }
+		triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 2 } desc = day_horizon.1.d1 }
+		triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 3 } desc = day_horizon.1.d2 }
+		triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 4 } desc = day_horizon.1.d3 }
+		triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 5 } desc = day_horizon.1.d4 }
+		triggered_desc = { desc = day_horizon.1.d }
+	} }
+	flavor = day_horizon.1.f
+	event_image = { video = "day_hz_school" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e1 }  }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.1.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e1 value = 1 }
+		}
+		add_modifier = { name = dx_witness months = 36 }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+	option = {
+		name = day_horizon.1.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e1 value = 2 }
+		}
+		ig:ig_petty_bourgeoisie ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.2 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.2.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { has_variable = db_returned } desc = day_horizon.2.d0 }
+		triggered_desc = { trigger = { has_variable = db_delivered db_two_shores = yes has_variable = db_ruling OR = { var:db_ruling = 11 var:db_ruling = 13 } } desc = day_horizon.2.d1 }
+		triggered_desc = { trigger = { has_variable = db_delivered db_two_shores = yes has_variable = db_ruling OR = { var:db_ruling = 12 } } desc = day_horizon.2.d2 }
+		triggered_desc = { trigger = { has_variable = db_delivered db_two_shores = yes has_variable = db_ruling OR = { var:db_ruling = 21 var:db_ruling = 22 } } desc = day_horizon.2.d3 }
+		triggered_desc = { trigger = { has_variable = db_delivered db_two_shores = yes has_variable = db_ruling OR = { var:db_ruling = 31 var:db_ruling = 32 } } desc = day_horizon.2.d4 }
+		triggered_desc = { trigger = { has_variable = db_delivered db_two_shores = yes has_variable = db_ruling OR = { var:db_ruling = 41 } } desc = day_horizon.2.d5 }
+		triggered_desc = { trigger = { has_variable = db_delivered db_two_shores = yes has_variable = db_ruling OR = { var:db_ruling = 42 } } desc = day_horizon.2.d6 }
+		triggered_desc = { trigger = { has_variable = db_delivered db_two_shores = yes has_variable = db_ruling OR = { var:db_ruling = 51 var:db_ruling = 52 } } desc = day_horizon.2.d7 }
+		triggered_desc = { desc = day_horizon.2.d }
+	} }
+	flavor = day_horizon.2.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e2 } has_variable = dx_e1 has_variable = db_report }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.2.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e2 value = 1 }
+		}
+		add_modifier = { name = dx_audit months = 36 }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+	option = {
+		name = day_horizon.2.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e2 value = 2 }
+		}
+		add_modifier = { name = dx_relief months = 36 }
+		ig:ig_petty_bourgeoisie ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+}
+
+day_horizon.10 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.10.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { dx_shen_speaking = yes } desc = day_horizon.10.d0 }
+		triggered_desc = { trigger = { has_variable = db_speaker var:db_speaker = 1 } desc = day_horizon.10.d1 }
+		triggered_desc = { trigger = { has_journal_entry = je_state_and_revolution } desc = day_horizon.10.d2 }
+		triggered_desc = { trigger = { had_revolutionary_socialism_victory = yes } desc = day_horizon.10.d3 }
+		triggered_desc = { trigger = { had_reformist_socialism_victory = yes } desc = day_horizon.10.d4 }
+		triggered_desc = { trigger = { has_variable = db_strike var:db_strike = 1 } desc = day_horizon.10.d5 }
+		triggered_desc = { trigger = { has_variable = db_strike var:db_strike = 2 } desc = day_horizon.10.d6 }
+		triggered_desc = { desc = day_horizon.10.d }
+	} }
+	flavor = day_horizon.10.f
+	event_image = { video = "day_hz_street" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e10 } has_variable = dx_e1 dx_left_news = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.10.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e10 value = 1 }
+		}
+		add_modifier = { name = dx_strike months = 12 }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+	option = {
+		name = day_horizon.10.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e10 value = 2 }
+		}
+		add_modifier = { name = dx_relief months = 18 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.11 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.11.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { has_variable = dx_e10 var:dx_e10 = 1 } desc = day_horizon.11.d0 }
+		triggered_desc = { desc = day_horizon.11.d }
+	} }
+	flavor = day_horizon.11.f
+	event_image = { video = "day_hz_guild" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e11 } has_variable = dx_e10 }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.11.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e11 value = 1 }
+		}
+		add_modifier = { name = dx_relief months = 36 }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+	option = {
+		name = day_horizon.11.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e11 value = 2 }
+		}
+		add_modifier = { name = dx_quota months = 36 }
+		ig:ig_industrialists ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.12 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.12.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { has_variable = dx_e11 var:dx_e11 = 1 } desc = day_horizon.12.d0 }
+		triggered_desc = { desc = day_horizon.12.d }
+	} }
+	flavor = day_horizon.12.f
+	event_image = { video = "asia_union_leader" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e12 } has_variable = dx_e11 }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.12.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e12 value = 1 }
+		}
+		add_modifier = { name = dx_audit months = 36 }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+	option = {
+		name = day_horizon.12.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e12 value = 2 }
+		}
+		add_modifier = { name = dx_quota months = 48 }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+}
+
+day_horizon.13 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.13.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { has_variable = dx_e12 var:dx_e12 = 2 } desc = day_horizon.13.d0 }
+		triggered_desc = { desc = day_horizon.13.d }
+	} }
+	flavor = day_horizon.13.f
+	event_image = { video = "day_hz_press" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e13 } has_variable = dx_e12 }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.13.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e13 value = 1 }
+		}
+		add_modifier = { name = dx_audit months = 48 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+	option = {
+		name = day_horizon.13.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e13 value = 2 }
+		}
+		add_modifier = { name = dx_censor months = 60 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.20 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.20.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { country_rank >= rank_value:great_power } desc = day_horizon.20.d0 }
+		triggered_desc = { desc = day_horizon.20.d }
+	} }
+	flavor = day_horizon.20.f
+	event_image = { video = "day_hz_press" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e20 } has_variable = dx_e1 game_date >= 1903.1.1 game_date < 1930.1.1 }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.20.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e20 value = 1 }
+		}
+		add_modifier = { name = dx_witness months = 36 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+	option = {
+		name = day_horizon.20.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e20 value = 2 }
+		}
+		ig:ig_petty_bourgeoisie ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.21 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.21.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { country_rank >= rank_value:great_power } desc = day_horizon.21.d0 }
+		triggered_desc = { desc = day_horizon.21.d }
+	} }
+	flavor = day_horizon.21.f
+	event_image = { video = "day_hz_treaty" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e21 } has_variable = dx_e20 }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.21.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e21 value = 1 }
+		}
+		add_modifier = { name = dx_witness months = 36 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+	option = {
+		name = day_horizon.21.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e21 value = 2 }
+		}
+		add_modifier = { name = dx_boycott months = 36 }
+		ig:ig_petty_bourgeoisie ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.22 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.22.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { has_variable = dx_e21 var:dx_e21 = 1 } desc = day_horizon.22.d0 }
+		triggered_desc = { desc = day_horizon.22.d }
+	} }
+	flavor = day_horizon.22.f
+	event_image = { video = "day_hz_street" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e22 } has_variable = dx_e21 }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.22.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e22 value = 1 }
+		}
+		add_modifier = { name = dx_remedy months = 36 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_petty_bourgeoisie ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+	option = {
+		name = day_horizon.22.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e22 value = 2 }
+		}
+		add_modifier = { name = dx_files months = 60 }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.23 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.23.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { has_variable = dx_e25 var:dx_e25 = 1 } desc = day_horizon.23.d0 }
+		triggered_desc = { trigger = { has_journal_entry = je_fascism_2 } desc = day_horizon.23.d1 }
+		triggered_desc = { trigger = { has_variable = completed_fascism_1_var } desc = day_horizon.23.d2 }
+		triggered_desc = { desc = day_horizon.23.d }
+	} }
+	flavor = day_horizon.23.f
+	event_image = { video = "day_hz_guild" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e23 } has_variable = dx_e22 dx_liang_ready = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.23.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e23 value = 1 }
+		}
+		add_modifier = { name = dx_remedy months = 36 }
+		ig:ig_petty_bourgeoisie ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+	option = {
+		name = day_horizon.23.b
+		trigger = { dx_liang_ready = yes }
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e23 value = 2 }
+		}
+		create_character = { template = day_liang_zhen_duo_character_template }
+		add_modifier = { name = dx_platform months = 60 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.24 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.24.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { has_variable = dx_e22 var:dx_e22 = 1 } desc = day_horizon.24.d0 }
+		triggered_desc = { desc = day_horizon.24.d }
+	} }
+	flavor = day_horizon.24.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e24 } has_variable = dx_e22 }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.24.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e24 value = 1 }
+		}
+		ig:ig_industrialists ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+	option = {
+		name = day_horizon.24.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e24 value = 2 }
+		}
+		add_modifier = { name = dx_words months = 60 }
+		ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.25 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.25.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { dx_liang_speaking = yes } desc = day_horizon.25.d0 }
+		triggered_desc = { trigger = { has_variable = dx_e23 var:dx_e23 = 2 } desc = day_horizon.25.d1 }
+		triggered_desc = { trigger = { has_variable = dx_e24 var:dx_e24 = 2 } desc = day_horizon.25.d2 }
+		triggered_desc = { desc = day_horizon.25.d }
+	} }
+	flavor = day_horizon.25.f
+	event_image = { video = "day_hz_press" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e25 } has_variable = dx_e24 }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.25.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e25 value = 1 }
+		}
+		if = { limit = { has_modifier = dx_words } remove_modifier = dx_words }
+		if = { limit = { has_modifier = dx_files } remove_modifier = dx_files }
+		if = { limit = { has_modifier = dx_blacklist } remove_modifier = dx_blacklist }
+		add_modifier = { name = dx_remedy months = 48 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+	option = {
+		name = day_horizon.25.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e25 value = 2 }
+		}
+		if = { limit = { has_modifier = dx_blacklist } remove_modifier = dx_blacklist }
+		add_modifier = { name = dx_blacklist months = 72 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.30 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.30.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { has_variable = da_petition var:da_petition = 2 } desc = day_horizon.30.d0 }
+		triggered_desc = { trigger = { has_variable = liberalism_1_done } desc = day_horizon.30.d1 }
+		triggered_desc = { trigger = { has_variable = db_delivered db_two_shores = yes has_variable = db_ruling OR = { var:db_ruling = 11 var:db_ruling = 13 } } desc = day_horizon.30.d2 }
+		triggered_desc = { desc = day_horizon.30.d }
+	} }
+	flavor = day_horizon.30.f
+	event_image = { video = "day_hz_council" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e30 } has_variable = dx_e1 game_date >= 1900.1.1 dx_forum = yes dx_civic = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.30.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e30 value = 1 }
+		}
+		add_modifier = { name = dx_inspect months = 36 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+	option = {
+		name = day_horizon.30.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e30 value = 2 }
+		}
+		add_modifier = { name = dx_veto months = 36 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.31 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.31.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { has_variable = dx_e30 var:dx_e30 = 1 } desc = day_horizon.31.d0 }
+		triggered_desc = { desc = day_horizon.31.d }
+	} }
+	flavor = day_horizon.31.f
+	event_image = { video = "day_hz_treaty" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e31 } has_variable = dx_e30 dx_civic = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.31.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e31 value = 1 }
+		}
+		add_modifier = { name = dx_commons months = 96 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+	option = {
+		name = day_horizon.31.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e31 value = 2 }
+		}
+		add_modifier = { name = dx_veto months = 60 }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+}
+
+day_horizon.32 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.32.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { day_id_song = yes has_variable = db_delivered db_two_shores = yes has_variable = db_ruling OR = { var:db_ruling = 21 } } desc = day_horizon.32.d0 }
+		triggered_desc = { trigger = { day_id_song = yes } desc = day_horizon.32.d1 }
+		triggered_desc = { trigger = { has_variable = da_had_zhao } desc = day_horizon.32.d2 }
+		triggered_desc = { desc = day_horizon.32.d }
+	} }
+	flavor = day_horizon.32.f
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e32 } has_variable = dx_e1 game_date >= 1900.1.1 dx_forum = yes db_crown = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.32.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e32 value = 1 }
+		}
+		add_modifier = { name = dx_sign months = 36 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+	option = {
+		name = day_horizon.32.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e32 value = 2 }
+		}
+		add_modifier = { name = dx_writ months = 36 }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.33 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.33.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { has_variable = dx_e32 var:dx_e32 = 1 } desc = day_horizon.33.d0 }
+		triggered_desc = { desc = day_horizon.33.d }
+	} }
+	flavor = day_horizon.33.f
+	event_image = { video = "day_hz_council" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e33 } has_variable = dx_e32 db_crown = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.33.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e33 value = 1 }
+		}
+		add_modifier = { name = dx_crown months = 96 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_landowners ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+	option = {
+		name = day_horizon.33.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e33 value = 2 }
+		}
+		add_modifier = { name = dx_sign months = 48 }
+		ig:ig_landowners ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+}
+
+day_horizon.34 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.34.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { has_variable = dx_e13 var:dx_e13 = 2 has_journal_entry = je_state_and_revolution } desc = day_horizon.34.d0 }
+		triggered_desc = { trigger = { has_journal_entry = je_five_year_plan } desc = day_horizon.34.d1 }
+		triggered_desc = { trigger = { has_journal_entry = je_extraordinary_commission } desc = day_horizon.34.d2 }
+		triggered_desc = { trigger = { has_variable = dx_e13 var:dx_e13 = 2 } desc = day_horizon.34.d3 }
+		triggered_desc = { desc = day_horizon.34.d }
+	} }
+	flavor = day_horizon.34.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e34 } has_variable = dx_e1 game_date >= 1900.1.1 dx_forum = yes dx_red = yes has_variable = dx_e13 }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.34.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e34 value = 1 }
+		}
+		add_modifier = { name = dx_relief months = 36 }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+	option = {
+		name = day_horizon.34.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e34 value = 2 }
+		}
+		add_modifier = { name = dx_quota months = 48 }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+}
+
+day_horizon.35 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.35.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { has_variable = dx_e34 var:dx_e34 = 1 } desc = day_horizon.35.d0 }
+		triggered_desc = { desc = day_horizon.35.d }
+	} }
+	flavor = day_horizon.35.f
+	event_image = { video = "day_hz_guild" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e35 } has_variable = dx_e34 dx_red = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.35.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e35 value = 1 }
+		}
+		add_modifier = { name = dx_solidarity months = 96 }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+	option = {
+		name = day_horizon.35.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e35 value = 2 }
+		}
+		add_modifier = { name = dx_command months = 96 }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.36 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.36.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { ruler ?= { dx_present = yes has_template = day_liang_zhen_duo_character_template has_ideology = ideology:ideology_fascist } } desc = day_horizon.36.d0 }
+		triggered_desc = { trigger = { has_variable = dx_e23 var:dx_e23 = 2 dx_liang_speaking = no db_crown = no } desc = day_horizon.36.d1 }
+		triggered_desc = { trigger = { db_crown = yes } desc = day_horizon.36.d2 }
+		triggered_desc = { trigger = { has_variable = da_route var:da_route = 3 } desc = day_horizon.36.d3 }
+		triggered_desc = { trigger = { has_journal_entry = je_fascism_2 } desc = day_horizon.36.d4 }
+		triggered_desc = { desc = day_horizon.36.d }
+	} }
+	flavor = day_horizon.36.f
+	event_image = { video = "day_hz_council" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e36 } has_variable = dx_e1 game_date >= 1900.1.1 dx_forum = yes dx_black = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.36.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e36 value = 1 }
+		}
+		add_modifier = { name = dx_break months = 48 }
+		ig:ig_petty_bourgeoisie ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+	option = {
+		name = day_horizon.36.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e36 value = 2 }
+		}
+		add_modifier = { name = dx_siege months = 72 }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.37 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.37.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { has_variable = dx_e36 var:dx_e36 = 2 } desc = day_horizon.37.d0 }
+		triggered_desc = { desc = day_horizon.37.d }
+	} }
+	flavor = day_horizon.37.f
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e37 } has_variable = dx_e36 dx_black = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.37.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e37 value = 1 }
+		}
+		if = { limit = { has_modifier = dx_siege } remove_modifier = dx_siege }
+		add_modifier = { name = dx_break months = 60 }
+		ig:ig_petty_bourgeoisie ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+	option = {
+		name = day_horizon.37.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e37 value = 2 }
+		}
+		add_modifier = { name = dx_empire months = 120 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.40 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.40.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 37 AND = { NOT = { has_variable = dx_dispatch } dx_live_37 = yes } } has_variable = dx_e37 var:dx_e37 = 2 } desc = day_horizon.40.d0 }
+		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 37 AND = { NOT = { has_variable = dx_dispatch } dx_live_37 = yes } } has_variable = dx_e37 var:dx_e37 = 1 } desc = day_horizon.40.d1 }
+		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 35 AND = { NOT = { has_variable = dx_dispatch } dx_live_35 = yes } } has_variable = dx_e35 var:dx_e35 = 2 } desc = day_horizon.40.d2 }
+		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 35 AND = { NOT = { has_variable = dx_dispatch } dx_live_35 = yes } } has_variable = dx_e35 var:dx_e35 = 1 } desc = day_horizon.40.d3 }
+		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 33 AND = { NOT = { has_variable = dx_dispatch } dx_live_33 = yes } } has_variable = dx_e33 var:dx_e33 = 1 } desc = day_horizon.40.d4 }
+		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 33 AND = { NOT = { has_variable = dx_dispatch } dx_live_33 = yes } } has_variable = dx_e33 var:dx_e33 = 2 } desc = day_horizon.40.d5 }
+		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 31 AND = { NOT = { has_variable = dx_dispatch } dx_live_31 = yes } } has_variable = dx_e31 var:dx_e31 = 1 } desc = day_horizon.40.d6 }
+		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 31 AND = { NOT = { has_variable = dx_dispatch } dx_live_31 = yes } } has_variable = dx_e31 var:dx_e31 = 2 } desc = day_horizon.40.d7 }
+		triggered_desc = { desc = day_horizon.40.d }
+	} }
+	flavor = { first_valid = { triggered_desc = { trigger = { has_variable = dx_e1 var:dx_e1 = 2 } desc = day_horizon.40.private } triggered_desc = { desc = day_horizon.40.f } } }
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e40 } game_date >= 1912.1.1 OR = { dx_live_37 = yes dx_live_35 = yes dx_live_33 = yes dx_live_31 = yes } }
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { dx_record_dispatch = yes }
+	option = {
+		name = day_horizon.40.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e40 value = 1 }
+		}
+		add_modifier = { name = dx_witness months = 36 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
+	}
+	option = {
+		name = day_horizon.40.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e40 value = 2 }
+		}
+		add_modifier = { name = dx_veto months = 36 }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+}
+
+day_horizon.41 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_horizon.41.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { dx_constitution_changed = yes } desc = day_horizon.41.d0 }
+		triggered_desc = { desc = day_horizon.41.d }
+	} }
+	flavor = day_horizon.41.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e41 } has_variable = dx_e40 dx_dispatch_lapsed = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.41.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e41 value = 1 }
+		}
+		add_modifier = { name = dx_relief months = 36 }
+	}
+	option = {
+		name = day_horizon.41.b
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e41 value = 2 }
+		}
+		add_modifier = { name = dx_boycott months = 18 }
+	}
+}
+
+day_horizon.50 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_horizon.50.t
+	desc = { first_valid = {
+		triggered_desc = { trigger = { is_at_war = yes } desc = day_horizon.50.d0 }
+		triggered_desc = { trigger = { dx_live_37 = yes has_variable = dx_e37 var:dx_e37 = 2 } desc = day_horizon.50.d1 }
+		triggered_desc = { trigger = { dx_live_37 = yes has_variable = dx_e37 var:dx_e37 = 1 } desc = day_horizon.50.d2 }
+		triggered_desc = { trigger = { dx_live_35 = yes has_variable = dx_e35 var:dx_e35 = 2 } desc = day_horizon.50.d3 }
+		triggered_desc = { trigger = { dx_live_35 = yes has_variable = dx_e35 var:dx_e35 = 1 } desc = day_horizon.50.d4 }
+		triggered_desc = { trigger = { day_id_song = yes dx_live_33 = yes } desc = day_horizon.50.d5 }
+		triggered_desc = { trigger = { dx_live_33 = yes } desc = day_horizon.50.d6 }
+		triggered_desc = { trigger = { dx_live_31 = yes } desc = day_horizon.50.d7 }
+		triggered_desc = { desc = day_horizon.50.d }
+	} }
+	flavor = day_horizon.50.f
+	event_image = { video = "day_hz_press" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e50 } has_variable = dx_e1 game_date >= 1935.9.1 }
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = day_horizon.50.a
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dx_busy } remove_variable = dx_busy }
+			set_variable = { name = dx_gap days = 135 }
+			set_variable = { name = dx_spacing days = 24 }
+			set_variable = { name = dx_e50 value = 1 }
+		}
+	}
+}

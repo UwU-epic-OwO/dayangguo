@@ -1,0 +1,76 @@
+﻿ig_trait_sha = {
+	icon = "gfx/interface/icons/ig_trait_icons/patriotic_fervor.dds"
+	min_approval = loyal
+
+	modifier = {
+		unit_offense_mult = 0.1
+		unit_kill_rate_add = 0.1
+	}
+}
+
+ig_trait_gongsi = {
+	icon = "gfx/interface/icons/ig_trait_icons/job_creators.dds"
+	min_approval = loyal
+
+	modifier = {
+		country_company_throughput_bonus_add = 0.1
+	}
+}
+
+ig_trait_tiandi = {
+	icon = "gfx/interface/icons/ig_trait_icons/treasury_bonds.dds"
+	min_approval = loyal
+
+	modifier = {
+		building_training_rate_mult = 0.2
+	}
+}
+
+ig_trait_lilv = {
+	icon = "gfx/interface/icons/ig_trait_icons/treasury_bonds.dds"
+	min_approval = happy
+
+	modifier = {
+		country_loan_interest_rate_mult = -0.15
+	}
+}
+
+ig_trait_hezuo = {
+	icon = "gfx/interface/icons/ig_trait_icons/farmers_markets.dds"
+	min_approval = loyal
+
+	modifier = {
+		state_infrastructure_mult = 0.05
+		state_peasants_education_access_add = 0.05
+	}
+}
+
+ig_trait_lianhegongshe = {
+	icon = "gfx/interface/icons/ig_trait_icons/solidarity.dds"
+	min_approval = loyal
+
+	modifier = {
+		state_working_adult_ratio_add = 0.05
+		state_conscription_rate_add = 0.25
+	}
+}
+
+ig_trait_gongkuang = {
+	icon = "gfx/interface/icons/ig_trait_icons/industrial_organizers.dds"
+	min_approval = happy
+
+	modifier = {
+		building_group_bg_manufacturing_throughput_add = 0.1
+		building_group_bg_mining_throughput_add = 0.1
+	}
+}
+
+ig_trait_huayi = {
+	icon = "gfx/interface/icons/ig_trait_icons/propagandists.dds"
+	min_approval = loyal
+
+	modifier = {
+		state_assimilation_mult = 0.5 #同化
+		state_conversion_mult = 0.5 #皈依
+	}
+}

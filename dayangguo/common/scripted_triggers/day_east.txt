@@ -1,0 +1,6 @@
+﻿# Presentation follows the diplomatic relationship, including human subjects.
+day_eastern_dependency = {
+	exists = c:DAY
+	is_direct_subject_of = c:DAY
+	OR = { c:KOR ?= this c:JAP ?= this }
+}

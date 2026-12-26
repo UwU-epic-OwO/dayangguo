@@ -1,0 +1,238 @@
+﻿# 汉洲特色商品（prestige goods）
+#
+# 解锁方式：全部沿用原版行为——公司建立后，凡列在 possible_prestige_goods 里的商品
+# 都可直接选择，不做额外解锁条件。
+#
+# 曾尝试用 prestige_goods 的 possible = { has_technology_researched = ... } 做逐商品科技解锁。
+# 引擎语法允许（country scope），但实测无法逐个生效、会同时解锁，属代码限制，已回滚。
+# 若要再试，唯一可行方向是把高级商品拆成独立公司，各用公司级 prestige_goods_trigger 门控。
+
+# ---- 公司基础商品（无附加条件）----
+prestige_good_gang = {
+	base_good = steel
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/gang.dds"
+}
+prestige_good_gongju = {
+	base_good = tools
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/gongju.dds"
+}
+prestige_good_luntai = {
+	base_good = rubber
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/luntai.dds"
+}
+prestige_good_mei = {
+	base_good = coal
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/mei.dds"
+}
+prestige_good_mucai = {
+	base_good = wood
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/mucai.dds"
+}
+prestige_good_niuroumian = {
+	base_good = groceries
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/niuroumian.dds"
+}
+prestige_good_qiche = {
+	base_good = automobiles
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/qiche.dds"
+}
+prestige_good_zidan = {
+	base_good = ammunition
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/zidan.dds"
+}
+
+# ---- 汉洲联合开发公司·进阶 ----
+prestige_good_gaoyadian = {
+	base_good = electricity
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/gaoyadian.png"
+}
+prestige_good_zhouraoqichuan = {
+	base_good = merchant_marine
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/zhouraoqichuan.png"
+}
+
+# ---- 汉洲制造总局·进阶 ----
+prestige_good_moyuanshuijing = {
+	base_good = glass
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/moyuanshuijing.png"
+}
+prestige_good_moyuanciqi = {
+	base_good = porcelain
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/moyuanciqi.png"
+}
+
+# ---- 大洋重工·进阶 ----
+prestige_good_nanyanggaobaozhayao = {
+	base_good = explosives
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/nanyanggaobaozhayao.png"
+}
+prestige_good_xuelipairanliao = {
+	base_good = dye
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/xuelipairanliao.png"
+}
+prestige_good_zhouraofadongji = {
+	base_good = engines
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/zhouraofadongji.png"
+}
+
+# ---- 南洋军械所·进阶 ----
+prestige_good_raochuan = {
+	base_good = clippers
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/raochuan.png"
+}
+prestige_good_zhouraotiejian = {
+	base_good = steamers
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/zhouraotiejian.png"
+}
+prestige_good_hongxibuqiang = {
+	base_good = small_arms
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/hongxibuqiang.png"
+}
+prestige_good_hongxihuopao = {
+	base_good = artillery
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/hongxihuopao.png"
+}
+
+# ---- 新华矿业·进阶 ----
+prestige_good_chilingtie = {
+	base_good = iron
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/chilingtie.png"
+}
+prestige_good_zhouraoliuhuang = {
+	base_good = sulfur
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/zhouraoliuhuang.png"
+}
+prestige_good_wumuqian = {
+	base_good = lead
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/wumuqian.png"
+}
+prestige_good_fengshanchitong = {
+	base_good = copper
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/fengshanchitong.png"
+}
+
+# ---- 南洋商社·进阶 ----
+prestige_good_nanyangyangmao = {
+	base_good = fabric
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/nanyangyangmao.png"
+}
+prestige_good_zhouraoyouzhiguwu = {
+	base_good = grain
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/zhouraoyouzhiguwu.png"
+}
+prestige_good_yuanyangjingrou = {
+	base_good = fish
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/yuanyangjingrou.png"
+}
+prestige_good_nanhaijingyou = {
+	base_good = oil
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/nanhaijingyou.png"
+}
+
+# ---- 瀚海商社·进阶 ----
+prestige_good_beikeshan = {
+	base_good = hardwood
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/beikeshan.png"
+}
+prestige_good_liangjiangpendiyangmao = {
+	base_good = fabric
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/liangjiangpendiyangmao.png"
+}
+prestige_good_zhouraodianlan = {
+	base_good = dye
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/zhouraodianlan.png"
+}
+prestige_good_haijiaopaixuejia = {
+	base_good = tobacco
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/haijiaopaixuejia.png"
+}
+prestige_good_fengshangongfucha = {
+	base_good = tea
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/fengshangongfucha.png"
+}
+prestige_good_xinfuhongjiu = {
+	base_good = wine
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/xinfuhongjiu.png"
+}
+
+# ---- 大洋石化·进阶 ----
+prestige_good_dayangshiyou = {
+	base_good = oil
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/dayangshiyou.png"
+}
+
+# ---- 已停用（未列入任何公司的 possible_prestige_goods，保留定义以备启用）----
+prestige_good_zhouraotanke = {
+	base_good = tanks
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/zhouraotanke.png"
+}
+prestige_good_zhouraofeiji = {
+	base_good = aeroplanes
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/zhouraofeiji.png"
+}
+prestige_good_nanyangyishuping = {
+	base_good = fine_art
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/nanyangyishuping.png"
+}
+prestige_good_zhouraolianyun = {
+	base_good = transportation
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/zhouraolianyun.png"
+}
+prestige_good_fengnanfeiliao = {
+	base_good = fertilizer
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/fengnanfeiliao.png"
+}
+prestige_good_nanyangyoujifei = {
+	base_good = fertilizer
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/nanyangyoujifei.png"
+}
+prestige_good_huaidaokafei = {
+	base_good = coffee
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/huaidaokafei.png"
+}
+prestige_good_zhouraoyouzhiroulei = {
+	base_good = meat
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/zhouraoyouzhiroulei.png"
+}

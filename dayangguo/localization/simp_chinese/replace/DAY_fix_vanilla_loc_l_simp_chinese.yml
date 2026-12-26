@@ -1,0 +1,15 @@
+﻿l_simp_chinese:
+
+ # ── 原版 tooltip 修正：只改 data function 里的全角标点 ──────────────────
+ #
+ # 1.15 中文版在 CAN_EXPAND_BUILDING_TOOLTIP 里用了全角括号与逗号，
+ # 导致引擎报：Could not find data system function 'ConcatIfNeitherEmpty（'
+ # 进而整条 tooltip 无法渲染（建筑详情、预期毛利润全都出不来）。
+ #
+ # 这里保留原版全文，只把方括号内的全角标点换成半角。
+ # 注意：早期版本曾把这条 tooltip 简化成一行，导致建筑详情整块消失 ——
+ #       千万不能简化，必须保留 $PROFIT_IMPACT$ / $PRODUCTION_BREAKDOWN$ 等变量。
+
+ CAN_EXPAND_BUILDING_TOOLTIP: "#header $BUILD_OR_EXPAND$[BUILDING_TYPE.GetName]在[STATE.GetName]#!（规模：[BUILDING.GetExpansionLevelBreakdownDesc]）\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v @money!$PROFIT_IMPACT|K+=$#!#!#!预测[SelectLocalization(Or(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_construction_sector').Self)), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')]/周\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\n@construction!$REQUIRED_CONSTRUCTION|v0$[concept_construction]（$CONSTRUCTION_COST_CHANGE$）\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\n\n$PRODUCTION_BREAKDOWN$\n\n[STATE.GetMarketAccessStatus]\n可用劳动力：[State.GetNumSubsistenceWorkingAdults|Dv][GetPopType('peasants').GetName][SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\n\n$KEY_MODIFIER_INSTRUCTIONS$"
+ CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN: "在[State.GetOwner.GetName]的@foreign_investment![concept_foreign_investment][AddLocalizationIf( Not( ObjectsEqual(State.GetMarket.Self, AccessPlayer.AccessFirstMarket.Self)), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN_IN_FOREIGN_MARKET' )]\n\n"
+ CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN_IN_FOREIGN_MARKET: "（外国市场：[State.GetMarket.GetName]）"

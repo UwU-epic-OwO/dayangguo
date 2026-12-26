@@ -1,0 +1,21 @@
+﻿l_simp_chinese:
+ je_day_law_amendments: "立宪议程"
+ je_day_law_amendments_desc: "军制、税制、海防、田制与女权的修正案一经采纳，改法时只要新法与之相容，便会自动续行。若有遗漏，可在此补订。灰色议案须先通过相应法律。\n\n#bold 国体之议仅可裁定一次。#!"
+ je_day_law_amendments_complete_tt: "五条#bold [concept_amendment]#!皆已有定论——或已采纳，或已被相关[concept_interest_group]#bold 阶层#!否决\n\n#italic 「正统」与「新朝」二者只择其一，非君主国体可不论。#!"
+
+ je_amendment_yuejiajun_button: "整肃军纪"
+ je_amendment_yuejiajun_button_desc: "参照岳武穆治军旧例，为现行[concept_law]#bold 军役法#!追加「岳家军」#bold [concept_amendment]#!：严明赏罚、整肃行伍。需军人阶层支持，一经采纳不可再议。\n\n#italic 需已通过职业军法或大规模征兵。#!"
+
+ je_amendment_liangshuifa_button: "推行两税法"
+ je_amendment_liangshuifa_button_desc: "仿唐两税法，为现行[concept_law]#bold 税制#!追加#bold [concept_amendment]#!：量出为入，以资产为宗，夏秋两征。小资产阶级与工会欣喜，工业家不满。\n\n#italic 需已通过累进税或比例税。#!"
+
+ je_amendment_nanyangshuishi_button: "筹建南洋水师"
+ je_amendment_nanyangshuishi_button_desc: "为现行[concept_law]#bold 海防法#!追加「南洋水师」#bold [concept_amendment]#!：以福船为基、配西洋火炮，护商路、固海疆。需军人阶层支持。\n\n#italic 需已通过青年学派、职业海军或外交海军。#!"
+
+ je_amendment_zhengtong_button: "议定国体正统"
+ je_amendment_zhengtong_button_desc: "[GetPlayer.GetCustom('da_dynasty')]\n\n国体仅可裁定一次。奉赵氏须改立君主，尊今上开国则不换人。保留均田时，赵宋正统可直接平息乡争，另立新朝仍须让乡民参政。"
+
+ je_amendment_margaret_button: "检视女工权益"
+ je_amendment_margaret_button_desc: "女权诸法既已通过，纺织厂中的玛格丽特却仍在人事处碰壁。为现行[concept_law]#bold 女权法#!追加「人口急速增长」#bold [concept_amendment]#!以正视其诉求。\n\n#italic 需已通过妇女工作或妇女选举权。#!"
+ je_amendment_juntianzhi_button: "恢复均田制"
+ je_amendment_juntianzhi_button_desc: "将均田制重新写入现行土地法。"

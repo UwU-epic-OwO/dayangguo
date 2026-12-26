@@ -1,0 +1,917 @@
+﻿namespace = shoufushanhe
+shoufushanhe.1 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_2
+	title = shoufushanhe.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = day_nanyang_pillar_done_var da_qiongzhou_talks_possible = yes } desc = da_shoufushanhe_1_0.d }
+			triggered_desc = { trigger = { da_qiongzhou_talks_possible = no } desc = da_shoufushanhe_1_1.d }
+			triggered_desc = { desc = shoufushanhe.1.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = day_nanyang_pillar_done_var da_qiongzhou_talks_possible = yes } desc = da_shoufushanhe_1_0.f }
+			triggered_desc = { trigger = { da_qiongzhou_talks_possible = no } desc = da_shoufushanhe_1_1.f }
+			triggered_desc = { desc = shoufushanhe.1.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_chart"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		add_involvement = {
+			strategic_region = sr:region_south_china
+			value = 5000
+		}
+		add_involvement = {
+			strategic_region = sr:region_north_china
+			value = 5000
+		}
+	}
+	option = {
+		name = shoufushanhe.1.a
+		trigger = { da_qiongzhou_talks_possible = yes }
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_north } } set_variable = { name = da_north value = 1 } }
+		}
+		add_journal_entry = {
+			type = je_collaborate_with_gbr
+			target = root
+		}
+		change_relations = {
+			country = c:CHI
+			value = -20
+		}
+		change_relations = {
+			country = c:GBR
+			value = 20
+		}
+	}
+	option = {
+		name = shoufushanhe.1.b
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_north } } set_variable = { name = da_north value = 2 } }
+		}
+		default_option = yes
+		add_journal_entry = {
+			type = je_prepare_army
+			target = root
+		}
+		set_variable = prepare_for_war_var
+		# 同 shoufushanhe.3：备战即宣示广东两州宗主权，便于日后秒整合
+		s:STATE_GUANGDONG = {
+			add_claim = c:DAY
+		}
+		s:STATE_SHAOZHOU = {
+			add_claim = c:DAY
+		}
+	}
+}
+
+shoufushanhe.2 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = shoufushanhe.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { ruler ?= { is_character_alive = yes is_in_exile_pool = no has_template = day_zhao_jing_lan_character_template } } desc = da_shoufushanhe_2_0.d }
+			triggered_desc = { desc = shoufushanhe.2.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { ruler ?= { is_character_alive = yes is_in_exile_pool = no has_template = day_zhao_jing_lan_character_template } } desc = da_shoufushanhe_2_0.f }
+			triggered_desc = { desc = shoufushanhe.2.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_quay"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	trigger = {
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+	}
+	option = {
+		name = shoufushanhe.2.a
+		default_option = yes
+		add_journal_entry = {
+			type = je_rebuild_qiongzhou
+			target = root
+		}
+	}
+}
+
+shoufushanhe.3 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = shoufushanhe.3.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = c:GBR c:CHI ?= { has_variable = opium_wars_won } exists = s:STATE_GUANGDONG.region_state:CHI } desc = da_shoufushanhe_3_0.d }
+			triggered_desc = { desc = shoufushanhe.3.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = c:GBR c:CHI ?= { has_variable = opium_wars_won } exists = s:STATE_GUANGDONG.region_state:CHI } desc = da_shoufushanhe_3_0.f }
+			triggered_desc = { desc = shoufushanhe.3.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_treaty"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	trigger = {
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+	}
+	option = {
+		name = shoufushanhe.3.a
+		hidden_effect = {
+			set_variable = da_negotiations_failed
+		}
+		default_option = yes
+		add_journal_entry = {
+			type = je_prepare_army
+			target = root
+		}
+		set_variable = prepare_for_war_var
+		# 备战即宣布对广东两州的宗主权。原版机制下，对某州持有宣称时
+		# 以「归还州」战争目标取得该州，可立即完成整合，不必再等五年。
+		s:STATE_GUANGDONG = {
+			add_claim = c:DAY
+		}
+		s:STATE_SHAOZHOU = {
+			add_claim = c:DAY
+		}
+	}
+}
+
+shoufushanhe.4 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = shoufushanhe.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = rush_the_war_var } desc = da_shoufushanhe_4_0.d }
+			triggered_desc = { desc = shoufushanhe.4.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = rush_the_war_var } desc = da_shoufushanhe_4_0.f }
+			triggered_desc = { desc = shoufushanhe.4.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_chart"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	trigger = {
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		s:STATE_GUANGDONG = {
+			add_claim = c:DAY
+		}
+		s:STATE_SHAOZHOU = {
+			add_claim = c:DAY
+		}
+		c:CHI ?= {
+			end_truce = c:DAY
+		}
+	}
+	option = {
+		name = shoufushanhe.4.a
+		default_option = yes
+		if = {
+			limit = { da_qing_guangdong_targets = yes }
+			c:CHI = {
+				create_diplomatic_play = {
+					target_country = c:DAY
+					escalation = 85
+					type = dp_humiliation
+					add_war_goal = {
+						holder = c:CHI
+						type = revoke_all_claims
+						target_country = c:DAY
+					}
+				}
+			}
+			random_diplomatic_play = {
+				limit = {
+					is_diplomatic_play_type = dp_humiliation
+					initiator ?= c:CHI
+					target ?= c:DAY
+				}
+				if = {
+					limit = { exists = s:STATE_GUANGDONG.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUANGDONG.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_SHAOZHOU.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHAOZHOU.region_state:CHI primary_demand = yes }
+				}
+			}
+		}
+		else = { remove_variable = china_war_1_fired }
+	}
+}
+
+shoufushanhe.5 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = shoufushanhe.5.t
+	desc = shoufushanhe.5.d
+	flavor = shoufushanhe.5.f
+	event_image = {
+		video = "day_hz_migration"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	trigger = {
+		exists = c:DAY
+		this ?= c:DAY
+		NOR = { has_variable = guangdong_changed_flag_var has_variable = treaty_of_qiongzhou_signed_var has_journal_entry = je_rebuild_qiongzhou }
+		# 原先还要求 forced_conquer_guangdong_var，
+		# 那样一旦玩家用控制台或事件直接取得两州，脉冲就会空推一次并永久错过，
+		# 所以把前置变量去掉——节奏由 day_reclaim_flavor_pulse 控制即可。
+		AND = {
+			any_scope_state = {
+				this = s:STATE_GUANGDONG.region_state:DAY
+			}
+			any_scope_state = {
+				this = s:STATE_SHAOZHOU.region_state:DAY
+			}
+		}
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		s:STATE_GUANGDONG.region_state:DAY = {
+			set_state_type = incorporated
+		}
+		s:STATE_SHAOZHOU.region_state:DAY = {
+			set_state_type = incorporated
+		}
+		add_involvement = {
+			strategic_region = sr:region_south_china
+			value = 5000
+		}
+		add_involvement = {
+			strategic_region = sr:region_north_china
+			value = 5000
+		}
+		set_variable = ready_to_conquer_south_china_var
+		if = { limit = { NOT = { has_journal_entry = je_return_home } } add_journal_entry = { type = je_return_home } }
+	}
+	option = {
+		name = shoufushanhe.5.a
+		default_option = yes
+		every_interest_group = {
+			add_modifier = {
+				name = modifier_reclaimed_land
+				days = 1825
+				is_decaying = yes
+			}
+		}
+		day_renew_unite_china = yes
+		sr:region_south_china = {
+			every_scope_state = {
+				this.state_region = {
+					add_claim = c:DAY
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:CHI }
+			change_relations = { country = c:CHI value = -100 }
+		}
+	}
+}
+
+shoufushanhe.6 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = shoufushanhe.6.t
+	desc = shoufushanhe.6.d
+	flavor = shoufushanhe.6.f
+	event_image = {
+		video = "day_hz_registry"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	trigger = {
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		set_variable = guangdong_changed_flag_var
+	}
+	option = {
+		name = shoufushanhe.6.a
+		default_option = yes
+
+		s:STATE_GUANGDONG = {
+			region_state:CHI ?= { set_state_owner = c:DAY }
+			region_state:DAY ?= { set_state_type = incorporated }
+		}
+		s:STATE_SHAOZHOU = {
+			region_state:CHI ?= { set_state_owner = c:DAY }
+			region_state:DAY ?= { set_state_type = incorporated }
+		}
+		if = {
+			limit = { NOT = { has_variable = day_flavor_guangzhou_var } }
+			every_interest_group = {
+				add_modifier = {
+					name = modifier_reclaimed_land
+					days = 1825
+					is_decaying = yes
+				}
+			}
+		}
+		add_modifier = {
+			name = modifier_choice_of_the_people
+			days = 3650
+		}
+	}
+}
+
+shoufushanhe.7 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = shoufushanhe.7.t
+	desc = shoufushanhe.7.d
+	flavor = shoufushanhe.7.f
+	event_image = {
+		video = "day_hz_street"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+	trigger = {
+		exists = c:DAY
+		this ?= c:DAY
+		has_variable = guangdong_changed_flag_var
+		NOT = { has_variable = day_flavor_guangzhou_var }
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		add_involvement = {
+			strategic_region = sr:region_south_china
+			value = 5000
+		}
+		add_involvement = {
+			strategic_region = sr:region_north_china
+			value = 5000
+		}
+		set_variable = ready_to_conquer_south_china_var
+		if = { limit = { NOT = { has_journal_entry = je_return_home } } add_journal_entry = { type = je_return_home } }
+	}
+	option = {
+		name = shoufushanhe.7.a
+		default_option = yes
+		sr:region_south_china = {
+			every_scope_state = {
+				this.state_region = {
+					add_claim = c:DAY
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:CHI }
+			change_relations = { country = c:CHI value = -100 }
+		}
+		day_renew_unite_china = yes
+	}
+}
+
+shoufushanhe.71 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = shoufushanhe.71.t
+	desc = shoufushanhe.71.d
+	flavor = shoufushanhe.71.f
+	event_image = {
+		video = "day_hz_muster"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	trigger = {
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = shoufushanhe.71.a
+		default_option = yes
+		if = {
+			limit = { da_qing_south_targets = yes }
+			# 无宣称则 return_state 目标无效——先宣示宗主权，再开战
+			every_state = {
+				limit = {
+					owner = c:CHI
+					OR = {
+						state_region = s:STATE_GUANGXI
+						state_region = s:STATE_FUJIAN
+						state_region = s:STATE_FORMOSA
+						state_region = s:STATE_ZHEJIANG
+						state_region = s:STATE_SOUTHERN_ANHUI
+						state_region = s:STATE_SUZHOU
+						state_region = s:STATE_NANJING
+						state_region = s:STATE_EASTERN_HUBEI
+						state_region = s:STATE_WESTERN_HUBEI
+						state_region = s:STATE_JIANGXI
+						state_region = s:STATE_CHONGQING
+						state_region = s:STATE_SICHUAN
+						state_region = s:STATE_YUNNAN
+						state_region = s:STATE_GUIZHOU
+						state_region = s:STATE_HUNAN
+					}
+				}
+				state_region = {
+					add_claim = c:DAY
+				}
+			}
+			c:CHI = {
+				create_diplomatic_play = {
+					target_country = c:DAY
+					escalation = 85
+					type = dp_humiliation
+					add_war_goal = {
+						holder = c:CHI
+						type = revoke_all_claims
+						target_country = c:DAY
+					}
+				}
+			}
+			random_diplomatic_play = {
+				limit = {
+					is_diplomatic_play_type = dp_humiliation
+					initiator ?= c:CHI
+					target ?= c:DAY
+				}
+				if = {
+					limit = { exists = s:STATE_GUANGXI.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUANGXI.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_FUJIAN.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_FUJIAN.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_FORMOSA.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_FORMOSA.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_ZHEJIANG.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_ZHEJIANG.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SOUTHERN_ANHUI.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_SUZHOU.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SUZHOU.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_NANJING.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NANJING.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_EASTERN_HUBEI.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_EASTERN_HUBEI.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_WESTERN_HUBEI.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_WESTERN_HUBEI.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_JIANGXI.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_JIANGXI.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_CHONGQING.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_CHONGQING.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_SICHUAN.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SICHUAN.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_YUNNAN.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_YUNNAN.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_GUIZHOU.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUIZHOU.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_HUNAN.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_HUNAN.region_state:CHI primary_demand = yes }
+				}
+			}
+		}
+		else = { remove_variable = china_war_2_fired }
+	}
+}
+
+shoufushanhe.8 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = shoufushanhe.8.t
+	desc = shoufushanhe.8.d
+	flavor = shoufushanhe.8.f
+	event_image = {
+		video = "day_hz_chart"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	trigger = {
+		exists = c:DAY
+		this ?= c:DAY
+		# 地标判定：江宁（南京）入手即触发。文案原本写的就是「前锋已临江宁城下」，
+		# 旧判定用「华南十六州」会让常规吃地的玩家拖很久才看到，故改为按城判定。
+		any_scope_state = {
+			state_region = s:STATE_NANJING
+		}
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		set_variable = control_south_china_var
+		add_involvement = {
+			strategic_region = sr:region_north_china
+			value = 5000
+		}
+	}
+	option = {
+		name = shoufushanhe.8.a
+		default_option = yes
+		s:STATE_SHANDONG = {
+			add_claim = c:DAY
+		}
+		s:STATE_SHANXI = {
+			add_claim = c:DAY
+		}
+		s:STATE_XIAN = {
+			add_claim = c:DAY
+		}
+		s:STATE_HENAN = {
+			add_claim = c:DAY
+		}
+		s:STATE_BEIJING = {
+			add_claim = c:DAY
+		}
+		s:STATE_ZHILI = {
+			add_claim = c:DAY
+		}
+		s:STATE_GANSU = {
+			add_claim = c:DAY
+		}
+		s:STATE_NINGXIA = {
+			add_claim = c:DAY
+		}
+		s:STATE_JIANGSU = {
+			add_claim = c:DAY
+		}
+		s:STATE_NORTHERN_ANHUI = {
+			add_claim = c:DAY
+		}
+		day_renew_unite_china = yes
+		every_interest_group = {
+			add_modifier = {
+				name = modifier_reclaimed_land
+				days = 1825
+				is_decaying = yes
+			}
+		}
+		add_loyalists = {
+			value = 0.2
+		}
+		custom_tooltip = unlock_han_decision_tt
+	}
+}
+
+shoufushanhe.81 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = shoufushanhe.81.t
+	desc = shoufushanhe.81.d
+	flavor = shoufushanhe.81.f
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	trigger = {
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = shoufushanhe.81.a
+		default_option = yes
+		if = {
+			limit = { da_qing_north_targets = yes }
+			# 无宣称则 return_state 目标无效——先宣示宗主权，再开战
+			every_state = {
+				limit = {
+					owner = c:CHI
+					OR = {
+						state_region = s:STATE_XIAN
+						state_region = s:STATE_SHANXI
+						state_region = s:STATE_GANSU
+						state_region = s:STATE_NINGXIA
+						state_region = s:STATE_NORTHERN_ANHUI
+						state_region = s:STATE_JIANGSU
+						state_region = s:STATE_BEIJING
+						state_region = s:STATE_ZHILI
+						state_region = s:STATE_SHANDONG
+						state_region = s:STATE_HENAN
+					}
+				}
+				state_region = {
+					add_claim = c:DAY
+				}
+			}
+			c:CHI = {
+				create_diplomatic_play = {
+					target_country = c:DAY
+					escalation = 85
+					type = dp_humiliation
+					add_war_goal = {
+						holder = c:CHI
+						type = revoke_all_claims
+						target_country = c:DAY
+					}
+				}
+			}
+			random_diplomatic_play = {
+				limit = {
+					is_diplomatic_play_type = dp_humiliation
+					initiator ?= c:CHI
+					target ?= c:DAY
+				}
+				if = {
+					limit = { exists = s:STATE_XIAN.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_XIAN.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_SHANXI.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHANXI.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_GANSU.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GANSU.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_NINGXIA.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NINGXIA.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NORTHERN_ANHUI.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_JIANGSU.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_JIANGSU.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_BEIJING.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_BEIJING.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_ZHILI.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_ZHILI.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_SHANDONG.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHANDONG.region_state:CHI primary_demand = yes }
+				}
+				if = {
+					limit = { exists = s:STATE_HENAN.region_state:CHI }
+					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_HENAN.region_state:CHI primary_demand = yes }
+				}
+			}
+		}
+		else = { remove_variable = china_war_3_fired }
+	}
+}
+
+shoufushanhe.9 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = shoufushanhe.9.t
+	desc = shoufushanhe.9.d
+	flavor = shoufushanhe.9.f
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	trigger = {
+		exists = c:DAY
+		this ?= c:DAY
+		# 地标判定：幽州（北京）入手即触发。文案写的是「前锋已抵幽州城下」，
+		# 旧判定用「燕云十州」，改为按城判定，南北先后顺序不影响。
+		any_scope_state = {
+			state_region = s:STATE_BEIJING
+		}
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		set_variable = control_north_china_var
+		add_involvement = {
+			strategic_region = sr:region_central_asia
+			value = 5000
+		}
+		add_involvement = {
+			strategic_region = sr:region_northeast_asia
+			value = 5000
+		}
+		add_involvement = {
+			strategic_region = sr:region_himalayas
+			value = 5000
+		}
+	}
+	option = {
+		name = shoufushanhe.9.a
+		default_option = yes
+		s:STATE_NORTHERN_MANCHURIA = {
+			add_claim = c:DAY
+		}
+		s:STATE_SOUTHERN_MANCHURIA = {
+			add_claim = c:DAY
+		}
+		s:STATE_ALXA = {
+			add_claim = c:DAY
+		}
+		s:STATE_ULIASTAI = {
+			add_claim = c:DAY
+		}
+		s:STATE_DZUNGARIA = {
+			add_claim = c:DAY
+		}
+		s:STATE_QINGHAI = {
+			add_claim = c:DAY
+		}
+		s:STATE_LHASA = {
+			add_claim = c:DAY
+		}
+		s:STATE_EASTERN_HIMALAYAS = {
+			add_claim = c:DAY
+		}
+		s:STATE_TIANSHAN = {
+			add_claim = c:DAY
+		}
+		s:STATE_JETISY = {
+			add_claim = c:DAY
+		}
+		s:STATE_KIRGHIZIA = {
+			add_claim = c:DAY
+		}
+		s:STATE_ALTAI = {
+			add_claim = c:DAY
+		}
+		s:STATE_TUVA = {
+			add_claim = c:DAY
+		}
+		s:STATE_URGA = {
+			add_claim = c:DAY
+		}
+		s:STATE_HINGGAN = {
+			add_claim = c:DAY
+		}
+		s:STATE_NGARI = {
+			add_claim = c:DAY
+		}
+		s:STATE_AMUR = {
+			add_claim = c:DAY
+		}
+		s:STATE_OUTER_MANCHURIA = {
+			add_claim = c:DAY
+		}
+		s:STATE_SAKHALIN = {
+			add_claim = c:DAY
+		}
+		s:STATE_SHENGJING = {
+			add_claim = c:DAY
+		}
+		every_interest_group = {
+			add_modifier = {
+				name = modifier_reclaimed_land
+				days = 1825
+				is_decaying = yes
+			}
+		}
+		add_modifier = {
+			name = modifier_mandate_of_heaven
+			days = never_fire_again_modifier_time
+		}
+		add_loyalists = {
+			value = 0.3
+		}
+	}
+}
+
+shoufushanhe.10 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = shoufushanhe.10.t
+	desc = shoufushanhe.10.d
+	flavor = shoufushanhe.10.f
+	event_image = {
+		video = "day_hz_muster"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	trigger = {
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = shoufushanhe.10.a
+		default_option = yes
+		if = {
+			limit = { exists = c:CHI }
+			c:CHI = {
+				create_diplomatic_play = {
+					target_country = c:DAY
+					escalation = 85
+					type = dp_humiliation
+					add_war_goal = {
+						holder = c:DAY
+						type = annex_country
+						target_country = c:CHI
+						primary_demand = yes
+					}
+					add_war_goal = {
+						holder = c:CHI
+						type = revoke_all_claims
+						target_country = c:DAY
+					}
+				}
+			}
+			random_diplomatic_play = {
+				limit = {
+					is_diplomatic_play_type = dp_humiliation
+					initiator ?= c:CHI
+					target ?= c:DAY
+				}
+				if = {
+					limit = { c:TIB ?= { is_subject_of = c:CHI } }
+					add_war_goal = { holder = c:DAY type = annex_country target_country = c:TIB primary_demand = yes }
+				}
+			}
+		}
+		else = { remove_variable = china_war_4_fired }
+	}
+}
+

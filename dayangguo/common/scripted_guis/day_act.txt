@@ -1,0 +1,4 @@
+﻿da_show_paper = {
+	scope = country
+	is_valid = { hidden_trigger = { has_variable = da_route } }
+}

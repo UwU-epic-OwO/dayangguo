@@ -1,0 +1,282 @@
+﻿DAY = {
+	dynamic_country_name = {
+		name = day_standard_free
+		adjective = day_standard_free_adj
+		is_main_tag_only = yes
+		priority = 9000
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_free = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_free_united
+		adjective = day_standard_free_united_adj
+		is_main_tag_only = yes
+		priority = 9001
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_free = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_military
+		adjective = day_standard_military_adj
+		is_main_tag_only = yes
+		priority = 8990
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_military = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_military_united
+		adjective = day_standard_military_united_adj
+		is_main_tag_only = yes
+		priority = 8991
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_military = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_song
+		adjective = day_standard_song_adj
+		is_main_tag_only = yes
+		priority = 8980
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_song = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_song_united
+		adjective = day_standard_song_united_adj
+		is_main_tag_only = yes
+		priority = 8981
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_song = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_social
+		adjective = day_standard_social_adj
+		is_main_tag_only = yes
+		priority = 8970
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_social = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_social_united
+		adjective = day_standard_social_united_adj
+		is_main_tag_only = yes
+		priority = 8971
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_social = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_charter
+		adjective = day_standard_charter_adj
+		is_main_tag_only = yes
+		priority = 8960
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_charter = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_charter_united
+		adjective = day_standard_charter_united_adj
+		is_main_tag_only = yes
+		priority = 8961
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_charter = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_crown
+		adjective = day_standard_crown_adj
+		is_main_tag_only = yes
+		priority = 8950
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_crown = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_crown_united
+		adjective = day_standard_crown_united_adj
+		is_main_tag_only = yes
+		priority = 8951
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_crown = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_faith
+		adjective = day_standard_faith_adj
+		is_main_tag_only = yes
+		priority = 8940
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_faith = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_faith_united
+		adjective = day_standard_faith_united_adj
+		is_main_tag_only = yes
+		priority = 8941
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_faith = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_company
+		adjective = day_standard_company_adj
+		is_main_tag_only = yes
+		priority = 8930
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_company = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_company_united
+		adjective = day_standard_company_united_adj
+		is_main_tag_only = yes
+		priority = 8931
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_company = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_party
+		adjective = day_standard_party_adj
+		is_main_tag_only = yes
+		priority = 8920
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_party = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_party_united
+		adjective = day_standard_party_united_adj
+		is_main_tag_only = yes
+		priority = 8921
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_party = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_syndicate
+		adjective = day_standard_syndicate_adj
+		is_main_tag_only = yes
+		priority = 8910
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_syndicate = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_syndicate_united
+		adjective = day_standard_syndicate_united_adj
+		is_main_tag_only = yes
+		priority = 8911
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_syndicate = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_council
+		adjective = day_standard_council_adj
+		is_main_tag_only = yes
+		priority = 8900
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_council = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_council_united
+		adjective = day_standard_council_united_adj
+		is_main_tag_only = yes
+		priority = 8901
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_council = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_directorate
+		adjective = day_standard_directorate_adj
+		is_main_tag_only = yes
+		priority = 8890
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_directorate = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_directorate_united
+		adjective = day_standard_directorate_united_adj
+		is_main_tag_only = yes
+		priority = 8891
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_directorate = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_technate
+		adjective = day_standard_technate_adj
+		is_main_tag_only = yes
+		priority = 8880
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_technate = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_technate_united
+		adjective = day_standard_technate_united_adj
+		is_main_tag_only = yes
+		priority = 8881
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_technate = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_autocrat
+		adjective = day_standard_autocrat_adj
+		is_main_tag_only = yes
+		priority = 8870
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_autocrat = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_autocrat_united
+		adjective = day_standard_autocrat_united_adj
+		is_main_tag_only = yes
+		priority = 8871
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_autocrat = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_oligarchy
+		adjective = day_standard_oligarchy_adj
+		is_main_tag_only = yes
+		priority = 8860
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_oligarchy = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_oligarchy_united
+		adjective = day_standard_oligarchy_united_adj
+		is_main_tag_only = yes
+		priority = 8861
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_oligarchy = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_parliament
+		adjective = day_standard_parliament_adj
+		is_main_tag_only = yes
+		priority = 8850
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_parliament = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_parliament_united
+		adjective = day_standard_parliament_united_adj
+		is_main_tag_only = yes
+		priority = 8851
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_parliament = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_president
+		adjective = day_standard_president_adj
+		is_main_tag_only = yes
+		priority = 8840
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_president = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_president_united
+		adjective = day_standard_president_united_adj
+		is_main_tag_only = yes
+		priority = 8841
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_president = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_colonial
+		adjective = day_standard_colonial_adj
+		is_main_tag_only = yes
+		priority = 8830
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_colonial = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_colonial_united
+		adjective = day_standard_colonial_united_adj
+		is_main_tag_only = yes
+		priority = 8831
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_colonial = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_tribal
+		adjective = day_standard_tribal_adj
+		is_main_tag_only = yes
+		priority = 8820
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_tribal = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_tribal_united
+		adjective = day_standard_tribal_united_adj
+		is_main_tag_only = yes
+		priority = 8821
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_tribal = yes day_id_mainland = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_fallback
+		adjective = day_standard_fallback_adj
+		is_main_tag_only = yes
+		priority = 8810
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_fallback = yes } }
+	}
+	dynamic_country_name = {
+		name = day_standard_fallback_united
+		adjective = day_standard_fallback_united_adj
+		is_main_tag_only = yes
+		priority = 8811
+		trigger = { scope:actor ?= { c:DAY ?= this day_id_fallback = yes day_id_mainland = yes } }
+	}
+}

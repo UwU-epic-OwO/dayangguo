@@ -1,0 +1,510 @@
+﻿namespace = leshiyiming
+leshiyiming.1 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = leshiyiming.1.t
+	desc = leshiyiming.1.d
+	flavor = leshiyiming.1.f
+	event_image = {
+		video = "day_hz_court"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = {
+		exists = c:DAY
+		this ?= c:DAY
+		day_monument_south_built_count >= 5
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	cancellation_trigger = {
+	}
+	option = {
+		name = leshiyiming.1.a
+		default_option = yes
+		custom_tooltip = day_monument_south_complete_tt
+	}
+}
+
+leshiyiming.7 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = leshiyiming.7.t
+	desc = leshiyiming.7.d
+	flavor = leshiyiming.7.f
+	event_image = {
+		video = "day_hz_court"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = {
+		exists = c:DAY
+		this ?= c:DAY
+		day_monument_north_built_count >= 5
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	cancellation_trigger = {
+	}
+	option = {
+		name = leshiyiming.7.a
+		default_option = yes
+		custom_tooltip = day_monument_north_complete_tt
+	}
+}
+
+leshiyiming.2 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = leshiyiming.2.t
+	desc = leshiyiming.2.d
+	flavor = leshiyiming.2.f
+	event_image = {
+		video = "day_hz_shrine"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = {
+		exists = c:DAY
+		c:DAY ?= this
+		any_scope_building = {
+			is_building_type = yashan_monument
+			level >= 1
+		}
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		random_scope_building = {
+			limit = {
+				is_building_type = yashan_monument
+			}
+			state = {
+				save_scope_as = monument_state_scope
+			}
+		}
+	}
+	option = {
+		name = leshiyiming.2.a
+		default_option = yes
+		scope:monument_state_scope = {
+			add_loyalists_in_state = {
+				value = 0.05
+			}
+		}
+	}
+}
+
+leshiyiming.3 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = leshiyiming.3.t
+	desc = leshiyiming.3.d
+	flavor = leshiyiming.3.f
+	event_image = {
+		video = "day_hz_school"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	trigger = {
+		exists = c:DAY
+		c:DAY ?= this
+		any_scope_building = {
+			is_building_type = zhuzi_monument
+			level >= 1
+		}
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		random_scope_building = {
+			limit = {
+				is_building_type = zhuzi_monument
+			}
+			state = {
+				save_scope_as = monument_state_scope
+			}
+		}
+	}
+	option = {
+		name = leshiyiming.3.a
+		default_option = yes
+		scope:monument_state_scope = {
+			add_loyalists_in_state = {
+				value = 0.05
+			}
+		}
+	}
+}
+
+leshiyiming.4 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = leshiyiming.4.t
+	desc = leshiyiming.4.d
+	flavor = leshiyiming.4.f
+	event_image = {
+		video = "day_hz_shrine"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = {
+		exists = c:DAY
+		c:DAY ?= this
+		any_scope_building = {
+			is_building_type = jiaxuan_monument
+			level >= 1
+		}
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		random_scope_building = {
+			limit = {
+				is_building_type = jiaxuan_monument
+			}
+			state = {
+				save_scope_as = monument_state_scope
+			}
+		}
+	}
+	option = {
+		name = leshiyiming.4.a
+		default_option = yes
+		scope:monument_state_scope = {
+			add_loyalists_in_state = {
+				value = 0.05
+			}
+		}
+	}
+}
+
+leshiyiming.5 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = leshiyiming.5.t
+	desc = leshiyiming.5.d
+	flavor = leshiyiming.5.f
+	event_image = {
+		video = "day_hz_muster"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = {
+		exists = c:DAY
+		c:DAY ?= this
+		any_scope_building = {
+			is_building_type = wenshan_monument
+			level >= 1
+		}
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		random_scope_building = {
+			limit = {
+				is_building_type = wenshan_monument
+			}
+			state = {
+				save_scope_as = monument_state_scope
+			}
+		}
+	}
+	option = {
+		name = leshiyiming.5.a
+		default_option = yes
+		scope:monument_state_scope = {
+			add_loyalists_in_state = {
+				value = 0.05
+			}
+		}
+	}
+}
+
+leshiyiming.6 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = leshiyiming.6.t
+	desc = leshiyiming.6.d
+	flavor = leshiyiming.6.f
+	event_image = {
+		video = "day_hz_shrine"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = {
+		exists = c:DAY
+		c:DAY ?= this
+		any_scope_building = {
+			is_building_type = lugong_monument
+			level >= 1
+		}
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		random_scope_building = {
+			if = {
+				limit = {
+					is_building_type = lugong_monument
+				}
+				state = {
+					save_scope_as = monument_state_scope
+				}
+			}
+		}
+	}
+	option = {
+		name = leshiyiming.6.a
+		default_option = yes
+		scope:monument_state_scope = {
+			add_loyalists_in_state = {
+				value = 0.05
+			}
+		}
+	}
+}
+
+leshiyiming.8 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = leshiyiming.8.t
+	desc = leshiyiming.8.d
+	flavor = leshiyiming.8.f
+	event_image = {
+		video = "day_hz_shrine"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	trigger = {
+		exists = c:DAY
+		c:DAY ?= this
+		any_scope_building = {
+			is_building_type = yuewang_monument
+			level >= 1
+		}
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		random_scope_building = {
+			if = {
+				limit = {
+					is_building_type = yuewang_monument
+				}
+				state = {
+					save_scope_as = monument_state_scope
+				}
+			}
+		}
+	}
+	option = {
+		name = leshiyiming.8.a
+		default_option = yes
+		scope:monument_state_scope = {
+			add_loyalists_in_state = {
+				value = 0.05
+			}
+		}
+	}
+}
+
+leshiyiming.9 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = leshiyiming.9.t
+	desc = leshiyiming.9.d
+	flavor = leshiyiming.9.f
+	event_image = {
+		video = "day_hz_passage"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = {
+		exists = c:DAY
+		c:DAY ?= this
+		any_scope_building = {
+			is_building_type = qiwang_monument
+			level >= 1
+		}
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		random_scope_building = {
+			if = {
+				limit = {
+					is_building_type = qiwang_monument
+				}
+				state = {
+					save_scope_as = monument_state_scope
+				}
+			}
+		}
+	}
+	option = {
+		name = leshiyiming.9.a
+		default_option = yes
+		scope:monument_state_scope = {
+			add_loyalists_in_state = {
+				value = 0.05
+			}
+		}
+	}
+}
+
+leshiyiming.10 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = leshiyiming.10.t
+	desc = leshiyiming.10.d
+	flavor = leshiyiming.10.f
+	event_image = {
+		video = "day_hz_shrine"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = {
+		exists = c:DAY
+		c:DAY ?= this
+		any_scope_building = {
+			is_building_type = zonggong_monument
+			level >= 1
+		}
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		random_scope_building = {
+			if = {
+				limit = {
+					is_building_type = zonggong_monument
+				}
+				state = {
+					save_scope_as = monument_state_scope
+				}
+			}
+		}
+	}
+	option = {
+		name = leshiyiming.10.a
+		default_option = yes
+		scope:monument_state_scope = {
+			add_loyalists_in_state = {
+				value = 0.05
+			}
+		}
+	}
+}
+
+leshiyiming.11 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = leshiyiming.11.t
+	desc = leshiyiming.11.d
+	flavor = leshiyiming.11.f
+	event_image = {
+		video = "day_hz_shrine"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = {
+		exists = c:DAY
+		c:DAY ?= this
+		any_scope_building = {
+			is_building_type = yanyun_monument
+			level >= 1
+		}
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		random_scope_building = {
+			if = {
+				limit = {
+					is_building_type = yanyun_monument
+				}
+				state = {
+					save_scope_as = monument_state_scope
+				}
+			}
+		}
+	}
+	option = {
+		name = leshiyiming.11.a
+		default_option = yes
+		scope:monument_state_scope = {
+			add_loyalists_in_state = {
+				value = 0.05
+			}
+		}
+	}
+}
+
+leshiyiming.12 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = leshiyiming.12.t
+	desc = leshiyiming.12.d
+	flavor = leshiyiming.12.f
+	event_image = {
+		video = "day_hz_court"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = {
+		exists = c:DAY
+		c:DAY ?= this
+		any_scope_building = {
+			is_building_type = bianjing_monument
+			level >= 1
+		}
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		random_scope_building = {
+			if = {
+				limit = {
+					is_building_type = bianjing_monument
+				}
+				state = {
+					save_scope_as = monument_state_scope
+				}
+			}
+		}
+	}
+	option = {
+		name = leshiyiming.12.a
+		default_option = yes
+		scope:monument_state_scope = {
+			add_loyalists_in_state = {
+				value = 0.05
+			}
+		}
+	}
+}

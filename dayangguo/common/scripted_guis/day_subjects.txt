@@ -1,0 +1,1552 @@
+﻿day_choose_ward = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes } }
+	effect = {
+		if = {
+			limit = { c:DAY ?= this scope:ward ?= { day_manageable = yes } }
+			clear_variable_list = day_active_ward
+			add_to_variable_list = { name = day_active_ward target = scope:ward }
+		}
+	}
+}
+
+day_panel = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes  }
+	}
+
+}
+
+day_lock_on = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes has_variable = day_lock }
+	}
+
+}
+
+day_ui_lock = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes  }
+	}
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_lock = yes } } }
+}
+
+day_prod_on = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes has_variable = day_prod }
+	}
+
+}
+
+day_ui_prod = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes  }
+	}
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_prod = yes } } }
+}
+
+day_rail_on = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes has_variable = day_rail }
+	}
+
+}
+
+day_ui_rail = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes  }
+	}
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_rail = yes } } }
+}
+
+day_trade_on = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes has_variable = day_trade }
+	}
+
+}
+
+day_ui_trade = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes  }
+	}
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_trade = yes } } }
+}
+
+day_send_on = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes has_variable = day_send }
+	}
+
+}
+
+day_ui_send = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_area_nanyang = yes NOT = { c:HZN ?= this } OR = { has_variable = day_send any_scope_state = { day_java = yes } } }
+	}
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_send = yes } } }
+}
+
+day_receive_on = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes has_variable = day_receive }
+	}
+
+}
+
+day_ui_receive = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_area_nanyang = yes OR = { has_variable = day_receive any_scope_state = { day_java_target = yes } } }
+	}
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_receive = yes } } }
+}
+
+day_ui_restore = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_can_restore = yes }
+	}
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_restore = yes } } }
+}
+
+day_ui_refresh = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes  }
+	}
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_refresh = yes } } }
+}
+
+day_ui_release = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes has_variable = day_admin }
+	}
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_release = yes } } }
+}
+
+day_ui_han = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_area_india = no day_can_han = yes }
+	}
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_han = yes } } }
+}
+
+day_ui_hua = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_area_india = no day_can_hua = yes }
+	}
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_hua = yes } } }
+}
+
+day_ui_other = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_area_india = no day_can_other = yes }
+	}
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_other = yes } } }
+}
+
+day_ui_size = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes }
+	}
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_size = yes } } }
+}
+
+day_large_on = {
+	scope = country
+	is_valid = { has_variable = day_size_large }
+}
+day_medium_on = {
+	scope = country
+	is_valid = { has_variable = day_size_medium }
+}
+
+day_ui_auto = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_area_nanyang = yes OR = { has_variable = day_receive any_scope_state = { day_java_target = yes } } }
+	}
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_auto = yes } } }
+}
+
+day_auto_large_on = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes has_variable = day_auto_large }
+	}
+}
+
+day_auto_medium_on = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes has_variable = day_auto_medium }
+	}
+}
+
+day_reg_rubber = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_plantation_area = yes } }
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_rubber = yes } } }
+}
+day_reg_rubber_on = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes has_modifier = day_plantation_office } }
+}
+day_reg_plant = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_plantation_area = yes } }
+}
+day_reg_ports = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_ocean = yes } }
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_ports = yes } } }
+}
+day_reg_ports_on = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes has_modifier = day_charter_ports } }
+}
+day_reg_embassy = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_can_embassy = yes } }
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_embassy = yes } } }
+}
+day_reg_ocean = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_ocean = yes } }
+}
+day_reg_guano = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_pacific = yes } }
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_guano = yes } } }
+}
+day_reg_guano_on = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes has_modifier = day_guano } }
+}
+day_reg_pacific = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_pacific = yes } }
+}
+day_reg_recruit = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_india = yes } }
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_recruit = yes } } }
+}
+day_reg_recruit_on = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes has_variable = day_recruit } }
+}
+day_reg_india = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_india = yes } }
+}
+day_reg_hire = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_indian_target = yes } }
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_hire = yes } } }
+}
+day_reg_destination = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_india = no c:DAY ?= { day_has_india = yes } } }
+}
+day_reg_council = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_can_integrate = yes } }
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_council = yes } } }
+}
+day_reg_council_on = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes has_variable = day_integration } }
+}
+day_reg_east = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_eastern_dependency = yes } }
+}
+day_reg_absorb = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_can_absorb = yes } }
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_absorb = yes } } }
+}
+day_reg_preparing = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes has_variable = day_preparation } }
+}
+day_reg_confirm = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_can_absorb = yes } }
+}
+day_reg_inbound = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_india = no } }
+}
+day_policy_host = {
+	scope = country
+	is_valid = { day_policy_in_journal = yes }
+}
+day_policy_enabled = {
+	scope = country
+	is_valid = { has_variable = day_special_subject_var }
+}
+day_policy_toggle = {
+	scope = country
+	is_valid = { day_policy_in_journal = yes }
+	effect = {
+		if = {
+			limit = { day_policy_in_journal = yes }
+			if = {
+				limit = { has_variable = day_special_subject_var }
+				remove_variable = day_special_subject_var
+			}
+			else = { set_variable = day_special_subject_var }
+		}
+	}
+}
+day_policy_treaty = {
+	scope = country
+	is_valid = { has_variable = british_sumatra_deal_var }
+}
+day_policy_breach = {
+	scope = country
+	is_valid = { day_policy_in_journal = yes day_can_breach = yes }
+	effect = {
+		if = {
+			limit = { day_policy_in_journal = yes day_can_breach = yes }
+			day_breach_effect = yes
+		}
+	}
+}
+
+# BEGIN ATLAS
+day_off_chart = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_atlas_pinned = no }
+	}
+}
+
+day_full_aceh = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_ACEH }
+}
+day_part_aceh = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_ACEH NOT = { owns_entire_state_region = STATE_ACEH } }
+}
+day_full_agra = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_AGRA }
+}
+day_part_agra = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_AGRA NOT = { owns_entire_state_region = STATE_AGRA } }
+}
+day_full_annam = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_ANNAM }
+}
+day_part_annam = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_ANNAM NOT = { owns_entire_state_region = STATE_ANNAM } }
+}
+day_full_arakan = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_ARAKAN }
+}
+day_part_arakan = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_ARAKAN NOT = { owns_entire_state_region = STATE_ARAKAN } }
+}
+day_full_assam = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_ASSAM }
+}
+day_part_assam = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_ASSAM NOT = { owns_entire_state_region = STATE_ASSAM } }
+}
+day_full_awadh = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_AWADH }
+}
+day_part_awadh = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_AWADH NOT = { owns_entire_state_region = STATE_AWADH } }
+}
+day_full_baluchistan = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_BALUCHISTAN }
+}
+day_part_baluchistan = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_BALUCHISTAN NOT = { owns_entire_state_region = STATE_BALUCHISTAN } }
+}
+day_full_bangkok = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_BANGKOK }
+}
+day_part_bangkok = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_BANGKOK NOT = { owns_entire_state_region = STATE_BANGKOK } }
+}
+day_full_bihar = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_BIHAR }
+}
+day_part_bihar = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_BIHAR NOT = { owns_entire_state_region = STATE_BIHAR } }
+}
+day_full_bombay = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_BOMBAY }
+}
+day_part_bombay = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_BOMBAY NOT = { owns_entire_state_region = STATE_BOMBAY } }
+}
+day_full_bougainville = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_BOUGAINVILLE }
+}
+day_part_bougainville = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_BOUGAINVILLE NOT = { owns_entire_state_region = STATE_BOUGAINVILLE } }
+}
+day_full_bundelkhand = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_BUNDELKHAND }
+}
+day_part_bundelkhand = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_BUNDELKHAND NOT = { owns_entire_state_region = STATE_BUNDELKHAND } }
+}
+day_full_busan = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_BUSAN }
+}
+day_part_busan = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_BUSAN NOT = { owns_entire_state_region = STATE_BUSAN } }
+}
+day_full_cambodia = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_CAMBODIA }
+}
+day_part_cambodia = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_CAMBODIA NOT = { owns_entire_state_region = STATE_CAMBODIA } }
+}
+day_full_celebes = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_CELEBES }
+}
+day_part_celebes = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_CELEBES NOT = { owns_entire_state_region = STATE_CELEBES } }
+}
+day_full_central_java = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_CENTRAL_JAVA }
+}
+day_part_central_java = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_CENTRAL_JAVA NOT = { owns_entire_state_region = STATE_CENTRAL_JAVA } }
+}
+day_full_central_provinces = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_CENTRAL_PROVINCES }
+}
+day_part_central_provinces = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_CENTRAL_PROVINCES NOT = { owns_entire_state_region = STATE_CENTRAL_PROVINCES } }
+}
+day_full_ceylon = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_CEYLON }
+}
+day_part_ceylon = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_CEYLON NOT = { owns_entire_state_region = STATE_CEYLON } }
+}
+day_full_chiang_mai = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_CHIANG_MAI }
+}
+day_part_chiang_mai = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_CHIANG_MAI NOT = { owns_entire_state_region = STATE_CHIANG_MAI } }
+}
+day_full_chugoku = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_CHUGOKU }
+}
+day_part_chugoku = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_CHUGOKU NOT = { owns_entire_state_region = STATE_CHUGOKU } }
+}
+day_full_circars = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_CIRCARS }
+}
+day_part_circars = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_CIRCARS NOT = { owns_entire_state_region = STATE_CIRCARS } }
+}
+day_full_delhi = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_DELHI }
+}
+day_part_delhi = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_DELHI NOT = { owns_entire_state_region = STATE_DELHI } }
+}
+day_full_east_bengal = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_EAST_BENGAL }
+}
+day_part_east_bengal = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_EAST_BENGAL NOT = { owns_entire_state_region = STATE_EAST_BENGAL } }
+}
+day_full_east_borneo = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_EAST_BORNEO }
+}
+day_part_east_borneo = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_EAST_BORNEO NOT = { owns_entire_state_region = STATE_EAST_BORNEO } }
+}
+day_full_east_java = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_EAST_JAVA }
+}
+day_part_east_java = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_EAST_JAVA NOT = { owns_entire_state_region = STATE_EAST_JAVA } }
+}
+day_full_east_micronesia = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_EAST_MICRONESIA }
+}
+day_part_east_micronesia = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_EAST_MICRONESIA NOT = { owns_entire_state_region = STATE_EAST_MICRONESIA } }
+}
+day_full_fiji = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_FIJI }
+}
+day_part_fiji = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_FIJI NOT = { owns_entire_state_region = STATE_FIJI } }
+}
+day_full_gujarat = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_GUJARAT }
+}
+day_part_gujarat = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_GUJARAT NOT = { owns_entire_state_region = STATE_GUJARAT } }
+}
+day_full_hawaiian_islands = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_HAWAIIAN_ISLANDS }
+}
+day_part_hawaiian_islands = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_HAWAIIAN_ISLANDS NOT = { owns_entire_state_region = STATE_HAWAIIAN_ISLANDS } }
+}
+day_full_hill_punjab = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_HILL_PUNJAB }
+}
+day_part_hill_punjab = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_HILL_PUNJAB NOT = { owns_entire_state_region = STATE_HILL_PUNJAB } }
+}
+day_full_hokkaido = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_HOKKAIDO }
+}
+day_part_hokkaido = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_HOKKAIDO NOT = { owns_entire_state_region = STATE_HOKKAIDO } }
+}
+day_full_hokushinetsu = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_HOKUSHINETSU }
+}
+day_part_hokushinetsu = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_HOKUSHINETSU NOT = { owns_entire_state_region = STATE_HOKUSHINETSU } }
+}
+day_full_hyderabad = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_HYDERABAD }
+}
+day_part_hyderabad = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_HYDERABAD NOT = { owns_entire_state_region = STATE_HYDERABAD } }
+}
+day_full_indian_ocean_territory = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_INDIAN_OCEAN_TERRITORY }
+}
+day_part_indian_ocean_territory = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_INDIAN_OCEAN_TERRITORY NOT = { owns_entire_state_region = STATE_INDIAN_OCEAN_TERRITORY } }
+}
+day_full_kachin = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_KACHIN }
+}
+day_part_kachin = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_KACHIN NOT = { owns_entire_state_region = STATE_KACHIN } }
+}
+day_full_kanak = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_KANAK }
+}
+day_part_kanak = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_KANAK NOT = { owns_entire_state_region = STATE_KANAK } }
+}
+day_full_kansai = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_KANSAI }
+}
+day_part_kansai = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_KANSAI NOT = { owns_entire_state_region = STATE_KANSAI } }
+}
+day_full_kanto = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_KANTO }
+}
+day_part_kanto = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_KANTO NOT = { owns_entire_state_region = STATE_KANTO } }
+}
+day_full_kurnool = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_KURNOOL }
+}
+day_part_kurnool = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_KURNOOL NOT = { owns_entire_state_region = STATE_KURNOOL } }
+}
+day_full_kyoto = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_KYOTO }
+}
+day_part_kyoto = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_KYOTO NOT = { owns_entire_state_region = STATE_KYOTO } }
+}
+day_full_kyushu = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_KYUSHU }
+}
+day_part_kyushu = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_KYUSHU NOT = { owns_entire_state_region = STATE_KYUSHU } }
+}
+day_full_laos = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_LAOS }
+}
+day_part_laos = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_LAOS NOT = { owns_entire_state_region = STATE_LAOS } }
+}
+day_full_luzon = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_LUZON }
+}
+day_part_luzon = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_LUZON NOT = { owns_entire_state_region = STATE_LUZON } }
+}
+day_full_madras = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_MADRAS }
+}
+day_part_madras = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_MADRAS NOT = { owns_entire_state_region = STATE_MADRAS } }
+}
+day_full_malaya = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_MALAYA }
+}
+day_part_malaya = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_MALAYA NOT = { owns_entire_state_region = STATE_MALAYA } }
+}
+day_full_malwa = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_MALWA }
+}
+day_part_malwa = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_MALWA NOT = { owns_entire_state_region = STATE_MALWA } }
+}
+day_full_mandalay = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_MANDALAY }
+}
+day_part_mandalay = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_MANDALAY NOT = { owns_entire_state_region = STATE_MANDALAY } }
+}
+day_full_mekong = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_MEKONG }
+}
+day_part_mekong = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_MEKONG NOT = { owns_entire_state_region = STATE_MEKONG } }
+}
+day_full_mindanao = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_MINDANAO }
+}
+day_part_mindanao = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_MINDANAO NOT = { owns_entire_state_region = STATE_MINDANAO } }
+}
+day_full_moluccas = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_MOLUCCAS }
+}
+day_part_moluccas = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_MOLUCCAS NOT = { owns_entire_state_region = STATE_MOLUCCAS } }
+}
+day_full_mysore = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_MYSORE }
+}
+day_part_mysore = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_MYSORE NOT = { owns_entire_state_region = STATE_MYSORE } }
+}
+day_full_nakhon_ratchasima = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_NAKHON_RATCHASIMA }
+}
+day_part_nakhon_ratchasima = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_NAKHON_RATCHASIMA NOT = { owns_entire_state_region = STATE_NAKHON_RATCHASIMA } }
+}
+day_full_nauru = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_NAURU }
+}
+day_part_nauru = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_NAURU NOT = { owns_entire_state_region = STATE_NAURU } }
+}
+day_full_new_south_wales = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_NEW_SOUTH_WALES }
+}
+day_part_new_south_wales = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_NEW_SOUTH_WALES NOT = { owns_entire_state_region = STATE_NEW_SOUTH_WALES } }
+}
+day_full_northern_territory = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_NORTHERN_TERRITORY }
+}
+day_part_northern_territory = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_NORTHERN_TERRITORY NOT = { owns_entire_state_region = STATE_NORTHERN_TERRITORY } }
+}
+day_full_north_borneo = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_NORTH_BORNEO }
+}
+day_part_north_borneo = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_NORTH_BORNEO NOT = { owns_entire_state_region = STATE_NORTH_BORNEO } }
+}
+day_full_north_island = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_NORTH_ISLAND }
+}
+day_part_north_island = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_NORTH_ISLAND NOT = { owns_entire_state_region = STATE_NORTH_ISLAND } }
+}
+day_full_north_madagascar = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_NORTH_MADAGASCAR }
+}
+day_part_north_madagascar = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_NORTH_MADAGASCAR NOT = { owns_entire_state_region = STATE_NORTH_MADAGASCAR } }
+}
+day_full_north_sumatra = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_NORTH_SUMATRA }
+}
+day_part_north_sumatra = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_NORTH_SUMATRA NOT = { owns_entire_state_region = STATE_NORTH_SUMATRA } }
+}
+day_full_orissa = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_ORISSA }
+}
+day_part_orissa = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_ORISSA NOT = { owns_entire_state_region = STATE_ORISSA } }
+}
+day_full_pashtunistan = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_PASHTUNISTAN }
+}
+day_part_pashtunistan = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_PASHTUNISTAN NOT = { owns_entire_state_region = STATE_PASHTUNISTAN } }
+}
+day_full_pegu = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_PEGU }
+}
+day_part_pegu = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_PEGU NOT = { owns_entire_state_region = STATE_PEGU } }
+}
+day_full_punjab = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_PUNJAB }
+}
+day_part_punjab = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_PUNJAB NOT = { owns_entire_state_region = STATE_PUNJAB } }
+}
+day_full_pyongyang = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_PYONGYANG }
+}
+day_part_pyongyang = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_PYONGYANG NOT = { owns_entire_state_region = STATE_PYONGYANG } }
+}
+day_full_queensland = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_QUEENSLAND }
+}
+day_part_queensland = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_QUEENSLAND NOT = { owns_entire_state_region = STATE_QUEENSLAND } }
+}
+day_full_quetta = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_QUETTA }
+}
+day_part_quetta = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_QUETTA NOT = { owns_entire_state_region = STATE_QUETTA } }
+}
+day_full_rajputana = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_RAJPUTANA }
+}
+day_part_rajputana = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_RAJPUTANA NOT = { owns_entire_state_region = STATE_RAJPUTANA } }
+}
+day_full_ryukyu_islands = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_RYUKYU_ISLANDS }
+}
+day_part_ryukyu_islands = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_RYUKYU_ISLANDS NOT = { owns_entire_state_region = STATE_RYUKYU_ISLANDS } }
+}
+day_full_sariwon = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_SARIWON }
+}
+day_part_sariwon = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_SARIWON NOT = { owns_entire_state_region = STATE_SARIWON } }
+}
+day_full_seoul = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_SEOUL }
+}
+day_part_seoul = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_SEOUL NOT = { owns_entire_state_region = STATE_SEOUL } }
+}
+day_full_shan_states = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_SHAN_STATES }
+}
+day_part_shan_states = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_SHAN_STATES NOT = { owns_entire_state_region = STATE_SHAN_STATES } }
+}
+day_full_shikoku = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_SHIKOKU }
+}
+day_part_shikoku = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_SHIKOKU NOT = { owns_entire_state_region = STATE_SHIKOKU } }
+}
+day_full_sinai = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_SINAI }
+}
+day_part_sinai = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_SINAI NOT = { owns_entire_state_region = STATE_SINAI } }
+}
+day_full_sindh = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_SINDH }
+}
+day_part_sindh = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_SINDH NOT = { owns_entire_state_region = STATE_SINDH } }
+}
+day_full_solomon_islands = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_SOLOMON_ISLANDS }
+}
+day_part_solomon_islands = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_SOLOMON_ISLANDS NOT = { owns_entire_state_region = STATE_SOLOMON_ISLANDS } }
+}
+day_full_south_australia = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_SOUTH_AUSTRALIA }
+}
+day_part_south_australia = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_SOUTH_AUSTRALIA NOT = { owns_entire_state_region = STATE_SOUTH_AUSTRALIA } }
+}
+day_full_south_island = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_SOUTH_ISLAND }
+}
+day_part_south_island = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_SOUTH_ISLAND NOT = { owns_entire_state_region = STATE_SOUTH_ISLAND } }
+}
+day_full_south_madagascar = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_SOUTH_MADAGASCAR }
+}
+day_part_south_madagascar = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_SOUTH_MADAGASCAR NOT = { owns_entire_state_region = STATE_SOUTH_MADAGASCAR } }
+}
+day_full_south_sumatra = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_SOUTH_SUMATRA }
+}
+day_part_south_sumatra = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_SOUTH_SUMATRA NOT = { owns_entire_state_region = STATE_SOUTH_SUMATRA } }
+}
+day_full_sunda_islands = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_SUNDA_ISLANDS }
+}
+day_part_sunda_islands = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_SUNDA_ISLANDS NOT = { owns_entire_state_region = STATE_SUNDA_ISLANDS } }
+}
+day_full_tahiti = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_TAHITI }
+}
+day_part_tahiti = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_TAHITI NOT = { owns_entire_state_region = STATE_TAHITI } }
+}
+day_full_tasmania = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_TASMANIA }
+}
+day_part_tasmania = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_TASMANIA NOT = { owns_entire_state_region = STATE_TASMANIA } }
+}
+day_full_tenasserim = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_TENASSERIM }
+}
+day_part_tenasserim = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_TENASSERIM NOT = { owns_entire_state_region = STATE_TENASSERIM } }
+}
+day_full_tohoku = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_TOHOKU }
+}
+day_part_tohoku = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_TOHOKU NOT = { owns_entire_state_region = STATE_TOHOKU } }
+}
+day_full_tokai = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_TOKAI }
+}
+day_part_tokai = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_TOKAI NOT = { owns_entire_state_region = STATE_TOKAI } }
+}
+day_full_tonga = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_TONGA }
+}
+day_part_tonga = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_TONGA NOT = { owns_entire_state_region = STATE_TONGA } }
+}
+day_full_tonkin = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_TONKIN }
+}
+day_part_tonkin = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_TONKIN NOT = { owns_entire_state_region = STATE_TONKIN } }
+}
+day_full_travancore = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_TRAVANCORE }
+}
+day_part_travancore = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_TRAVANCORE NOT = { owns_entire_state_region = STATE_TRAVANCORE } }
+}
+day_full_vanuatu = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_VANUATU }
+}
+day_part_vanuatu = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_VANUATU NOT = { owns_entire_state_region = STATE_VANUATU } }
+}
+day_full_victoria = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_VICTORIA }
+}
+day_part_victoria = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_VICTORIA NOT = { owns_entire_state_region = STATE_VICTORIA } }
+}
+day_full_visayas = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_VISAYAS }
+}
+day_part_visayas = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_VISAYAS NOT = { owns_entire_state_region = STATE_VISAYAS } }
+}
+day_full_western_australia = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_WESTERN_AUSTRALIA }
+}
+day_part_western_australia = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_WESTERN_AUSTRALIA NOT = { owns_entire_state_region = STATE_WESTERN_AUSTRALIA } }
+}
+day_full_west_bengal = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_WEST_BENGAL }
+}
+day_part_west_bengal = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_WEST_BENGAL NOT = { owns_entire_state_region = STATE_WEST_BENGAL } }
+}
+day_full_west_borneo = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_WEST_BORNEO }
+}
+day_part_west_borneo = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_WEST_BORNEO NOT = { owns_entire_state_region = STATE_WEST_BORNEO } }
+}
+day_full_west_java = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_WEST_JAVA }
+}
+day_part_west_java = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_WEST_JAVA NOT = { owns_entire_state_region = STATE_WEST_JAVA } }
+}
+day_full_west_micronesia = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_WEST_MICRONESIA }
+}
+day_part_west_micronesia = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_WEST_MICRONESIA NOT = { owns_entire_state_region = STATE_WEST_MICRONESIA } }
+}
+day_full_yangho = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_YANGHO }
+}
+day_part_yangho = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_YANGHO NOT = { owns_entire_state_region = STATE_YANGHO } }
+}
+day_full_zanzibar = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_ZANZIBAR }
+}
+day_part_zanzibar = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_ZANZIBAR NOT = { owns_entire_state_region = STATE_ZANZIBAR } }
+}
+day_pin_xja = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:XJA ?= this }
+	}
+}
+
+day_pin_xjc = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:XJC ?= this }
+	}
+}
+
+day_pin_xjd = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:XJD ?= this }
+	}
+}
+
+day_pin_xje = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:XJE ?= this }
+	}
+}
+
+day_pin_xjf = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:XJF ?= this }
+	}
+}
+
+day_pin_hzn = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:HZN ?= this }
+	}
+}
+
+day_has_nanyang = {
+	scope = country
+	is_valid = {
+		c:DAY ?= this
+		OR = { day_has_nanyang = yes day_district_nanyang = yes }
+	}
+}
+
+day_list_nanyang = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_area_nanyang = yes }
+	}
+}
+
+day_pin_hza = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:HZA ?= this }
+	}
+}
+
+day_pin_bur = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:BUR ?= this }
+	}
+}
+
+day_pin_sia = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:SIA ?= this }
+	}
+}
+
+day_pin_cam = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:CAM ?= this }
+	}
+}
+
+day_pin_dai = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:DAI ?= this }
+	}
+}
+
+day_has_mainland = {
+	scope = country
+	is_valid = {
+		c:DAY ?= this
+		OR = { day_has_mainland = yes day_district_mainland = yes }
+	}
+}
+
+day_list_mainland = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_area_mainland = yes }
+	}
+}
+
+day_pin_xjs = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:XJS ?= this }
+	}
+}
+
+day_pin_haw = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:HAW ?= this }
+	}
+}
+
+day_pin_fji = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:FJI ?= this }
+	}
+}
+
+day_pin_ply = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:PLY ?= this }
+	}
+}
+
+day_has_pacific = {
+	scope = country
+	is_valid = {
+		c:DAY ?= this
+		OR = { day_has_pacific = yes day_district_pacific = yes }
+	}
+}
+
+day_list_pacific = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_area_pacific = yes }
+	}
+}
+
+day_pin_xjb = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:XJB ?= this }
+	}
+}
+
+day_pin_mad = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:MAD ?= this }
+	}
+}
+
+day_has_ocean = {
+	scope = country
+	is_valid = {
+		c:DAY ?= this
+		OR = { day_has_ocean = yes day_district_ocean = yes }
+	}
+}
+
+day_list_ocean = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_area_ocean = yes }
+	}
+}
+
+day_pin_tza = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:TZA ?= this }
+	}
+}
+
+day_pin_tzb = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:TZB ?= this }
+	}
+}
+
+day_pin_tzc = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:TZC ?= this }
+	}
+}
+
+day_pin_tzd = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:TZD ?= this }
+	}
+}
+
+day_pin_tze = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:TZE ?= this }
+	}
+}
+
+day_pin_tzf = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:TZF ?= this }
+	}
+}
+
+day_pin_hzy = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:HZY ?= this }
+	}
+}
+
+day_has_india = {
+	scope = country
+	is_valid = {
+		c:DAY ?= this
+		OR = { day_has_india = yes day_district_india = yes }
+	}
+}
+
+day_list_india = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_area_india = yes }
+	}
+}
+
+day_pin_jap = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:JAP ?= this }
+	}
+}
+
+day_pin_kor = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes c:KOR ?= this }
+	}
+}
+
+day_has_northeast = {
+	scope = country
+	is_valid = {
+		c:DAY ?= this
+		day_has_northeast = yes
+	}
+}
+
+day_list_northeast = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_area_northeast = yes }
+	}
+}
+
+day_has_other = {
+	scope = country
+	is_valid = {
+		c:DAY ?= this
+		day_has_other = yes
+	}
+}
+
+day_list_other = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward = { day_manageable = yes day_area_other = yes }
+	}
+}
+

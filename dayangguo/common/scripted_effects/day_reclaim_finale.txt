@@ -1,0 +1,60 @@
+﻿# 天下定三选项的公共收尾。
+#
+# 这三个选项的差别只在清室余土归属；「中国已定」这件事是共同的，
+# 所以领土之外的一切奖励与后续钩子都放在这里，避免三处重复维护。
+#
+# 本效果取代了原先的 shoufushanhe.11（舆图告成）。
+# 那个事件在四段式 JE 重构后失去了触发者，成为孤儿：
+# 它独有的「南洋接续」与「周边宗主权宣示」因此失效——中原线打完后接不上南洋线。
+# 现已并入此处，该事件删除。
+
+day_reclaim_finale_rewards = {
+	# All three settlements have already set china_unified_var.
+	hidden_effect = { dw_issue_3 = yes }
+	# 各派系共享收复失地的声望
+	every_interest_group = {
+		add_modifier = {
+			name = modifier_reclaimed_land
+			days = 1825
+			is_decaying = yes
+		}
+	}
+	add_loyalists = {
+		value = 0.5
+	}
+
+	# 与南洋终局对称：南洋线尚未起步时，由中原终局接上；
+	# 已在进行则不再重复触发。nanyang_first_var / china_first_var 只是历史标记，不参与判定。
+	if = {
+		limit = {
+			NOT = {
+				OR = {
+					has_variable = nanyang_first_var
+					has_variable = completed_luzon_var
+					has_variable = completed_east_india_var
+				}
+			}
+		}
+		# 设路线变量：南洋 JE 现在由 nanyang_first_var 门控，
+		# 只启动事件链而不设变量的话，南洋日志不会出现。
+		set_variable = nanyang_first_var
+		trigger_event = {
+			id = nanyangxinju.03
+			popup = yes
+		}
+	}
+
+	# 对周边区域宣示宗主权，为后续扩张留下外交凭据
+	custom_tooltip = claims_after_china_tt
+	every_state_region = {
+		limit = {
+			OR = {
+				is_in_geographic_region = geographic_region_northeast_asia
+				is_in_geographic_region = geographic_region_siberia
+				is_in_geographic_region = geographic_region_central_asia
+				is_in_geographic_region = geographic_region_himalayas
+			}
+		}
+		add_claim = c:DAY
+	}
+}

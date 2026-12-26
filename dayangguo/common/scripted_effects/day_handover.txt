@@ -1,0 +1,17 @@
+﻿day_handover = {
+	if = {
+		limit = { $CHECK$ = yes }
+		save_scope_as = day_land_recipient
+		s:$REGION$ = {
+			every_scope_state = {
+				limit = { day_handover_land = { TO = scope:day_land_recipient } }
+				if = {
+					limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+					owner = { save_scope_as = day_land_donor }
+					scope:day_land_recipient = { annex = scope:day_land_donor }
+				}
+				else = { set_state_owner = scope:day_land_recipient }
+			}
+		}
+	}
+}

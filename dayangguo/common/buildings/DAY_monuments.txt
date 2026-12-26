@@ -1,0 +1,430 @@
+﻿yashan_monument = {
+	building_group = bg_monuments
+	expandable = no
+	icon = "gfx/interface/icons/building_icons/yashan.png"
+	downsizeable = no
+	unique = yes
+	locator = "day_yashan_monument_locator"
+
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_2x2_entity" }
+	entity_constructed = { "day_yashan_monument_entity" }
+
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 2
+	}
+
+	production_method_groups = {
+		pmg_default_building_yashan
+	}
+
+	potential = {
+		state_region = s:STATE_GUANGDONG
+	}
+
+	# 逐州判定：只要这一州已归汉，就能在此兴工立碑；不必等整片区域到手
+	can_build_government = {
+		custom_tooltip = {
+			text = day_monument_site_reclaimed_tt
+			owner ?= {
+				c:DAY ?= this
+			}
+		}
+	}
+
+	# 与原版奇观一致：让 AI 积极争取建造
+	ai_value = 10000
+
+	required_construction = construction_cost_monument
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}
+
+zhuzi_monument = {
+	building_group = bg_monuments
+	expandable = no
+	icon = "gfx/interface/icons/building_icons/zhuzi.png"
+	downsizeable = no
+	unique = yes
+	locator = "day_zhuzi_monument_locator"
+
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_2x2_entity" }
+	entity_constructed = { "day_zhuzi_monument_entity" }
+
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 2
+	}
+
+	production_method_groups = {
+		pmg_default_building_zhuzi
+	}
+
+	potential = {
+		state_region = s:STATE_FUJIAN
+	}
+
+	# 逐州判定：只要这一州已归汉，就能在此兴工立碑；不必等整片区域到手
+	can_build_government = {
+		custom_tooltip = {
+			text = day_monument_site_reclaimed_tt
+			owner ?= {
+				c:DAY ?= this
+			}
+		}
+	}
+
+	# 与原版奇观一致：让 AI 积极争取建造
+	ai_value = 10000
+
+	required_construction = construction_cost_monument
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}
+
+jiaxuan_monument = {
+	building_group = bg_monuments
+	expandable = no
+	icon = "gfx/interface/icons/building_icons/jiaxuan.png"
+	downsizeable = no
+	unique = yes
+	locator = "day_jiaxuan_monument_locator"
+
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_2x2_entity" }
+	entity_constructed = { "day_jiaxuan_monument_entity" }
+
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 2
+	}
+
+	production_method_groups = {
+		pmg_default_building_jiaxuan
+	}
+
+	potential = {
+		state_region = s:STATE_JIANGXI
+	}
+
+	# 逐州判定：只要这一州已归汉，就能在此兴工立碑；不必等整片区域到手
+	can_build_government = {
+		custom_tooltip = {
+			text = day_monument_site_reclaimed_tt
+			owner ?= {
+				c:DAY ?= this
+			}
+		}
+	}
+
+	# 与原版奇观一致：让 AI 积极争取建造
+	ai_value = 10000
+
+	required_construction = construction_cost_monument
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}
+
+wenshan_monument = {
+	building_group = bg_monuments
+	expandable = no
+	icon = "gfx/interface/icons/building_icons/wenshan.png"
+	downsizeable = no
+	unique = yes
+	locator = "day_wenshan_monument_locator"
+
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_2x2_entity" }
+	entity_constructed = { "day_wenshan_monument_entity" }
+
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 2
+	}
+
+	production_method_groups = {
+		pmg_default_building_wenshan
+	}
+
+	potential = {
+		state_region = s:STATE_JIANGXI
+	}
+
+	# 逐州判定：只要这一州已归汉，就能在此兴工立碑；不必等整片区域到手
+	can_build_government = {
+		custom_tooltip = {
+			text = day_monument_site_reclaimed_tt
+			owner ?= {
+				c:DAY ?= this
+			}
+		}
+	}
+
+	# 与原版奇观一致：让 AI 积极争取建造
+	ai_value = 10000
+
+	required_construction = construction_cost_monument
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}
+
+lugong_monument = {
+	building_group = bg_monuments
+	expandable = no
+	icon = "gfx/interface/icons/building_icons/lugong.png"
+	downsizeable = no
+	unique = yes
+	locator = "day_lugong_monument_locator"
+
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_2x2_entity" }
+	entity_constructed = { "day_lugong_monument_entity" }
+
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 2
+	}
+
+	production_method_groups = {
+		pmg_default_building_lugong
+	}
+
+	potential = {
+		state_region = s:STATE_ZHEJIANG
+	}
+
+	# 逐州判定：只要这一州已归汉，就能在此兴工立碑；不必等整片区域到手
+	can_build_government = {
+		custom_tooltip = {
+			text = day_monument_site_reclaimed_tt
+			owner ?= {
+				c:DAY ?= this
+			}
+		}
+	}
+
+	# 与原版奇观一致：让 AI 积极争取建造
+	ai_value = 10000
+
+	required_construction = construction_cost_monument
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}
+
+yuewang_monument = {
+	building_group = bg_monuments
+	expandable = no
+	icon = "gfx/interface/icons/building_icons/yuewang.png"
+	downsizeable = no
+	unique = yes
+	locator = "day_yuewang_monument_locator"
+
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_2x2_entity" }
+	entity_constructed = { "day_yuewang_monument_entity" }
+
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 2
+	}
+
+	production_method_groups = {
+		pmg_default_building_yuewang
+	}
+
+	potential = {
+		state_region = s:STATE_HENAN
+	}
+
+	# 逐州判定：只要这一州已归汉，就能在此兴工立碑；不必等整片区域到手
+	can_build_government = {
+		custom_tooltip = {
+			text = day_monument_site_reclaimed_tt
+			owner ?= {
+				c:DAY ?= this
+			}
+		}
+	}
+
+	# 与原版奇观一致：让 AI 积极争取建造
+	ai_value = 10000
+
+	required_construction = construction_cost_monument
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}
+
+
+qiwang_monument = {
+	building_group = bg_monuments
+	expandable = no
+	icon = "gfx/interface/icons/building_icons/qiwang.png"
+	downsizeable = no
+	unique = yes
+	locator = "day_qiwang_monument_locator"
+
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_2x2_entity" }
+	entity_constructed = { "day_qiwang_monument_entity" }
+
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 2
+	}
+
+	production_method_groups = {
+		pmg_default_building_qiwang
+	}
+
+	potential = {
+		state_region = s:STATE_XIAN
+	}
+
+	# 逐州判定：只要这一州已归汉，就能在此兴工立碑；不必等整片区域到手
+	can_build_government = {
+		custom_tooltip = {
+			text = day_monument_site_reclaimed_tt
+			owner ?= {
+				c:DAY ?= this
+			}
+		}
+	}
+
+	# 与原版奇观一致：让 AI 积极争取建造
+	ai_value = 10000
+
+	required_construction = construction_cost_monument
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}
+
+zonggong_monument = {
+	building_group = bg_monuments
+	expandable = no
+	icon = "gfx/interface/icons/building_icons/zonggong.png"
+	downsizeable = no
+	unique = yes
+	locator = "day_zonggong_monument_locator"
+
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_2x2_entity" }
+	entity_constructed = { "day_zonggong_monument_entity" }
+
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 2
+	}
+
+	production_method_groups = {
+		pmg_default_building_zonggong
+	}
+
+	potential = {
+		state_region = s:STATE_ZHEJIANG
+	}
+
+	# 逐州判定：只要这一州已归汉，就能在此兴工立碑；不必等整片区域到手
+	can_build_government = {
+		custom_tooltip = {
+			text = day_monument_site_reclaimed_tt
+			owner ?= {
+				c:DAY ?= this
+			}
+		}
+	}
+
+	# 与原版奇观一致：让 AI 积极争取建造
+	ai_value = 10000
+
+	required_construction = construction_cost_monument
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}
+
+yanyun_monument = {
+	building_group = bg_monuments
+	expandable = no
+	icon = "gfx/interface/icons/building_icons/yanyun.png"
+	downsizeable = no
+	unique = yes
+	locator = "day_yanyun_monument_locator"
+
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_2x2_entity" }
+	entity_constructed = { "day_yanyun_monument_entity" }
+
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 2
+	}
+
+	production_method_groups = {
+		pmg_default_building_yanyun
+	}
+
+	potential = {
+		state_region = s:STATE_BEIJING
+	}
+
+	# 逐州判定：只要这一州已归汉，就能在此兴工立碑；不必等整片区域到手
+	can_build_government = {
+		custom_tooltip = {
+			text = day_monument_site_reclaimed_tt
+			owner ?= {
+				c:DAY ?= this
+			}
+		}
+	}
+
+	# 与原版奇观一致：让 AI 积极争取建造
+	ai_value = 10000
+
+	required_construction = construction_cost_monument
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}
+
+bianjing_monument = {
+	building_group = bg_monuments
+	expandable = no
+	icon = "gfx/interface/icons/building_icons/bianjing.png"
+	downsizeable = no
+	unique = yes
+	locator = "day_bianjing_monument_locator"
+
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_2x2_entity" }
+	entity_constructed = { "day_bianjing_monument_entity" }
+
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 2
+	}
+
+	production_method_groups = {
+		pmg_default_building_bianjing
+	}
+
+	potential = {
+		state_region = s:STATE_HENAN
+	}
+
+	# 逐州判定：只要这一州已归汉，就能在此兴工立碑；不必等整片区域到手
+	can_build_government = {
+		custom_tooltip = {
+			text = day_monument_site_reclaimed_tt
+			owner ?= {
+				c:DAY ?= this
+			}
+		}
+	}
+
+	# 与原版奇观一致：让 AI 积极争取建造
+	ai_value = 10000
+
+	required_construction = construction_cost_monument
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}

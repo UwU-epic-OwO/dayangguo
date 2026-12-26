@@ -1,0 +1,1752 @@
+﻿day_mig_late = {
+	scope = country
+	is_valid = { has_journal_entry = je_populate_frontiers }
+}
+
+day_mig_chosen = {
+	scope = country
+	is_valid = { day_mig_has_port = yes }
+}
+
+day_mig_direct = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { c:DAY ?= owner } }
+}
+
+day_map_australia_on = {
+	scope = country
+	is_valid = { OR = { NOT = { has_variable = day_map_index } has_journal_entry = je_chongyangguizhou } }
+}
+
+day_map_australia = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers } day_mig_clear = yes if = { limit = { has_variable = day_map_index } remove_variable = day_map_index } } }
+}
+
+day_pick_huijing = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_HUIJING = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_HUIJING = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_HUIJING } } }
+}
+
+day_pick_huijing_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_HUIJING } }
+}
+
+day_pick_huijing_land = {
+	scope = country
+	is_valid = { s:STATE_HUIJING = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_huijing_ready = {
+	scope = country
+	is_valid = { s:STATE_HUIJING = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_huijing_home = {
+	scope = country
+	is_valid = { s:STATE_HUIJING = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_huijing_split = {
+	scope = country
+	is_valid = { s:STATE_HUIJING = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_new_south_wales = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_NEW_SOUTH_WALES = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_NEW_SOUTH_WALES = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_NEW_SOUTH_WALES } } }
+}
+
+day_pick_new_south_wales_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_NEW_SOUTH_WALES } }
+}
+
+day_pick_new_south_wales_land = {
+	scope = country
+	is_valid = { s:STATE_NEW_SOUTH_WALES = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_new_south_wales_ready = {
+	scope = country
+	is_valid = { s:STATE_NEW_SOUTH_WALES = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_new_south_wales_home = {
+	scope = country
+	is_valid = { s:STATE_NEW_SOUTH_WALES = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_new_south_wales_split = {
+	scope = country
+	is_valid = { s:STATE_NEW_SOUTH_WALES = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_victoria = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_VICTORIA = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_VICTORIA = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_VICTORIA } } }
+}
+
+day_pick_victoria_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_VICTORIA } }
+}
+
+day_pick_victoria_land = {
+	scope = country
+	is_valid = { s:STATE_VICTORIA = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_victoria_ready = {
+	scope = country
+	is_valid = { s:STATE_VICTORIA = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_victoria_home = {
+	scope = country
+	is_valid = { s:STATE_VICTORIA = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_victoria_split = {
+	scope = country
+	is_valid = { s:STATE_VICTORIA = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_xunxi = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_XUNXI = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_XUNXI = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_XUNXI } } }
+}
+
+day_pick_xunxi_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_XUNXI } }
+}
+
+day_pick_xunxi_land = {
+	scope = country
+	is_valid = { s:STATE_XUNXI = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_xunxi_ready = {
+	scope = country
+	is_valid = { s:STATE_XUNXI = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_xunxi_home = {
+	scope = country
+	is_valid = { s:STATE_XUNXI = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_xunxi_split = {
+	scope = country
+	is_valid = { s:STATE_XUNXI = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_xunbei = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_XUNBEI = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_XUNBEI = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_XUNBEI } } }
+}
+
+day_pick_xunbei_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_XUNBEI } }
+}
+
+day_pick_xunbei_land = {
+	scope = country
+	is_valid = { s:STATE_XUNBEI = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_xunbei_ready = {
+	scope = country
+	is_valid = { s:STATE_XUNBEI = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_xunbei_home = {
+	scope = country
+	is_valid = { s:STATE_XUNBEI = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_xunbei_split = {
+	scope = country
+	is_valid = { s:STATE_XUNBEI = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_qianxi = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_QIANXI = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_QIANXI = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_QIANXI } } }
+}
+
+day_pick_qianxi_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_QIANXI } }
+}
+
+day_pick_qianxi_land = {
+	scope = country
+	is_valid = { s:STATE_QIANXI = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_qianxi_ready = {
+	scope = country
+	is_valid = { s:STATE_QIANXI = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_qianxi_home = {
+	scope = country
+	is_valid = { s:STATE_QIANXI = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_qianxi_split = {
+	scope = country
+	is_valid = { s:STATE_QIANXI = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_qiandong = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_QIANDONG = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_QIANDONG = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_QIANDONG } } }
+}
+
+day_pick_qiandong_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_QIANDONG } }
+}
+
+day_pick_qiandong_land = {
+	scope = country
+	is_valid = { s:STATE_QIANDONG = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_qiandong_ready = {
+	scope = country
+	is_valid = { s:STATE_QIANDONG = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_qiandong_home = {
+	scope = country
+	is_valid = { s:STATE_QIANDONG = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_qiandong_split = {
+	scope = country
+	is_valid = { s:STATE_QIANDONG = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_sunan = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_SUNAN = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_SUNAN = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_SUNAN } } }
+}
+
+day_pick_sunan_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_SUNAN } }
+}
+
+day_pick_sunan_land = {
+	scope = country
+	is_valid = { s:STATE_SUNAN = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_sunan_ready = {
+	scope = country
+	is_valid = { s:STATE_SUNAN = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_sunan_home = {
+	scope = country
+	is_valid = { s:STATE_SUNAN = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_sunan_split = {
+	scope = country
+	is_valid = { s:STATE_SUNAN = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_subei = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_SUBEI = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_SUBEI = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_SUBEI } } }
+}
+
+day_pick_subei_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_SUBEI } }
+}
+
+day_pick_subei_land = {
+	scope = country
+	is_valid = { s:STATE_SUBEI = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_subei_ready = {
+	scope = country
+	is_valid = { s:STATE_SUBEI = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_subei_home = {
+	scope = country
+	is_valid = { s:STATE_SUBEI = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_subei_split = {
+	scope = country
+	is_valid = { s:STATE_SUBEI = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_queensland = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_QUEENSLAND = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_QUEENSLAND = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_QUEENSLAND } } }
+}
+
+day_pick_queensland_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_QUEENSLAND } }
+}
+
+day_pick_queensland_land = {
+	scope = country
+	is_valid = { s:STATE_QUEENSLAND = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_queensland_ready = {
+	scope = country
+	is_valid = { s:STATE_QUEENSLAND = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_queensland_home = {
+	scope = country
+	is_valid = { s:STATE_QUEENSLAND = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_queensland_split = {
+	scope = country
+	is_valid = { s:STATE_QUEENSLAND = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_haijiao = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_HAIJIAO = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_HAIJIAO = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_HAIJIAO } } }
+}
+
+day_pick_haijiao_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_HAIJIAO } }
+}
+
+day_pick_haijiao_land = {
+	scope = country
+	is_valid = { s:STATE_HAIJIAO = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_haijiao_ready = {
+	scope = country
+	is_valid = { s:STATE_HAIJIAO = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_haijiao_home = {
+	scope = country
+	is_valid = { s:STATE_HAIJIAO = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_haijiao_split = {
+	scope = country
+	is_valid = { s:STATE_HAIJIAO = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_fengyi = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_FENGYI = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_FENGYI = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_FENGYI } } }
+}
+
+day_pick_fengyi_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_FENGYI } }
+}
+
+day_pick_fengyi_land = {
+	scope = country
+	is_valid = { s:STATE_FENGYI = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_fengyi_ready = {
+	scope = country
+	is_valid = { s:STATE_FENGYI = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_fengyi_home = {
+	scope = country
+	is_valid = { s:STATE_FENGYI = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_fengyi_split = {
+	scope = country
+	is_valid = { s:STATE_FENGYI = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_jinli = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_JINLI = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_JINLI = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_JINLI } } }
+}
+
+day_pick_jinli_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_JINLI } }
+}
+
+day_pick_jinli_land = {
+	scope = country
+	is_valid = { s:STATE_JINLI = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_jinli_ready = {
+	scope = country
+	is_valid = { s:STATE_JINLI = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_jinli_home = {
+	scope = country
+	is_valid = { s:STATE_JINLI = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_jinli_split = {
+	scope = country
+	is_valid = { s:STATE_JINLI = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_chiling = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_CHILING = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_CHILING = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_CHILING } } }
+}
+
+day_pick_chiling_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_CHILING } }
+}
+
+day_pick_chiling_land = {
+	scope = country
+	is_valid = { s:STATE_CHILING = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_chiling_ready = {
+	scope = country
+	is_valid = { s:STATE_CHILING = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_chiling_home = {
+	scope = country
+	is_valid = { s:STATE_CHILING = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_chiling_split = {
+	scope = country
+	is_valid = { s:STATE_CHILING = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_western_australia = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_WESTERN_AUSTRALIA = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_WESTERN_AUSTRALIA = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_WESTERN_AUSTRALIA } } }
+}
+
+day_pick_western_australia_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_WESTERN_AUSTRALIA } }
+}
+
+day_pick_western_australia_land = {
+	scope = country
+	is_valid = { s:STATE_WESTERN_AUSTRALIA = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_western_australia_ready = {
+	scope = country
+	is_valid = { s:STATE_WESTERN_AUSTRALIA = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_western_australia_home = {
+	scope = country
+	is_valid = { s:STATE_WESTERN_AUSTRALIA = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_western_australia_split = {
+	scope = country
+	is_valid = { s:STATE_WESTERN_AUSTRALIA = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_wuxi = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_WUXI = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_WUXI = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_WUXI } } }
+}
+
+day_pick_wuxi_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_WUXI } }
+}
+
+day_pick_wuxi_land = {
+	scope = country
+	is_valid = { s:STATE_WUXI = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_wuxi_ready = {
+	scope = country
+	is_valid = { s:STATE_WUXI = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_wuxi_home = {
+	scope = country
+	is_valid = { s:STATE_WUXI = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_wuxi_split = {
+	scope = country
+	is_valid = { s:STATE_WUXI = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_south_australia = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_SOUTH_AUSTRALIA = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_SOUTH_AUSTRALIA = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_SOUTH_AUSTRALIA } } }
+}
+
+day_pick_south_australia_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_SOUTH_AUSTRALIA } }
+}
+
+day_pick_south_australia_land = {
+	scope = country
+	is_valid = { s:STATE_SOUTH_AUSTRALIA = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_south_australia_ready = {
+	scope = country
+	is_valid = { s:STATE_SOUTH_AUSTRALIA = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_south_australia_home = {
+	scope = country
+	is_valid = { s:STATE_SOUTH_AUSTRALIA = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_south_australia_split = {
+	scope = country
+	is_valid = { s:STATE_SOUTH_AUSTRALIA = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_northern_territory = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_NORTHERN_TERRITORY = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_NORTHERN_TERRITORY = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_NORTHERN_TERRITORY } } }
+}
+
+day_pick_northern_territory_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_NORTHERN_TERRITORY } }
+}
+
+day_pick_northern_territory_land = {
+	scope = country
+	is_valid = { s:STATE_NORTHERN_TERRITORY = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_northern_territory_ready = {
+	scope = country
+	is_valid = { s:STATE_NORTHERN_TERRITORY = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_northern_territory_home = {
+	scope = country
+	is_valid = { s:STATE_NORTHERN_TERRITORY = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_northern_territory_split = {
+	scope = country
+	is_valid = { s:STATE_NORTHERN_TERRITORY = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_jinsha = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_JINSHA = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_JINSHA = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_JINSHA } } }
+}
+
+day_pick_jinsha_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_JINSHA } }
+}
+
+day_pick_jinsha_land = {
+	scope = country
+	is_valid = { s:STATE_JINSHA = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_jinsha_ready = {
+	scope = country
+	is_valid = { s:STATE_JINSHA = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_jinsha_home = {
+	scope = country
+	is_valid = { s:STATE_JINSHA = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_jinsha_split = {
+	scope = country
+	is_valid = { s:STATE_JINSHA = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_huaixi = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_HUAIXI = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_HUAIXI = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_HUAIXI } } }
+}
+
+day_pick_huaixi_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_HUAIXI } }
+}
+
+day_pick_huaixi_land = {
+	scope = country
+	is_valid = { s:STATE_HUAIXI = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_huaixi_ready = {
+	scope = country
+	is_valid = { s:STATE_HUAIXI = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_huaixi_home = {
+	scope = country
+	is_valid = { s:STATE_HUAIXI = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_huaixi_split = {
+	scope = country
+	is_valid = { s:STATE_HUAIXI = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_huaibei = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_HUAIBEI = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_HUAIBEI = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_HUAIBEI } } }
+}
+
+day_pick_huaibei_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_HUAIBEI } }
+}
+
+day_pick_huaibei_land = {
+	scope = country
+	is_valid = { s:STATE_HUAIBEI = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_huaibei_ready = {
+	scope = country
+	is_valid = { s:STATE_HUAIBEI = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_huaibei_home = {
+	scope = country
+	is_valid = { s:STATE_HUAIBEI = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_huaibei_split = {
+	scope = country
+	is_valid = { s:STATE_HUAIBEI = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_huainan = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_HUAINAN = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_HUAINAN = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_HUAINAN } } }
+}
+
+day_pick_huainan_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_HUAINAN } }
+}
+
+day_pick_huainan_land = {
+	scope = country
+	is_valid = { s:STATE_HUAINAN = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_huainan_ready = {
+	scope = country
+	is_valid = { s:STATE_HUAINAN = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_huainan_home = {
+	scope = country
+	is_valid = { s:STATE_HUAINAN = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_huainan_split = {
+	scope = country
+	is_valid = { s:STATE_HUAINAN = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_huaidong = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_HUAIDONG = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_HUAIDONG = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_HUAIDONG } } }
+}
+
+day_pick_huaidong_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_HUAIDONG } }
+}
+
+day_pick_huaidong_land = {
+	scope = country
+	is_valid = { s:STATE_HUAIDONG = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_huaidong_ready = {
+	scope = country
+	is_valid = { s:STATE_HUAIDONG = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_huaidong_home = {
+	scope = country
+	is_valid = { s:STATE_HUAIDONG = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_huaidong_split = {
+	scope = country
+	is_valid = { s:STATE_HUAIDONG = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_tasmania = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_TASMANIA = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_TASMANIA = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_TASMANIA } } }
+}
+
+day_pick_tasmania_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_TASMANIA } }
+}
+
+day_pick_tasmania_land = {
+	scope = country
+	is_valid = { s:STATE_TASMANIA = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_tasmania_ready = {
+	scope = country
+	is_valid = { s:STATE_TASMANIA = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_tasmania_home = {
+	scope = country
+	is_valid = { s:STATE_TASMANIA = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_tasmania_split = {
+	scope = country
+	is_valid = { s:STATE_TASMANIA = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_north_island = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_NORTH_ISLAND = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_NORTH_ISLAND = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_NORTH_ISLAND } } }
+}
+
+day_pick_north_island_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_NORTH_ISLAND } }
+}
+
+day_pick_north_island_land = {
+	scope = country
+	is_valid = { s:STATE_NORTH_ISLAND = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_north_island_ready = {
+	scope = country
+	is_valid = { s:STATE_NORTH_ISLAND = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_north_island_home = {
+	scope = country
+	is_valid = { s:STATE_NORTH_ISLAND = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_north_island_split = {
+	scope = country
+	is_valid = { s:STATE_NORTH_ISLAND = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_south_island = {
+	scope = country
+	is_valid = { day_mig_open = yes s:STATE_SOUTH_ISLAND = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes s:STATE_SOUTH_ISLAND = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_SOUTH_ISLAND } } }
+}
+
+day_pick_south_island_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_SOUTH_ISLAND } }
+}
+
+day_pick_south_island_land = {
+	scope = country
+	is_valid = { s:STATE_SOUTH_ISLAND = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_south_island_ready = {
+	scope = country
+	is_valid = { s:STATE_SOUTH_ISLAND = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_south_island_home = {
+	scope = country
+	is_valid = { s:STATE_SOUTH_ISLAND = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_south_island_split = {
+	scope = country
+	is_valid = { s:STATE_SOUTH_ISLAND = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_seal_australia = {
+	scope = country
+	is_valid = { day_mig_open = yes any_state = { day_to_australia = yes day_ready_to_integrate = yes } }
+	effect = { if = { limit = { day_mig_open = yes any_state = { day_to_australia = yes day_ready_to_integrate = yes } } day_integrate_region = { REGION = day_to_australia } } }
+}
+
+day_map_manchuria_on = {
+	scope = country
+	is_valid = { has_journal_entry = je_populate_frontiers var:day_map_index ?= 1 }
+}
+
+day_map_manchuria = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers } day_mig_clear = yes if = { limit = { has_variable = day_map_index } remove_variable = day_map_index } set_variable = { name = day_map_index value = 1 } } }
+}
+
+day_pick_outer_manchuria = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_OUTER_MANCHURIA = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_OUTER_MANCHURIA = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_OUTER_MANCHURIA } } }
+}
+
+day_pick_outer_manchuria_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_OUTER_MANCHURIA } }
+}
+
+day_pick_outer_manchuria_land = {
+	scope = country
+	is_valid = { s:STATE_OUTER_MANCHURIA = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_outer_manchuria_ready = {
+	scope = country
+	is_valid = { s:STATE_OUTER_MANCHURIA = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_outer_manchuria_home = {
+	scope = country
+	is_valid = { s:STATE_OUTER_MANCHURIA = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_outer_manchuria_split = {
+	scope = country
+	is_valid = { s:STATE_OUTER_MANCHURIA = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_northern_manchuria = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_NORTHERN_MANCHURIA = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_NORTHERN_MANCHURIA = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_NORTHERN_MANCHURIA } } }
+}
+
+day_pick_northern_manchuria_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_NORTHERN_MANCHURIA } }
+}
+
+day_pick_northern_manchuria_land = {
+	scope = country
+	is_valid = { s:STATE_NORTHERN_MANCHURIA = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_northern_manchuria_ready = {
+	scope = country
+	is_valid = { s:STATE_NORTHERN_MANCHURIA = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_northern_manchuria_home = {
+	scope = country
+	is_valid = { s:STATE_NORTHERN_MANCHURIA = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_northern_manchuria_split = {
+	scope = country
+	is_valid = { s:STATE_NORTHERN_MANCHURIA = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_southern_manchuria = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_SOUTHERN_MANCHURIA = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_SOUTHERN_MANCHURIA = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_SOUTHERN_MANCHURIA } } }
+}
+
+day_pick_southern_manchuria_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_SOUTHERN_MANCHURIA } }
+}
+
+day_pick_southern_manchuria_land = {
+	scope = country
+	is_valid = { s:STATE_SOUTHERN_MANCHURIA = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_southern_manchuria_ready = {
+	scope = country
+	is_valid = { s:STATE_SOUTHERN_MANCHURIA = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_southern_manchuria_home = {
+	scope = country
+	is_valid = { s:STATE_SOUTHERN_MANCHURIA = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_southern_manchuria_split = {
+	scope = country
+	is_valid = { s:STATE_SOUTHERN_MANCHURIA = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_shengjing = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_SHENGJING = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_SHENGJING = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_SHENGJING } } }
+}
+
+day_pick_shengjing_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_SHENGJING } }
+}
+
+day_pick_shengjing_land = {
+	scope = country
+	is_valid = { s:STATE_SHENGJING = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_shengjing_ready = {
+	scope = country
+	is_valid = { s:STATE_SHENGJING = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_shengjing_home = {
+	scope = country
+	is_valid = { s:STATE_SHENGJING = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_shengjing_split = {
+	scope = country
+	is_valid = { s:STATE_SHENGJING = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_amur = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_AMUR = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_AMUR = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_AMUR } } }
+}
+
+day_pick_amur_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_AMUR } }
+}
+
+day_pick_amur_land = {
+	scope = country
+	is_valid = { s:STATE_AMUR = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_amur_ready = {
+	scope = country
+	is_valid = { s:STATE_AMUR = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_amur_home = {
+	scope = country
+	is_valid = { s:STATE_AMUR = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_amur_split = {
+	scope = country
+	is_valid = { s:STATE_AMUR = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_sakhalin = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_SAKHALIN = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_SAKHALIN = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_SAKHALIN } } }
+}
+
+day_pick_sakhalin_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_SAKHALIN } }
+}
+
+day_pick_sakhalin_land = {
+	scope = country
+	is_valid = { s:STATE_SAKHALIN = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_sakhalin_ready = {
+	scope = country
+	is_valid = { s:STATE_SAKHALIN = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_sakhalin_home = {
+	scope = country
+	is_valid = { s:STATE_SAKHALIN = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_sakhalin_split = {
+	scope = country
+	is_valid = { s:STATE_SAKHALIN = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_seal_manchuria = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers any_state = { day_to_manchuria = yes day_ready_to_integrate = yes } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers any_state = { day_to_manchuria = yes day_ready_to_integrate = yes } } day_integrate_region = { REGION = day_to_manchuria } } }
+}
+
+day_map_mongolia_on = {
+	scope = country
+	is_valid = { has_journal_entry = je_populate_frontiers var:day_map_index ?= 2 }
+}
+
+day_map_mongolia = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers } day_mig_clear = yes if = { limit = { has_variable = day_map_index } remove_variable = day_map_index } set_variable = { name = day_map_index value = 2 } } }
+}
+
+day_pick_urga = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_URGA = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_URGA = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_URGA } } }
+}
+
+day_pick_urga_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_URGA } }
+}
+
+day_pick_urga_land = {
+	scope = country
+	is_valid = { s:STATE_URGA = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_urga_ready = {
+	scope = country
+	is_valid = { s:STATE_URGA = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_urga_home = {
+	scope = country
+	is_valid = { s:STATE_URGA = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_urga_split = {
+	scope = country
+	is_valid = { s:STATE_URGA = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_uliastai = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_ULIASTAI = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_ULIASTAI = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_ULIASTAI } } }
+}
+
+day_pick_uliastai_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_ULIASTAI } }
+}
+
+day_pick_uliastai_land = {
+	scope = country
+	is_valid = { s:STATE_ULIASTAI = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_uliastai_ready = {
+	scope = country
+	is_valid = { s:STATE_ULIASTAI = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_uliastai_home = {
+	scope = country
+	is_valid = { s:STATE_ULIASTAI = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_uliastai_split = {
+	scope = country
+	is_valid = { s:STATE_ULIASTAI = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_hinggan = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_HINGGAN = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_HINGGAN = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_HINGGAN } } }
+}
+
+day_pick_hinggan_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_HINGGAN } }
+}
+
+day_pick_hinggan_land = {
+	scope = country
+	is_valid = { s:STATE_HINGGAN = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_hinggan_ready = {
+	scope = country
+	is_valid = { s:STATE_HINGGAN = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_hinggan_home = {
+	scope = country
+	is_valid = { s:STATE_HINGGAN = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_hinggan_split = {
+	scope = country
+	is_valid = { s:STATE_HINGGAN = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_alxa = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_ALXA = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_ALXA = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_ALXA } } }
+}
+
+day_pick_alxa_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_ALXA } }
+}
+
+day_pick_alxa_land = {
+	scope = country
+	is_valid = { s:STATE_ALXA = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_alxa_ready = {
+	scope = country
+	is_valid = { s:STATE_ALXA = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_alxa_home = {
+	scope = country
+	is_valid = { s:STATE_ALXA = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_alxa_split = {
+	scope = country
+	is_valid = { s:STATE_ALXA = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_tuva = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_TUVA = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_TUVA = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_TUVA } } }
+}
+
+day_pick_tuva_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_TUVA } }
+}
+
+day_pick_tuva_land = {
+	scope = country
+	is_valid = { s:STATE_TUVA = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_tuva_ready = {
+	scope = country
+	is_valid = { s:STATE_TUVA = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_tuva_home = {
+	scope = country
+	is_valid = { s:STATE_TUVA = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_tuva_split = {
+	scope = country
+	is_valid = { s:STATE_TUVA = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_altai = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_ALTAI = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_ALTAI = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_ALTAI } } }
+}
+
+day_pick_altai_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_ALTAI } }
+}
+
+day_pick_altai_land = {
+	scope = country
+	is_valid = { s:STATE_ALTAI = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_altai_ready = {
+	scope = country
+	is_valid = { s:STATE_ALTAI = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_altai_home = {
+	scope = country
+	is_valid = { s:STATE_ALTAI = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_altai_split = {
+	scope = country
+	is_valid = { s:STATE_ALTAI = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_seal_mongolia = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers any_state = { day_to_mongolia = yes day_ready_to_integrate = yes } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers any_state = { day_to_mongolia = yes day_ready_to_integrate = yes } } day_integrate_region = { REGION = day_to_mongolia } } }
+}
+
+day_map_dzungaria_on = {
+	scope = country
+	is_valid = { has_journal_entry = je_populate_frontiers var:day_map_index ?= 3 }
+}
+
+day_map_dzungaria = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers } day_mig_clear = yes if = { limit = { has_variable = day_map_index } remove_variable = day_map_index } set_variable = { name = day_map_index value = 3 } } }
+}
+
+day_pick_dzungaria = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_DZUNGARIA = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_DZUNGARIA = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_DZUNGARIA } } }
+}
+
+day_pick_dzungaria_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_DZUNGARIA } }
+}
+
+day_pick_dzungaria_land = {
+	scope = country
+	is_valid = { s:STATE_DZUNGARIA = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_dzungaria_ready = {
+	scope = country
+	is_valid = { s:STATE_DZUNGARIA = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_dzungaria_home = {
+	scope = country
+	is_valid = { s:STATE_DZUNGARIA = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_dzungaria_split = {
+	scope = country
+	is_valid = { s:STATE_DZUNGARIA = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_tianshan = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_TIANSHAN = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_TIANSHAN = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_TIANSHAN } } }
+}
+
+day_pick_tianshan_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_TIANSHAN } }
+}
+
+day_pick_tianshan_land = {
+	scope = country
+	is_valid = { s:STATE_TIANSHAN = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_tianshan_ready = {
+	scope = country
+	is_valid = { s:STATE_TIANSHAN = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_tianshan_home = {
+	scope = country
+	is_valid = { s:STATE_TIANSHAN = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_tianshan_split = {
+	scope = country
+	is_valid = { s:STATE_TIANSHAN = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_jetisy = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_JETISY = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_JETISY = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_JETISY } } }
+}
+
+day_pick_jetisy_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_JETISY } }
+}
+
+day_pick_jetisy_land = {
+	scope = country
+	is_valid = { s:STATE_JETISY = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_jetisy_ready = {
+	scope = country
+	is_valid = { s:STATE_JETISY = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_jetisy_home = {
+	scope = country
+	is_valid = { s:STATE_JETISY = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_jetisy_split = {
+	scope = country
+	is_valid = { s:STATE_JETISY = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_kirghizia = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_KIRGHIZIA = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_KIRGHIZIA = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_KIRGHIZIA } } }
+}
+
+day_pick_kirghizia_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_KIRGHIZIA } }
+}
+
+day_pick_kirghizia_land = {
+	scope = country
+	is_valid = { s:STATE_KIRGHIZIA = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_kirghizia_ready = {
+	scope = country
+	is_valid = { s:STATE_KIRGHIZIA = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_kirghizia_home = {
+	scope = country
+	is_valid = { s:STATE_KIRGHIZIA = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_kirghizia_split = {
+	scope = country
+	is_valid = { s:STATE_KIRGHIZIA = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_seal_dzungaria = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers any_state = { day_to_dzungaria = yes day_ready_to_integrate = yes } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers any_state = { day_to_dzungaria = yes day_ready_to_integrate = yes } } day_integrate_region = { REGION = day_to_dzungaria } } }
+}
+
+day_map_tibet_on = {
+	scope = country
+	is_valid = { has_journal_entry = je_populate_frontiers var:day_map_index ?= 4 }
+}
+
+day_map_tibet = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers } day_mig_clear = yes if = { limit = { has_variable = day_map_index } remove_variable = day_map_index } set_variable = { name = day_map_index value = 4 } } }
+}
+
+day_pick_qinghai = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_QINGHAI = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_QINGHAI = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_QINGHAI } } }
+}
+
+day_pick_qinghai_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_QINGHAI } }
+}
+
+day_pick_qinghai_land = {
+	scope = country
+	is_valid = { s:STATE_QINGHAI = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_qinghai_ready = {
+	scope = country
+	is_valid = { s:STATE_QINGHAI = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_qinghai_home = {
+	scope = country
+	is_valid = { s:STATE_QINGHAI = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_qinghai_split = {
+	scope = country
+	is_valid = { s:STATE_QINGHAI = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_ngari = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_NGARI = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_NGARI = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_NGARI } } }
+}
+
+day_pick_ngari_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_NGARI } }
+}
+
+day_pick_ngari_land = {
+	scope = country
+	is_valid = { s:STATE_NGARI = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_ngari_ready = {
+	scope = country
+	is_valid = { s:STATE_NGARI = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_ngari_home = {
+	scope = country
+	is_valid = { s:STATE_NGARI = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_ngari_split = {
+	scope = country
+	is_valid = { s:STATE_NGARI = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_eastern_himalayas = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_EASTERN_HIMALAYAS = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_EASTERN_HIMALAYAS = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_EASTERN_HIMALAYAS } } }
+}
+
+day_pick_eastern_himalayas_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_EASTERN_HIMALAYAS } }
+}
+
+day_pick_eastern_himalayas_land = {
+	scope = country
+	is_valid = { s:STATE_EASTERN_HIMALAYAS = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_eastern_himalayas_ready = {
+	scope = country
+	is_valid = { s:STATE_EASTERN_HIMALAYAS = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_eastern_himalayas_home = {
+	scope = country
+	is_valid = { s:STATE_EASTERN_HIMALAYAS = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_eastern_himalayas_split = {
+	scope = country
+	is_valid = { s:STATE_EASTERN_HIMALAYAS = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_lhasa = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_LHASA = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_LHASA = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_LHASA } } }
+}
+
+day_pick_lhasa_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_LHASA } }
+}
+
+day_pick_lhasa_land = {
+	scope = country
+	is_valid = { s:STATE_LHASA = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_lhasa_ready = {
+	scope = country
+	is_valid = { s:STATE_LHASA = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_lhasa_home = {
+	scope = country
+	is_valid = { s:STATE_LHASA = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_lhasa_split = {
+	scope = country
+	is_valid = { s:STATE_LHASA = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_himalayas = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_HIMALAYAS = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_HIMALAYAS = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_HIMALAYAS } } }
+}
+
+day_pick_himalayas_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_HIMALAYAS } }
+}
+
+day_pick_himalayas_land = {
+	scope = country
+	is_valid = { s:STATE_HIMALAYAS = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_himalayas_ready = {
+	scope = country
+	is_valid = { s:STATE_HIMALAYAS = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_himalayas_home = {
+	scope = country
+	is_valid = { s:STATE_HIMALAYAS = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_himalayas_split = {
+	scope = country
+	is_valid = { s:STATE_HIMALAYAS = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_pick_kashmir = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_KASHMIR = { any_scope_state = { day_frontier_owner = yes } } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers s:STATE_KASHMIR = { any_scope_state = { day_frontier_owner = yes } } } day_mig_pick = { DEST = STATE_KASHMIR } } }
+}
+
+day_pick_kashmir_on = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { state_region = s:STATE_KASHMIR } }
+}
+
+day_pick_kashmir_land = {
+	scope = country
+	is_valid = { s:STATE_KASHMIR = { any_scope_state = { day_frontier_owner = yes } } }
+}
+
+day_pick_kashmir_ready = {
+	scope = country
+	is_valid = { s:STATE_KASHMIR = { any_scope_state = { day_ready_to_integrate = yes } } }
+}
+
+day_pick_kashmir_home = {
+	scope = country
+	is_valid = { s:STATE_KASHMIR = { any_scope_state = { day_frontier_owner = yes state_region = { is_homeland = cu:han } } } }
+}
+
+day_pick_kashmir_split = {
+	scope = country
+	is_valid = { s:STATE_KASHMIR = { any_scope_state = { day_frontier_owner = yes is_split_state = yes } } }
+}
+
+day_seal_tibet = {
+	scope = country
+	is_valid = { day_mig_open = yes has_journal_entry = je_populate_frontiers any_state = { day_to_tibet = yes day_ready_to_integrate = yes } }
+	effect = { if = { limit = { day_mig_open = yes has_journal_entry = je_populate_frontiers any_state = { day_to_tibet = yes day_ready_to_integrate = yes } } day_integrate_region = { REGION = day_to_tibet } } }
+}
+
+day_mig_fragment = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { day_mig_open = yes day_mig_has_port = yes var:day_port = { is_split_state = yes } scope:ward = { day_manageable = yes any_scope_state = { state_region = c:DAY.var:day_port.state_region } } }
+	effect = { if = { limit = { day_mig_open = yes day_mig_has_port = yes var:day_port = { is_split_state = yes } scope:ward = { day_manageable = yes any_scope_state = { state_region = c:DAY.var:day_port.state_region } } } scope:ward = { random_scope_state = { limit = { state_region = c:DAY.var:day_port.state_region } save_scope_as = day_destination } } set_variable = { name = day_port value = scope:day_destination } set_variable = { name = day_host value = scope:ward } } }
+}
+
+day_choose_source_0 = {
+	scope = country
+	is_valid = { day_mig_open = yes always = yes }
+	effect = { if = { limit = { day_mig_open = yes always = yes } if = { limit = { has_variable = day_source } remove_variable = day_source } } }
+}
+
+day_choose_source_0_on = {
+	scope = country
+	is_valid = { NOT = { has_variable = day_source } }
+}
+
+day_choose_source_1 = {
+	scope = country
+	is_valid = { day_mig_open = yes always = yes }
+	effect = { if = { limit = { day_mig_open = yes always = yes } if = { limit = { has_variable = day_source } remove_variable = day_source } set_variable = { name = day_source value = 1 } } }
+}
+
+day_choose_source_1_on = {
+	scope = country
+	is_valid = { var:day_source ?= 1 }
+}
+
+day_choose_source_2 = {
+	scope = country
+	is_valid = { day_mig_open = yes always = yes }
+	effect = { if = { limit = { day_mig_open = yes always = yes } if = { limit = { has_variable = day_source } remove_variable = day_source } set_variable = { name = day_source value = 2 } } }
+}
+
+day_choose_source_2_on = {
+	scope = country
+	is_valid = { var:day_source ?= 2 }
+}
+
+day_choose_filter_0 = {
+	scope = country
+	is_valid = { day_mig_open = yes always = yes }
+	effect = { if = { limit = { day_mig_open = yes always = yes } if = { limit = { has_variable = day_filter } remove_variable = day_filter } } }
+}
+
+day_choose_filter_0_on = {
+	scope = country
+	is_valid = { NOT = { has_variable = day_filter } }
+}
+
+day_choose_filter_1 = {
+	scope = country
+	is_valid = { day_mig_open = yes always = yes }
+	effect = { if = { limit = { day_mig_open = yes always = yes } if = { limit = { has_variable = day_filter } remove_variable = day_filter } set_variable = { name = day_filter value = 1 } } }
+}
+
+day_choose_filter_1_on = {
+	scope = country
+	is_valid = { var:day_filter ?= 1 }
+}
+
+day_choose_filter_2 = {
+	scope = country
+	is_valid = { day_mig_open = yes always = yes }
+	effect = { if = { limit = { day_mig_open = yes always = yes } if = { limit = { has_variable = day_filter } remove_variable = day_filter } set_variable = { name = day_filter value = 2 } } }
+}
+
+day_choose_filter_2_on = {
+	scope = country
+	is_valid = { var:day_filter ?= 2 }
+}
+
+day_choose_filter_3 = {
+	scope = country
+	is_valid = { day_mig_open = yes always = yes }
+	effect = { if = { limit = { day_mig_open = yes always = yes } if = { limit = { has_variable = day_filter } remove_variable = day_filter } set_variable = { name = day_filter value = 3 } } }
+}
+
+day_choose_filter_3_on = {
+	scope = country
+	is_valid = { var:day_filter ?= 3 }
+}
+
+day_choose_filter_4 = {
+	scope = country
+	is_valid = { day_mig_open = yes always = yes }
+	effect = { if = { limit = { day_mig_open = yes always = yes } if = { limit = { has_variable = day_filter } remove_variable = day_filter } set_variable = { name = day_filter value = 4 } } }
+}
+
+day_choose_filter_4_on = {
+	scope = country
+	is_valid = { var:day_filter ?= 4 }
+}
+
+day_choose_filter_5 = {
+	scope = country
+	is_valid = { day_mig_open = yes always = yes }
+	effect = { if = { limit = { day_mig_open = yes always = yes } if = { limit = { has_variable = day_filter } remove_variable = day_filter } set_variable = { name = day_filter value = 5 } } }
+}
+
+day_choose_filter_5_on = {
+	scope = country
+	is_valid = { var:day_filter ?= 5 }
+}
+
+day_batch_small = {
+	scope = country
+	is_valid = { day_mig_open = yes always = yes }
+	effect = { if = { limit = { day_mig_open = yes always = yes } if = { limit = { has_variable = day_size_medium } remove_variable = day_size_medium } if = { limit = { has_variable = day_size_large } remove_variable = day_size_large } } }
+}
+
+day_batch_small_on = {
+	scope = country
+	is_valid = { NOR = { has_variable = day_size_medium has_variable = day_size_large } }
+}
+
+day_batch_medium = {
+	scope = country
+	is_valid = { day_mig_open = yes always = yes }
+	effect = { if = { limit = { day_mig_open = yes always = yes } if = { limit = { has_variable = day_size_medium } remove_variable = day_size_medium } if = { limit = { has_variable = day_size_large } remove_variable = day_size_large } set_variable = day_size_medium } }
+}
+
+day_batch_medium_on = {
+	scope = country
+	is_valid = { has_variable = day_size_medium }
+}
+
+day_batch_large = {
+	scope = country
+	is_valid = { day_mig_open = yes always = yes }
+	effect = { if = { limit = { day_mig_open = yes always = yes } if = { limit = { has_variable = day_size_medium } remove_variable = day_size_medium } if = { limit = { has_variable = day_size_large } remove_variable = day_size_large } set_variable = day_size_large } }
+}
+
+day_batch_large_on = {
+	scope = country
+	is_valid = { has_variable = day_size_large }
+}
+
+day_send_selected = {
+	scope = country
+	is_valid = { day_mig_open = yes day_mig_can_send = yes }
+	effect = { if = { limit = { day_mig_open = yes day_mig_can_send = yes } day_mig_send = yes } }
+}
+
+day_route_ready = {
+	scope = country
+	is_valid = { day_mig_has_port = yes var:day_port = { day_route_open = yes } }
+}
+
+day_log_1 = {
+	scope = country
+	is_valid = { has_variable = day_log_1_serial has_variable = day_log_1_origin has_variable = day_log_1_target has_variable = day_log_1_culture has_variable = day_log_1_people has_variable = day_log_1_bill }
+}
+
+day_log_2 = {
+	scope = country
+	is_valid = { has_variable = day_log_2_serial has_variable = day_log_2_origin has_variable = day_log_2_target has_variable = day_log_2_culture has_variable = day_log_2_people has_variable = day_log_2_bill }
+}
+
+day_log_3 = {
+	scope = country
+	is_valid = { has_variable = day_log_3_serial has_variable = day_log_3_origin has_variable = day_log_3_target has_variable = day_log_3_culture has_variable = day_log_3_people has_variable = day_log_3_bill }
+}

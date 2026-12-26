@@ -1,0 +1,112 @@
+﻿namespace = day_century
+
+# ============================================================
+# 终局两幕
+#
+#   一、乾坤易位 —— 布告万国，把「不在亚洲、也不在汉洲集团内」的受认可国家
+#                   尽数降为未受认可，各挂百年的「耻辱的世纪」。
+#                   触发路径唯一：JE je_day_chinese_century 的 outcome.effect。
+#
+#   二、终篇     —— 合卷之后的结语。致谢玩家，并依玩家的路线（先北伐 / 先南下）
+#                   分别纪其历程。这是本 mod 第一次有正式的「结局」。
+#
+# 事件里的 trigger 是兜底，防止有人用控制台把它丢到别的国家身上。
+# ============================================================
+
+day_century.1 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = day_century.1.t
+	desc = day_century.1.d
+	flavor = day_century.1.f
+	event_image = {
+		video = "day_hz_court"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	# 报纸图标：这一幕的叙事本就是「报馆闭门、电报三读」。
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	trigger = {
+		exists = c:DAY
+		this = c:DAY
+		has_variable = day_chinese_century_done_var
+	}
+
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+
+	option = {
+		name = day_century.1.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_day_chinese_century
+			days = never_fire_again_modifier_time
+		}
+		# 这里不放 custom_tooltip：day_new_world_order_effect 里的
+		# every_country + limit + set_country_type + add_modifier 全都是原版 effect，
+		# 引擎会把它们（连同 limit 里的筛选条件）自动展开成 tooltip。
+		# 自己写一句概括反而把「到底动了谁」的信息遮掉了。
+		day_new_world_order_effect = yes
+		# 紧接着落最后一页。两幕分开，是因为一幕是「做了什么」，
+		# 另一幕是「到此为止」——混在一个框里会互相削弱。
+		trigger_event = {
+			id = day_century.2
+			popup = yes
+		}
+	}
+}
+
+# ============================================================
+# 终篇：结局页
+#
+# desc 用 first_valid 分两支，只差「先北伐」还是「先南下」——
+# 这一句是玩家自己的选择，值得在结语里被点出来。
+# 其余部分两支相同。
+#
+# 注意：原版事件 desc **不支持**多条 triggered_desc 直接拼接
+# （全库 0 个先例，写法是 first_valid 或单键），所以这里不写成并列列表。
+# ============================================================
+
+day_century.2 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = day_century.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = china_first_var
+				}
+				desc = day_century.2.d_china_first
+			}
+			triggered_desc = {
+				desc = day_century.2.d_nanyang_first
+			}
+		}
+	}
+	flavor = day_century.2.f
+	event_image = {
+		video = "day_hz_passage"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	trigger = {
+		exists = c:DAY
+		this = c:DAY
+		has_variable = day_chinese_century_done_var
+	}
+
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+
+	# 结语不施加任何效果：它是一个收束，不是又一份奖励。
+	option = {
+		name = day_century.2.a
+		default_option = yes
+	}
+}

@@ -1,0 +1,11 @@
+﻿GOVERNMENT = {
+	c:DAY ?= {
+		py:conservative_party ?= {
+			set_ruling_party = yes
+			add_momentum = 0.5
+		}
+		py:military_party ?= {
+			add_momentum = 0.1
+		}
+	}
+}

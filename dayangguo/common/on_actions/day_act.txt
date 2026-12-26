@@ -1,0 +1,26 @@
+﻿on_election_campaign_end = { on_actions = { da_first_returns } }
+da_first_returns = {
+	effect = {
+		if = {
+			limit = {
+				c:DAY ?= this
+				has_variable = da_settlement
+				var:da_settlement = 1
+				has_law = law_type:law_universal_suffrage
+				NOT = { has_variable = da_read_5 }
+			}
+			trigger_event = { id = day_memories.5 popup = yes days = 4 }
+		}
+	}
+}
+
+on_election_campaign_start = { on_actions = { da_finance_campaign } }
+da_finance_campaign = {
+	effect = {
+		if = {
+			limit = { has_variable = da_campaign_due in_election_campaign = yes }
+			remove_variable = da_campaign_due
+			da_industrial_campaign = yes
+		}
+	}
+}

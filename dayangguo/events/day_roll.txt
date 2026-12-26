@@ -1,0 +1,645 @@
+﻿namespace = day_roll
+
+day_roll.10 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.10.t
+	desc = day_roll.10.d
+	flavor = day_roll.10.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.10.a
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending } if = { limit = { dr_open_north = yes } set_variable = dr_office set_variable = dr_work_north set_variable = { name = dr_inspect days = 90 }  add_treasury = -50000 s:STATE_BEIJING = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_ledger months = 36 } } }
+			s:STATE_ZHILI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_ledger months = 36 } } }
+			s:STATE_SHANDONG = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_ledger months = 36 } } }
+			s:STATE_SHANXI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_ledger months = 36 } } } }
+	}
+	option = {
+		name = day_roll.10.b
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending } if = { limit = { dr_open_north = yes } set_variable = dr_office set_variable = dr_work_north set_variable = { name = dr_inspect days = 90 } set_variable = dr_chose_clerks add_treasury = -50000 s:STATE_BEIJING = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_clerks months = 36 } } }
+			s:STATE_ZHILI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_clerks months = 36 } } }
+			s:STATE_SHANDONG = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_clerks months = 36 } } }
+			s:STATE_SHANXI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_clerks months = 36 } } } }
+	}
+	option = {
+		name = day_roll.10.c
+		default_option = yes
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending }
+	}
+}
+
+day_roll.11 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.11.t
+	desc = day_roll.11.d
+	flavor = day_roll.11.f
+	event_image = { video = "day_hz_school" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.11.a
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending } if = { limit = { dr_open_central = yes } set_variable = dr_office set_variable = dr_work_central set_variable = { name = dr_inspect days = 90 }  add_treasury = -50000 s:STATE_HENAN = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_school months = 36 } } }
+			s:STATE_XIAN = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_school months = 36 } } }
+			s:STATE_GANSU = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_school months = 36 } } }
+			s:STATE_NINGXIA = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_school months = 36 } } } }
+	}
+	option = {
+		name = day_roll.11.b
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending } if = { limit = { dr_open_central = yes } set_variable = dr_office set_variable = dr_work_central set_variable = { name = dr_inspect days = 90 } set_variable = dr_chose_grain add_treasury = -50000 s:STATE_HENAN = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_grain months = 36 } } }
+			s:STATE_XIAN = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_grain months = 36 } } }
+			s:STATE_GANSU = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_grain months = 36 } } }
+			s:STATE_NINGXIA = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_grain months = 36 } } } }
+	}
+	option = {
+		name = day_roll.11.c
+		default_option = yes
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending }
+	}
+}
+
+day_roll.12 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.12.t
+	desc = day_roll.12.d
+	flavor = day_roll.12.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.12.a
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending } if = { limit = { dr_open_east = yes } set_variable = dr_office set_variable = dr_work_east set_variable = { name = dr_inspect days = 90 }  add_treasury = -50000 s:STATE_JIANGSU = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_local months = 36 } } }
+			s:STATE_NANJING = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_local months = 36 } } }
+			s:STATE_SUZHOU = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_local months = 36 } } }
+			s:STATE_NORTHERN_ANHUI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_local months = 36 } } }
+			s:STATE_SOUTHERN_ANHUI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_local months = 36 } } }
+			s:STATE_ZHEJIANG = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_local months = 36 } } } }
+	}
+	option = {
+		name = day_roll.12.b
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending } if = { limit = { dr_open_east = yes } set_variable = dr_office set_variable = dr_work_east set_variable = { name = dr_inspect days = 90 } set_variable = dr_chose_central add_treasury = -50000 s:STATE_JIANGSU = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_central months = 36 } } }
+			s:STATE_NANJING = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_central months = 36 } } }
+			s:STATE_SUZHOU = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_central months = 36 } } }
+			s:STATE_NORTHERN_ANHUI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_central months = 36 } } }
+			s:STATE_SOUTHERN_ANHUI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_central months = 36 } } }
+			s:STATE_ZHEJIANG = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_central months = 36 } } } }
+	}
+	option = {
+		name = day_roll.12.c
+		default_option = yes
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending }
+	}
+}
+
+day_roll.13 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.13.t
+	desc = day_roll.13.d
+	flavor = day_roll.13.f
+	event_image = { video = "day_hz_market" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.13.a
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending } if = { limit = { dr_open_lake = yes } set_variable = dr_office set_variable = dr_work_lake set_variable = { name = dr_inspect days = 90 }  add_treasury = -50000 s:STATE_EASTERN_HUBEI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_civil months = 36 } } }
+			s:STATE_WESTERN_HUBEI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_civil months = 36 } } }
+			s:STATE_HUNAN = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_civil months = 36 } } }
+			s:STATE_JIANGXI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_civil months = 36 } } } }
+	}
+	option = {
+		name = day_roll.13.b
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending } if = { limit = { dr_open_lake = yes } set_variable = dr_office set_variable = dr_work_lake set_variable = { name = dr_inspect days = 90 } set_variable = dr_chose_army add_treasury = -50000 s:STATE_EASTERN_HUBEI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_army months = 36 } } }
+			s:STATE_WESTERN_HUBEI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_army months = 36 } } }
+			s:STATE_HUNAN = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_army months = 36 } } }
+			s:STATE_JIANGXI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_army months = 36 } } } }
+	}
+	option = {
+		name = day_roll.13.c
+		default_option = yes
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending }
+	}
+}
+
+day_roll.14 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.14.t
+	desc = day_roll.14.d
+	flavor = day_roll.14.f
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.14.a
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending } if = { limit = { dr_open_west = yes } set_variable = dr_office set_variable = dr_work_west set_variable = { name = dr_inspect days = 90 }  add_treasury = -50000 s:STATE_SICHUAN = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_inland months = 36 } } }
+			s:STATE_CHONGQING = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_inland months = 36 } } }
+			s:STATE_YUNNAN = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_inland months = 36 } } }
+			s:STATE_GUIZHOU = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_inland months = 36 } } } }
+	}
+	option = {
+		name = day_roll.14.b
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending } if = { limit = { dr_open_west = yes } set_variable = dr_office set_variable = dr_work_west set_variable = { name = dr_inspect days = 90 } set_variable = dr_chose_road add_treasury = -50000 s:STATE_SICHUAN = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_road months = 36 } } }
+			s:STATE_CHONGQING = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_road months = 36 } } }
+			s:STATE_YUNNAN = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_road months = 36 } } }
+			s:STATE_GUIZHOU = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_road months = 36 } } } }
+	}
+	option = {
+		name = day_roll.14.c
+		default_option = yes
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending }
+	}
+}
+
+day_roll.15 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.15.t
+	desc = day_roll.15.d
+	flavor = day_roll.15.f
+	event_image = { video = "day_hz_migration" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.15.a
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending } if = { limit = { dr_open_south = yes } set_variable = dr_office set_variable = dr_work_south set_variable = { name = dr_inspect days = 90 }  add_treasury = -50000 s:STATE_GUANGDONG = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_teacher months = 36 } } }
+			s:STATE_SHAOZHOU = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_teacher months = 36 } } }
+			s:STATE_FUJIAN = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_teacher months = 36 } } }
+			s:STATE_FORMOSA = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_teacher months = 36 } } }
+			s:STATE_GUANGXI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_teacher months = 36 } } } }
+	}
+	option = {
+		name = day_roll.15.b
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending } if = { limit = { dr_open_south = yes } set_variable = dr_office set_variable = dr_work_south set_variable = { name = dr_inspect days = 90 } set_variable = dr_chose_tickets add_treasury = -50000 s:STATE_GUANGDONG = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_tickets months = 36 } } }
+			s:STATE_SHAOZHOU = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_tickets months = 36 } } }
+			s:STATE_FUJIAN = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_tickets months = 36 } } }
+			s:STATE_FORMOSA = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_tickets months = 36 } } }
+			s:STATE_GUANGXI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_tickets months = 36 } } } }
+	}
+	option = {
+		name = day_roll.15.c
+		default_option = yes
+		if = { limit = { has_variable = dr_pending } remove_variable = dr_pending }
+	}
+}
+
+day_roll.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.1.t
+	desc = day_roll.1.d
+	flavor = day_roll.1.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.1.a
+		default_option = yes
+
+	}
+}
+
+day_roll.2 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.2.t
+	desc = day_roll.2.d
+	flavor = day_roll.2.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.2.a
+		default_option = yes
+		set_variable = dr_roll add_modifier = { name = dr_ledger months = 36 }
+	}
+	option = {
+		name = day_roll.2.b
+		set_variable = dr_seats add_modifier = { name = dr_school months = 36 }
+	}
+}
+
+day_roll.3 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.3.t
+	desc = day_roll.3.d
+	flavor = day_roll.3.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.3.a
+		default_option = yes
+		set_variable = dr_seats add_modifier = { name = dr_school months = 36 }
+	}
+	option = {
+		name = day_roll.3.b
+		set_variable = dr_roll add_modifier = { name = dr_ledger months = 36 }
+	}
+}
+
+day_roll.4 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.4.t
+	desc = { first_valid = { triggered_desc = { trigger = { capital = { state_region = s:STATE_HENAN } } desc = day_roll.4.alt0 } triggered_desc = { trigger = { has_modifier = modifier_bianjing_secondary_capital } desc = day_roll.4.alt1 } triggered_desc = { desc = day_roll.4.d } } }
+	flavor = day_roll.4.f
+	event_image = { video = "day_hz_passage" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.4.a
+		default_option = yes
+		set_variable = dr_auditor add_modifier = { name = dr_audit months = 60 }
+	}
+	option = {
+		name = day_roll.4.b
+		set_variable = dr_procure add_modifier = { name = dr_navy months = 60 }
+	}
+}
+
+day_roll.5 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.5.t
+	desc = { first_valid = { triggered_desc = { trigger = { has_variable = day_aftermath_annex_var } desc = day_roll.5.alt0 } triggered_desc = { trigger = { c:CHI ?= { is_direct_subject_of = c:DAY } } desc = day_roll.5.alt1 } triggered_desc = { trigger = { exists = c:CHI } desc = day_roll.5.alt2 } triggered_desc = { desc = day_roll.5.d } } }
+	flavor = day_roll.5.f
+	event_image = { video = "day_hz_guild" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.5.a
+		default_option = yes
+		add_treasury = -25000 set_variable = dr_paid
+	}
+	option = {
+		name = day_roll.5.b
+		add_modifier = { name = dr_arrears months = 24 } set_variable = dr_returned
+	}
+}
+
+day_roll.6 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.6.t
+	desc = { first_valid = { triggered_desc = { trigger = { has_variable = dr_seats } desc = day_roll.6.alt0 } triggered_desc = { trigger = { has_variable = dr_roll } desc = day_roll.6.alt1 } triggered_desc = { desc = day_roll.6.d } } }
+	flavor = day_roll.6.f
+	event_image = { video = "day_hz_council" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.6.a
+		default_option = yes
+		if = { limit = { has_variable = dr_meet } remove_variable = dr_meet }
+		set_variable = { name = dr_revision days = 1825 }
+		set_variable = dr_signed
+		if = { limit = { has_variable = dr_p_union } remove_variable = dr_p_union }
+		if = { limit = { has_variable = dr_p_federal } remove_variable = dr_p_federal }
+		if = { limit = { has_variable = dr_p_dual } remove_variable = dr_p_dual }
+		if = { limit = { has_variable = dr_p_status } remove_variable = dr_p_status }
+		if = { limit = { has_modifier = dr_union } remove_modifier = dr_union }
+		if = { limit = { has_modifier = dr_federal } remove_modifier = dr_federal }
+		if = { limit = { has_modifier = dr_dual } remove_modifier = dr_dual }
+		set_variable = dr_p_union
+		add_modifier = { name = dr_union months = 1200 }
+	}
+	option = {
+		name = day_roll.6.b
+		if = { limit = { has_variable = dr_meet } remove_variable = dr_meet }
+		set_variable = { name = dr_revision days = 1825 }
+		set_variable = dr_signed
+		if = { limit = { has_variable = dr_p_union } remove_variable = dr_p_union }
+		if = { limit = { has_variable = dr_p_federal } remove_variable = dr_p_federal }
+		if = { limit = { has_variable = dr_p_dual } remove_variable = dr_p_dual }
+		if = { limit = { has_variable = dr_p_status } remove_variable = dr_p_status }
+		if = { limit = { has_modifier = dr_union } remove_modifier = dr_union }
+		if = { limit = { has_modifier = dr_federal } remove_modifier = dr_federal }
+		if = { limit = { has_modifier = dr_dual } remove_modifier = dr_dual }
+		set_variable = dr_p_federal
+		add_modifier = { name = dr_federal months = 1200 }
+	}
+	option = {
+		name = day_roll.6.c
+		if = { limit = { has_variable = dr_meet } remove_variable = dr_meet }
+		set_variable = { name = dr_revision days = 1825 }
+		set_variable = dr_signed
+		if = { limit = { has_variable = dr_p_union } remove_variable = dr_p_union }
+		if = { limit = { has_variable = dr_p_federal } remove_variable = dr_p_federal }
+		if = { limit = { has_variable = dr_p_dual } remove_variable = dr_p_dual }
+		if = { limit = { has_variable = dr_p_status } remove_variable = dr_p_status }
+		if = { limit = { has_modifier = dr_union } remove_modifier = dr_union }
+		if = { limit = { has_modifier = dr_federal } remove_modifier = dr_federal }
+		if = { limit = { has_modifier = dr_dual } remove_modifier = dr_dual }
+		set_variable = dr_p_dual
+		add_modifier = { name = dr_dual months = 1200 }
+	}
+	option = {
+		name = day_roll.6.e
+		if = { limit = { has_variable = dr_meet } remove_variable = dr_meet }
+		set_variable = { name = dr_revision days = 1825 }
+		set_variable = dr_signed
+		if = { limit = { has_variable = dr_p_union } remove_variable = dr_p_union }
+		if = { limit = { has_variable = dr_p_federal } remove_variable = dr_p_federal }
+		if = { limit = { has_variable = dr_p_dual } remove_variable = dr_p_dual }
+		if = { limit = { has_variable = dr_p_status } remove_variable = dr_p_status }
+		if = { limit = { has_modifier = dr_union } remove_modifier = dr_union }
+		if = { limit = { has_modifier = dr_federal } remove_modifier = dr_federal }
+		if = { limit = { has_modifier = dr_dual } remove_modifier = dr_dual }
+		set_variable = dr_p_status
+	}
+}
+
+day_roll.20 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.20.t
+	desc = day_roll.20.d
+	flavor = day_roll.20.f
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.20.a
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { has_variable = dr_route_red } remove_variable = dr_route_red } if = { limit = { has_variable = dr_route_mekong } remove_variable = dr_route_mekong } if = { limit = { has_variable = dr_route_irra } remove_variable = dr_route_irra } if = { limit = { has_variable = dr_route_siam } remove_variable = dr_route_siam } set_variable = dr_route_red set_variable = dr_sea_red if = { limit = { has_variable = dr_land_red } remove_variable = dr_land_red }
+	}
+	option = {
+		name = day_roll.20.b
+		trigger = { s:STATE_YUNNAN = { any_scope_state = { is_treaty_port = no c:DAY ?= owner market_access >= 0.9 } } has_variable = dr_chose_road }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { has_variable = dr_route_red } remove_variable = dr_route_red } if = { limit = { has_variable = dr_route_mekong } remove_variable = dr_route_mekong } if = { limit = { has_variable = dr_route_irra } remove_variable = dr_route_irra } if = { limit = { has_variable = dr_route_siam } remove_variable = dr_route_siam } set_variable = dr_route_red set_variable = dr_land_red if = { limit = { has_variable = dr_sea_red } remove_variable = dr_sea_red }
+	}
+	option = {
+		name = day_roll.20.c
+		default_option = yes
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending }
+	}
+}
+
+day_roll.30 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.30.t
+	desc = day_roll.30.d
+	flavor = day_roll.30.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.30.a
+		trigger = { dr_ally_red = yes }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { dr_ready_red = yes dr_ally_red = yes } set_variable = dr_settled_red set_variable = dr_partners_red if = { limit = { has_variable = dr_route_red } remove_variable = dr_route_red } set_variable = dr_compact if = { limit = { NOT = { has_variable = dr_land_red } } add_treasury = -30000 } s:STATE_TONKIN = { every_scope_state = { limit = { is_treaty_port = no owner = { day_manageable = yes } } add_modifier = { name = dr_rice months = 60 } } } s:STATE_ANNAM = { every_scope_state = { limit = { is_treaty_port = no owner = { day_manageable = yes } } add_modifier = { name = dr_rice months = 60 } } } }
+	}
+	option = {
+		name = day_roll.30.b
+		trigger = { dr_annam_red = yes }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { dr_ready_red = yes dr_annam_red = yes } set_variable = dr_settled_red set_variable = dr_charter_red if = { limit = { has_variable = dr_route_red } remove_variable = dr_route_red } set_variable = dr_compact if = { limit = { NOT = { has_variable = dr_land_red } } add_treasury = -30000 } s:STATE_TONKIN = { every_scope_state = { limit = { owner = { c:HZA ?= this day_manageable = yes } is_treaty_port = no } add_modifier = { name = dr_river months = 60 } } } s:STATE_ANNAM = { every_scope_state = { limit = { owner = { c:HZA ?= this day_manageable = yes } is_treaty_port = no } add_modifier = { name = dr_river months = 60 } } } }
+	}
+	option = {
+		name = day_roll.30.c
+		trigger = { dr_mouth_red = yes }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { dr_ready_red = yes dr_mouth_red = yes } set_variable = dr_settled_red set_variable = dr_port_red if = { limit = { has_variable = dr_route_red } remove_variable = dr_route_red } set_variable = dr_compact if = { limit = { NOT = { has_variable = dr_land_red } } add_treasury = -30000 } s:STATE_TONKIN = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_customs months = 60 } } } s:STATE_ANNAM = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_customs months = 60 } } } }
+	}
+	option = {
+		name = day_roll.30.e
+		default_option = yes
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending }
+	}
+}
+
+day_roll.21 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.21.t
+	desc = day_roll.21.d
+	flavor = day_roll.21.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.21.a
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { has_variable = dr_route_red } remove_variable = dr_route_red } if = { limit = { has_variable = dr_route_mekong } remove_variable = dr_route_mekong } if = { limit = { has_variable = dr_route_irra } remove_variable = dr_route_irra } if = { limit = { has_variable = dr_route_siam } remove_variable = dr_route_siam } set_variable = dr_route_mekong set_variable = dr_sea_mekong if = { limit = { has_variable = dr_land_mekong } remove_variable = dr_land_mekong }
+	}
+	option = {
+		name = day_roll.21.b
+		trigger = { s:STATE_YUNNAN = { any_scope_state = { is_treaty_port = no c:DAY ?= owner market_access >= 0.9 } } has_variable = dr_chose_road }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { has_variable = dr_route_red } remove_variable = dr_route_red } if = { limit = { has_variable = dr_route_mekong } remove_variable = dr_route_mekong } if = { limit = { has_variable = dr_route_irra } remove_variable = dr_route_irra } if = { limit = { has_variable = dr_route_siam } remove_variable = dr_route_siam } set_variable = dr_route_mekong set_variable = dr_land_mekong if = { limit = { has_variable = dr_sea_mekong } remove_variable = dr_sea_mekong }
+	}
+	option = {
+		name = day_roll.21.c
+		default_option = yes
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending }
+	}
+}
+
+day_roll.31 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.31.t
+	desc = day_roll.31.d
+	flavor = day_roll.31.f
+	event_image = { video = "day_hz_market" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.31.a
+		trigger = { dr_ally_mekong = yes }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { dr_ready_mekong = yes dr_ally_mekong = yes } set_variable = dr_settled_mekong set_variable = dr_partners_mekong if = { limit = { has_variable = dr_route_mekong } remove_variable = dr_route_mekong } set_variable = dr_compact if = { limit = { NOT = { has_variable = dr_land_mekong } } add_treasury = -30000 } s:STATE_CAMBODIA = { every_scope_state = { limit = { is_treaty_port = no owner = { day_manageable = yes } } add_modifier = { name = dr_rice months = 60 } } } s:STATE_MEKONG = { every_scope_state = { limit = { is_treaty_port = no owner = { day_manageable = yes } } add_modifier = { name = dr_rice months = 60 } } } }
+	}
+	option = {
+		name = day_roll.31.b
+		trigger = { dr_annam_mekong = yes }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { dr_ready_mekong = yes dr_annam_mekong = yes } set_variable = dr_settled_mekong set_variable = dr_charter_mekong if = { limit = { has_variable = dr_route_mekong } remove_variable = dr_route_mekong } set_variable = dr_compact if = { limit = { NOT = { has_variable = dr_land_mekong } } add_treasury = -30000 } s:STATE_CAMBODIA = { every_scope_state = { limit = { owner = { c:HZA ?= this day_manageable = yes } is_treaty_port = no } add_modifier = { name = dr_river months = 60 } } } s:STATE_MEKONG = { every_scope_state = { limit = { owner = { c:HZA ?= this day_manageable = yes } is_treaty_port = no } add_modifier = { name = dr_river months = 60 } } } }
+	}
+	option = {
+		name = day_roll.31.c
+		trigger = { dr_mouth_mekong = yes }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { dr_ready_mekong = yes dr_mouth_mekong = yes } set_variable = dr_settled_mekong set_variable = dr_port_mekong if = { limit = { has_variable = dr_route_mekong } remove_variable = dr_route_mekong } set_variable = dr_compact if = { limit = { NOT = { has_variable = dr_land_mekong } } add_treasury = -30000 } s:STATE_CAMBODIA = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_customs months = 60 } } } s:STATE_MEKONG = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_customs months = 60 } } } }
+	}
+	option = {
+		name = day_roll.31.e
+		default_option = yes
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending }
+	}
+}
+
+day_roll.22 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.22.t
+	desc = day_roll.22.d
+	flavor = day_roll.22.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.22.a
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { has_variable = dr_route_red } remove_variable = dr_route_red } if = { limit = { has_variable = dr_route_mekong } remove_variable = dr_route_mekong } if = { limit = { has_variable = dr_route_irra } remove_variable = dr_route_irra } if = { limit = { has_variable = dr_route_siam } remove_variable = dr_route_siam } set_variable = dr_route_irra set_variable = dr_sea_irra if = { limit = { has_variable = dr_land_irra } remove_variable = dr_land_irra }
+	}
+	option = {
+		name = day_roll.22.b
+		trigger = { s:STATE_YUNNAN = { any_scope_state = { is_treaty_port = no c:DAY ?= owner market_access >= 0.9 } } has_variable = dr_chose_road }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { has_variable = dr_route_red } remove_variable = dr_route_red } if = { limit = { has_variable = dr_route_mekong } remove_variable = dr_route_mekong } if = { limit = { has_variable = dr_route_irra } remove_variable = dr_route_irra } if = { limit = { has_variable = dr_route_siam } remove_variable = dr_route_siam } set_variable = dr_route_irra set_variable = dr_land_irra if = { limit = { has_variable = dr_sea_irra } remove_variable = dr_sea_irra }
+	}
+	option = {
+		name = day_roll.22.c
+		default_option = yes
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending }
+	}
+}
+
+day_roll.32 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.32.t
+	desc = day_roll.32.d
+	flavor = day_roll.32.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.32.a
+		trigger = { dr_ally_irra = yes }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { dr_ready_irra = yes dr_ally_irra = yes } set_variable = dr_settled_irra set_variable = dr_partners_irra if = { limit = { has_variable = dr_route_irra } remove_variable = dr_route_irra } set_variable = dr_compact if = { limit = { NOT = { has_variable = dr_land_irra } } add_treasury = -30000 } s:STATE_MANDALAY = { every_scope_state = { limit = { is_treaty_port = no owner = { day_manageable = yes } } add_modifier = { name = dr_rice months = 60 } } } s:STATE_PEGU = { every_scope_state = { limit = { is_treaty_port = no owner = { day_manageable = yes } } add_modifier = { name = dr_rice months = 60 } } } }
+	}
+	option = {
+		name = day_roll.32.b
+		trigger = { dr_annam_irra = yes }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { dr_ready_irra = yes dr_annam_irra = yes } set_variable = dr_settled_irra set_variable = dr_charter_irra if = { limit = { has_variable = dr_route_irra } remove_variable = dr_route_irra } set_variable = dr_compact if = { limit = { NOT = { has_variable = dr_land_irra } } add_treasury = -30000 } s:STATE_MANDALAY = { every_scope_state = { limit = { owner = { c:HZA ?= this day_manageable = yes } is_treaty_port = no } add_modifier = { name = dr_river months = 60 } } } s:STATE_PEGU = { every_scope_state = { limit = { owner = { c:HZA ?= this day_manageable = yes } is_treaty_port = no } add_modifier = { name = dr_river months = 60 } } } }
+	}
+	option = {
+		name = day_roll.32.c
+		trigger = { dr_mouth_irra = yes }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { dr_ready_irra = yes dr_mouth_irra = yes } set_variable = dr_settled_irra set_variable = dr_port_irra if = { limit = { has_variable = dr_route_irra } remove_variable = dr_route_irra } set_variable = dr_compact if = { limit = { NOT = { has_variable = dr_land_irra } } add_treasury = -30000 } s:STATE_MANDALAY = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_customs months = 60 } } } s:STATE_PEGU = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_customs months = 60 } } } }
+	}
+	option = {
+		name = day_roll.32.e
+		default_option = yes
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending }
+	}
+}
+
+day_roll.23 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.23.t
+	desc = day_roll.23.d
+	flavor = day_roll.23.f
+	event_image = { video = "day_hz_market" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.23.a
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { has_variable = dr_route_red } remove_variable = dr_route_red } if = { limit = { has_variable = dr_route_mekong } remove_variable = dr_route_mekong } if = { limit = { has_variable = dr_route_irra } remove_variable = dr_route_irra } if = { limit = { has_variable = dr_route_siam } remove_variable = dr_route_siam } set_variable = dr_route_siam set_variable = dr_sea_siam if = { limit = { has_variable = dr_land_siam } remove_variable = dr_land_siam }
+	}
+	option = {
+		name = day_roll.23.b
+		trigger = { s:STATE_YUNNAN = { any_scope_state = { is_treaty_port = no c:DAY ?= owner market_access >= 0.9 } } has_variable = dr_chose_road }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { has_variable = dr_route_red } remove_variable = dr_route_red } if = { limit = { has_variable = dr_route_mekong } remove_variable = dr_route_mekong } if = { limit = { has_variable = dr_route_irra } remove_variable = dr_route_irra } if = { limit = { has_variable = dr_route_siam } remove_variable = dr_route_siam } set_variable = dr_route_siam set_variable = dr_land_siam if = { limit = { has_variable = dr_sea_siam } remove_variable = dr_sea_siam }
+	}
+	option = {
+		name = day_roll.23.c
+		default_option = yes
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending }
+	}
+}
+
+day_roll.33 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.33.t
+	desc = day_roll.33.d
+	flavor = day_roll.33.f
+	event_image = { video = "day_hz_council" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.33.a
+		trigger = { dr_ally_siam = yes }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { dr_ready_siam = yes dr_ally_siam = yes } set_variable = dr_settled_siam set_variable = dr_partners_siam if = { limit = { has_variable = dr_route_siam } remove_variable = dr_route_siam } set_variable = dr_compact if = { limit = { NOT = { has_variable = dr_land_siam } } add_treasury = -30000 } s:STATE_CHIANG_MAI = { every_scope_state = { limit = { is_treaty_port = no owner = { day_manageable = yes } } add_modifier = { name = dr_rice months = 60 } } } s:STATE_BANGKOK = { every_scope_state = { limit = { is_treaty_port = no owner = { day_manageable = yes } } add_modifier = { name = dr_rice months = 60 } } } }
+	}
+	option = {
+		name = day_roll.33.b
+		trigger = { dr_annam_siam = yes }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { dr_ready_siam = yes dr_annam_siam = yes } set_variable = dr_settled_siam set_variable = dr_charter_siam if = { limit = { has_variable = dr_route_siam } remove_variable = dr_route_siam } set_variable = dr_compact if = { limit = { NOT = { has_variable = dr_land_siam } } add_treasury = -30000 } s:STATE_CHIANG_MAI = { every_scope_state = { limit = { owner = { c:HZA ?= this day_manageable = yes } is_treaty_port = no } add_modifier = { name = dr_river months = 60 } } } s:STATE_BANGKOK = { every_scope_state = { limit = { owner = { c:HZA ?= this day_manageable = yes } is_treaty_port = no } add_modifier = { name = dr_river months = 60 } } } }
+	}
+	option = {
+		name = day_roll.33.c
+		trigger = { dr_mouth_siam = yes }
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending } if = { limit = { dr_ready_siam = yes dr_mouth_siam = yes } set_variable = dr_settled_siam set_variable = dr_port_siam if = { limit = { has_variable = dr_route_siam } remove_variable = dr_route_siam } set_variable = dr_compact if = { limit = { NOT = { has_variable = dr_land_siam } } add_treasury = -30000 } s:STATE_CHIANG_MAI = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_customs months = 60 } } } s:STATE_BANGKOK = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dr_customs months = 60 } } } }
+	}
+	option = {
+		name = day_roll.33.e
+		default_option = yes
+		if = { limit = { has_variable = dr_r_pending } remove_variable = dr_r_pending }
+	}
+}
+
+day_roll.40 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.40.t
+	desc = { first_valid = { triggered_desc = { trigger = { c:HZA ?= { day_manageable = yes } } desc = day_roll.40.alt0 } triggered_desc = { desc = day_roll.40.d } } }
+	flavor = day_roll.40.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.40.a
+		default_option = yes
+		set_variable = dr_stores add_modifier = { name = dr_rice months = 36 }
+	}
+	option = {
+		name = day_roll.40.b
+		set_variable = dr_docks add_treasury = -60000 add_modifier = { name = dr_navy months = 48 }
+	}
+}
+
+day_roll.41 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	trigger = { c:DAY ?= this }
+	title = day_roll.41.t
+	desc = { first_valid = { triggered_desc = { trigger = { has_variable = dr_chose_army } desc = day_roll.41.alt0 } triggered_desc = { desc = day_roll.41.d } } }
+	flavor = day_roll.41.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	option = {
+		name = day_roll.41.a
+		default_option = yes
+		add_treasury = -40000 set_variable = dr_relieved add_modifier = { name = dr_relief months = 24 }
+	}
+	option = {
+		name = day_roll.41.b
+		trigger = { has_variable = dr_stores }
+		set_variable = dr_relieved if = { limit = { has_modifier = dr_rice } remove_modifier = dr_rice }
+	}
+	option = {
+		name = day_roll.41.c
+		set_variable = dr_rationed add_modifier = { name = dr_short months = 12 }
+	}
+}

@@ -1,0 +1,181 @@
+﻿day_found_land = {
+	is_treaty_port = no
+	OR = {
+		AND = { c:DAY ?= owner is_capital = no }
+		owner = { day_manageable = yes }
+	}
+	OR = {
+		c:DAY ?= { NOT = { has_variable = british_sumatra_deal_var } }
+		NOR = { state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH }
+	}
+}
+day_found_region = {
+	any_scope_state = { day_found_land = yes }
+	NOT = { any_scope_state = { is_treaty_port = no day_found_land = no } }
+}
+day_found_xja_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:XJA } OR = {
+	s:STATE_WEST_BORNEO = { any_scope_state = { day_found_land = yes } }
+	s:STATE_EAST_BORNEO = { any_scope_state = { day_found_land = yes } }
+	s:STATE_NORTH_BORNEO = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_xja_ready = { c:DAY ?= this is_at_war = no day_found_xja_show = yes day_found_xja_count >= 2 }
+day_found_xjc_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:XJC } OR = {
+	s:STATE_LUZON = { any_scope_state = { day_found_land = yes } }
+	s:STATE_VISAYAS = { any_scope_state = { day_found_land = yes } }
+	s:STATE_MINDANAO = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_xjc_ready = { c:DAY ?= this is_at_war = no day_found_xjc_show = yes day_found_xjc_count >= 2 }
+day_found_xjd_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:XJD } OR = {
+	s:STATE_CELEBES = { any_scope_state = { day_found_land = yes } }
+	s:STATE_MOLUCCAS = { any_scope_state = { day_found_land = yes } }
+	s:STATE_SUNDA_ISLANDS = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_xjd_ready = { c:DAY ?= this is_at_war = no day_found_xjd_show = yes day_found_xjd_count >= 2 }
+day_found_xje_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:XJE } OR = {
+	s:STATE_WEST_JAVA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_EAST_JAVA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_CENTRAL_JAVA = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_xje_ready = { c:DAY ?= this is_at_war = no day_found_xje_show = yes day_found_xje_count >= 2 }
+day_found_xjf_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:XJF } OR = {
+	s:STATE_NORTH_SUMATRA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_SOUTH_SUMATRA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_ACEH = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_xjf_ready = { c:DAY ?= this is_at_war = no day_found_xjf_show = yes day_found_xjf_count >= 2 }
+day_found_hzn_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:HZN } OR = {
+	s:STATE_WEST_BORNEO = { any_scope_state = { day_found_land = yes } }
+	s:STATE_EAST_BORNEO = { any_scope_state = { day_found_land = yes } }
+	s:STATE_NORTH_BORNEO = { any_scope_state = { day_found_land = yes } }
+	s:STATE_LUZON = { any_scope_state = { day_found_land = yes } }
+	s:STATE_VISAYAS = { any_scope_state = { day_found_land = yes } }
+	s:STATE_MINDANAO = { any_scope_state = { day_found_land = yes } }
+	s:STATE_CELEBES = { any_scope_state = { day_found_land = yes } }
+	s:STATE_MOLUCCAS = { any_scope_state = { day_found_land = yes } }
+	s:STATE_SUNDA_ISLANDS = { any_scope_state = { day_found_land = yes } }
+	s:STATE_WEST_JAVA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_EAST_JAVA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_CENTRAL_JAVA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_NORTH_SUMATRA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_SOUTH_SUMATRA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_ACEH = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_hzn_ready = { c:DAY ?= this is_at_war = no day_found_hzn_show = yes OR = { day_found_hzn_count >= 8 AND = { has_variable = british_sumatra_deal_var day_found_hzn_count >= 6 } } }
+day_district_nanyang = { OR = { day_found_xja_show = yes day_found_xjc_show = yes day_found_xjd_show = yes day_found_xje_show = yes day_found_xjf_show = yes day_found_hzn_show = yes } }
+day_found_hza_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:HZA } OR = {
+	s:STATE_CAMBODIA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_MEKONG = { any_scope_state = { day_found_land = yes } }
+	s:STATE_TONKIN = { any_scope_state = { day_found_land = yes } }
+	s:STATE_ANNAM = { any_scope_state = { day_found_land = yes } }
+	s:STATE_LAOS = { any_scope_state = { day_found_land = yes } }
+	s:STATE_CHIANG_MAI = { any_scope_state = { day_found_land = yes } }
+	s:STATE_NAKHON_RATCHASIMA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_MALAYA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_TENASSERIM = { any_scope_state = { day_found_land = yes } }
+	s:STATE_BANGKOK = { any_scope_state = { day_found_land = yes } }
+	s:STATE_KACHIN = { any_scope_state = { day_found_land = yes } }
+	s:STATE_SHAN_STATES = { any_scope_state = { day_found_land = yes } }
+	s:STATE_MANDALAY = { any_scope_state = { day_found_land = yes } }
+	s:STATE_PEGU = { any_scope_state = { day_found_land = yes } }
+	s:STATE_ARAKAN = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_hza_ready = { c:DAY ?= this is_at_war = no day_found_hza_show = yes day_found_hza_count >= 8 }
+day_district_mainland = { OR = { day_found_hza_show = yes } }
+day_found_xjs_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:XJS } OR = {
+	s:STATE_HAWAIIAN_ISLANDS = { any_scope_state = { day_found_land = yes } }
+	s:STATE_WEST_MICRONESIA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_EAST_MICRONESIA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_SOLOMON_ISLANDS = { any_scope_state = { day_found_land = yes } }
+	s:STATE_BOUGAINVILLE = { any_scope_state = { day_found_land = yes } }
+	s:STATE_TONGA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_TAHITI = { any_scope_state = { day_found_land = yes } }
+	s:STATE_KANAK = { any_scope_state = { day_found_land = yes } }
+	s:STATE_FIJI = { any_scope_state = { day_found_land = yes } }
+	s:STATE_VANUATU = { any_scope_state = { day_found_land = yes } }
+	s:STATE_NAURU = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_xjs_ready = { c:DAY ?= this is_at_war = no day_found_xjs_show = yes day_found_xjs_count >= 6 }
+day_district_pacific = { OR = { day_found_xjs_show = yes } }
+day_found_xjb_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:XJB } OR = {
+	s:STATE_CEYLON = { any_scope_state = { day_found_land = yes } }
+	s:STATE_SOUTH_MADAGASCAR = { any_scope_state = { day_found_land = yes } }
+	s:STATE_NORTH_MADAGASCAR = { any_scope_state = { day_found_land = yes } }
+	s:STATE_INDIAN_OCEAN_TERRITORY = { any_scope_state = { day_found_land = yes } }
+	s:STATE_SINAI = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_xjb_ready = { c:DAY ?= this is_at_war = no day_found_xjb_show = yes day_found_xjb_count >= 3 }
+day_district_ocean = { OR = { day_found_xjb_show = yes } }
+day_found_tza_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:TZA } OR = {
+	s:STATE_MADRAS = { any_scope_state = { day_found_land = yes } }
+	s:STATE_TRAVANCORE = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_tza_ready = { c:DAY ?= this is_at_war = no day_found_tza_show = yes day_found_tza_count >= 1 }
+day_found_tzb_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:TZB } OR = {
+	s:STATE_WEST_BENGAL = { any_scope_state = { day_found_land = yes } }
+	s:STATE_EAST_BENGAL = { any_scope_state = { day_found_land = yes } }
+	s:STATE_BIHAR = { any_scope_state = { day_found_land = yes } }
+	s:STATE_ORISSA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_ASSAM = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_tzb_ready = { c:DAY ?= this is_at_war = no day_found_tzb_show = yes day_found_tzb_count >= 3 }
+day_found_tzc_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:TZC } OR = {
+	s:STATE_RAJPUTANA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_GUJARAT = { any_scope_state = { day_found_land = yes } }
+	s:STATE_MALWA = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_tzc_ready = { c:DAY ?= this is_at_war = no day_found_tzc_show = yes day_found_tzc_count >= 2 }
+day_found_tzd_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:TZD } OR = {
+	s:STATE_CENTRAL_PROVINCES = { any_scope_state = { day_found_land = yes } }
+	s:STATE_BOMBAY = { any_scope_state = { day_found_land = yes } }
+	s:STATE_HYDERABAD = { any_scope_state = { day_found_land = yes } }
+	s:STATE_MYSORE = { any_scope_state = { day_found_land = yes } }
+	s:STATE_KURNOOL = { any_scope_state = { day_found_land = yes } }
+	s:STATE_CIRCARS = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_tzd_ready = { c:DAY ?= this is_at_war = no day_found_tzd_show = yes day_found_tzd_count >= 3 }
+day_found_tze_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:TZE } OR = {
+	s:STATE_SINDH = { any_scope_state = { day_found_land = yes } }
+	s:STATE_PUNJAB = { any_scope_state = { day_found_land = yes } }
+	s:STATE_HILL_PUNJAB = { any_scope_state = { day_found_land = yes } }
+	s:STATE_PASHTUNISTAN = { any_scope_state = { day_found_land = yes } }
+	s:STATE_QUETTA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_BALUCHISTAN = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_tze_ready = { c:DAY ?= this is_at_war = no day_found_tze_show = yes day_found_tze_count >= 3 }
+day_found_tzf_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:TZF } OR = {
+	s:STATE_DELHI = { any_scope_state = { day_found_land = yes } }
+	s:STATE_AGRA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_AWADH = { any_scope_state = { day_found_land = yes } }
+	s:STATE_BUNDELKHAND = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_tzf_ready = { c:DAY ?= this is_at_war = no day_found_tzf_show = yes day_found_tzf_count >= 2 }
+day_found_hzy_show = { custom_tooltip = { text = day_found_access_tt NOT = { exists = c:HZY } OR = {
+	s:STATE_MADRAS = { any_scope_state = { day_found_land = yes } }
+	s:STATE_TRAVANCORE = { any_scope_state = { day_found_land = yes } }
+	s:STATE_WEST_BENGAL = { any_scope_state = { day_found_land = yes } }
+	s:STATE_EAST_BENGAL = { any_scope_state = { day_found_land = yes } }
+	s:STATE_BIHAR = { any_scope_state = { day_found_land = yes } }
+	s:STATE_ORISSA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_ASSAM = { any_scope_state = { day_found_land = yes } }
+	s:STATE_RAJPUTANA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_GUJARAT = { any_scope_state = { day_found_land = yes } }
+	s:STATE_MALWA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_CENTRAL_PROVINCES = { any_scope_state = { day_found_land = yes } }
+	s:STATE_BOMBAY = { any_scope_state = { day_found_land = yes } }
+	s:STATE_HYDERABAD = { any_scope_state = { day_found_land = yes } }
+	s:STATE_MYSORE = { any_scope_state = { day_found_land = yes } }
+	s:STATE_KURNOOL = { any_scope_state = { day_found_land = yes } }
+	s:STATE_CIRCARS = { any_scope_state = { day_found_land = yes } }
+	s:STATE_SINDH = { any_scope_state = { day_found_land = yes } }
+	s:STATE_PUNJAB = { any_scope_state = { day_found_land = yes } }
+	s:STATE_HILL_PUNJAB = { any_scope_state = { day_found_land = yes } }
+	s:STATE_PASHTUNISTAN = { any_scope_state = { day_found_land = yes } }
+	s:STATE_QUETTA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_BALUCHISTAN = { any_scope_state = { day_found_land = yes } }
+	s:STATE_DELHI = { any_scope_state = { day_found_land = yes } }
+	s:STATE_AGRA = { any_scope_state = { day_found_land = yes } }
+	s:STATE_AWADH = { any_scope_state = { day_found_land = yes } }
+	s:STATE_BUNDELKHAND = { any_scope_state = { day_found_land = yes } }
+} } }
+day_found_hzy_ready = { c:DAY ?= this is_at_war = no day_found_hzy_show = yes day_found_hzy_count >= 13 }
+day_district_india = { OR = { day_found_tza_show = yes day_found_tzb_show = yes day_found_tzc_show = yes day_found_tzd_show = yes day_found_tze_show = yes day_found_tzf_show = yes day_found_hzy_show = yes } }

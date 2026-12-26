@@ -1,0 +1,47 @@
+﻿# 承天布政司：布政总揽全局，须待版图粗定、财赋有源。
+# 解锁＝任务 + 版图：中原线或南洋线任一有成，且实际控制州数达四十五。
+building_xiyue = {
+	building_group = bg_monuments
+	icon = "gfx/interface/icons/building_icons/buzhengsi.png"
+	expandable = no
+	downsizeable = no
+	unique = yes
+	locator = "day_building_xiyue_locator"
+
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_2x2_entity" }
+	entity_constructed = { "day_building_xiyue_entity" }
+
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 2
+	}
+
+	production_method_groups = {
+		pmg_base_building_xiyue
+	}
+
+	potential = {
+		state_region = s:STATE_HUIJING
+	}
+
+	can_build_government = {
+		custom_tooltip = {
+			text = day_capital_wonder_buzheng_tt
+			c:DAY ?= {
+				num_states >= 45
+				OR = {
+					has_variable = china_unified_var
+					has_variable = completed_east_india_var
+				}
+			}
+		}
+	}
+
+	# 与原版奇观一致：让 AI 积极争取建造
+	ai_value = 10000
+
+	required_construction = construction_cost_monument
+
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+}

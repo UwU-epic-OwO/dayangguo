@@ -1,0 +1,17 @@
+﻿DAY_apply_traits = {
+	if = {
+		limit = {
+			OR = {
+				country_has_primary_culture = cu:hua
+				c:DAY ?= this
+			}
+		}
+		DAY_ig_traits_effect = yes
+	}
+}
+
+DAY_apply_laws = {
+	DAY_subject_laws_effect = yes
+	DAY_subject_strategy_effect = yes
+	DAY_subject_government_effect = yes
+}

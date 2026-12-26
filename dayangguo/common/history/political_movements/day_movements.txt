@@ -1,0 +1,14 @@
+﻿POLITICAL_MOVEMENTS = {
+	c:DAY ?= {
+		create_political_movement = { type = movement_taoyuan }
+		random_political_movement = {
+			limit = {
+				is_political_movement_type = movement_taoyuan
+			}
+			add_modifier = {
+				name = modifier_popular_support
+				days = 1825
+			}
+		}
+	}
+}

@@ -1,0 +1,28 @@
+﻿MILITARY_FORMATIONS = {
+	c:DAY ?= {
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_oceania
+
+			ship = {
+				type = ship_type:ship_type_ship_of_the_line
+				count = 5
+			}
+
+			ship = {
+				type = ship_type:ship_type_frigate
+				count = 15
+			}
+			save_scope_as = day_fleet_scope
+		}
+
+		create_character = {
+			template = day_tie_zhen_wei_character_template
+			save_scope_as = tie_zhen_wei_gen
+		}
+
+		scope:tie_zhen_wei_gen = {
+			transfer_to_formation = scope:day_fleet_scope
+		}
+	}
+}

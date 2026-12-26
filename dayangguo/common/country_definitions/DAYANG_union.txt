@@ -1,0 +1,202 @@
+﻿DAY = {
+	color = { 50 150 255 }
+
+	country_type = recognized
+
+	tier = empire
+
+	###cultures = { hua australian   }
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_HUIJING
+}
+XJS = { # 东海
+	color = { 220 20 60 }
+
+	country_type = colonial
+
+	tier = principality
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_HAWAIIAN_ISLANDS
+}
+XJB = { # 西洋
+	color = { 106 90 205 }
+
+	country_type = colonial
+
+	tier = principality
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_NORTH_MADAGASCAR
+}
+
+XJA = { # 兰芳
+	color = { 56 158 99 }
+
+	country_type = colonial
+
+	tier = principality
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_WEST_BORNEO
+}
+
+XJC = { # 吕宋
+	color = { 5 155 185 }
+
+	country_type = colonial
+
+	tier = principality
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_LUZON
+}
+
+XJD = { # 林海
+	color = { 230 230 123 }
+
+	country_type = colonial
+
+	tier = principality
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_MOLUCCAS
+}
+
+XJE = { # 爪哇
+	color = { 100 227 200 }
+
+	country_type = colonial
+
+	tier = principality
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_WEST_JAVA
+}
+
+XJF = { # 旧港
+	color = { 90 95 190 }
+
+	country_type = colonial
+
+	tier = principality
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_SOUTH_SUMATRA
+}
+
+HZA = {
+	color = { 100 80 20	}
+
+	country_type = colonial
+
+	tier = empire
+
+	cultures = {hua}
+	religion = confucian
+	capital = STATE_TONKIN
+}
+
+HZN = { # 汉属南洋
+	color = "red_light"
+
+	country_type = colonial
+
+	tier = empire
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_WEST_BORNEO
+}
+
+TZA = {
+	color = { 219 44 33 }
+
+	country_type = colonial
+
+	tier = principality
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_MADRAS
+}
+
+TZB = {
+	color = { 141 214 235 }
+
+	country_type = colonial
+
+	tier = principality
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_WEST_BENGAL
+}
+
+TZC = {
+	color = {  176 38 7 }
+
+	country_type = colonial
+
+	tier = principality
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_GUJARAT
+}
+
+TZD = {
+	color = {232 212 30}
+
+	country_type = colonial
+
+	tier = principality
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_BOMBAY
+}
+
+TZE = {
+	color = {14 92 25}
+
+	country_type = colonial
+
+	tier = principality
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_PUNJAB
+}
+
+TZF = {
+	color = {125 73 10}
+
+	country_type = colonial
+
+	tier = principality
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_DELHI
+}
+
+HZY = {
+	color = "brown"
+
+	country_type = colonial
+
+	tier = empire
+
+	cultures = { hua }
+	religion = confucian
+	capital = STATE_DELHI
+}

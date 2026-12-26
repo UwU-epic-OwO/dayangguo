@@ -1,0 +1,47 @@
+﻿day_mig_clear = {
+	if = { limit = { has_variable = day_port } remove_variable = day_port }
+	if = { limit = { has_variable = day_host } remove_variable = day_host }
+}
+day_mig_pick = {
+	day_mig_clear = yes
+	s:$DEST$ = {
+		ordered_scope_state = {
+			limit = { day_frontier_owner = yes }
+			order_by = { value = state_population if = { limit = { c:DAY ?= owner } add = 1000000000 } }
+			position = 0
+			save_scope_as = day_destination
+		}
+	}
+	set_variable = { name = day_port value = scope:day_destination }
+	set_variable = { name = day_host value = scope:day_destination.owner }
+}
+day_mig_send = {
+	if = {
+		limit = { day_mig_can_send = yes }
+		var:day_port = { save_scope_as = day_destination }
+		ordered_state = {
+			limit = { day_dispatch_state = yes }
+			order_by = state_unemployment_rate
+			position = 0
+			check_range_bounds = no
+			ordered_scope_pop = {
+				limit = { day_settler = yes }
+				order_by = total_size
+				position = 0
+				save_temporary_scope_as = day_frontier_workers
+				day_grant_move = yes
+			}
+		}
+	}
+}
+
+day_integrate_region = {
+	every_state = {
+		limit = { $REGION$ = yes day_ready_to_integrate = yes }
+		if = {
+			limit = { NOT = { any_scope_pop = { culture = cu:han } } }
+			add_cultural_community = cu:han
+		}
+		state_region = { add_homeland = cu:han }
+	}
+}

@@ -1,0 +1,66 @@
+﻿# 中华世纪 · 激活与终局效果
+#
+# 拆成两个 scripted_effect 的原因：
+#   1) 激活必须由「每月脉冲」驱动。JE 自己的 on_monthly_pulse 只在 JE 已激活后
+#      才跑，用它去激活自己 = 永远不跑（本项目在「勒石以铭」上栽过）。
+#   2) 终局效果要能单独在控制台里验，不必等日志走完。
+
+# ---------------------------------------------------------------
+# 每月检查：两个前置都齐了就把日志挂上
+#
+# 前置：统一中华（china_unified_var）+ 南洋砥柱完成（day_nanyang_pillar_done_var）
+# 用 started_var 防重，而不是 has_journal_entry —— 后者的报错在 error.log 里
+# 长期刷 "Wrong scope"，本项目已确认它不可靠。
+# ---------------------------------------------------------------
+day_chinese_century_activate = {
+	if = {
+		limit = {
+			c:DAY ?= this
+			has_variable = china_unified_var
+			has_variable = day_nanyang_pillar_done_var
+			NOT = { has_variable = day_chinese_century_started_var }
+		}
+		set_variable = day_chinese_century_started_var
+		add_journal_entry = { type = je_day_chinese_century }
+	}
+}
+
+# ---------------------------------------------------------------
+# 新秩序：把「不在亚洲、也不在汉洲集团里」的受认可国家一律打回未受认可
+#
+# 判定拆开写，便于逐条解释：
+#   is_country_type = recognized       —— 只动「受认可」的，没承认过的国家本来就那样
+#   NOT = { this ?= c:DAY }            —— 不打自己
+#   NOT = { is_subject_of = c:DAY }    —— 都护府/附庸算汉洲集团的一份子
+#   NOT = { is_in_same_power_bloc = c:DAY } —— 势力集团内的同盟
+#   首都不在 geographic_region_asia     —— 「不在亚洲」
+#
+# 为什么用 capital 判「在不在亚洲」：is_in_geographic_region 是州作用域，
+# 国家层面没有等价 trigger。用首都既稳定又符合直觉——俄国首都在欧洲，
+# 于是俄国也在这份名单里，这是本设计**有意**的结果（它属于「西」）。
+#
+# 注意 geographic_region_asia 覆盖的是「旧大陆除欧洲、非洲之外的整块」，
+# 含中东、中亚、印度、东亚、西伯利亚、东南亚、大洋洲。所以剩下要被
+# 转化的是：欧洲 + 美洲 + 非洲的受认可国家。
+# ---------------------------------------------------------------
+day_new_world_order_effect = {
+	every_country = {
+		limit = {
+			is_country_type = recognized
+			NOT = { this ?= c:DAY }
+			NOT = { is_subject_of = c:DAY }
+			NOT = { is_in_same_power_bloc = c:DAY }
+			NOT = {
+				capital = {
+					is_in_geographic_region = geographic_region_asia
+				}
+			}
+		}
+		set_country_type = unrecognized
+		add_modifier = {
+			name = modifier_day_century_of_humiliation
+			# 100 年
+			days = 36500
+		}
+	}
+}

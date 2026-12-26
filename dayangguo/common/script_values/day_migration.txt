@@ -1,0 +1,113 @@
+﻿# Pop scope. Leave at least half the source group in place.
+day_batch_people = {
+	value = total_size
+	multiply = 0.5
+	if = { limit = { c:DAY ?= { has_variable = day_size_large } } max = 100000 }
+	else_if = { limit = { c:DAY ?= { has_variable = day_size_medium } } max = 25000 }
+	else = { max = 5000 }
+	floor = yes
+}
+
+day_core_share = {
+	value = "culture_percent_state(cu:han)"
+	add = "culture_percent_state(cu:hua)"
+}
+
+# State weights use full map potential, independent of discovery. The base
+# allowance keeps general settlement competitive with plantation demand.
+day_rubber_capacity = {
+	value = 0
+	if = { limit = { state_region = s:STATE_HUAIXI } add = 41 }
+	if = { limit = { state_region = s:STATE_HUAIBEI } add = 45 }
+	if = { limit = { state_region = s:STATE_HUAINAN } add = 47 }
+	if = { limit = { state_region = s:STATE_HUAIDONG } add = 43 }
+	if = { limit = { state_region = s:STATE_MALAYA } add = 80 }
+	if = { limit = { state_region = s:STATE_NORTH_BORNEO } add = 45 }
+	if = { limit = { state_region = s:STATE_WEST_BORNEO } add = 48 }
+	if = { limit = { state_region = s:STATE_EAST_BORNEO } add = 56 }
+	if = { limit = { state_region = s:STATE_WEST_JAVA } add = 96 }
+	if = { limit = { state_region = s:STATE_EAST_JAVA } add = 48 }
+	if = { limit = { state_region = s:STATE_CENTRAL_JAVA } add = 60 }
+	if = { limit = { state_region = s:STATE_NORTH_SUMATRA } add = 56 }
+	if = { limit = { state_region = s:STATE_SOUTH_SUMATRA } add = 64 }
+	if = { limit = { state_region = s:STATE_ACEH } add = 36 }
+	if = { limit = { state_region = s:STATE_MOLUCCAS } add = 20 }
+	if = { limit = { state_region = s:STATE_CELEBES } add = 20 }
+	if = { limit = { state_region = s:STATE_SUNDA_ISLANDS } add = 16 }
+	if = { limit = { state_region = s:STATE_MINDANAO } add = 30 }
+	if = { limit = { state_region = s:STATE_LUZON } add = 40 }
+	if = { limit = { state_region = s:STATE_VISAYAS } add = 20 }
+	if = { limit = { state_region = s:STATE_HAIJIAO } add = 30 }
+	if = { limit = { state_region = s:STATE_FENGYI } add = 45 }
+}
+day_capacity = {
+	value = 80
+	add = day_rubber_capacity
+}
+day_pressure = {
+	value = state_population
+	divide = day_capacity
+}
+day_priority = {
+	value = day_pressure
+	multiply = -1
+	# Java redistribution and manual settlement in Nanyang retain plantation priority.
+	if = {
+		limit = { owner = { day_plantation_area = yes } }
+		if = { limit = { day_open_jobs = yes } add = 4000000 }
+		if = { limit = { day_rubber_capacity > 0 } add = 500000 }
+	}
+	if = { limit = { day_labor_shortage = yes } add = 2000000 }
+	if = {
+		limit = { available_jobs > 0 }
+		add = { value = available_jobs max = 400000 }
+	}
+}
+# Stop at equal pressure. Half the smaller weight times the pressure
+# difference cannot overshoot the point where both states match.
+day_room = {
+	value = day_pressure
+	subtract = scope:day_destination.day_pressure
+	multiply = 40
+	min = 0
+	floor = yes
+}
+day_auto_people = {
+	value = total_size
+	multiply = 0.1
+	max = scope:day_origin.day_room
+	if = { limit = { scope:day_destination.owner = { has_variable = day_auto_large } } max = 100000 }
+	else_if = { limit = { scope:day_destination.owner = { has_variable = day_auto_medium } } max = 25000 }
+	else = { max = 5000 }
+	floor = yes
+}
+
+day_mig_radical_count = {
+	value = total_size
+	multiply = pop_radical_fraction
+	floor = yes
+}
+day_mig_people = {
+	value = day_batch_people
+	if = {
+		limit = { OR = {
+			c:DAY = { var:day_filter ?= 1 }
+			AND = {
+				c:DAY = { NOT = { has_variable = day_filter } }
+				day_mig_radical = yes
+				NOR = { day_mig_farmer = yes is_employed = no standard_of_living < 10 day_mig_better = yes }
+			}
+		} }
+		max = day_mig_radical_count
+	}
+}
+
+# Pop scope, measured before the move. A high-wealth pop cannot exceed level 99.
+day_settlement_wealth = {
+	value = 1
+	if = { limit = { wealth <= 5 } add = 7 }
+	else_if = { limit = { wealth <= 9 } add = 5 }
+	else_if = { limit = { wealth <= 14 } add = 3 }
+	else_if = { limit = { wealth <= 19 } add = 1 }
+	max = { value = 99 subtract = wealth }
+}

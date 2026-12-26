@@ -1,0 +1,14 @@
+﻿l_simp_chinese:
+ # ============================================================
+ # 覆盖原版「修饰符类型名」的裸词，让术语在修正条目里可悬停
+ #
+ # 原版 modifiers_l_simp_chinese.yml 里：
+ #   country_prestige_mult: "威望"        ← 裸词，鼠标移上去什么都没有
+ #   country_legitimacy_govt_total_clout_add: "基于[concept_government][concept_clout]的[concept_legitimacy]"  ← 挂了概念
+ # 同一个文件里风格并不统一。这里统一补上概念链接。
+ #
+ # 文件名以 aaa_ 开头：Vic3 的本地化按文件名字母逆序处理（Z → A），
+ # a 开头会最后应用，从而覆盖原版同名 key。
+ # ============================================================
+ country_prestige_mult: "#bold [concept_prestige]#!"
+ country_prestige_add: "#bold [concept_prestige]#!"

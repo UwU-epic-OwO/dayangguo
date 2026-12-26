@@ -1,0 +1,86 @@
+﻿day_hz_crown = {
+    OR = {
+        has_law = law_type:law_monarchy
+        has_law = law_type:law_social_monarchy
+    }
+}
+day_hz_industrial = {
+    OR = {
+        game_date >= 1910.1.1
+        AND = {
+            game_date >= 1880.1.1
+            OR = {
+                has_technology_researched = electrical_generation
+                has_technology_researched = trench_works
+            }
+        }
+    }
+}
+day_hz_person = {
+    OR = {
+        AND = {
+            exists = scope:character
+            scope:character = {
+                is_adult = yes
+                culture = cu:hua
+                exists = home_country
+            }
+        }
+        AND = {
+            NOT = { exists = scope:character }
+            exists = scope:pop
+            scope:pop = {
+                culture = cu:hua
+                exists = home_country
+            }
+        }
+    }
+}
+day_hz_is_court = {
+    OR = {
+        AND = {
+            exists = scope:character
+            scope:character = { home_country = { day_hz_crown = yes } }
+        }
+        AND = {
+            NOT = { exists = scope:character }
+            exists = scope:pop
+            scope:pop = { home_country = { day_hz_crown = yes } }
+        }
+    }
+}
+day_hz_is_late = {
+    OR = {
+        AND = {
+            exists = scope:character
+            scope:character = { home_country = { day_hz_industrial = yes } }
+        }
+        AND = {
+            NOT = { exists = scope:character }
+            exists = scope:pop
+            scope:pop = { home_country = { day_hz_industrial = yes } }
+        }
+    }
+}
+day_hz_is_sovereign = {
+    day_hz_is_court = yes
+    exists = scope:character
+    scope:character = { is_ruler_of_own_country = yes }
+}
+day_hz_in_uniform = {
+    OR = {
+        AND = {
+            exists = scope:character
+            scope:character = { OR = { has_role_of_type = general has_role_of_type = admiral } }
+        }
+        soldier_clothes_pop_trigger = yes
+        officers_clothes_pop_trigger = yes
+    }
+}
+day_hz_dress_up = {
+    OR = {
+        exists = scope:character
+        upper_clothes_pop_trigger = yes
+        bureaucrats_clothes_pop_trigger = yes
+    }
+}

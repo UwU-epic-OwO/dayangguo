@@ -1,0 +1,21 @@
+﻿pm_default_building_jiaoyu = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+#		workforce_scaled = {
+#		}
+
+		level_scaled = {
+			building_employment_bureaucrats_add = 200
+			building_employment_academics_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			country_tech_spread_mult = 0.2 #科技扩散
+			country_weekly_innovation_mult = 0.2 #每周创新力投入
+			country_weekly_innovation_max_add = 50 #最大创新力投入
+			state_education_access_add = 0.2 #受教育机会
+		}
+	}
+}#生产方式1
+

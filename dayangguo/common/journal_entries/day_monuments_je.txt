@@ -1,0 +1,100 @@
+﻿# 勒石以铭：一条总日志取代原先「控制华南解锁五座 / 控制华北解锁五座」的两条大区日志。
+# 关键设计——碑位按「州」判定（见 buildings/DAY_monuments.txt 的 can_build_government）：
+# 玩家收复广州就只能立崖山，收复福建就只能立朱子祠，收复河南就能同时立岳王庙与汴梁遗址。
+# 因此走常规吃地、逐次和谈的慢节奏，也能一座一座地立起来，不存在「必须一路打穿才能解锁」的卡点。
+# 本日志只负责进度反馈与落成叙事，不参与任何建造权限判定。
+
+je_day_monuments = {
+	widget = {
+		gui = "gui/journal_entry_widgets/day_register.gui"
+		name = "widget_day_register_je_day_monuments"
+		container = "custom_widget_container_4"
+	}
+	group = je_group_day_homeland
+	activation_description = {
+		always = yes
+	}
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	# 手里有任何一处碑位州就激活
+	possible = {
+		custom_tooltip = {
+			text = je_day_monuments_possible_tt
+			day_monument_site_owned_count >= 1
+		}
+		hidden_trigger = {
+			NOT = {
+				has_variable = day_monuments_done_var
+			}
+		}
+	}
+
+	# 十碑全立
+
+
+
+
+	# 完成预览：同收复山河，用 desc 展开文字说明
+
+
+
+
+	current_value = day_monument_built_count
+
+	# goal_add_value 不支持 subtract（原版无此用例、实测不生效）。
+	# 本 JE 激活时碑数恒为 0（possible 只要求拥有碑位州，尚未建碑），
+	# 所以直接写 10 即可，分母天然正确。
+	goal_add_value = {
+		value = 10
+	}
+	progressbar = yes
+
+	# 南北各五碑全部落成时补一段收束叙事（见 scripted_effects/day_monument_pulse.txt）
+	on_monthly_pulse = {
+		effect = {
+			day_monument_pulse = yes
+		}
+	}
+
+	weight = 9400
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = je_day_monuments_complete_tt
+				day_monument_built_count >= 10
+			}
+
+
+		}
+		effect = {
+			# 奖励改由事件发放：对话框会把「得到了什么」完整展示一次，
+			# 而不是日志一消失、buff 就悄悄挂上了。
+			trigger_event = {
+				id = day_monuments.9
+				popup = yes
+			}
+
+		}
+
+		event_outcome_desc = {
+			first_valid = {
+				triggered_desc = {
+					desc = je_day_monuments_complete_desc
+				}
+			}
+
+		}
+		event_outcome_effect_desc = {
+			header = je_day_monuments_reward_header
+			effect = {
+				custom_tooltip = je_day_monuments_reward_event_tt
+			}
+
+		}
+	}
+}

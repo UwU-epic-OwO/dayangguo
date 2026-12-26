@@ -1,0 +1,5 @@
+﻿on_monthly_pulse_country = { on_actions = { day_subject_pulse } }
+day_subject_pulse = {
+	trigger = { has_variable = day_admin }
+	effect = { day_admin_tick = yes }
+}

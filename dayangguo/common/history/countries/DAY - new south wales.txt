@@ -1,0 +1,101 @@
+﻿COUNTRIES = {
+	c:DAY = {
+		set_next_election_date = 1840.3.19
+
+		effect_starting_technology_tier_2_tech = yes
+
+		add_technology_researched = sericulture
+		add_technology_researched = dialectics
+		add_technology_researched = joint_stock_companies
+		add_technology_researched = central_banking
+
+		set_market_capital = STATE_HUIJING
+
+		add_technology_researched = central_archives
+		activate_law = law_type:law_presidential_republic
+		activate_law = law_type:law_wealth_voting
+		activate_law = law_type:law_cultural_exclusion
+		activate_law = law_type:law_freedom_of_conscience
+		activate_law = law_type:law_national_militia
+		activate_law = law_type:law_elected_bureaucrats
+		activate_law = law_type:law_agrarianism
+		activate_law = law_type:law_protectionism
+		activate_law = law_type:law_homesteading
+		activate_law = law_type:law_local_police
+		activate_law = law_type:law_public_schools
+		activate_law = law_type:law_right_of_assembly
+		activate_law = law_type:law_colonial_resettlement
+		activate_law = law_type:law_per_capita_based_taxation
+		activate_law = law_type:law_combination_acts
+
+		set_variable = juntianzhi_var
+		active_law:lawgroup_land_reform ?= {
+			add_amendment = {
+				type = amendment_juntianzhi
+				sponsor = PREV.ig:ig_rural_folk
+			}
+		}
+
+		set_institution_investment_level = {
+			institution = institution_schools
+			level = 2
+		}
+		set_institution_investment_level = {
+			institution = institution_police
+			level = 3
+		}
+		ig:ig_landowners = {
+			set_interest_group_name = ig_day_landowners
+			remove_ideology = ideology_paternalistic
+			add_ideology = ideology_republican_paternalistic
+		}
+		ig:ig_devout = {
+			set_interest_group_name = ig_day_devout
+			remove_ideology = ideology_pious
+			remove_ideology = ideology_moralist
+			add_ideology = ideology_confucian
+		}
+		ig:ig_rural_folk = {
+			set_interest_group_name = ig_day_rural_folk
+			add_modifier = {
+				name = modifier_historical_anger
+				months = 60
+				is_decaying = yes
+			}
+		}
+		ig:ig_armed_forces = {
+			set_interest_group_name = ig_day_armed_forces
+		}
+		ig:ig_petty_bourgeoisie = {
+			set_interest_group_name = ig_day_petty_bourgeoisie
+		}
+		ig:ig_industrialists = {
+			set_interest_group_name = ig_day_industrialists
+		}
+		ig:ig_intelligentsia = {
+			set_interest_group_name = ig_day_intelligentsia
+			add_ideology = ideology_anti_clerical
+		}
+		ig:ig_trade_unions = {
+			set_interest_group_name = ig_day_trade_unions
+		}
+
+		add_journal_entry = { type = je_day_political_crisis }
+		# 立宪议程：开局即挂，法律条件由 possible 控制
+		# je_day_law_amendments 由引擎按 possible 自动挂载（带 is_shown_when_inactive），此处重复 add 会报 already has
+		# 勒石以铭：开局即挂，拥有碑位州后 possible 成立
+		add_journal_entry = { type = je_day_monuments }
+
+		add_company = company_type:company_jianshe
+		company:company_jianshe = {
+			set_company_establishment_date = 1289.3.19
+			set_company_state_region = s:STATE_HUIJING
+		}
+
+		add_company = company_type:company_kuangye
+		company:company_kuangye = {
+			set_company_establishment_date = 1820.5.10
+			set_company_state_region = s:STATE_NEW_SOUTH_WALES
+		}
+	}
+}

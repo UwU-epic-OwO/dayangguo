@@ -1,0 +1,31 @@
+pdxmesh = {
+    name = "day_hz_table_cloth_mesh"
+    file = "day_hz_table_cloth.mesh"
+
+    meshsettings = {
+        name = "LOD_0|body|bodyShape"
+        index = 0
+        texture_diffuse = "day_hz_desk_diffuse.dds"
+        texture_normal = "day_hz_desk_normal.dds"
+        texture_specular = "day_hz_desk_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "FLATLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+
+    meshsettings = {
+        name = "LOD_0|shade|shadeShape"
+        index = 0
+        texture_diffuse = "day_hz_desk_diffuse.dds"
+        texture_normal = "day_hz_desk_normal.dds"
+        texture_specular = "day_hz_desk_properties.dds"
+        shader = "standard_alpha_blend"
+        additional_shader_defines = { "FLATLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+
+}
+entity = {
+    name = "day_hz_table_cloth_entity"
+    pdxmesh = "day_hz_table_cloth_mesh"
+}

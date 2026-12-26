@@ -1,0 +1,25 @@
+﻿# Short one-shot score cues for the DAY world dispatches.
+
+mx_day_world_civil = {
+	music = "file:/music/day_world/day_world_civil.ogg"
+	name = "mx_day_world_civil"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_north = {
+	music = "file:/music/day_world/day_world_north.ogg"
+	name = "mx_day_world_north"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_united = {
+	music = "file:/music/day_world/day_world_united.ogg"
+	name = "mx_day_world_united"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}

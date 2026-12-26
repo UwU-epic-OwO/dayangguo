@@ -1,0 +1,1050 @@
+﻿namespace = day_political_crisis
+day_political_crisis.1 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_political_crisis.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = da_land var:da_land = 1 has_law = law_type:law_universal_suffrage } desc = da_day_political_crisis_1_0.d }
+			triggered_desc = { trigger = { has_variable = da_land var:da_land = 1 has_law = law_type:law_census_voting } desc = da_day_political_crisis_1_1.d }
+			triggered_desc = { trigger = { has_variable = da_land var:da_land = 1 } desc = da_day_political_crisis_1_2.d }
+			triggered_desc = { trigger = { has_law = law_type:law_universal_suffrage } desc = da_day_political_crisis_1_3.d }
+			triggered_desc = { trigger = { has_law = law_type:law_census_voting } desc = da_day_political_crisis_1_4.d }
+			triggered_desc = { desc = day_political_crisis.1.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = da_land var:da_land = 1 has_law = law_type:law_universal_suffrage } desc = da_day_political_crisis_1_0.f }
+			triggered_desc = { trigger = { has_variable = da_land var:da_land = 1 has_law = law_type:law_census_voting } desc = da_day_political_crisis_1_1.f }
+			triggered_desc = { trigger = { has_variable = da_land var:da_land = 1 } desc = da_day_political_crisis_1_2.f }
+			triggered_desc = { trigger = { has_law = law_type:law_universal_suffrage } desc = da_day_political_crisis_1_3.f }
+			triggered_desc = { trigger = { has_law = law_type:law_census_voting } desc = da_day_political_crisis_1_4.f }
+			triggered_desc = { desc = day_political_crisis.1.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_assembly"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	option = {
+		name = day_political_crisis.1.a
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_settlement } } set_variable = { name = da_settlement value = 1 } }
+			da_record_laws = yes
+		}
+		default_option = yes
+		add_loyalists = {
+			pop_type = peasants
+			value = 0.25
+		}
+		ig:ig_rural_folk = {
+			if = {
+				limit = {
+					has_modifier = modifier_historical_anger
+				}
+				remove_modifier = modifier_historical_anger
+			}
+			add_modifier = {
+				name = modifier_political_victory
+				days = 1825
+				is_decaying = yes
+			}
+		}
+		trigger_event = {
+			id = day_political_crisis.21
+			popup = yes
+		}
+	}
+}
+
+day_political_crisis.2 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_political_crisis.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { ruler ?= { is_character_alive = yes is_in_exile_pool = no has_template = day_zhao_jing_lan_character_template } has_variable = da_throne var:da_throne = 1 } desc = da_day_political_crisis_2_0.d }
+			triggered_desc = { trigger = { has_variable = da_throne var:da_throne = 2 } desc = da_day_political_crisis_2_1.d }
+			triggered_desc = { trigger = { NOR = { has_variable = zhengtong_var has_variable = new_dynasty_var } } desc = da_day_political_crisis_2_2.d }
+			triggered_desc = { desc = day_political_crisis.2.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { ruler ?= { is_character_alive = yes is_in_exile_pool = no has_template = day_zhao_jing_lan_character_template } has_variable = da_throne var:da_throne = 1 } desc = da_day_political_crisis_2_0.f }
+			triggered_desc = { trigger = { has_variable = da_throne var:da_throne = 2 } desc = da_day_political_crisis_2_1.f }
+			triggered_desc = { trigger = { NOR = { has_variable = zhengtong_var has_variable = new_dynasty_var } } desc = da_day_political_crisis_2_2.f }
+			triggered_desc = { desc = day_political_crisis.2.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_court"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	option = {
+		name = day_political_crisis.2.a
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_settlement } } set_variable = { name = da_settlement value = 2 } }
+			da_record_laws = yes
+		}
+		default_option = yes
+		every_political_movement = {
+			limit = {
+				has_modifier = modifier_popular_support
+			}
+			remove_modifier = modifier_popular_support
+		}
+		ig:ig_devout = {
+			add_modifier = {
+				name = modifier_political_victory
+				days = 1825
+				is_decaying = yes
+			}
+		}
+		ig:ig_landowners = {
+			if = {
+				limit = {
+					has_ideology = ideology:ideology_republican_paternalistic
+				}
+				remove_ideology = ideology_republican_paternalistic
+				add_ideology = ideology_scholar_paternalistic
+			}
+			add_modifier = {
+				name = modifier_political_victory
+				days = 1825
+				is_decaying = yes
+			}
+		}
+		ig:ig_rural_folk = {
+			if = {
+				limit = {
+					has_modifier = modifier_historical_anger
+				}
+				remove_modifier = modifier_historical_anger
+			}
+			leader = {
+				set_ideology = ideology:ideology_humanitarian_royalist
+			}
+		}
+		trigger_event = {
+			id = day_political_crisis.21
+			popup = yes
+		}
+	}
+}
+
+day_political_crisis.3 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_political_crisis.3.t
+	desc = day_political_crisis.3.d
+	flavor = day_political_crisis.3.f
+	event_image = {
+		video = "day_hz_migration"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	option = {
+		name = day_political_crisis.3.a
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_settlement } } set_variable = { name = da_settlement value = 3 } }
+			if = { limit = { NOT = { has_variable = da_won_war } } set_variable = da_won_war }
+			da_record_laws = yes
+		}
+		default_option = yes
+		every_political_movement = {
+			limit = {
+				has_modifier = modifier_popular_support
+			}
+			remove_modifier = modifier_popular_support
+		}
+		ig:ig_devout = {
+			add_modifier = {
+				name = modifier_political_victory
+				days = 1825
+				is_decaying = yes
+			}
+		}
+		ig:ig_landowners = {
+			add_modifier = {
+				name = modifier_political_victory
+				days = 1825
+				is_decaying = yes
+			}
+		}
+		add_modifier = {
+			name = modifier_peasant_tears
+			days = 3650
+			is_decaying = yes
+		}
+		trigger_event = {
+			id = day_political_crisis.31
+			popup = yes
+		}
+	}
+}
+
+day_political_crisis.4 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_political_crisis.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { has_law = law_type:law_universal_suffrage } desc = da_day_political_crisis_4_0.d }
+			triggered_desc = { desc = day_political_crisis.4.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { has_law = law_type:law_universal_suffrage } desc = da_day_political_crisis_4_0.f }
+			triggered_desc = { desc = day_political_crisis.4.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_street"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	option = {
+		name = day_political_crisis.4.a
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_settlement } } set_variable = { name = da_settlement value = 4 } }
+			if = { limit = { NOT = { has_variable = da_won_war } } set_variable = da_won_war }
+			da_record_laws = yes
+		}
+		default_option = yes
+		change_tag = DAY
+		add_loyalists = {
+			pop_type = peasants
+			value = 0.25
+		}
+		ig:ig_rural_folk = {
+			if = {
+				limit = {
+					has_modifier = modifier_historical_anger
+				}
+				remove_modifier = modifier_historical_anger
+			}
+			add_modifier = {
+				name = modifier_political_victory
+				days = 1825
+				is_decaying = yes
+			}
+		}
+		add_modifier = {
+			name = modifier_beaten_but_not_defeated
+			days = 3650
+			is_decaying = yes
+		}
+		trigger_event = {
+			id = day_political_crisis.31
+			popup = yes
+		}
+	}
+}
+
+day_political_crisis.5 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_political_crisis.5.t
+	desc = day_political_crisis.5.d
+	flavor = day_political_crisis.5.f
+	event_image = {
+		video = "unspecific_gears_pistons"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	option = {
+		name = day_political_crisis.5.a
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_settlement } } set_variable = { name = da_settlement value = 5 } }
+			if = { limit = { NOT = { has_variable = da_won_war } } set_variable = da_won_war }
+			da_record_laws = yes
+		}
+		default_option = yes
+		every_political_movement = {
+			limit = {
+				has_modifier = modifier_popular_support
+			}
+			remove_modifier = modifier_popular_support
+		}
+		ig:ig_industrialists = {
+			add_modifier = {
+				name = modifier_political_victory
+				days = 1825
+				is_decaying = yes
+			}
+		}
+		add_modifier = {
+			name = modifier_unrestricted_expansion
+			days = 3650
+			is_decaying = yes
+		}
+		trigger_event = {
+			id = day_political_crisis.31
+			popup = yes
+		}
+	}
+}
+
+day_political_crisis.11 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_political_crisis.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = da_land var:da_land = 2 ig:ig_industrialists = { ig_clout >= 0.1 } } desc = da_day_political_crisis_11_0.d }
+			triggered_desc = { trigger = { has_variable = da_land var:da_land = 2 } desc = da_day_political_crisis_11_1.d }
+			triggered_desc = { trigger = { has_civil_war_from_movement_type = movement_type:movement_taoyuan ig:ig_industrialists = { ig_clout >= 0.1 } } desc = da_day_political_crisis_11_2.d }
+			triggered_desc = { trigger = { has_civil_war_from_movement_type = movement_type:movement_taoyuan } desc = da_day_political_crisis_11_3.d }
+			triggered_desc = { trigger = { ig:ig_industrialists = { ig_clout >= 0.1 } } desc = da_day_political_crisis_11_4.d }
+			triggered_desc = { desc = day_political_crisis.11.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = da_land var:da_land = 2 ig:ig_industrialists = { ig_clout >= 0.1 } } desc = da_day_political_crisis_11_0.f }
+			triggered_desc = { trigger = { has_variable = da_land var:da_land = 2 } desc = da_day_political_crisis_11_1.f }
+			triggered_desc = { trigger = { has_civil_war_from_movement_type = movement_type:movement_taoyuan ig:ig_industrialists = { ig_clout >= 0.1 } } desc = da_day_political_crisis_11_2.f }
+			triggered_desc = { trigger = { has_civil_war_from_movement_type = movement_type:movement_taoyuan } desc = da_day_political_crisis_11_3.f }
+			triggered_desc = { trigger = { ig:ig_industrialists = { ig_clout >= 0.1 } } desc = da_day_political_crisis_11_4.f }
+			triggered_desc = { desc = day_political_crisis.11.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_muster"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	immediate = {
+		ig:ig_rural_folk = {
+			remove_modifier = modifier_historical_anger
+		}
+		if = {
+			limit = {
+				has_civil_war_from_movement_type = movement_type:movement_taoyuan
+			}
+			random_country = {
+				limit = {
+					civil_war_origin_country ?= ROOT
+					var:civil_war_type_var ?= movement_type:movement_taoyuan
+				}
+				set_variable = { name = da_new_uprising days = 1 }
+				activate_law = law_type:law_agrarianism
+				activate_law = law_type:law_homesteading
+				active_law:lawgroup_land_reform = {
+					if = {
+						limit = {
+							NOT = {
+								has_amendment = amendment_type:amendment_juntianzhi
+							}
+						}
+						add_amendment = {
+							type = amendment_juntianzhi
+							sponsor = prev.ig:ig_rural_folk
+						}
+					}
+				}
+				set_variable = day_civil_war_country_var
+			}
+		}
+		else = {
+			random_political_movement = {
+				limit = {
+					is_political_movement_type = movement_taoyuan
+				}
+				add_modifier = {
+					name = modifier_uprised_movement
+					days = 3650
+					is_decaying = yes
+				}
+			}
+			every_scope_state = {
+				limit = {
+					state_region != s:STATE_HUIJING
+					OR = {
+						radical_fraction = {
+							value >= 0.25
+							strata = lower
+						}
+						turmoil > 0.25
+						has_state_trait = state_trait_JiangNanPenDi
+					}
+				}
+				set_variable = state_to_cede
+			}
+			create_dynamic_country = {
+				origin = ROOT
+				color = green
+				cede_state_trigger = {
+					has_variable = state_to_cede
+				}
+				on_created = {
+					set_variable = { name = da_new_uprising days = 1 }
+					set_variable = day_civil_war_country_var
+					every_scope_state = {
+						remove_variable = state_to_cede
+					}
+					set_capital = STATE_XUNXI
+					activate_law = law_type:law_census_voting
+					activate_law = law_type:law_agrarianism
+					activate_law = law_type:law_homesteading
+					active_law:lawgroup_land_reform = {
+						if = {
+							limit = {
+								NOT = {
+									has_amendment = amendment_type:amendment_juntianzhi
+								}
+							}
+							add_amendment = {
+								type = amendment_juntianzhi
+								sponsor = prev.ig:ig_rural_folk
+							}
+						}
+					}
+					ig:ig_landowners = {
+						add_modifier = {
+							is_decaying = yes
+							name = modifier_removed_from_power
+							days = 1825
+							is_decaying = yes
+						}
+						remove_ruling_interest_group = yes
+					}
+					ig:ig_devout = {
+						add_modifier = {
+							is_decaying = yes
+							name = modifier_removed_from_power
+							days = 1825
+							is_decaying = yes
+						}
+						remove_ruling_interest_group = yes
+					}
+					ig:ig_industrialists = {
+						add_modifier = {
+							is_decaying = yes
+							name = modifier_removed_from_power
+							days = 1825
+							is_decaying = yes
+						}
+						remove_ruling_interest_group = yes
+					}
+					ig:ig_rural_folk = {
+						add_ruling_interest_group = yes
+					}
+					create_diplomatic_play = {
+						type = dp_annex_war
+						escalation = 80
+						target_country = c:DAY
+						annex_as_civil_war = yes
+						add_war_goal = {
+							holder = c:DAY
+							target_country = root
+							type = annex_country
+						}
+					}
+					change_infamy = -1000
+					c:DAY = {
+						change_infamy = -1000
+					}
+				}
+			}
+		}
+		# A dynamic country's on_created scope does not escape its creation context.
+		random_country = {
+			limit = { has_variable = da_new_uprising has_variable = day_civil_war_country_var }
+			remove_variable = da_new_uprising
+			save_scope_as = day_civil_war_country_scope
+		}
+		if = {
+			limit = { exists = scope:day_civil_war_country_scope }
+			every_scope_character = {
+				limit = { has_ideology = ideology:ideology_taoyuan_utopian }
+				transfer_character = scope:day_civil_war_country_scope
+			}
+		}
+		ig:ig_rural_folk = {
+			add_modifier = {
+				is_decaying = yes
+				name = modifier_removed_from_power
+				days = 1825
+			}
+			party = {
+				disband_party = yes
+			}
+		}
+		call_election = {
+			months = 1
+		}
+	}
+	option = {
+		name = day_political_crisis.11.a
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_side } } set_variable = { name = da_side value = 1 } }
+		}
+		default_option = yes
+		set_variable = side_with_government_var
+		add_journal_entry = {
+			type = je_day_civil_war
+		}
+		activate_law = law_type:law_interventionism
+		activate_law = law_type:law_landed_voting
+		active_law:lawgroup_distribution_of_power = {
+			every_scope_amendment = {
+				limit = {
+					this = amendment_type:amendment_rural_folk_representative
+				}
+				remove_amendment = yes
+			}
+		}
+		if = {
+			limit = {
+				has_technology_researched = mutual_funds
+			}
+			activate_law = law_type:law_commercialized_agriculture
+		}
+		else = {
+			activate_law = law_type:law_tenant_farmers
+		}
+	}
+	option = {
+		name = day_political_crisis.11.b
+		trigger = { exists = scope:day_civil_war_country_scope scope:day_civil_war_country_scope ?= { has_variable = day_civil_war_country_var } }
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_side } } set_variable = { name = da_side value = 2 } }
+			scope:day_civil_war_country_scope ?= { da_copy_book = yes }
+		}
+		hidden_effect = {
+			scope:day_civil_war_country_scope ?= {
+				add_journal_entry = {
+					type = je_day_civil_war
+				}
+			}
+		}
+		# Handsoff/AI has nobody to transfer. Players still follow the rural government.
+		if = {
+			limit = { is_player = yes exists = scope:day_civil_war_country_scope }
+			play_as = scope:day_civil_war_country_scope
+		}
+	}
+	option = {
+		name = day_political_crisis.11.c
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_side } } set_variable = { name = da_side value = 3 } }
+		}
+		trigger = {
+			ig:ig_industrialists = {
+				ig_clout >= 0.1
+			}
+		}
+		set_variable = side_with_capitalist_var
+		add_journal_entry = {
+			type = je_day_civil_war
+		}
+		activate_law = law_type:law_laissez_faire
+		activate_law = law_type:law_free_trade
+		activate_law = law_type:law_wealth_voting
+		active_law:lawgroup_distribution_of_power = {
+			every_scope_amendment = {
+				limit = {
+					this = amendment_type:amendment_rural_folk_representative
+				}
+				remove_amendment = yes
+			}
+		}
+		if = {
+			limit = {
+				has_technology_researched = mutual_funds
+			}
+			activate_law = law_type:law_commercialized_agriculture
+		}
+		else = {
+			activate_law = law_type:law_tenant_farmers
+		}
+		ig:ig_industrialists = {
+			add_modifier = {
+				name = modifier_champion_of_progress
+				days = 1825
+				is_decaying = yes
+			}
+		}
+		if = {
+			limit = { in_election_campaign = yes }
+			da_industrial_campaign = yes
+		}
+		else = {
+			set_variable = { name = da_campaign_due days = 180 }
+		}
+	}
+}
+
+day_political_crisis.21 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_political_crisis.21.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 1 } desc = da_day_political_crisis_21_0.d }
+			triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 2 } desc = da_day_political_crisis_21_1.d }
+			triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 3 } desc = da_day_political_crisis_21_2.d }
+			triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 4 } desc = da_day_political_crisis_21_3.d }
+			triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 5 } desc = da_day_political_crisis_21_4.d }
+			triggered_desc = { desc = day_political_crisis.21.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 1 } desc = da_day_political_crisis_21_0.f }
+			triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 2 } desc = da_day_political_crisis_21_1.f }
+			triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 3 } desc = da_day_political_crisis_21_2.f }
+			triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 4 } desc = da_day_political_crisis_21_3.f }
+			triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 5 } desc = da_day_political_crisis_21_4.f }
+			triggered_desc = { desc = day_political_crisis.21.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_council"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	option = {
+		name = day_political_crisis.21.a
+		hidden_effect = {
+			if = { limit = { has_variable = da_rebuilding } if = { limit = { NOT = { has_variable = da_rebuilt } } set_variable = da_rebuilt } }
+			if = { limit = { NOT = { has_variable = da_council } } set_variable = da_council }
+		}
+		default_option = yes
+		trigger_event = {
+			id = day_political_crisis.22
+			popup = yes
+		}
+		add_electoral_confidence = 0.3
+	}
+}
+
+day_political_crisis.22 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_political_crisis.22.t
+	desc = day_political_crisis.22.d
+	flavor = day_political_crisis.22.f
+	event_image = {
+		video = "day_hz_chart"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+	option = {
+		name = day_political_crisis.22.b
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_route } } set_variable = { name = da_route value = 2 } }
+			trigger_event = { id = day_memories.6 days = 75 popup = yes }
+		}
+		default_option = yes
+		set_variable = nanyang_first_var
+		trigger_event = {
+			id = nanyangxinju.03
+			popup = yes
+		}
+	}
+	option = {
+		name = day_political_crisis.22.a
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_route } } set_variable = { name = da_route value = 1 } }
+			trigger_event = { id = day_memories.7 days = 75 popup = yes }
+		}
+		set_variable = china_first_var
+		trigger_event = {
+			id = shoufushanhe.1
+			popup = yes
+		}
+	}
+	option = {
+		name = day_political_crisis.22.c
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_route } } set_variable = { name = da_route value = 3 } }
+			trigger_event = { id = day_memories.8 days = 75 popup = yes }
+		}
+		# 双线：两条都走，因此两个路线变量都设，让「山河」「南洋」两条日志都显示
+		set_variable = nanyang_first_var
+		set_variable = china_first_var
+		trigger_event = {
+			id = nanyangxinju.03
+			popup = yes
+		}
+		trigger_event = {
+			id = shoufushanhe.1
+			popup = yes
+		}
+	}
+}
+
+day_political_crisis.31 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_political_crisis.31.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 4 } desc = da_day_political_crisis_31_0.d }
+			triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 5 } desc = da_day_political_crisis_31_1.d }
+			triggered_desc = { desc = day_political_crisis.31.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 4 } desc = da_day_political_crisis_31_0.f }
+			triggered_desc = { trigger = { has_variable = da_settlement var:da_settlement = 5 } desc = da_day_political_crisis_31_1.f }
+			triggered_desc = { desc = day_political_crisis.31.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_school"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	option = {
+		name = day_political_crisis.31.a
+		hidden_effect = {
+			set_variable = da_rebuilding
+		}
+		default_option = yes
+		add_journal_entry = {
+			type = je_day_civil_war_rebuild
+		}
+	}
+}
+
+day_political_crisis.41 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_political_crisis.41.t
+	desc = day_political_crisis.41.d
+	flavor = day_political_crisis.41.f
+	event_image = {
+		video = "day_hz_guild"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	trigger = {
+		exists = c:DAY
+		c:DAY ?= this
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = day_political_crisis.41.a
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_press } } set_variable = { name = da_press value = 1 } }
+		}
+		default_option = yes
+		random_political_movement = {
+			limit = {
+				is_political_movement_type = movement_taoyuan
+			}
+			add_modifier = {
+				name = modifier_intelligentsia_support
+				days = 1825
+				is_decaying = yes
+			}
+		}
+	}
+	option = {
+		name = day_political_crisis.41.b
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_press } } set_variable = { name = da_press value = 2 } }
+		}
+		random_political_movement = {
+			limit = {
+				is_political_movement_type = movement_taoyuan
+			}
+			add_modifier = {
+				name = modifier_banned_discussion
+				days = 1825
+				is_decaying = yes
+			}
+		}
+	}
+	option = {
+		name = day_political_crisis.41.c
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_press } } set_variable = { name = da_press value = 3 } }
+		}
+		custom_tooltip = intelligentsia_discovery_tt
+		hidden_effect = {
+			trigger_event = {
+				id = day_political_crisis.42
+				popup = yes
+				days = 30
+			}
+		}
+	}
+}
+
+day_political_crisis.42 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_political_crisis.42.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { OR = { is_at_war = yes has_journal_entry = je_day_civil_war } } desc = da_day_political_crisis_42_0.d }
+			triggered_desc = { trigger = { has_journal_entry = je_day_political_crisis } desc = da_day_political_crisis_42_1.d }
+			triggered_desc = { desc = day_political_crisis.42.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { OR = { is_at_war = yes has_journal_entry = je_day_civil_war } } desc = da_day_political_crisis_42_0.f }
+			triggered_desc = { trigger = { has_journal_entry = je_day_political_crisis } desc = da_day_political_crisis_42_1.f }
+			triggered_desc = { desc = day_political_crisis.42.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_street"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	option = {
+		name = day_political_crisis.42.a
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_petition } } set_variable = { name = da_petition value = 1 } }
+			trigger_event = { id = day_memories.1 days = 23 popup = yes }
+		}
+		default_option = yes
+		ig:ig_intelligentsia = {
+			add_modifier = {
+				name = modifier_received_petition
+				days = 1825
+			}
+		}
+		random_political_movement = {
+			limit = {
+				is_political_movement_type = movement_taoyuan
+			}
+			add_modifier = {
+				name = modifier_intelligentsia_support
+				days = 1825
+				is_decaying = yes
+			}
+		}
+		add_loyalists = {
+			value = 0.1
+			pop_type = academics
+		}
+	}
+	option = {
+		name = day_political_crisis.42.b
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_petition } } set_variable = { name = da_petition value = 2 } }
+			trigger_event = { id = day_memories.1 days = 23 popup = yes }
+		}
+		ig:ig_intelligentsia = {
+			add_modifier = {
+				name = modifier_rejected_petition
+				days = 1825
+			}
+		}
+		add_radicals = {
+			value = 0.1
+			pop_type = academics
+		}
+	}
+	option = {
+		name = day_political_crisis.42.c
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_petition } } set_variable = { name = da_petition value = 3 } }
+			trigger_event = { id = day_memories.1 days = 23 popup = yes }
+		}
+		add_modifier = {
+			name = modifier_student_petition
+			days = 1825
+		}
+	}
+}
+
+day_political_crisis.43 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = day_political_crisis.43.t
+	desc = day_political_crisis.43.d
+	flavor = day_political_crisis.43.f
+	gui_window = day_act_3_1char_tabloid
+	left_icon = scope:corrupt_leader_scope
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	trigger = {
+		ig:ig_rural_folk = {
+			leader = {
+				has_trait = grifter
+			}
+		}
+	}
+	immediate = {
+		ig:ig_rural_folk = {
+			leader = {
+				save_scope_as = corrupt_leader_scope
+			}
+		}
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = day_political_crisis.43.a
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_scandal } } set_variable = { name = da_scandal value = 1 } }
+			trigger_event = { id = day_memories.3 days = 17 popup = yes }
+		}
+		default_option = yes
+		trigger_event = {
+			id = day_political_crisis.44
+			popup = yes
+		}
+		scope:corrupt_leader_scope ?= {
+			if = {
+				limit = { is_character_alive = yes is_in_exile_pool = no }
+				add_modifier = {
+					name = modifier_corruption_scandal
+					days = 3650
+				}
+				exile_character = yes
+			}
+		}
+		ig:ig_rural_folk = {
+			add_modifier = {
+				name = modifier_corruption_scandal_ig
+				days = 3650
+				is_decaying = yes
+			}
+		}
+	}
+	option = {
+		name = day_political_crisis.43.b
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_scandal } } set_variable = { name = da_scandal value = 2 } }
+			trigger_event = { id = day_memories.3 days = 17 popup = yes }
+		}
+		trigger_event = {
+			id = day_political_crisis.44
+			popup = yes
+		}
+		scope:corrupt_leader_scope ?= {
+			if = {
+				limit = { is_character_alive = yes is_in_exile_pool = no }
+				add_modifier = {
+					name = modifier_corruption_scandal_reduced
+					days = 3650
+				}
+				exile_character = yes
+			}
+		}
+	}
+	option = {
+		name = day_political_crisis.43.c
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_scandal } } set_variable = { name = da_scandal value = 3 } }
+			trigger_event = { id = day_memories.3 days = 17 popup = yes }
+		}
+		scope:corrupt_leader_scope ?= {
+			if = {
+				limit = { is_character_alive = yes is_in_exile_pool = no }
+				add_modifier = {
+					name = modifier_corruption_scandal_reduced
+					days = 3650
+				}
+			}
+		}
+	}
+}
+
+day_political_crisis.44 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = day_political_crisis.44.t
+	desc = day_political_crisis.44.d
+	flavor = day_political_crisis.44.f
+	gui_window = day_act_3_2char
+	left_icon = scope:char1_scope
+	right_icon = scope:char2_scope
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+	immediate = {
+		create_character = {
+			template = day_chu_tian_ge_character_template
+			save_scope_as = char1_scope
+		}
+		create_character = {
+			template = day_chu_tian_xiao_character_template
+			save_scope_as = char2_scope
+		}
+	}
+	option = {
+		name = day_political_crisis.44.a
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_brothers } } set_variable = { name = da_brothers value = 1 } }
+		}
+		default_option = yes
+		scope:char1_scope ?= {
+			if = {
+				limit = { is_character_alive = yes is_in_exile_pool = no }
+				set_as_interest_group_leader = yes
+			}
+		}
+	}
+	option = {
+		name = day_political_crisis.44.b
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_brothers } } set_variable = { name = da_brothers value = 2 } }
+		}
+
+	}
+	option = {
+		name = day_political_crisis.44.c
+		trigger = {
+			scope:char1_scope ?= { is_character_alive = yes is_in_exile_pool = no }
+			scope:char2_scope ?= { is_character_alive = yes is_in_exile_pool = no }
+		}
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_brothers } } set_variable = { name = da_brothers value = 3 } }
+			trigger_event = { id = day_memories.4 days = 49 popup = yes }
+		}
+		scope:char1_scope ?= {
+			if = {
+				limit = { is_character_alive = yes is_in_exile_pool = no }
+				kill_character = yes
+			}
+		}
+		scope:char2_scope ?= {
+			if = {
+				limit = { is_character_alive = yes is_in_exile_pool = no }
+				kill_character = yes
+			}
+		}
+	}
+}

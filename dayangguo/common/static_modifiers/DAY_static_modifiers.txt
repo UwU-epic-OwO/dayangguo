@@ -1,0 +1,59 @@
+﻿hua_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_hua_standard_of_living_add = 1
+}
+
+hua_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_hua_standard_of_living_add = 1
+}
+
+hua_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_hua_cultural_acceptance_add = 1
+}
+
+hua_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_hua_cultural_acceptance_add = 1
+}
+
+hua_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_hua_add = 1
+}
+
+hua_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_hua_add = 1
+}
+
+huaidaotuzhu_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_huaidaotuzhu_standard_of_living_add = 1
+}
+
+huaidaotuzhu_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_huaidaotuzhu_standard_of_living_add = 1
+}
+
+huaidaotuzhu_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_huaidaotuzhu_cultural_acceptance_add = 1
+}
+
+huaidaotuzhu_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_huaidaotuzhu_cultural_acceptance_add = 1
+}
+
+huaidaotuzhu_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_huaidaotuzhu_add = 1
+}
+
+huaidaotuzhu_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_huaidaotuzhu_add = 1
+}

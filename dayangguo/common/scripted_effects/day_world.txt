@@ -1,0 +1,34 @@
+﻿# Global one-shot guards survive tag switches and prevent replay after loading.
+
+dw_issue_1 = {
+	if = {
+		limit = { NOT = { has_global_variable = dw_sent_1 } }
+		set_global_variable = { name = dw_sent_1 value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = day_world.1 popup = yes }
+		}
+	}
+}
+
+dw_issue_2 = {
+	if = {
+		limit = { NOT = { has_global_variable = dw_sent_2 } }
+		set_global_variable = { name = dw_sent_2 value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = day_world.2 popup = yes }
+		}
+	}
+}
+
+dw_issue_3 = {
+	if = {
+		limit = { NOT = { has_global_variable = dw_sent_3 } }
+		set_global_variable = { name = dw_sent_3 value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = day_world.3 popup = yes }
+		}
+	}
+}

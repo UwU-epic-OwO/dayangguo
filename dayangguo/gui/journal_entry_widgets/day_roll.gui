@@ -1,0 +1,1249 @@
+﻿flowcontainer = {
+	direction = vertical
+	ignoreinvisible = yes
+	spacing = 4
+	name = "widget_dr_china"
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_china_key" alwaystransparent = yes }
+	}
+	widget = {
+		size = { 490 304 }
+		icon = { size = { 490 304 } texture = "gfx/interface/day_chart/act_china.dds" alwaystransparent = yes }
+		icon = { position = { 323 16 } size = { 95 65 } texture = "gfx/interface/day_chart/states/act_china_beijing_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_beijing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 323 16 } size = { 95 65 } texture = "gfx/interface/day_chart/states/act_china_beijing_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'north')]" alwaystransparent = yes }
+		icon = { position = { 315 72 } size = { 50 50 } texture = "gfx/interface/day_chart/states/act_china_zhili_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_zhili').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 315 72 } size = { 50 50 } texture = "gfx/interface/day_chart/states/act_china_zhili_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'north')]" alwaystransparent = yes }
+		icon = { position = { 334 87 } size = { 89 41 } texture = "gfx/interface/day_chart/states/act_china_shandong_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_shandong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 334 87 } size = { 89 41 } texture = "gfx/interface/day_chart/states/act_china_shandong_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'north')]" alwaystransparent = yes }
+		icon = { position = { 278 58 } size = { 49 67 } texture = "gfx/interface/day_chart/states/act_china_shanxi_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_shanxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 278 58 } size = { 49 67 } texture = "gfx/interface/day_chart/states/act_china_shanxi_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'north')]" alwaystransparent = yes }
+		icon = { position = { 279 101 } size = { 65 60 } texture = "gfx/interface/day_chart/states/act_china_henan_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_henan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 279 101 } size = { 65 60 } texture = "gfx/interface/day_chart/states/act_china_henan_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'central')]" alwaystransparent = yes }
+		icon = { position = { 227 78 } size = { 64 77 } texture = "gfx/interface/day_chart/states/act_china_xian_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_xian').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 227 78 } size = { 64 77 } texture = "gfx/interface/day_chart/states/act_china_xian_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'central')]" alwaystransparent = yes }
+		icon = { position = { 68 40 } size = { 139 80 } texture = "gfx/interface/day_chart/states/act_china_gansu_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_gansu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 68 40 } size = { 139 80 } texture = "gfx/interface/day_chart/states/act_china_gansu_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'central')]" alwaystransparent = yes }
+		icon = { position = { 181 77 } size = { 80 71 } texture = "gfx/interface/day_chart/states/act_china_ningxia_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_ningxia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 181 77 } size = { 80 71 } texture = "gfx/interface/day_chart/states/act_china_ningxia_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'central')]" alwaystransparent = yes }
+		icon = { position = { 363 120 } size = { 39 31 } texture = "gfx/interface/day_chart/states/act_china_jiangsu_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_jiangsu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 363 120 } size = { 39 31 } texture = "gfx/interface/day_chart/states/act_china_jiangsu_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'east')]" alwaystransparent = yes }
+		icon = { position = { 366 138 } size = { 23 25 } texture = "gfx/interface/day_chart/states/act_china_nanjing_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_nanjing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 366 138 } size = { 23 25 } texture = "gfx/interface/day_chart/states/act_china_nanjing_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'east')]" alwaystransparent = yes }
+		icon = { position = { 384 146 } size = { 33 21 } texture = "gfx/interface/day_chart/states/act_china_suzhou_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_suzhou').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 384 146 } size = { 33 21 } texture = "gfx/interface/day_chart/states/act_china_suzhou_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'east')]" alwaystransparent = yes }
+		icon = { position = { 323 121 } size = { 47 35 } texture = "gfx/interface/day_chart/states/act_china_northern_anhui_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_northern_anhui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 323 121 } size = { 47 35 } texture = "gfx/interface/day_chart/states/act_china_northern_anhui_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'east')]" alwaystransparent = yes }
+		icon = { position = { 340 148 } size = { 46 35 } texture = "gfx/interface/day_chart/states/act_china_southern_anhui_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_southern_anhui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 340 148 } size = { 46 35 } texture = "gfx/interface/day_chart/states/act_china_southern_anhui_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'east')]" alwaystransparent = yes }
+		icon = { position = { 368 161 } size = { 52 42 } texture = "gfx/interface/day_chart/states/act_china_zhejiang_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_zhejiang').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 368 161 } size = { 52 42 } texture = "gfx/interface/day_chart/states/act_china_zhejiang_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'east')]" alwaystransparent = yes }
+		icon = { position = { 307 148 } size = { 39 34 } texture = "gfx/interface/day_chart/states/act_china_eastern_hubei_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_eastern_hubei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 307 148 } size = { 39 34 } texture = "gfx/interface/day_chart/states/act_china_eastern_hubei_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'lake')]" alwaystransparent = yes }
+		icon = { position = { 257 139 } size = { 59 43 } texture = "gfx/interface/day_chart/states/act_china_western_hubei_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_western_hubei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 257 139 } size = { 59 43 } texture = "gfx/interface/day_chart/states/act_china_western_hubei_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'lake')]" alwaystransparent = yes }
+		icon = { position = { 262 172 } size = { 63 42 } texture = "gfx/interface/day_chart/states/act_china_hunan_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_hunan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 262 172 } size = { 63 42 } texture = "gfx/interface/day_chart/states/act_china_hunan_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'lake')]" alwaystransparent = yes }
+		icon = { position = { 316 172 } size = { 57 57 } texture = "gfx/interface/day_chart/states/act_china_jiangxi_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_jiangxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 316 172 } size = { 57 57 } texture = "gfx/interface/day_chart/states/act_china_jiangxi_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'lake')]" alwaystransparent = yes }
+		icon = { position = { 132 128 } size = { 101 85 } texture = "gfx/interface/day_chart/states/act_china_sichuan_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_sichuan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 132 128 } size = { 101 85 } texture = "gfx/interface/day_chart/states/act_china_sichuan_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'west')]" alwaystransparent = yes }
+		icon = { position = { 207 143 } size = { 71 48 } texture = "gfx/interface/day_chart/states/act_china_chongqing_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_chongqing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 207 143 } size = { 71 48 } texture = "gfx/interface/day_chart/states/act_china_chongqing_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'west')]" alwaystransparent = yes }
+		icon = { position = { 133 180 } size = { 99 81 } texture = "gfx/interface/day_chart/states/act_china_yunnan_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_yunnan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 133 180 } size = { 99 81 } texture = "gfx/interface/day_chart/states/act_china_yunnan_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'west')]" alwaystransparent = yes }
+		icon = { position = { 192 181 } size = { 79 46 } texture = "gfx/interface/day_chart/states/act_china_guizhou_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_guizhou').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 192 181 } size = { 79 46 } texture = "gfx/interface/day_chart/states/act_china_guizhou_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'west')]" alwaystransparent = yes }
+		icon = { position = { 250 231 } size = { 69 59 } texture = "gfx/interface/day_chart/states/act_china_guangdong_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_guangdong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 250 231 } size = { 69 59 } texture = "gfx/interface/day_chart/states/act_china_guangdong_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'south')]" alwaystransparent = yes }
+		icon = { position = { 299 218 } size = { 60 34 } texture = "gfx/interface/day_chart/states/act_china_shaozhou_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_shaozhou').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 299 218 } size = { 60 34 } texture = "gfx/interface/day_chart/states/act_china_shaozhou_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'south')]" alwaystransparent = yes }
+		icon = { position = { 343 190 } size = { 56 48 } texture = "gfx/interface/day_chart/states/act_china_fujian_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_fujian').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 343 190 } size = { 56 48 } texture = "gfx/interface/day_chart/states/act_china_fujian_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'south')]" alwaystransparent = yes }
+		icon = { position = { 385 220 } size = { 29 34 } texture = "gfx/interface/day_chart/states/act_china_formosa_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_formosa').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 385 220 } size = { 29 34 } texture = "gfx/interface/day_chart/states/act_china_formosa_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'south')]" alwaystransparent = yes }
+		icon = { position = { 213 198 } size = { 110 60 } texture = "gfx/interface/day_chart/states/act_china_guangxi_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_guangxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 213 198 } size = { 110 60 } texture = "gfx/interface/day_chart/states/act_china_guangxi_part.dds" color = { 0.98 0.81 0.4 0.72 } visible = "[GetVariableSystem.HasValue('dr_china', 'south')]" alwaystransparent = yes }
+		button = {
+			using = glow_button
+			position = { 287 50 }
+			size = { 96 34 }
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dr_china', 'north')]" }
+			text = "dr_label_north"
+			tooltip = "day_roll.10.t"
+			onclick = "[GetVariableSystem.Set('dr_china', 'north')]"
+		}
+		button = {
+			using = glow_button
+			position = { 155 91 }
+			size = { 96 34 }
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dr_china', 'central')]" }
+			text = "dr_label_central"
+			tooltip = "day_roll.11.t"
+			onclick = "[GetVariableSystem.Set('dr_china', 'central')]"
+		}
+		button = {
+			using = glow_button
+			position = { 346 123 }
+			size = { 96 34 }
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dr_china', 'east')]" }
+			text = "dr_label_east"
+			tooltip = "day_roll.12.t"
+			onclick = "[GetVariableSystem.Set('dr_china', 'east')]"
+		}
+		button = {
+			using = glow_button
+			position = { 239 157 }
+			size = { 96 34 }
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dr_china', 'lake')]" }
+			text = "dr_label_lake"
+			tooltip = "day_roll.13.t"
+			onclick = "[GetVariableSystem.Set('dr_china', 'lake')]"
+		}
+		button = {
+			using = glow_button
+			position = { 121 168 }
+			size = { 96 34 }
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dr_china', 'west')]" }
+			text = "dr_label_west"
+			tooltip = "day_roll.14.t"
+			onclick = "[GetVariableSystem.Set('dr_china', 'west')]"
+		}
+		button = {
+			using = glow_button
+			position = { 258 216 }
+			size = { 96 34 }
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dr_china', 'south')]" }
+			text = "dr_label_south"
+			tooltip = "day_roll.15.t"
+			onclick = "[GetVariableSystem.Set('dr_china', 'south')]"
+		}
+		button = {
+			using = glow_button
+			position = { 17 244 }
+			size = { 96 34 }
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dr_china', 'home')]" }
+			text = "dr_label_home"
+			tooltip = "dr_meet_tt"
+			onclick = "[GetVariableSystem.Set('dr_china', 'home')]"
+		}
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[Not(GetScriptedGui('dr_opened').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_opening" alwaystransparent = yes }
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[And(GetScriptedGui('dr_opened').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetVariableSystem.Exists('dr_china')))]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_blank" alwaystransparent = yes }
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		visible = "[GetVariableSystem.HasValue('dr_china', 'north')]"
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "day_roll.10.t" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[And(GetScriptedGui('dr_office').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(Not(GetScriptedGui('dr_working_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_done_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))))]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_busy" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[And(Not(GetScriptedGui('dr_done_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_working_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dr_hear"
+				tooltip = "dr_hear_tt"
+				enabled = "[GetScriptedGui('dr_hear_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_hear_north').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = glow_button
+				background = { using = entry_bg }
+				size = { 243 36 }
+				text = "dr_delegate"
+				tooltip = "dr_delegate_tt"
+				enabled = "[GetScriptedGui('dr_delegate_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_delegate_north').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_local_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_delegated" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_filed_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_filed" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[And(Or(GetScriptedGui('dr_working_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('dr_done_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(Or(GetScriptedGui('dr_filed_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('dr_local_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))))]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_chosen_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_clerks', 'dr_ledger')]" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dr_working_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			widget = {
+				size = { 490 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_reviewing" alwaystransparent = yes }
+			}
+			flowcontainer = {
+				ignoreinvisible = yes
+				spacing = 4
+				widget = {
+					size = { 243 33 }
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_pass_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_passing', 'dr_fail')]" alwaystransparent = yes }
+				}
+				widget = {
+					size = { 243 33 }
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_first').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_first_pass', 'dr_first_wait')]" alwaystransparent = yes }
+				}
+
+			}
+			button = {
+				using = glow_button
+				background = { using = entry_bg }
+				size = { 490 36 }
+				text = "dr_file"
+				tooltip = "dr_file"
+				enabled = "[GetScriptedGui('dr_release_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_release_north').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		visible = "[GetVariableSystem.HasValue('dr_china', 'central')]"
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "day_roll.11.t" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[And(GetScriptedGui('dr_office').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(Not(GetScriptedGui('dr_working_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_done_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))))]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_busy" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[And(Not(GetScriptedGui('dr_done_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_working_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dr_hear"
+				tooltip = "dr_hear_tt"
+				enabled = "[GetScriptedGui('dr_hear_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_hear_central').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = glow_button
+				background = { using = entry_bg }
+				size = { 243 36 }
+				text = "dr_delegate"
+				tooltip = "dr_delegate_tt"
+				enabled = "[GetScriptedGui('dr_delegate_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_delegate_central').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_local_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_delegated" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_filed_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_filed" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[And(Or(GetScriptedGui('dr_working_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('dr_done_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(Or(GetScriptedGui('dr_filed_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('dr_local_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))))]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_chosen_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_grain', 'dr_school')]" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dr_working_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			widget = {
+				size = { 490 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_reviewing" alwaystransparent = yes }
+			}
+			flowcontainer = {
+				ignoreinvisible = yes
+				spacing = 4
+				widget = {
+					size = { 243 33 }
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_pass_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_passing', 'dr_fail')]" alwaystransparent = yes }
+				}
+				widget = {
+					size = { 243 33 }
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_first').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_first_pass', 'dr_first_wait')]" alwaystransparent = yes }
+				}
+
+			}
+			button = {
+				using = glow_button
+				background = { using = entry_bg }
+				size = { 490 36 }
+				text = "dr_file"
+				tooltip = "dr_file"
+				enabled = "[GetScriptedGui('dr_release_central').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_release_central').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		visible = "[GetVariableSystem.HasValue('dr_china', 'east')]"
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "day_roll.12.t" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[And(GetScriptedGui('dr_office').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(Not(GetScriptedGui('dr_working_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_done_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))))]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_busy" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[And(Not(GetScriptedGui('dr_done_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_working_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dr_hear"
+				tooltip = "dr_hear_tt"
+				enabled = "[GetScriptedGui('dr_hear_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_hear_east').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = glow_button
+				background = { using = entry_bg }
+				size = { 243 36 }
+				text = "dr_delegate"
+				tooltip = "dr_delegate_tt"
+				enabled = "[GetScriptedGui('dr_delegate_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_delegate_east').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_local_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_delegated" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_filed_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_filed" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[And(Or(GetScriptedGui('dr_working_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('dr_done_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(Or(GetScriptedGui('dr_filed_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('dr_local_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))))]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_chosen_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_central', 'dr_local')]" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dr_working_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			widget = {
+				size = { 490 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_reviewing" alwaystransparent = yes }
+			}
+			flowcontainer = {
+				ignoreinvisible = yes
+				spacing = 4
+				widget = {
+					size = { 243 33 }
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_pass_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_passing', 'dr_fail')]" alwaystransparent = yes }
+				}
+				widget = {
+					size = { 243 33 }
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_first').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_first_pass', 'dr_first_wait')]" alwaystransparent = yes }
+				}
+
+			}
+			button = {
+				using = glow_button
+				background = { using = entry_bg }
+				size = { 490 36 }
+				text = "dr_file"
+				tooltip = "dr_file"
+				enabled = "[GetScriptedGui('dr_release_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_release_east').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		visible = "[GetVariableSystem.HasValue('dr_china', 'lake')]"
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "day_roll.13.t" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[And(GetScriptedGui('dr_office').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(Not(GetScriptedGui('dr_working_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_done_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))))]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_busy" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[And(Not(GetScriptedGui('dr_done_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_working_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dr_hear"
+				tooltip = "dr_hear_tt"
+				enabled = "[GetScriptedGui('dr_hear_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_hear_lake').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = glow_button
+				background = { using = entry_bg }
+				size = { 243 36 }
+				text = "dr_delegate"
+				tooltip = "dr_delegate_tt"
+				enabled = "[GetScriptedGui('dr_delegate_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_delegate_lake').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_local_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_delegated" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_filed_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_filed" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[And(Or(GetScriptedGui('dr_working_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('dr_done_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(Or(GetScriptedGui('dr_filed_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('dr_local_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))))]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_chosen_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_army', 'dr_civil')]" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dr_working_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			widget = {
+				size = { 490 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_reviewing" alwaystransparent = yes }
+			}
+			flowcontainer = {
+				ignoreinvisible = yes
+				spacing = 4
+				widget = {
+					size = { 243 33 }
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_pass_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_passing', 'dr_fail')]" alwaystransparent = yes }
+				}
+				widget = {
+					size = { 243 33 }
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_first').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_first_pass', 'dr_first_wait')]" alwaystransparent = yes }
+				}
+
+			}
+			button = {
+				using = glow_button
+				background = { using = entry_bg }
+				size = { 490 36 }
+				text = "dr_file"
+				tooltip = "dr_file"
+				enabled = "[GetScriptedGui('dr_release_lake').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_release_lake').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		visible = "[GetVariableSystem.HasValue('dr_china', 'west')]"
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "day_roll.14.t" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[And(GetScriptedGui('dr_office').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(Not(GetScriptedGui('dr_working_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_done_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))))]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_busy" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[And(Not(GetScriptedGui('dr_done_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_working_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dr_hear"
+				tooltip = "dr_hear_tt"
+				enabled = "[GetScriptedGui('dr_hear_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_hear_west').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = glow_button
+				background = { using = entry_bg }
+				size = { 243 36 }
+				text = "dr_delegate"
+				tooltip = "dr_delegate_tt"
+				enabled = "[GetScriptedGui('dr_delegate_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_delegate_west').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_local_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_delegated" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_filed_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_filed" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[And(Or(GetScriptedGui('dr_working_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('dr_done_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(Or(GetScriptedGui('dr_filed_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('dr_local_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))))]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_chosen_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_road', 'dr_inland')]" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dr_working_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			widget = {
+				size = { 490 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_reviewing" alwaystransparent = yes }
+			}
+			flowcontainer = {
+				ignoreinvisible = yes
+				spacing = 4
+				widget = {
+					size = { 243 33 }
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_pass_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_passing', 'dr_fail')]" alwaystransparent = yes }
+				}
+				widget = {
+					size = { 243 33 }
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_first').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_first_pass', 'dr_first_wait')]" alwaystransparent = yes }
+				}
+
+			}
+			button = {
+				using = glow_button
+				background = { using = entry_bg }
+				size = { 490 36 }
+				text = "dr_file"
+				tooltip = "dr_file"
+				enabled = "[GetScriptedGui('dr_release_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_release_west').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		visible = "[GetVariableSystem.HasValue('dr_china', 'south')]"
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "day_roll.15.t" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[And(GetScriptedGui('dr_office').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(Not(GetScriptedGui('dr_working_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_done_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))))]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_busy" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[And(Not(GetScriptedGui('dr_done_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_working_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dr_hear"
+				tooltip = "dr_hear_tt"
+				enabled = "[GetScriptedGui('dr_hear_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_hear_south').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = glow_button
+				background = { using = entry_bg }
+				size = { 243 36 }
+				text = "dr_delegate"
+				tooltip = "dr_delegate_tt"
+				enabled = "[GetScriptedGui('dr_delegate_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_delegate_south').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_local_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_delegated" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_filed_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_filed" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[And(Or(GetScriptedGui('dr_working_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('dr_done_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(Or(GetScriptedGui('dr_filed_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('dr_local_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))))]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_chosen_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_tickets', 'dr_teacher')]" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dr_working_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			widget = {
+				size = { 490 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_reviewing" alwaystransparent = yes }
+			}
+			flowcontainer = {
+				ignoreinvisible = yes
+				spacing = 4
+				widget = {
+					size = { 243 33 }
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_pass_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_passing', 'dr_fail')]" alwaystransparent = yes }
+				}
+				widget = {
+					size = { 243 33 }
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_first').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_first_pass', 'dr_first_wait')]" alwaystransparent = yes }
+				}
+
+			}
+			button = {
+				using = glow_button
+				background = { using = entry_bg }
+				size = { 490 36 }
+				text = "dr_file"
+				tooltip = "dr_file"
+				enabled = "[GetScriptedGui('dr_release_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_release_south').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		visible = "[GetVariableSystem.HasValue('dr_china', 'home')]"
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[Not(Or(GetScriptedGui('dr_open_seat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('dr_open_roll').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_wait" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_open_seat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_seat" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_open_roll').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_roll" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_auditor').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_audit" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_procure').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_navy" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_paid').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_wages" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_returned').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_deferred" alwaystransparent = yes }
+		}
+
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[GetScriptedGui('dr_p_union').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_union" alwaystransparent = yes }
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[GetScriptedGui('dr_p_federal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_federal" alwaystransparent = yes }
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[GetScriptedGui('dr_p_dual').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_dual" alwaystransparent = yes }
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[GetScriptedGui('dr_p_status').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_status" alwaystransparent = yes }
+	}
+	flowcontainer = {
+		ignoreinvisible = yes
+		spacing = 4
+		button = {
+			using = glow_button
+			background = { using = entry_bg }
+			size = { 243 36 }
+			text = "dr_auto"
+			tooltip = "dr_auto_tt"
+			enabled = "[GetScriptedGui('dr_can_auto').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dr_can_auto').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		button = {
+			using = default_button
+			size = { 243 36 }
+			text = "dr_meet"
+			tooltip = "dr_meet_tt"
+			enabled = "[GetScriptedGui('dr_convene').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dr_convene').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+
+	}
+
+}
+flowcontainer = {
+	direction = vertical
+	ignoreinvisible = yes
+	spacing = 4
+	name = "widget_dr_rivers"
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_rivers_key" alwaystransparent = yes }
+	}
+	widget = {
+		size = { 490 304 }
+		icon = { size = { 490 304 } texture = "gfx/interface/day_chart/act_rivers.dds" alwaystransparent = yes }
+		icon = { position = { 260 70 } size = { 71 36 } texture = "gfx/interface/day_chart/states/act_rivers_tonkin_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_tonkin').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 260 70 } size = { 71 36 } texture = "gfx/interface/day_chart/states/act_rivers_tonkin_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_tonkin').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 282 99 } size = { 63 61 } texture = "gfx/interface/day_chart/states/act_rivers_annam_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_annam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 282 99 } size = { 63 61 } texture = "gfx/interface/day_chart/states/act_rivers_annam_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_annam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 235 79 } size = { 92 87 } texture = "gfx/interface/day_chart/states/act_rivers_laos_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_laos').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 235 79 } size = { 92 87 } texture = "gfx/interface/day_chart/states/act_rivers_laos_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_laos').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 263 158 } size = { 63 45 } texture = "gfx/interface/day_chart/states/act_rivers_cambodia_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_cambodia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 263 158 } size = { 63 45 } texture = "gfx/interface/day_chart/states/act_rivers_cambodia_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_cambodia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 290 154 } size = { 62 64 } texture = "gfx/interface/day_chart/states/act_rivers_mekong_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 290 154 } size = { 62 64 } texture = "gfx/interface/day_chart/states/act_rivers_mekong_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 244 120 } size = { 58 68 } texture = "gfx/interface/day_chart/states/act_rivers_nakhon_ratchasima_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_nakhon_ratchasima').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 244 120 } size = { 58 68 } texture = "gfx/interface/day_chart/states/act_rivers_nakhon_ratchasima_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_nakhon_ratchasima').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 159 16 } size = { 61 74 } texture = "gfx/interface/day_chart/states/act_rivers_kachin_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_kachin').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 159 16 } size = { 61 74 } texture = "gfx/interface/day_chart/states/act_rivers_kachin_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_kachin').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 150 63 } size = { 50 59 } texture = "gfx/interface/day_chart/states/act_rivers_mandalay_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_mandalay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 150 63 } size = { 50 59 } texture = "gfx/interface/day_chart/states/act_rivers_mandalay_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_mandalay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 142 110 } size = { 66 126 } texture = "gfx/interface/day_chart/states/act_rivers_pegu_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_pegu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 142 110 } size = { 66 126 } texture = "gfx/interface/day_chart/states/act_rivers_pegu_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_pegu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 140 83 } size = { 33 49 } texture = "gfx/interface/day_chart/states/act_rivers_arakan_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_arakan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 140 83 } size = { 33 49 } texture = "gfx/interface/day_chart/states/act_rivers_arakan_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_arakan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 188 62 } size = { 61 58 } texture = "gfx/interface/day_chart/states/act_rivers_shan_states_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_shan_states').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 188 62 } size = { 61 58 } texture = "gfx/interface/day_chart/states/act_rivers_shan_states_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_shan_states').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 214 133 } size = { 42 55 } texture = "gfx/interface/day_chart/states/act_rivers_bangkok_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_bangkok').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 214 133 } size = { 42 55 } texture = "gfx/interface/day_chart/states/act_rivers_bangkok_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_bangkok').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 203 100 } size = { 47 43 } texture = "gfx/interface/day_chart/states/act_rivers_chiang_mai_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_chiang_mai').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 203 100 } size = { 47 43 } texture = "gfx/interface/day_chart/states/act_rivers_chiang_mai_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_chiang_mai').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 203 128 } size = { 58 119 } texture = "gfx/interface/day_chart/states/act_rivers_tenasserim_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_tenasserim').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 203 128 } size = { 58 119 } texture = "gfx/interface/day_chart/states/act_rivers_tenasserim_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_tenasserim').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 235 239 } size = { 52 50 } texture = "gfx/interface/day_chart/states/act_rivers_malaya_full.dds" color = { 0.37 0.67 0.51 0.79 } visible = "[GetScriptedGui('dr_own_malaya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		icon = { position = { 235 239 } size = { 52 50 } texture = "gfx/interface/day_chart/states/act_rivers_malaya_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dr_ward_malaya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+		button = {
+			using = glow_button
+			position = { 252 61 }
+			size = { 102 34 }
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dr_rivers', 'red')]" }
+			text = "dr_label_red"
+			tooltip = "dr_targets_red"
+			onclick = "[GetVariableSystem.Set('dr_rivers', 'red')]"
+		}
+		button = {
+			using = glow_button
+			position = { 253 149 }
+			size = { 102 34 }
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dr_rivers', 'mekong')]" }
+			text = "dr_label_mekong"
+			tooltip = "dr_targets_mekong"
+			onclick = "[GetVariableSystem.Set('dr_rivers', 'mekong')]"
+		}
+		button = {
+			using = glow_button
+			position = { 112 64 }
+			size = { 102 34 }
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dr_rivers', 'irra')]" }
+			text = "dr_label_irra"
+			tooltip = "dr_targets_irra"
+			onclick = "[GetVariableSystem.Set('dr_rivers', 'irra')]"
+		}
+		button = {
+			using = glow_button
+			position = { 159 116 }
+			size = { 102 34 }
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dr_rivers', 'siam')]" }
+			text = "dr_label_siam"
+			tooltip = "dr_targets_siam"
+			onclick = "[GetVariableSystem.Set('dr_rivers', 'siam')]"
+		}
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[Not(GetVariableSystem.Exists('dr_rivers'))]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_blank" alwaystransparent = yes }
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[And(GetScriptedGui('dr_route_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetVariableSystem.HasValue('dr_rivers', 'red')))]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_active_red" alwaystransparent = yes }
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[And(GetScriptedGui('dr_route_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetVariableSystem.HasValue('dr_rivers', 'mekong')))]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_active_mekong" alwaystransparent = yes }
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[And(GetScriptedGui('dr_route_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetVariableSystem.HasValue('dr_rivers', 'irra')))]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_active_irra" alwaystransparent = yes }
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[And(GetScriptedGui('dr_route_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetVariableSystem.HasValue('dr_rivers', 'siam')))]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_active_siam" alwaystransparent = yes }
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		visible = "[GetVariableSystem.HasValue('dr_rivers', 'red')]"
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_targets_red" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			widget = {
+				size = { 243 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_up_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_up', 'dr_missing_up')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 243 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_down_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_down', 'dr_missing_down')]" alwaystransparent = yes }
+			}
+
+		}
+		button = {
+			using = default_button
+			size = { 490 36 }
+			text = "dr_go"
+			tooltip = "dr_go_tt"
+			visible = "[And(Not(GetScriptedGui('dr_route_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_settled_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+			enabled = "[GetScriptedGui('dr_start_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dr_start_red').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dr_route_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			widget = {
+				size = { 243 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_land_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_land', 'dr_sea')]" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dr_settle"
+				tooltip = "dr_settle_tt"
+				enabled = "[GetScriptedGui('dr_seal_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_seal_red').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_partners_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_partners" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_charter_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_charter" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_port_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_port" alwaystransparent = yes }
+		}
+
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		visible = "[GetVariableSystem.HasValue('dr_rivers', 'mekong')]"
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_targets_mekong" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			widget = {
+				size = { 243 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_up_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_up', 'dr_missing_up')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 243 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_down_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_down', 'dr_missing_down')]" alwaystransparent = yes }
+			}
+
+		}
+		button = {
+			using = default_button
+			size = { 490 36 }
+			text = "dr_go"
+			tooltip = "dr_go_tt"
+			visible = "[And(Not(GetScriptedGui('dr_route_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_settled_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+			enabled = "[GetScriptedGui('dr_start_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dr_start_mekong').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dr_route_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			widget = {
+				size = { 243 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_land_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_land', 'dr_sea')]" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dr_settle"
+				tooltip = "dr_settle_tt"
+				enabled = "[GetScriptedGui('dr_seal_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_seal_mekong').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_partners_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_partners" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_charter_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_charter" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_port_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_port" alwaystransparent = yes }
+		}
+
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		visible = "[GetVariableSystem.HasValue('dr_rivers', 'irra')]"
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_targets_irra" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			widget = {
+				size = { 243 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_up_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_up', 'dr_missing_up')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 243 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_down_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_down', 'dr_missing_down')]" alwaystransparent = yes }
+			}
+
+		}
+		button = {
+			using = default_button
+			size = { 490 36 }
+			text = "dr_go"
+			tooltip = "dr_go_tt"
+			visible = "[And(Not(GetScriptedGui('dr_route_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_settled_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+			enabled = "[GetScriptedGui('dr_start_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dr_start_irra').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dr_route_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			widget = {
+				size = { 243 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_land_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_land', 'dr_sea')]" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dr_settle"
+				tooltip = "dr_settle_tt"
+				enabled = "[GetScriptedGui('dr_seal_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_seal_irra').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_partners_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_partners" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_charter_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_charter" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_port_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_port" alwaystransparent = yes }
+		}
+
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		visible = "[GetVariableSystem.HasValue('dr_rivers', 'siam')]"
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_targets_siam" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			widget = {
+				size = { 243 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_up_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_up', 'dr_missing_up')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 243 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_down_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_down', 'dr_missing_down')]" alwaystransparent = yes }
+			}
+
+		}
+		button = {
+			using = default_button
+			size = { 490 36 }
+			text = "dr_go"
+			tooltip = "dr_go_tt"
+			visible = "[And(Not(GetScriptedGui('dr_route_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), Not(GetScriptedGui('dr_settled_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+			enabled = "[GetScriptedGui('dr_start_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dr_start_siam').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dr_route_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			widget = {
+				size = { 243 33 }
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_land_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_land', 'dr_sea')]" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dr_settle"
+				tooltip = "dr_settle_tt"
+				enabled = "[GetScriptedGui('dr_seal_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dr_seal_siam').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_partners_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_partners" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_charter_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_charter" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			visible = "[GetScriptedGui('dr_port_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_port" alwaystransparent = yes }
+		}
+
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[GetScriptedGui('dr_relieved').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_relieved" alwaystransparent = yes }
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[GetScriptedGui('dr_rationed').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_rationed" alwaystransparent = yes }
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[GetScriptedGui('dr_stores').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_stores" alwaystransparent = yes }
+	}
+	widget = {
+		size = { 490 33 }
+		background = { using = entry_bg_fancy_dark }
+		visible = "[GetScriptedGui('dr_docks').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_docks" alwaystransparent = yes }
+	}
+
+}

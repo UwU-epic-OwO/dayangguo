@@ -1,0 +1,309 @@
+﻿day_status_je_day_chinese_century_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { global_country_ranking = 1 } }
+}
+
+day_status_je_day_chinese_century_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { has_global_highest_gdp = yes } }
+}
+
+day_status_je_day_chinese_century_2 = {
+	scope = country
+	is_valid = { hidden_trigger = { average_sol >= 20 } }
+}
+
+day_status_je_day_chinese_century_3 = {
+	scope = country
+	is_valid = { hidden_trigger = { literacy_rate >= 0.9 } }
+}
+
+day_status_je_huayizhibian_integrate_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { has_law_or_variant = law_type:law_multicultural } }
+}
+
+day_status_je_huayizhibian_integrate_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { country_average_culture_pop_acceptance = { culture = cu:huaidaotuzhu value >= 50 } } }
+}
+
+day_status_je_huayizhibian_integrate_2 = {
+	scope = country
+	is_valid = { hidden_trigger = { country_average_culture_pop_acceptance = { culture = cu:australian value >= 50 } } }
+}
+
+day_status_je_huayizhibian_integrate_3 = {
+	scope = country
+	is_valid = { hidden_trigger = { country_average_culture_pop_acceptance = { culture = cu:aborigine value >= 50 } } }
+}
+
+day_status_je_huayizhibian_integrate_4 = {
+	scope = country
+	is_valid = { hidden_trigger = { country_average_culture_pop_acceptance = { culture = cu:maori value >= 50 } } }
+}
+
+day_status_je_day_law_amendments_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { active_law:lawgroup_army_model ?= { has_amendment = amendment_type:amendment_yuejiajun } } }
+}
+
+day_status_je_day_law_amendments_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { active_law:lawgroup_navy_model ?= { has_amendment = amendment_type:amendment_nanyangshuishi } } }
+}
+
+day_status_je_day_law_amendments_2 = {
+	scope = country
+	is_valid = { hidden_trigger = { active_law:lawgroup_taxation ?= { has_amendment = amendment_type:amendment_liangshuifa } } }
+}
+
+day_status_je_day_law_amendments_3 = {
+	scope = country
+	is_valid = { hidden_trigger = { active_law:lawgroup_land_reform ?= { has_amendment = amendment_type:amendment_juntianzhi } } }
+}
+
+day_status_je_day_law_amendments_4 = {
+	scope = country
+	is_valid = { hidden_trigger = { active_law:lawgroup_rights_of_women ?= { has_amendment = amendment_type:amendment_fast_pop_change } } }
+}
+
+day_status_je_day_law_amendments_5 = {
+	scope = country
+	is_valid = { hidden_trigger = { active_law:lawgroup_governance_principles ?= { has_amendment = amendment_type:amendment_zhengtong } } }
+}
+
+day_status_je_day_monuments_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_GUANGDONG.region_state:DAY ?= { state_has_building_type_levels = { target = bt:yashan_monument value >= 1 } } } }
+}
+
+day_status_je_day_monuments_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_FUJIAN.region_state:DAY ?= { state_has_building_type_levels = { target = bt:zhuzi_monument value >= 1 } } } }
+}
+
+day_status_je_day_monuments_2 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_JIANGXI.region_state:DAY ?= { state_has_building_type_levels = { target = bt:jiaxuan_monument value >= 1 } } } }
+}
+
+day_status_je_day_monuments_3 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_JIANGXI.region_state:DAY ?= { state_has_building_type_levels = { target = bt:wenshan_monument value >= 1 } } } }
+}
+
+day_status_je_day_monuments_4 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_ZHEJIANG.region_state:DAY ?= { state_has_building_type_levels = { target = bt:lugong_monument value >= 1 } } } }
+}
+
+day_status_je_day_monuments_5 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_HENAN.region_state:DAY ?= { state_has_building_type_levels = { target = bt:yuewang_monument value >= 1 } } } }
+}
+
+day_status_je_day_monuments_6 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_XIAN.region_state:DAY ?= { state_has_building_type_levels = { target = bt:qiwang_monument value >= 1 } } } }
+}
+
+day_status_je_day_monuments_7 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_ZHEJIANG.region_state:DAY ?= { state_has_building_type_levels = { target = bt:zonggong_monument value >= 1 } } } }
+}
+
+day_status_je_day_monuments_8 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_BEIJING.region_state:DAY ?= { state_has_building_type_levels = { target = bt:yanyun_monument value >= 1 } } } }
+}
+
+day_status_je_day_monuments_9 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_HENAN.region_state:DAY ?= { state_has_building_type_levels = { target = bt:bianjing_monument value >= 1 } } } }
+}
+
+day_status_je_reclaim_luzon_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { c:PHI ?= { is_subject_of = c:DAY } } }
+}
+
+day_status_je_reclaim_luzon_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_LUZON = { any_scope_state = { OR = { owner = c:DAY owner = { is_subject_of = c:DAY } } } } } }
+}
+
+day_status_je_reclaim_luzon_2 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_VISAYAS = { any_scope_state = { OR = { owner = c:DAY owner = { is_subject_of = c:DAY } } } } } }
+}
+
+day_status_je_reclaim_luzon_3 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_MINDANAO = { any_scope_state = { OR = { owner = c:DAY owner = { is_subject_of = c:DAY } } } } } }
+}
+
+day_status_je_influence_east_india_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { OR = { c:DEI ?= { is_subject_of = c:DAY } c:HZN ?= { is_subject_of = c:DAY } c:XJE ?= { is_subject_of = c:DAY } } } }
+}
+
+day_status_je_influence_east_india_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_WEST_JAVA.region_state:DAY ?= { owner = c:DAY } } }
+}
+
+day_status_je_influence_east_india_2 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_CENTRAL_JAVA.region_state:DAY ?= { owner = c:DAY } } }
+}
+
+day_status_je_influence_east_india_3 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_EAST_BORNEO.region_state:DAY ?= { owner = c:DAY } } }
+}
+
+day_status_je_influence_east_india_4 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_WEST_BORNEO.region_state:DAY ?= { owner = c:DAY } } }
+}
+
+day_status_je_day_political_crisis_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { active_law:lawgroup_land_reform ?= { has_amendment = amendment_type:amendment_juntianzhi } } }
+}
+
+day_status_je_day_political_crisis_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { active_law:lawgroup_distribution_of_power ?= { has_amendment = amendment_type:amendment_rural_folk_representative } } }
+}
+
+day_status_je_day_political_crisis_2 = {
+	scope = country
+	is_valid = { hidden_trigger = { OR = { has_law = law_type:law_census_voting has_law = law_type:law_universal_suffrage } } }
+}
+
+day_status_je_day_political_crisis_3 = {
+	scope = country
+	is_valid = { hidden_trigger = { OR = { has_law = law_type:law_monarchy has_law = law_type:law_social_monarchy } active_law:lawgroup_governance_principles ?= { has_amendment = amendment_type:amendment_zhengtong } } }
+}
+
+day_status_je_day_civil_war_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { is_at_war = no } }
+}
+
+day_status_je_day_civil_war_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { is_diplomatic_play_committed_participant = no } }
+}
+
+day_status_je_day_civil_war_2 = {
+	scope = country
+	is_valid = { hidden_trigger = { owns_entire_state_region = STATE_XUNXI } }
+}
+
+day_status_je_day_civil_war_rebuild_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { any_state_in_zhourao = { is_incorporated = yes percent = 1 } } }
+}
+
+day_status_je_day_civil_war_rebuild_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { any_state_in_zhourao = { turmoil <= 0.25 percent = 1 } } }
+}
+
+day_status_je_day_reclaim_china_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { day_jiangnan_owned >= 17 } }
+}
+
+day_status_je_day_reclaim_china_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { day_yanbei_owned >= 10 } }
+}
+
+day_status_je_collaborate_with_gbr_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { c:CHI ?= { OR = { has_modifier = opium_wars_lost has_modifier = opium_wars_addiction_modifier } } } }
+}
+
+day_status_je_collaborate_with_gbr_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { c:GBR ?= { NOT = { is_owed_obligation_by = c:DAY } } } }
+}
+
+day_status_je_collaborate_with_gbr_2 = {
+	scope = country
+	is_valid = { hidden_trigger = { OR = { country_rank = rank_value:great_power AND = { country_rank = rank_value:major_power c:GBR ?= { relations:prev >= 50 } } } } }
+}
+
+day_status_je_prepare_army_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { has_technology_researched = general_staff } }
+}
+
+day_status_je_prepare_army_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { has_technology_researched = screw_frigate } }
+}
+
+day_status_je_prepare_army_2 = {
+	scope = country
+	is_valid = { hidden_trigger = { any_scope_ship = { count >= 40 crew_percent = 1 } } }
+}
+
+day_status_je_rebuild_qiongzhou_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_GUANGDONG.region_state:DAY ?= { state_has_building_group_levels = { type = bg_heavy_industry value >= 10 } } } }
+}
+
+day_status_je_rebuild_qiongzhou_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_GUANGDONG.region_state:DAY ?= { state_has_building_group_levels = { type = bg_light_industry value >= 20 } } } }
+}
+
+day_status_je_rebuild_qiongzhou_2 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_GUANGDONG.region_state:DAY ?= { state_has_building_type_levels = { target = bt:building_university value >= 10 } } } }
+}
+
+day_status_je_rebuild_qiongzhou_3 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_GUANGDONG.region_state:DAY ?= { state_unemployment_rate < 0.1 } } }
+}
+
+day_status_je_rebuild_qiongzhou_4 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_GUANGDONG.region_state:DAY ?= { turmoil < 0.2 } } }
+}
+
+day_status_je_rebuild_qiongzhou_5 = {
+	scope = country
+	is_valid = { hidden_trigger = { s:STATE_GUANGDONG.region_state:DAY ?= { any_scope_pop = { standard_of_living >= 11 percent >= 0.5 } } } }
+}
+
+day_status_je_nanyang_pillar_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { has_variable = completed_luzon_var } }
+}
+
+day_status_je_nanyang_pillar_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { has_variable = completed_east_india_var } }
+}
+
+day_status_je_return_home_0 = {
+	scope = country
+	is_valid = { hidden_trigger = { has_variable = control_south_china_var } }
+}
+
+day_status_je_return_home_1 = {
+	scope = country
+	is_valid = { hidden_trigger = { has_variable = control_north_china_var } }
+}
+
+day_status_je_return_home_2 = {
+	scope = country
+	is_valid = { hidden_trigger = { has_variable = control_all_of_china_var } }
+}

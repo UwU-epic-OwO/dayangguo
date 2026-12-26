@@ -1,0 +1,32 @@
+﻿# 勒石以铭的落成脉冲：南北两组碑各自全部落成时，补一段收束叙事。
+# 只挂在 je_day_monuments 的 on_monthly_pulse 上，日志不激活就不会跑。
+# 原先这两段文本（leshiyiming.1 / leshiyiming.7）是「解锁建造权」的前置事件，
+# 现在改为「全部建完之后」的收束奖励——文案保留，位置调换。
+
+day_monument_pulse = {
+	# 南渡篇五碑全立
+	if = {
+		limit = {
+			NOT = { has_variable = day_monument_south_done_var }
+			day_monument_south_built_count >= 5
+		}
+		set_variable = day_monument_south_done_var
+		trigger_event = {
+			id = leshiyiming.1
+			popup = yes
+		}
+	}
+
+	# 北顾篇五碑全立
+	if = {
+		limit = {
+			NOT = { has_variable = day_monument_north_done_var }
+			day_monument_north_built_count >= 5
+		}
+		set_variable = day_monument_north_done_var
+		trigger_event = {
+			id = leshiyiming.7
+			popup = yes
+		}
+	}
+}

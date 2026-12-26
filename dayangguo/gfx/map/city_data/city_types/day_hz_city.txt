@@ -1,0 +1,140 @@
+﻿day_hz_city = {
+	city_type = city
+	trigger = { is_in_geographic_region = geographic_region_zhourao_region }
+	weight = 110
+	min_residential_buildings = 2
+	max_residential_buildings = 150
+	max_residence_points = 200
+	rich_building_meshes = { "day_hz_urban_residential_rich_01_mesh" "day_hz_urban_residential_rich_02_mesh" "day_hz_urban_residential_rich_03_mesh" }
+	rich_building_offsets = { position = 0.0 rotation = 0.0 }
+	mid_building_meshes = { "day_hz_urban_residential_mid_01_mesh" "day_hz_urban_residential_mid_02_mesh" "day_hz_urban_residential_mid_03_mesh" }
+	mid_building_offsets = { position = 0.08 rotation = 4.5 }
+	poor_building_meshes = { "day_hz_urban_residential_poor_01_mesh" "day_hz_urban_residential_poor_02_mesh" "day_hz_urban_residential_poor_03_mesh" }
+	poor_building_offsets = { position = 0.115 rotation = 9 }
+	building_offsets = { position = 0.0 rotation = 0.0 }
+	building_construction_sector = { "day_hz_construction_sector_mesh" }
+	building_food_industry = { "day_hz_food_industry_mesh" }
+	building_textile_mill = { "day_hz_textile_mill_mesh" }
+	building_furniture_manufactory = { "day_hz_furniture_manufactory_mesh" }
+	building_glassworks = { "day_hz_glassworks_mesh" }
+	building_tooling_workshop = { "day_hz_tooling_workshop_mesh" }
+	building_paper_mill = { "day_hz_paper_mill_mesh" }
+	building_chemical_plant = { "day_hz_chemical_plant_mesh" }
+	building_steel_mill = { "day_hz_steel_mill_mesh" }
+	building_artillery_foundry = { "day_hz_artillery_foundry_mesh" }
+	building_arms_industry = { "day_hz_arms_industry_mesh" }
+	building_automotive_industry = { "day_hz_automotive_industry_mesh" }
+	building_motor_industry = { "day_hz_motor_industry_mesh" }
+	building_munition_plant = { "day_hz_munition_plant_mesh" }
+	building_synthetics_plant = { "day_hz_synthetics_plant_mesh" }
+	building_electrics_industry = { "day_hz_electrics_industry_mesh" }
+	building_power_plant = { "day_hz_power_plant_mesh" }
+	building_explosives_factory = { "day_hz_explosives_factory_mesh" }
+	building_suez_canal = { "canal_suezcanal_01_mesh" }
+	building_panama_canal = { "canal_panamacanal_01_mesh" }
+	building_eiffel_tower = { "wonder_eiffel_tower_01_mesh" }
+	building_urban_center = {  }
+	building_naval_administration = { "day_hz_naval_administration_mesh" }
+	building_government_administration = { "day_hz_government_administration_mesh" }
+	building_trade_center = { "day_hz_trade_center_mesh" }
+	building_university = { "day_hz_university_mesh" }
+	building_art_academy = { "day_hz_art_academy_mesh" }
+	building_barrack = { "day_hz_barrack_mesh" }
+	building_financial_district = { "day_hz_financial_district_mesh" }
+	building_company_headquarter = { "day_hz_company_headquarter_mesh" }
+	building_company_regional_headquarter = { "day_hz_company_regional_headquarter_mesh" }
+	building_army_logistics_center = { "day_hz_army_logistics_center_mesh" }
+}
+
+day_hz_farm = {
+	city_type = farm
+	trigger = { is_in_geographic_region = geographic_region_zhourao_region }
+	weight = 110
+	min_residential_buildings = 4
+	max_residential_buildings = 50
+	max_residence_points = 100
+	rich_building_meshes = { "day_hz_rural_residential_rich_01_mesh" "day_hz_rural_residential_rich_02_mesh" "day_hz_rural_residential_rich_03_mesh" }
+	rich_building_offsets = { position = 0.0 rotation = 0.0 }
+	mid_building_meshes = { "day_hz_rural_residential_mid_01_mesh" "day_hz_rural_residential_mid_02_mesh" "day_hz_rural_residential_mid_03_mesh" }
+	mid_building_offsets = { position = 0.078 rotation = 7.5 }
+	poor_building_meshes = { "day_hz_rural_residential_poor_01_mesh" "day_hz_rural_residential_poor_02_mesh" "day_hz_rural_residential_poor_03_mesh" }
+	poor_building_offsets = { position = 0.11 rotation = 12 }
+	building_offsets = { position = 0.0 rotation = 0.0 }
+	building_rye_farm = { "day_hz_rye_farm_mesh" }
+	building_wheat_farm = { "day_hz_wheat_farm_mesh" }
+	building_rice_farm = { "day_hz_rice_farm_mesh" }
+	building_maize_farm = { "day_hz_maize_farm_mesh" }
+	building_millet_farm = { "day_hz_millet_farm_mesh" }
+	building_livestock_ranch = { "day_hz_livestock_ranch_mesh" }
+	building_coffee_plantation = { "day_hz_coffee_plantation_mesh" }
+	building_cotton_plantation = { "day_hz_cotton_plantation_mesh" }
+	building_silk_plantation = { "day_hz_silk_plantation_mesh" }
+	building_dye_plantation = { "day_hz_dye_plantation_mesh" }
+	building_opium_plantation = { "day_hz_opium_plantation_mesh" }
+	building_tea_plantation = { "day_hz_tea_plantation_mesh" }
+	building_tobacco_plantation = { "day_hz_tobacco_plantation_mesh" }
+	building_sugar_plantation = { "day_hz_sugar_plantation_mesh" }
+	building_banana_plantation = { "day_hz_banana_plantation_mesh" }
+	building_vineyard = { "day_hz_vineyard_mesh" }
+	building_manor_house = { "day_hz_manor_house_mesh" }
+}
+
+day_hz_mine = {
+	city_type = mine
+	trigger = { is_in_geographic_region = geographic_region_zhourao_region }
+	weight = 110
+	min_residential_buildings = 4
+	max_residential_buildings = 50
+	max_residence_points = 100
+	rich_building_meshes = { "day_hz_rural_residential_rich_01_mesh" "day_hz_rural_residential_rich_02_mesh" "day_hz_rural_residential_rich_03_mesh" }
+	rich_building_offsets = { position = 0.0 rotation = 0.0 }
+	mid_building_meshes = { "day_hz_rural_residential_mid_01_mesh" "day_hz_rural_residential_mid_02_mesh" "day_hz_rural_residential_mid_03_mesh" }
+	mid_building_offsets = { position = 0.078 rotation = 7.5 }
+	poor_building_meshes = { "day_hz_rural_residential_poor_01_mesh" "day_hz_rural_residential_poor_02_mesh" "day_hz_rural_residential_poor_03_mesh" }
+	poor_building_offsets = { position = 0.11 rotation = 12 }
+	building_offsets = { position = 0.0 rotation = 0.0 }
+	building_copper_mine = { "day_hz_copper_mine_mesh" }
+	building_coal_mine = { "day_hz_coal_mine_mesh" }
+	building_sulfur_mine = { "day_hz_sulfur_mine_mesh" }
+	building_iron_mine = { "day_hz_iron_mine_mesh" }
+	building_lead_mine = { "day_hz_lead_mine_mesh" }
+	building_oil_rig = { "day_hz_oil_rig_mesh" }
+	building_gold_mine = { "day_hz_gold_mine_mesh" }
+	building_gold_field = { "day_hz_gold_field_mesh" }
+}
+
+day_hz_wood = {
+	city_type = wood
+	trigger = { is_in_geographic_region = geographic_region_zhourao_region }
+	weight = 110
+	min_residential_buildings = 2
+	max_residential_buildings = 50
+	max_residence_points = 100
+	rich_building_meshes = { "day_hz_rural_residential_rich_01_mesh" "day_hz_rural_residential_rich_02_mesh" "day_hz_rural_residential_rich_03_mesh" }
+	rich_building_offsets = { position = 0.0 rotation = 0.0 }
+	mid_building_meshes = { "day_hz_rural_residential_mid_01_mesh" "day_hz_rural_residential_mid_02_mesh" "day_hz_rural_residential_mid_03_mesh" }
+	mid_building_offsets = { position = 0.078 rotation = 7.5 }
+	poor_building_meshes = { "day_hz_rural_residential_poor_01_mesh" "day_hz_rural_residential_poor_02_mesh" "day_hz_rural_residential_poor_03_mesh" "day_hz_lumberpile_mesh" }
+	poor_building_offsets = { position = 0.11 rotation = 12 }
+	building_offsets = { position = 0.0 rotation = 0.0 }
+	building_logging_camp = { "day_hz_logging_camp_01_mesh" "day_hz_logging_camp_02_mesh" }
+	building_rubber_plantation = { "day_hz_rubber_plantation_mesh" }
+}
+
+day_hz_port = {
+	city_type = port
+	trigger = { is_in_geographic_region = geographic_region_zhourao_region }
+	weight = 110
+	rich_building_meshes = { "day_hz_urban_residential_rich_01_mesh" "day_hz_urban_residential_rich_02_mesh" "day_hz_urban_residential_rich_03_mesh" }
+	rich_building_offsets = { position = 0.0 rotation = 0.0 }
+	mid_building_meshes = { "day_hz_urban_residential_mid_01_mesh" "day_hz_urban_residential_mid_02_mesh" "day_hz_urban_residential_mid_03_mesh" }
+	mid_building_offsets = { position = 0.08 rotation = 4.5 }
+	poor_building_meshes = { "day_hz_urban_residential_poor_01_mesh" "day_hz_urban_residential_poor_02_mesh" "day_hz_urban_residential_poor_03_mesh" }
+	poor_building_offsets = { position = 0.115 rotation = 9 }
+	building_offsets = { position = 0.0 rotation = 0.0 }
+	building_fishing_wharf = {  }
+	building_whaling_station = {  }
+	building_port = {  }
+	building_shipyard = {  }
+	building_naval_logistics_center = { "day_hz_naval_logistics_center_mesh" }
+}

@@ -1,0 +1,76 @@
+﻿day_map_free = {
+	color = "DAY_anarchy_black"
+	possible = { c:DAY ?= this day_id_free = yes }
+}
+day_map_military = {
+	color = "DAY_ming_red"
+	possible = { c:DAY ?= this day_id_military = yes }
+}
+day_map_song = {
+	color = "DAY_ming_red"
+	possible = { c:DAY ?= this day_id_song = yes }
+}
+day_map_social = {
+	color = "DAY_empire_blue"
+	possible = { c:DAY ?= this day_id_social = yes }
+}
+day_map_charter = {
+	color = "DAY_empire_blue"
+	possible = { c:DAY ?= this day_id_charter = yes }
+}
+day_map_crown = {
+	color = "DAY_ming_red"
+	possible = { c:DAY ?= this day_id_crown = yes }
+}
+day_map_faith = {
+	color = "DAY_theocracy_purple"
+	possible = { c:DAY ?= this day_id_faith = yes }
+}
+day_map_company = {
+	color = "DAY_fatuan_brown"
+	possible = { c:DAY ?= this day_id_company = yes }
+}
+day_map_party = {
+	color = "DAY_communist_red"
+	possible = { c:DAY ?= this day_id_party = yes }
+}
+day_map_syndicate = {
+	color = "DAY_communist_red"
+	possible = { c:DAY ?= this day_id_syndicate = yes }
+}
+day_map_council = {
+	color = "DAY_communist_red"
+	possible = { c:DAY ?= this day_id_council = yes }
+}
+day_map_directorate = {
+	color = "DAY_republic_blue"
+	possible = { c:DAY ?= this day_id_directorate = yes }
+}
+day_map_technate = {
+	color = "DAY_republic_blue"
+	possible = { c:DAY ?= this day_id_technate = yes }
+}
+day_map_autocrat = {
+	color = "DAY_republic_blue"
+	possible = { c:DAY ?= this day_id_autocrat = yes }
+}
+day_map_oligarchy = {
+	color = "DAY_republic_blue"
+	possible = { c:DAY ?= this day_id_oligarchy = yes }
+}
+day_map_parliament = {
+	color = "DAY_republic_blue"
+	possible = { c:DAY ?= this day_id_parliament = yes }
+}
+day_map_president = {
+	color = "DAY_republic_blue"
+	possible = { c:DAY ?= this day_id_president = yes }
+}
+day_map_colonial = {
+	color = "DAY_republic_blue"
+	possible = { c:DAY ?= this day_id_colonial = yes }
+}
+day_map_tribal = {
+	color = "DAY_ming_red"
+	possible = { c:DAY ?= this day_id_tribal = yes }
+}

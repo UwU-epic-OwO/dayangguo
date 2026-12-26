@@ -1,0 +1,73 @@
+﻿pdxmesh = {
+	name = "day_hz_company_regional_headquarter_mesh"
+	file = "day_hz_company_regional_headquarter.mesh"
+	scale = 1.0
+	lod_percentages = {
+		lod = { index = 1 percent = 8.0 }
+		lod = { index = 2 percent = 4.0 }
+	}
+	meshsettings = {
+		name = "LOD_0|housing|housingShape"
+		index = 0
+		texture_diffuse = "day_hz_oldtown_diffuse.dds"
+		texture_normal = "day_hz_oldtown_normal.dds"
+		texture_specular = "day_hz_oldtown_properties.dds"
+		shader = "standard"
+		additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "EMISSIVE_NIGHT_RANDOM" "SOL_VISUALS" "HUB_BUILDING" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "LOD_1|housing|housingShape"
+		index = 0
+		texture_diffuse = "day_hz_oldtown_diffuse.dds"
+		texture_normal = "day_hz_oldtown_normal.dds"
+		texture_specular = "day_hz_oldtown_properties.dds"
+		shader = "standard"
+		additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "EMISSIVE_NIGHT_RANDOM" "SOL_VISUALS" "HUB_BUILDING" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "LOD_2|housing|housingShape"
+		index = 0
+		texture_diffuse = "day_hz_oldtown_diffuse.dds"
+		texture_normal = "day_hz_oldtown_normal.dds"
+		texture_specular = "day_hz_oldtown_properties.dds"
+		shader = "standard"
+		additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "EMISSIVE_NIGHT_RANDOM" "SOL_VISUALS" "HUB_BUILDING" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "LOD_0|earth|earthShape"
+		index = 0
+		texture_diffuse = "day_hz_oldtown_ground_diffuse.dds"
+		texture_normal = "day_hz_oldtown_ground_normal.dds"
+		texture_specular = "day_hz_oldtown_ground_properties.dds"
+		shader = "decal_local"
+		shader_file = "gfx/FX/pdxmesh_decal.shader"
+		subpass = "LocalDecals"
+	}
+	meshsettings = {
+		name = "LOD_1|earth|earthShape"
+		index = 0
+		texture_diffuse = "day_hz_oldtown_ground_diffuse.dds"
+		texture_normal = "day_hz_oldtown_ground_normal.dds"
+		texture_specular = "day_hz_oldtown_ground_properties.dds"
+		shader = "decal_local"
+		shader_file = "gfx/FX/pdxmesh_decal.shader"
+		subpass = "LocalDecals"
+	}
+	meshsettings = {
+		name = "LOD_2|earth|earthShape"
+		index = 0
+		texture_diffuse = "day_hz_oldtown_ground_diffuse.dds"
+		texture_normal = "day_hz_oldtown_ground_normal.dds"
+		texture_specular = "day_hz_oldtown_ground_properties.dds"
+		shader = "decal_local"
+		shader_file = "gfx/FX/pdxmesh_decal.shader"
+		subpass = "LocalDecals"
+	}
+}
+entity = {
+	name = "day_hz_company_regional_headquarter_entity"
+	pdxmesh = "day_hz_company_regional_headquarter_mesh"
+}

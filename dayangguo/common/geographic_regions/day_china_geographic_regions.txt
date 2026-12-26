@@ -1,0 +1,89 @@
+﻿# 自定义地理区域：与游戏内置的 region_north_china / region_south_china 区分开。
+#
+# 教训（务必记住）：原版 geographic_region_china 是
+#   strategic_regions = { sr:region_south_china  sr:region_north_china }
+# 而 region_north_china 的 14 州里含蒙古四州（ALXA / HIGAN / ULIASTAI / URGA）。
+# 所以任何直接引用 geographic_region_china 做「中国本土」计数的写法，
+# 都会把蒙古算进去，且玩家在蒙古草原上也能推进中原主线。
+# 结论：中国本土的判定一律用本文件的 day_zhongguo，不要用 geographic_region_china。
+#
+# short_key 即脚本遍历时 <any/every>_state_in_<short_key> 使用的名字。
+
+# 燕云十州（北方，不含蒙古）
+geographic_region_day_yanbei = {
+	short_key = "day_yanbei"
+
+	state_regions = {
+		STATE_BEIJING
+		STATE_ZHILI
+		STATE_SHANDONG
+		STATE_SHANXI
+		STATE_XIAN
+		STATE_GANSU
+		STATE_NINGXIA
+		STATE_HENAN
+		STATE_JIANGSU
+		STATE_NORTHERN_ANHUI
+	}
+}
+
+# 江南十七州（南方）
+geographic_region_day_jiangnan = {
+	short_key = "day_jiangnan"
+
+	state_regions = {
+		STATE_NANJING
+		STATE_JIANGXI
+		STATE_GUANGXI
+		STATE_SUZHOU
+		STATE_SICHUAN
+		STATE_YUNNAN
+		STATE_GUIZHOU
+		STATE_FUJIAN
+		STATE_FORMOSA
+		STATE_HUNAN
+		STATE_EASTERN_HUBEI
+		STATE_WESTERN_HUBEI
+		STATE_SOUTHERN_ANHUI
+		STATE_GUANGDONG
+		STATE_SHAOZHOU
+		STATE_ZHEJIANG
+		STATE_CHONGQING
+	}
+}
+
+# 中国本土二十七州 = 燕云 10 + 江南 17，明确排除蒙古、满洲、西域、藏地。
+# 这是「收复山河」主线的唯一计数口径。
+geographic_region_day_zhongguo = {
+	short_key = "day_zhongguo"
+
+	state_regions = {
+		STATE_BEIJING
+		STATE_ZHILI
+		STATE_SHANDONG
+		STATE_SHANXI
+		STATE_XIAN
+		STATE_GANSU
+		STATE_NINGXIA
+		STATE_HENAN
+		STATE_JIANGSU
+		STATE_NORTHERN_ANHUI
+		STATE_NANJING
+		STATE_JIANGXI
+		STATE_GUANGXI
+		STATE_SUZHOU
+		STATE_SICHUAN
+		STATE_YUNNAN
+		STATE_GUIZHOU
+		STATE_FUJIAN
+		STATE_FORMOSA
+		STATE_HUNAN
+		STATE_EASTERN_HUBEI
+		STATE_WESTERN_HUBEI
+		STATE_SOUTHERN_ANHUI
+		STATE_GUANGDONG
+		STATE_SHAOZHOU
+		STATE_ZHEJIANG
+		STATE_CHONGQING
+	}
+}

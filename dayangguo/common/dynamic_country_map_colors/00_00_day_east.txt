@@ -1,0 +1,8 @@
+﻿day_JAP_colour = {
+	color = "day_vermilion"
+	possible = { exists = c:JAP c:JAP ?= this day_eastern_dependency = yes }
+}
+day_KOR_colour = {
+	color = "day_jade"
+	possible = { exists = c:KOR c:KOR ?= this day_eastern_dependency = yes }
+}

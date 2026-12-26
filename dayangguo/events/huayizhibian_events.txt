@@ -1,0 +1,217 @@
+﻿namespace = huayizhibian
+
+huayizhibian.1 = {
+	type = country_event
+	placement = root.owner.capital
+
+	duration = 3
+
+	title = huayizhibian.1.t
+	desc = huayizhibian.1.d
+	flavor = huayizhibian.1.f
+
+	event_image = {
+		video = "day_hz_assembly"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	trigger = {
+		exists = c:DAY
+		this = c:DAY
+		has_technology_researched = nationalism
+		# 只弹一次。本事件由 on_actions/DAY_on_actions.txt 的 DAY_monthly_events
+		# 每月检查一次，靠这个变量保证整局只出现一次；cooldown 只是第二道保险。
+		NOT = { has_variable = day_huayizhibian_debate_fired_var }
+	}
+
+	cooldown = { days = never_fire_again_modifier_time }
+
+	cancellation_trigger = {
+
+	}
+
+	immediate = {
+		set_variable = day_huayizhibian_debate_fired_var
+	}
+
+	option = {
+		name = huayizhibian.1.a
+		default_option = yes
+		add_journal_entry = {
+				type = je_huayizhibian_integrate
+				target = root
+		}
+	}
+
+	option = {
+		name = huayizhibian.1.b
+		add_modifier = {
+			name = modifier_huayizhibian_assimilation
+			days = never_fire_again_modifier_time
+		}
+	}
+}
+
+huayizhibian.2 = {
+	type = country_event
+	placement = root
+
+	duration = 3
+
+	title = huayizhibian.2.t
+	desc = huayizhibian.2.d
+	flavor = huayizhibian.2.f
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	trigger = {
+	}
+
+	cooldown = { days = never_fire_again_modifier_time }
+
+	cancellation_trigger = {
+
+	}
+
+	immediate = {
+		active_law:lawgroup_citizenship = {
+			save_scope_as = current_citizenship_law_scope
+		}
+	}
+
+	option = {
+		name = huayizhibian.2.a
+		default_option = yes
+		scope:current_citizenship_law_scope = {
+			add_amendment = {
+				type = amendment_wuzugonghe_1
+				sponsor = PREV.ig:ig_intelligentsia
+				cooldown = 1200 # months
+			}
+		}
+		set_variable = {
+			name = wuzugonghe1_var
+			value = yes
+		}
+	}
+
+	option = {
+		name = huayizhibian.2.b
+		scope:current_citizenship_law_scope = {
+			add_amendment = {
+				type = amendment_wuzugonghe_2
+				sponsor = PREV.ig:ig_intelligentsia
+				cooldown = 1200 # months
+			}
+		}
+		set_variable = {
+			name = wuzugonghe2_var
+			value = yes
+		}
+	}
+}
+
+huayizhibian.3 = {
+	type = country_event
+	placement = root
+
+	duration = 3
+
+	title = huayizhibian.3.t
+	desc = huayizhibian.3.d
+	flavor = huayizhibian.3.f
+
+	event_image = {
+		video = "day_hz_market"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	trigger = {
+	}
+
+	cooldown = { days = never_fire_again_modifier_time }
+
+	cancellation_trigger = {
+
+	}
+
+	immediate = {
+		add_primary_culture = cu:huaidaotuzhu
+		add_primary_culture = cu:australian
+		add_primary_culture = cu:aborigine
+		add_primary_culture = cu:maori
+		add_loyalists = {
+			value = 0.2
+		}
+	}
+
+	option = {
+		name = huayizhibian.3.a
+		default_option = yes
+		activate_law = law_type:law_graduated_taxation
+	}
+
+	option = {
+		name = huayizhibian.3.b
+		activate_law = law_type:law_protected_speech
+	}
+}
+
+huayizhibian.4 = {
+	type = country_event
+	placement = root
+
+	duration = 3
+
+	title = huayizhibian.4.t
+	desc = huayizhibian.4.d
+	flavor = huayizhibian.4.f
+
+	event_image = {
+		video = "unspecific_vandalized_storefront"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	trigger = {
+	}
+
+	cooldown = { days = never_fire_again_modifier_time }
+
+	cancellation_trigger = {
+
+	}
+
+	immediate = {
+	}
+
+	option = {
+		name = huayizhibian.4.a
+		default_option = yes
+		add_radicals = {
+			value = 0.5
+		}
+	}
+
+	option = {
+		name = huayizhibian.4.b
+		add_modifier = {
+			name = modifier_huayizhibian_assimilation
+			days = never_fire_again_modifier_time
+		}
+	}
+}

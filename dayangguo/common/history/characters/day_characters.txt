@@ -1,0 +1,44 @@
+﻿CHARACTERS = {
+	c:DAY ?= {
+		create_character = {
+			template = day_chen_shou_cheng_character_template
+		}
+		create_character = {
+			template = day_zheng_wen_han_character_template
+		}
+		create_character = {
+			template = day_hong_wan_yang_character_template
+			on_created = {
+				owner = {
+					random_company = {
+						limit = {
+							is_company_type = company_type:company_kuangye
+						}
+						save_scope_as = company_kuangye_scope
+					}
+				}
+				set_character_as_executive = scope:company_kuangye_scope
+			}
+		}
+		create_character = {
+			template = day_lu_huai_shang_character_template
+			on_created = {
+				owner = {
+					random_company = {
+						limit = {
+							is_company_type = company_type:company_jianshe
+						}
+						save_scope_as = company_jianshe_scope
+					}
+				}
+				set_character_as_executive = scope:company_jianshe_scope
+			}
+		}
+		create_character = {
+			template = day_wang_shou_tian_character_template
+		}
+		create_character = {
+			template = day_su_zi_you_character_template
+		}
+	}
+}

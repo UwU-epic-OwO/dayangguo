@@ -1,0 +1,307 @@
+﻿amendment_wuzugonghe_1 = {
+	parent = law_cultural_exclusion
+	allowed_laws = {
+		law_cultural_exclusion
+		law_multicultural
+	}
+	modifier = {
+		country_acceptance_shared_tradition_trait_add = 30
+	}
+	possible = {
+		country_has_primary_culture = cu:hua
+	}
+	would_sponsor = {
+		is_interest_group_type = ig_intelligentsia
+	}
+	ai_will_revoke = {
+		always = no
+	}
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+}
+
+amendment_wuzugonghe_2 = {
+	parent = law_cultural_exclusion
+	allowed_laws = {
+		law_cultural_exclusion
+		law_multicultural
+	}
+	modifier = {
+		country_acceptance_homeland_add = 30
+	}
+	possible = {
+		country_has_primary_culture = cu:hua
+	}
+	would_sponsor = {
+		is_interest_group_type = ig_intelligentsia
+	}
+	ai_will_revoke = {
+		always = no
+	}
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+}
+
+amendment_yuejiajun = {
+	parent = law_professional_army
+	allowed_laws = {
+		law_professional_army
+		law_mass_conscription
+	}
+	modifier = {
+		unit_army_offense_mult = 0.1
+		unit_army_defense_mult = 0.1
+		unit_morale_loss_mult = -0.1
+		unit_morale_recovery_mult = 0.1
+		building_training_rate_mult = 0.1
+		country_military_goods_cost_mult = 0.2
+		country_military_wages_mult = 0.2
+	}
+	possible = {
+		country_has_primary_culture = cu:hua
+	}
+	would_sponsor = {
+		is_interest_group_type = ig_armed_forces
+	}
+	ai_will_revoke = {
+		always = no
+	}
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+}
+
+amendment_liangshuifa = {
+	parent = law_proportional_taxation
+	allowed_laws = {
+		law_proportional_taxation
+		law_graduated_taxation
+	}
+	modifier = {
+		state_tax_capacity_mult = 0.25
+	}
+	tax_modifier_very_low = {
+		tax_income_add = -0.1
+		tax_dividends_add = 0.025
+	}
+	tax_modifier_low = {
+		tax_income_add = -0.125
+		tax_dividends_add = 0.05
+	}
+	tax_modifier_medium = {
+		tax_income_add = -0.15
+		tax_dividends_add = 0.1
+	}
+	tax_modifier_high = {
+		tax_income_add = -0.175
+		tax_dividends_add = 0.15
+	}
+	tax_modifier_very_high = {
+		tax_income_add = -0.2
+		tax_dividends_add = 0.2
+	}
+	possible = {
+		country_has_primary_culture = cu:hua
+	}
+	would_sponsor = {
+		is_interest_group_type = ig_petty_bourgeoisie
+	}
+	ai_will_revoke = {
+		always = no
+	}
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+}
+
+amendment_nanyangshuishi = {
+	parent = law_professional_navy
+	allowed_laws = {
+		law_jeune_ecole
+		law_professional_navy
+		law_diplomatic_navy
+	}
+	modifier = {
+		country_navy_goods_cost_mult = 0.2
+		country_ship_construction_goods_cost_mult = 0.2
+		country_ship_construction_progress_max_add = 25
+		country_ship_construction_efficiency_add = 0.25
+		ship_accuracy_mult = 0.2
+		ship_armor_mult = 0.2
+		ship_crew_damage_mult = 0.2
+		ship_hull_damage_mult = 0.2
+		ship_hit_points_max_mult = 0.2
+		ship_carrying_capacity_mult = 0.5
+	}
+	possible = {
+		country_has_primary_culture = cu:hua
+	}
+	would_sponsor = {
+		is_interest_group_type = ig_armed_forces
+	}
+	ai_will_revoke = {
+		always = no
+	}
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+}
+
+amendment_zhengtong = {
+	parent = law_monarchy
+	allowed_laws = {
+		law_monarchy
+		law_social_monarchy
+	}
+	modifier = {
+		country_legitimacy_headofstate_add = 10
+		country_mass_migration_attraction_mult = 1
+		country_assimilation_full_acceptance_mult = 5
+		country_loyalism_increases_full_acceptance_mult = 0.25
+		country_wage_full_acceptance_mult = 0.1
+	}
+	possible = {
+		country_has_primary_culture = cu:hua
+	}
+	would_sponsor = {
+		is_interest_group_type = ig_petty_bourgeoisie
+	}
+	ai_will_revoke = {
+		always = no
+	}
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+}
+
+amendment_new_dynasty = {
+	parent = law_monarchy
+	allowed_laws = {
+		law_monarchy
+		law_social_monarchy
+	}
+	modifier = {
+		state_loyalists_from_political_movements_mult = 0.25
+		state_radicals_and_loyalists_from_sol_change_mult = 0.25
+	}
+	possible = {
+		country_has_primary_culture = cu:hua
+	}
+	would_sponsor = {
+		is_interest_group_type = ig_petty_bourgeoisie
+	}
+	ai_will_revoke = {
+		always = no
+	}
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+}
+
+amendment_juntianzhi = {
+	on_activate = { set_variable = juntianzhi_var }
+	parent = law_collectivized_agriculture
+	allowed_laws = {
+		law_homesteading
+		law_serfdom
+		law_tenant_farmers
+		law_commercialized_agriculture
+		law_collectivized_agriculture
+	}
+	modifier = {
+		interest_group_ig_rural_folk_approval_add = 10
+		interest_group_ig_rural_folk_pol_str_mult = 0.25
+		interest_group_ig_rural_folk_pop_attraction_mult = 0.25
+		state_bureaucracy_population_base_cost_factor_mult = -0.1
+		building_group_bg_agriculture_allowed_collectivization_add = 0.1
+		building_group_bg_ranching_allowed_collectivization_add = 0.1
+		building_group_bg_subsistence_agriculture_allowed_collectivization_add = 0.25
+		state_minimum_incorporated_subsistence_arable_land_add = 0.15
+		building_subsistence_farm_throughput_add = 0.1
+		building_group_bg_subsistence_agriculture_peasants_standard_of_living_add = 1
+		country_legitimacy_base_add = 10
+	}
+	possible = {
+		country_has_primary_culture = cu:hua
+	}
+	would_sponsor = {
+		is_interest_group_type = ig_rural_folk
+	}
+	ai_will_revoke = {
+		always = no
+	}
+	can_repeal = {
+		legitimacy >= 40
+	}
+	on_deactivate = {
+		set_variable = juntianzhi_var
+		if = {
+			limit = {
+				OR = {
+					has_variable = side_with_government_var
+					has_variable = side_with_capitalist_var
+				}
+			}
+		}
+		else = {
+			trigger_event = {
+				id = day_law_amendments.5
+				days = 1
+				popup = yes
+			}
+		}
+	}
+}
+
+amendment_fast_pop_change = {
+	on_activate = { set_variable = fast_pop_change_var }
+	on_deactivate = { set_variable = fast_pop_change_var }
+	parent = law_no_womens_rights
+	allowed_laws = {
+		law_womens_suffrage
+		law_women_in_the_workplace
+	}
+	modifier = {
+		state_birth_rate_mult = 1
+		state_mortality_mult = 1
+	}
+	possible = {
+		country_has_primary_culture = cu:hua
+	}
+	would_sponsor = {
+		is_interest_group_type = ig_trade_unions
+	}
+	ai_will_revoke = {
+		always = yes
+	}
+	can_repeal = {
+		always = yes
+	}
+}
+
+amendment_rural_folk_representative = {
+	parent = law_wealth_voting
+	allowed_laws = {
+		law_wealth_voting
+		law_landed_voting
+	}
+	modifier = {
+		interest_group_ig_rural_folk_approval_add = 3
+		interest_group_ig_landowners_approval_add = -3
+		interest_group_ig_rural_folk_pol_str_mult = 0.25
+	}
+	possible = {
+		country_has_primary_culture = cu:hua
+	}
+	would_sponsor = {
+		is_interest_group_type = ig_rural_folk
+	}
+	ai_will_revoke = {
+		always = yes
+	}
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+}

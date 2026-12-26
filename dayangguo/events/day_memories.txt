@@ -1,0 +1,217 @@
+﻿namespace = day_memories
+
+day_memories.1 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_memories.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = da_petition var:da_petition = 1 } desc = da_day_memories_1_0.d }
+			triggered_desc = { trigger = { has_variable = da_petition var:da_petition = 2 } desc = da_day_memories_1_1.d }
+			triggered_desc = { desc = day_memories.1.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = da_petition var:da_petition = 1 } desc = da_day_memories_1_0.f }
+			triggered_desc = { trigger = { has_variable = da_petition var:da_petition = 2 } desc = da_day_memories_1_1.f }
+			triggered_desc = { desc = day_memories.1.f }
+		}
+	}
+	event_image = { video = "day_hz_school" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	trigger = {
+		c:DAY ?= this
+		NOT = { has_variable = da_read_1 }
+		has_variable = da_petition is_at_war = no
+	}
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { set_variable = da_read_1 }
+	option = {
+		name = day_memories.1.a
+		default_option = yes
+	}
+}
+
+day_memories.2 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_memories.2.t
+	desc = day_memories.2.d
+	flavor = day_memories.2.f
+	event_image = { video = "day_hz_press" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	trigger = {
+		c:DAY ?= this
+		NOT = { has_variable = da_read_2 }
+		has_journal_entry = je_day_political_crisis any_political_movement = { is_political_movement_type = movement_taoyuan } is_at_war = no
+	}
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { set_variable = da_read_2 }
+	option = {
+		name = day_memories.2.a
+		default_option = yes
+	}
+}
+
+day_memories.3 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_memories.3.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = da_scandal var:da_scandal = 1 } desc = da_day_memories_3_0.d }
+			triggered_desc = { trigger = { has_variable = da_scandal var:da_scandal = 2 } desc = da_day_memories_3_1.d }
+			triggered_desc = { desc = day_memories.3.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = da_scandal var:da_scandal = 1 } desc = da_day_memories_3_0.f }
+			triggered_desc = { trigger = { has_variable = da_scandal var:da_scandal = 2 } desc = da_day_memories_3_1.f }
+			triggered_desc = { desc = day_memories.3.f }
+		}
+	}
+	event_image = { video = "day_hz_registry" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	trigger = {
+		c:DAY ?= this
+		NOT = { has_variable = da_read_3 }
+		has_variable = da_scandal is_at_war = no
+	}
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { set_variable = da_read_3 }
+	option = {
+		name = day_memories.3.a
+		default_option = yes
+	}
+}
+
+day_memories.4 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_memories.4.t
+	desc = day_memories.4.d
+	flavor = day_memories.4.f
+	event_image = { video = "day_hz_school" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	trigger = {
+		c:DAY ?= this
+		NOT = { has_variable = da_read_4 }
+		has_variable = da_brothers var:da_brothers = 3 owns_entire_state_region = STATE_XUNXI is_at_war = no
+	}
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { set_variable = da_read_4 }
+	option = {
+		name = day_memories.4.a
+		default_option = yes
+	}
+}
+
+day_memories.5 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_memories.5.t
+	desc = day_memories.5.d
+	flavor = day_memories.5.f
+	event_image = { video = "asia_politician_parliament_motion" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	trigger = {
+		c:DAY ?= this
+		NOT = { has_variable = da_read_5 }
+		has_variable = da_settlement var:da_settlement = 1 has_law = law_type:law_universal_suffrage active_law:lawgroup_land_reform ?= { has_amendment = amendment_type:amendment_juntianzhi }
+	}
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { set_variable = da_read_5 }
+	option = {
+		name = day_memories.5.a
+		default_option = yes
+	}
+}
+
+day_memories.6 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_memories.6.t
+	desc = day_memories.6.d
+	flavor = day_memories.6.f
+	event_image = { video = "day_hz_migration" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	trigger = {
+		c:DAY ?= this
+		NOT = { has_variable = da_read_6 }
+		has_variable = da_route var:da_route = 2 NOT = { has_variable = completed_east_india_var }
+	}
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { set_variable = da_read_6 }
+	option = {
+		name = day_memories.6.a
+		default_option = yes
+	}
+}
+
+day_memories.7 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_memories.7.t
+	desc = day_memories.7.d
+	flavor = day_memories.7.f
+	event_image = { video = "day_hz_shrine" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	trigger = {
+		c:DAY ?= this
+		NOT = { has_variable = da_read_7 }
+		has_variable = da_route var:da_route = 1 NOT = { has_variable = china_unified_var }
+	}
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { set_variable = da_read_7 }
+	option = {
+		name = day_memories.7.a
+		default_option = yes
+	}
+}
+
+day_memories.8 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_memories.8.t
+	desc = day_memories.8.d
+	flavor = day_memories.8.f
+	event_image = { video = "day_hz_passage" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	trigger = {
+		c:DAY ?= this
+		NOT = { has_variable = da_read_8 }
+		has_variable = da_route var:da_route = 3 NOR = { has_variable = china_unified_var has_variable = day_nanyang_pillar_done_var }
+	}
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { set_variable = da_read_8 }
+	option = {
+		name = day_memories.8.a
+		default_option = yes
+	}
+}

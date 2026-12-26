@@ -1,0 +1,55 @@
+﻿# 养精蓄锐：军队准备完成
+#
+# 原来 JE 的 outcome.effect 直接 add_modifier + set_variable，
+# 玩家只看到「养精蓄锐」从列表里消失，不知道准备完成了、更不知道
+# 收复山河日志上的开战按钮已经亮了。
+#
+# 改成弹这个事件，把「准备完毕、可以开战」讲清楚，再在选项里落效果。
+namespace = shoufushanhe
+shoufushanhe.11 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = shoufushanhe.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = rush_the_war_var } desc = da_shoufushanhe_11_0.d }
+			triggered_desc = { desc = shoufushanhe.11.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { has_variable = rush_the_war_var } desc = da_shoufushanhe_11_0.f }
+			triggered_desc = { desc = shoufushanhe.11.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_chart"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = shoufushanhe.11.a
+		default_option = yes
+		custom_tooltip = {
+			text = warning_war_tt
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = rush_the_war_var
+				}
+			}
+			add_modifier = {
+				name = modifier_prepared_army
+				days = 1825
+			}
+		}
+		# 这条变量是收复山河日志上「利刃出鞘」按钮的解锁条件，必须保留
+		set_variable = prepared_for_war_var
+	}
+}

@@ -1,0 +1,379 @@
+﻿
+#丰山-丰山/大兴/直隶
+state_trait_FengShan = {
+	icon = "gfx/interface/icons/state_trait_icons/mountain.dds"
+
+	modifier = {
+		state_construction_mult = -0.025
+		state_infrastructure_mult = -0.025
+		goods_output_electricity_mult = 0.2
+		building_group_bg_logging_throughput_add = 0.2
+	}
+}
+#兴衡港区-直隶
+state_trait_XingHengGangQu = {
+	icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+
+	modifier = {
+		building_shipyard_throughput_add = 0.3
+		building_port_throughput_add = 0.3
+		state_trade_capacity_mult = 0.3
+		state_market_access_price_impact = 0.05
+	}
+}
+#汉江-江南省/巽江省/直隶省
+state_trait_XunJiang = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+
+	modifier = {
+		state_infrastructure_add = 20
+		state_market_access_price_impact = 0.05
+	}
+}
+#雅江-江北省/江东省/乾江省/大兴省/丰山省
+state_trait_qianjiang = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+
+	modifier = {
+		state_infrastructure_add = 15
+		state_market_access_price_impact = 0.05
+	}
+}
+#江南盆地-江南省/巽江省/江东省/乾江省
+state_trait_JiangNanPenDi = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_grazing.dds"
+
+	modifier = {
+		building_group_bg_ranching_throughput_add = 0.1
+		building_group_bg_agriculture_throughput_add = 0.2
+		building_group_bg_plantations_throughput_add = 0.15
+	}
+}
+#丰山煤田-丰山/大兴/直隶
+state_trait_FengShanMeiTian = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_ore.dds"
+
+	modifier = {
+		building_coal_mine_throughput_add = 0.25
+	}
+}
+
+#兴安港区-大兴
+state_trait_XingAnGangQu = {
+	icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+
+	modifier = {
+		building_shipyard_throughput_add = 0.1
+		building_port_throughput_add = 0.1
+		state_trade_capacity_mult = 0.2
+		state_market_access_price_impact = 0.05
+	}
+}
+#江洲港区-丰山
+state_trait_JiangZhouGangQu = {
+	icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+
+	modifier = {
+		building_shipyard_throughput_add = 0.25
+		building_port_throughput_add = 0.25
+		state_trade_capacity_mult = 0.25
+		state_market_access_price_impact = 0.05
+	}
+}
+
+#大堡礁-大兴
+state_trait_FengShanYuChang = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_fish.dds"
+
+	modifier = {
+		building_group_bg_fishing_throughput_add = 0.25
+		building_group_bg_whaling_throughput_add = 0.1
+	}
+}
+
+#巽江煤矿-江南省/巽江省/江东省/江北省/乾江省
+state_trait_XunJiangMeiKuang = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_ore.dds"
+
+	modifier = {
+		building_coal_mine_throughput_add = 0.2
+	}
+}
+#徐浮港区-巽江省
+state_trait_XuFuGangQu = {
+	icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+
+	modifier = {
+		building_shipyard_throughput_add = 0.1
+		building_port_throughput_add = 0.1
+		state_trade_capacity_mult = 0.2
+		state_market_access_price_impact = 0.05
+	}
+}
+
+#汉洲湾海上油田-江南省/巽江省/乾江省
+state_trait_HanZhouWanYouTian = {
+	icon = "gfx/interface/icons/state_trait_icons/tropical_climate.dds"
+
+	modifier = {
+		building_group_bg_oil_extraction_throughput_add = 0.25
+	}
+}
+#九洲港区-江南省
+state_trait_JiuZhouGangQu = {
+	icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+
+	modifier = {
+		building_shipyard_throughput_add = 0.25
+		building_port_throughput_add = 0.25
+		state_trade_capacity_mult = 0.25
+		state_market_access_price_impact = 0.05
+	}
+}
+#天门港区-乾江省
+state_trait_TianMenGangQu = {
+	icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+
+	modifier = {
+		building_shipyard_throughput_add = 0.3
+		building_port_throughput_add = 0.3
+		state_trade_capacity_mult = 0.3
+		state_market_access_price_impact = 0.05
+	}
+}
+
+#溯川盆地-溯北/溯川/江北
+state_trait_SuChuanPenDi = {
+	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+
+	modifier = {
+		building_group_bg_ranching_throughput_add = 0.25
+		building_group_bg_agriculture_throughput_add = 0.05
+
+	}
+}
+#溯川矿区-溯北/溯川
+state_trait_SuChuanKuangQu = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_ore.dds"
+
+	modifier = {
+		building_lead_mine_throughput_add = 0.25
+		building_sulfur_mine_throughput_add = 0.25
+		# 1.15.0 新增铜矿：溯川矿区铅硫伴生，补铜
+		building_copper_mine_throughput_add = 0.2
+	}
+}
+
+#北海港区-海角/北滨/溯北
+state_trait_BeiBuGangQu = {
+	icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+
+	modifier = {
+		building_shipyard_throughput_add = 0.1
+		building_port_throughput_add = 0.1
+		state_trade_capacity_mult = 0.2
+		state_market_access_price_impact = 0.05
+	}
+}
+#北滨雨林-海角/北滨
+state_trait_BeiBuYuLin = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_lumber.dds"
+
+	modifier = {
+		building_group_bg_logging_throughput_add = 0.15
+		goods_output_hardwood_mult = 0.15
+
+	}
+}
+
+#北海矿脉-北滨/海角
+state_trait_BeihaiKuangQu = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_ore.dds"
+
+	modifier = {
+		building_iron_mine_throughput_add = 0.15
+		building_lead_mine_throughput_add = 0.1
+		building_coal_mine_throughput_add = 0.1
+		# 1.15.0 新增铜矿：北海矿脉为铁铅铜多金属矿带
+		building_copper_mine_throughput_add = 0.15
+	}
+}
+
+#宁海钻石-宁海
+state_trait_NingHaiZuanShi = {
+	icon = "gfx/interface/icons/state_trait_icons/turquoise.dds"
+
+	modifier = {
+		building_gold_mine_throughput_add = 0.2
+	}
+}
+#北海油田-北滨/宁海
+state_trait_BeiHaiYouTian = {
+	icon = "gfx/interface/icons/state_trait_icons/tropical_climate.dds"
+
+	modifier = {
+		building_group_bg_oil_extraction_throughput_add = 0.15
+	}
+}
+
+#赤岭矿脉-赤岭/宁海/鸿溪
+state_trait_ChiLingKuangQu = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_ore.dds"
+
+	modifier = {
+		building_iron_mine_throughput_add = 0.33
+		building_lead_mine_throughput_add = 0.1
+		building_coal_mine_throughput_add = 0.15
+		# 1.15.0 新增铜矿：赤岭矿脉对应西澳 Golden Grove / Nifty 铜矿带
+		building_copper_mine_throughput_add = 0.2
+
+	}
+}
+#西海油田-鸿溪/赤岭
+state_trait_XiHaiYouTian = {
+	icon = "gfx/interface/icons/state_trait_icons/tropical_climate.dds"
+
+	modifier = {
+		building_group_bg_oil_extraction_throughput_add = 0.20
+	}
+}
+
+#瑶湾港区
+state_trait_YaoWanGangQu = {
+	icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+
+	modifier = {
+		building_shipyard_throughput_add = 0.3
+		building_port_throughput_add = 0.3
+		state_trade_capacity_mult = 0.30
+		state_market_access_price_impact = 0.05
+	}
+}
+
+#南海矿区-乾江/南海/瑶海
+state_trait_NanHaiKuangQu = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_ore.dds"
+
+	modifier = {
+		building_lead_mine_throughput_add = 0.2
+		building_iron_mine_throughput_add = 0.2
+		# 1.15.0 新增铜矿：南海矿区是澳南多金属矿带，铅铁锌铜共生
+		building_copper_mine_throughput_add = 0.2
+
+
+
+	}
+}
+
+#瀚海金沙-瀚海/金沙
+state_trait_HanHaiJinSha = {
+	icon = "gfx/interface/icons/state_trait_icons/dry_climate.dds"
+
+	modifier = {
+		building_gold_mine_throughput_add = 0.15
+		state_construction_mult = -0.1
+		state_infrastructure_mult = -0.1
+	}
+}
+
+#崖山林区-崖山
+state_trait_YaShanLinQu = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_lumber.dds"
+
+	modifier = {
+		building_group_bg_logging_throughput_add = 0.2
+		goods_output_hardwood_mult = 0.2
+
+	}
+}
+#崖山矿区-崖山
+state_trait_YaShanKuangQu = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_ore.dds"
+
+	modifier = {
+		building_lead_mine_throughput_add = 0.1
+		building_iron_mine_throughput_add = 0.1
+		building_coal_mine_throughput_add = 0.1
+		# 1.15.0 新增铜矿：崖山（塔斯马尼亚）Mount Lyell / Rosebery 历史铜矿带
+		building_copper_mine_throughput_add = 0.15
+
+
+
+
+	}
+}
+
+#长云沃土
+state_trait_ChangYunWoTu = {
+	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+
+	modifier = {
+		goods_output_fruit_mult = 0.2
+		building_group_bg_agriculture_throughput_add = 0.1
+		building_group_bg_ranching_throughput_add = 0.25
+
+	}
+}
+#长云峡
+state_trait_ChangYunXia = {
+	icon = "gfx/interface/icons/state_trait_icons/fjords.dds"
+
+	modifier = {
+		building_shipyard_throughput_add = 0.25
+		building_port_throughput_add = 0.25
+		state_trade_capacity_mult = 0.25
+		state_market_access_price_impact = 0.05
+	}
+}
+#东海渔场
+state_trait_DongHaiYuChang = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_whales.dds"
+
+	modifier = {
+		building_group_bg_whaling_throughput_add = 0.25
+		building_group_bg_fishing_throughput_add = 0.2
+	}
+}
+
+##槐岛雨林
+state_trait_HuaiDaoYuLin = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_lumber.dds"
+
+	modifier = {
+		building_group_bg_logging_throughput_add = 0.25
+		goods_output_hardwood_mult = 0.25
+
+	}
+}
+##林岛油田
+state_trait_HuaiDaoYouTian = {
+	icon = "gfx/interface/icons/state_trait_icons/swamp.dds"
+
+	modifier = {
+		building_group_bg_oil_extraction_throughput_add = 0.1
+	}
+}
+#拓殖区
+state_trait_DAY_soils = {
+	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+
+	modifier = {
+		building_group_bg_plantations_throughput_add = 0.25
+	}
+}
+##汉洲中央油田-溯北/溯川/瀚海
+state_trait_ZhongYangYouTian = {
+	icon = "gfx/interface/icons/state_trait_icons/poor_soils.dds"
+
+	modifier = {
+		building_group_bg_oil_extraction_throughput_add = 0.25
+	}
+}
+
+state_trait_nauru_bird_poop = {
+	icon = "gfx/interface/icons/state_trait_icons/tropical_climate.dds"
+
+	modifier = {
+		building_sulfur_mine_throughput_add = 1
+	}
+}

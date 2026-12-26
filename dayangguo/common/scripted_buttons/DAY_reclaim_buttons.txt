@@ -1,0 +1,177 @@
+﻿# 「收复山河」JE 上的推进按钮：取代原先的 3 个 war decision。
+#
+# 三条硬规则（用户多次强调）：
+#  1. visible 只判「是否已经处理过」，一律不放玩法条件；
+#     玩法条件全部进 possible，按钮因此始终可见、条件不满足时灰显。
+#  2. 条件判定要有兜底：不只认某个中间变量，也认「实际已经占到那块地」。
+#     事件与 JE 都这么写了（如 JE 的 possible 有 day_china_state_count 兜底），
+#     按钮没理由更严——否则变量链一旦断掉，玩家明明占了江宁也推进不了。
+#     这里的兜底地标与 shoufushanhe.8 / .9 的触发点完全一致。
+#  3. 战争由清廷主动挑起，停战交给事件里的 end_truce，不让玩家去满足「无停战」。
+
+# 再启战端：索还江南诸州（对应 shoufushanhe.71）
+day_reclaim_advance_south_button = {
+	name = day_reclaim_advance_south_button
+	desc = day_reclaim_advance_south_button_desc
+	visible = {
+		NOT = {
+			has_variable = china_war_2_fired
+		}
+	}
+	possible = {
+		da_qing_south_targets = yes
+		custom_tooltip = {
+			text = day_reclaim_south_still_open_tt
+			day_jiangnan_owned < 17
+		}
+		custom_tooltip = {
+			text = ready_to_conquer_south_china_tt
+			OR = {
+				has_variable = ready_to_conquer_south_china_var
+				AND = {
+					any_scope_state = {
+						state_region = s:STATE_GUANGDONG
+					}
+					any_scope_state = {
+						state_region = s:STATE_SHAOZHOU
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		set_variable = china_war_2_fired
+		c:CHI = {
+			end_truce = c:DAY
+		}
+		trigger_event = {
+			id = shoufushanhe.71
+			popup = yes
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+# 挥师北上：索还燕云诸州（对应 shoufushanhe.81）
+day_reclaim_advance_north_button = {
+	name = day_reclaim_advance_north_button
+	desc = day_reclaim_advance_north_button_desc
+	visible = {
+		NOT = {
+			has_variable = china_war_3_fired
+		}
+	}
+	possible = {
+		da_qing_north_targets = yes
+		custom_tooltip = {
+			text = day_reclaim_north_still_open_tt
+			day_yanbei_owned < 10
+		}
+		custom_tooltip = {
+			text = day_reclaim_advance_north_req_tt
+			OR = {
+				has_variable = control_south_china_var
+				# 兜底：与 shoufushanhe.8（舆图重光）的地标判定一致
+				any_scope_state = {
+					state_region = s:STATE_NANJING
+				}
+			}
+		}
+	}
+	effect = {
+		set_variable = china_war_3_fired
+		c:CHI = {
+			end_truce = c:DAY
+		}
+		trigger_event = {
+			id = shoufushanhe.81
+			popup = yes
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+# 扫清残氛：最后一战，终结清室名号（对应 shoufushanhe.10）
+day_reclaim_eradicate_qing_button = {
+	name = day_reclaim_eradicate_qing_button
+	desc = day_reclaim_eradicate_qing_button_desc
+	visible = {
+		NOT = {
+			has_variable = china_war_4_fired
+		}
+	}
+	possible = {
+		exists = c:CHI
+		custom_tooltip = {
+			text = day_reclaim_qing_still_open_tt
+			day_china_state_count < 27
+		}
+		custom_tooltip = {
+			text = day_reclaim_eradicate_req_tt
+			OR = {
+				has_variable = control_north_china_var
+				# 兜底：与 shoufushanhe.9（燕云归汉）的地标判定一致
+				any_scope_state = {
+					state_region = s:STATE_BEIJING
+				}
+			}
+		}
+	}
+	effect = {
+		set_variable = china_war_4_fired
+		c:CHI = {
+			end_truce = c:DAY
+		}
+		trigger_event = {
+			id = shoufushanhe.10
+			popup = yes
+		}
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+# 原 launch_war_guangdong_decision（决策菜单）改为收复山河日志上的按钮，
+# 「准备 → 开战」集中在这条日志上，不必去决策菜单找。
+day_reclaim_launch_war_button = {
+	name = day_reclaim_launch_war_button
+	desc = day_reclaim_launch_war_button_desc
+	visible = {
+		has_variable = prepare_for_war_var
+		NOT = {
+			has_variable = china_war_1_fired
+		}
+	}
+	possible = {
+		da_qing_guangdong_targets = yes
+		custom_tooltip = {
+			text = need_to_prepare_first_tt
+			OR = {
+				has_variable = prepared_for_war_var
+				has_variable = rush_the_war_var
+			}
+		}
+		NOT = {
+			ROOT = {
+				has_truce_with = c:CHI
+			}
+		}
+	}
+	effect = {
+		trigger_event = {
+			id = shoufushanhe.4
+			popup = yes
+		}
+		set_variable = china_war_1_fired
+	}
+	ai_chance = {
+		value = 1
+	}
+}
+
+# 一键整合西藏：不打塞外逐虏那一仗，直接把西藏诸州收归汉洲。

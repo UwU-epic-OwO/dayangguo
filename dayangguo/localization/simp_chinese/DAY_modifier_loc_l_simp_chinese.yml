@@ -1,0 +1,32 @@
+﻿l_simp_chinese:
+ # ============================================================
+ # 自定义修饰符的显示名（缺失会直接显示 state_hua_standard_of_living_add 之类的原始 key）
+ # ============================================================
+
+ # ---- 修饰符类型名（modifier_type_definitions）----
+ state_hua_standard_of_living_add: "华族生活水平"
+ country_hua_cultural_acceptance_add: "对华族的文化接纳度"
+ country_fervor_target_hua_add: "对华族的宗教热情"
+
+ state_huaidaotuzhu_standard_of_living_add: "槐岛土著生活水平"
+ country_huaidaotuzhu_cultural_acceptance_add: "对槐岛土著的文化接纳度"
+ country_fervor_target_huaidaotuzhu_add: "对槐岛土著的宗教热情"
+
+ # ---- 静态修饰符名（static_modifiers）----
+ hua_standard_of_living_modifier_positive: "华族生活水平提升"
+ hua_standard_of_living_modifier_negative: "华族生活水平下降"
+
+ hua_cultural_acceptance_modifier_positive: "华族文化接纳度提升"
+ hua_cultural_acceptance_modifier_negative: "华族文化接纳度下降"
+
+ hua_fervor_target_modifier_positive: "华族宗教热情提升"
+ hua_fervor_target_modifier_negative: "华族宗教热情下降"
+
+ huaidaotuzhu_standard_of_living_modifier_positive: "槐岛土著生活水平提升"
+ huaidaotuzhu_standard_of_living_modifier_negative: "槐岛土著生活水平下降"
+
+ huaidaotuzhu_cultural_acceptance_modifier_positive: "槐岛土著文化接纳度提升"
+ huaidaotuzhu_cultural_acceptance_modifier_negative: "槐岛土著文化接纳度下降"
+
+ huaidaotuzhu_fervor_target_modifier_positive: "槐岛土著宗教热情提升"
+ huaidaotuzhu_fervor_target_modifier_negative: "槐岛土著宗教热情下降"

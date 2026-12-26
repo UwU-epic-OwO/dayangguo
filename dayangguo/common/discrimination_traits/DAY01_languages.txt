@@ -1,0 +1,14 @@
+﻿# This list is alphabetically sorted. Please keep it so.
+
+
+
+language_aus_dutch = {
+	type = language
+	trait_group = language_group_germanic
+}
+language_zhouraohanyu = {
+	type = language
+	trait_group = language_group_sinitic
+}
+
+

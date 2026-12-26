@@ -1,0 +1,1430 @@
+﻿namespace = nanyangxinju
+nanyangxinju.01 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = nanyangxinju.01.t
+	desc = nanyangxinju.01.d
+	flavor = nanyangxinju.01.f
+	event_image = {
+		video = "day_hz_school"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	trigger = {
+		exists = c:DAY
+		this ?= c:DAY
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		hidden_effect = {
+			add_electoral_confidence = 0.3
+		}
+	}
+	option = {
+		name = nanyangxinju.01.a
+		default_option = yes
+		trigger_event = {
+			id = nanyangxinju.02
+			popup = yes
+		}
+	}
+}
+
+nanyangxinju.02 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = nanyangxinju.02.t
+	desc = nanyangxinju.02.d
+	flavor = nanyangxinju.02.f
+	event_image = {
+		video = "day_hz_migration"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = nanyangxinju.02.a
+		hidden_effect = {
+			trigger_event = { id = day_memories.2 days = 40 popup = yes }
+		}
+		default_option = yes
+		custom_tooltip = wait_for_recognition_tt
+	}
+}
+
+nanyangxinju.03 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = nanyangxinju.03.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { OR = { has_variable = completed_luzon_var c:PHI ?= { is_subject_of = root } s:STATE_LUZON.region_state:DAY ?= { owner = root } } OR = { has_variable = completed_east_india_var c:DEI ?= { is_subject_of = root } c:HZN ?= { is_subject_of = root } c:XJE ?= { is_subject_of = root } } } desc = da_nanyangxinju_03_0.d }
+			triggered_desc = { trigger = { has_variable = china_unified_var } desc = da_nanyangxinju_03_1.d }
+			triggered_desc = { desc = nanyangxinju.03.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { OR = { has_variable = completed_luzon_var c:PHI ?= { is_subject_of = root } s:STATE_LUZON.region_state:DAY ?= { owner = root } } OR = { has_variable = completed_east_india_var c:DEI ?= { is_subject_of = root } c:HZN ?= { is_subject_of = root } c:XJE ?= { is_subject_of = root } } } desc = da_nanyangxinju_03_0.f }
+			triggered_desc = { trigger = { has_variable = china_unified_var } desc = da_nanyangxinju_03_1.f }
+			triggered_desc = { desc = nanyangxinju.03.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_chart"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = nanyangxinju.03.a
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = da_sent_south } } set_variable = da_sent_south }
+		}
+		default_option = yes
+		trigger_event = {
+			id = nanyangxinju.11
+			popup = yes
+		}
+		trigger_event = {
+			id = nanyangxinju.21
+			popup = yes
+		}
+	}
+}
+
+nanyangxinju.11 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = nanyangxinju.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { OR = { has_variable = completed_luzon_var c:PHI ?= { is_subject_of = root } s:STATE_LUZON.region_state:DAY ?= { owner = root } } } desc = da_nanyangxinju_11_0.d }
+			triggered_desc = { desc = nanyangxinju.11.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { OR = { has_variable = completed_luzon_var c:PHI ?= { is_subject_of = root } s:STATE_LUZON.region_state:DAY ?= { owner = root } } } desc = da_nanyangxinju_11_0.f }
+			triggered_desc = { desc = nanyangxinju.11.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_registry"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = nanyangxinju.11.a
+		default_option = yes
+		add_journal_entry = {
+			type = je_reclaim_luzon
+			target = root
+		}
+	}
+}
+
+nanyangxinju.12 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = nanyangxinju.12.t
+	desc = nanyangxinju.12.d
+	flavor = nanyangxinju.12.f
+	event_image = {
+		video = "day_hz_council"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		# create all the state scopes for later use
+		every_state_in_indonesia = {
+			limit = {
+				OR = {
+					this.state_region = s:STATE_LUZON
+					this.state_region = s:STATE_VISAYAS
+					this.state_region = s:STATE_MINDANAO
+				}
+			}
+			root = {
+				add_to_variable_list = {
+					target = PREV
+					name = xjc_states_list
+				}
+			}
+		}
+	}
+	option = {
+		name = nanyangxinju.12.a
+		default_option = yes
+		# add core
+		every_in_list = {
+			variable = xjc_states_list
+			limit = {
+				NOT = {
+					c:DAY ?= owner
+				}
+			}
+			set_state_owner = c:DAY
+		}
+	}
+	option = {
+		name = nanyangxinju.12.b
+		trigger = { OR = { NOT = { exists = c:XJC } c:XJC ?= { day_manageable = yes } } }
+		# release subjects
+		if = {
+			limit = { NOT = { exists = c:XJC } }
+			random_state_in_indonesia = {
+				limit = {
+					this.state_region = s:STATE_LUZON
+					# 汉洲自己持有，或由汉洲的附庸（如已臣服的菲律宾）持有。
+					# 不能只写 owner = c:DAY —— 吕宋线有一条完成方式就是
+					# 「使菲律宾成为附庸」，那时三州归 PHI，只认 DAY 会取不到州，
+					# 导致 create_country 失败、都护府建不出来。
+					OR = {
+						owner = c:DAY
+						owner = {
+							is_subject_of = c:DAY
+						}
+					}
+				}
+				save_scope_as = luzon_scope
+			}
+			create_country = {
+				origin = root
+				tag = XJC
+				state = scope:luzon_scope
+			}
+			create_diplomatic_pact = {
+				country = c:XJC
+				type = colony
+			}
+		}
+		c:XJC ?= {
+			DAY_subject_laws_effect = yes
+			DAY_subject_strategy_effect = yes
+		}
+		every_in_list = {
+			variable = xjc_states_list
+			limit = {
+				NOT = {
+					c:XJC ?= owner
+				}
+			}
+			set_state_owner = c:XJC
+		}
+	}
+	option = {
+		name = nanyangxinju.12.c
+		trigger = {
+			s:STATE_LUZON = {
+				any_scope_state = {
+					AND = {
+						owner != c:DAY
+						owner = {
+							is_subject_of = c:DAY
+						}
+					}
+				}
+			}
+		}
+		s:STATE_LUZON = {
+			random_scope_state = {
+				limit = {
+					owner = {
+						is_subject_of = c:DAY
+					}
+				}
+				owner = {
+					save_scope_as = owner_of_luzon_scope
+				}
+			}
+		}
+		change_relations = {
+			country = scope:owner_of_luzon_scope
+			value = 100
+		}
+		scope:owner_of_luzon_scope = {
+			remove_primary_culture = cu:spanish
+			add_primary_culture = cu:hua
+			if = {
+				limit = {
+					has_modifier = modifier_hua_uprising_support
+				}
+				remove_modifier = modifier_hua_uprising_support
+			}
+			copy_laws = c:DAY
+		}
+		every_in_list = {
+			variable = xjc_states_list
+			limit = {
+				NOT = {
+					scope:owner_of_luzon_scope ?= owner
+				}
+			}
+			set_state_owner = scope:owner_of_luzon_scope
+		}
+	}
+	option = {
+		name = nanyangxinju.12.e
+		trigger = {
+			exists = c:HZN
+		}
+		every_in_list = {
+			variable = xjc_states_list
+			limit = {
+				NOT = {
+					c:HZN ?= owner
+				}
+			}
+			set_state_owner = c:HZN
+		}
+	}
+}
+
+nanyangxinju.13 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = nanyangxinju.13.t
+	desc = nanyangxinju.13.d
+	flavor = nanyangxinju.13.f
+	event_image = {
+		video = "day_hz_shrine"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = nanyangxinju.13.a
+		default_option = yes
+		if = {
+			limit = {
+				s:STATE_LUZON = {
+					any_scope_state = {
+						owner != c:DAY
+					}
+				}
+			}
+			s:STATE_LUZON = {
+				random_scope_state = {
+					owner = {
+						save_scope_as = owner_of_luzon_scope
+					}
+				}
+			}
+			scope:owner_of_luzon_scope = {
+				set_state_religion = rel:confucian
+				every_scope_pop = {
+					limit = {
+						culture != cu:hua
+						OR = {
+							state.state_region = s:STATE_LUZON
+							state.state_region = s:STATE_VISAYAS
+							state.state_region = s:STATE_MINDANAO
+						}
+					}
+					change_pop_culture = {
+						target = cu:hua
+						value = 0.1
+					}
+				}
+				every_scope_pop = {
+					limit = {
+						culture = cu:hua
+					}
+					change_pop_religion = {
+						target = rel:confucian
+						value = 0.5
+					}
+				}
+			}
+		}
+		else = {
+			s:STATE_LUZON = {
+				region_state:DAY ?= {
+					every_scope_pop = {
+						limit = {
+							culture = cu:hua
+						}
+						change_pop_religion = {
+							target = rel:confucian
+							value = 0.5
+						}
+					}
+					every_scope_pop = {
+						limit = {
+							culture != cu:hua
+						}
+						change_pop_culture = {
+							target = cu:hua
+							value = 0.1
+						}
+					}
+				}
+			}
+			s:STATE_VISAYAS = {
+				region_state:DAY ?= {
+					every_scope_pop = {
+						limit = {
+							culture = cu:hua
+						}
+						change_pop_religion = {
+							target = rel:confucian
+							value = 0.5
+						}
+					}
+					every_scope_pop = {
+						limit = {
+							culture != cu:hua
+						}
+						change_pop_culture = {
+							target = cu:hua
+							value = 0.1
+						}
+					}
+				}
+			}
+			s:STATE_MINDANAO = {
+				region_state:DAY ?= {
+					every_scope_pop = {
+						limit = {
+							culture = cu:hua
+						}
+						change_pop_religion = {
+							target = rel:confucian
+							value = 0.5
+						}
+					}
+					every_scope_pop = {
+						limit = {
+							culture != cu:hua
+						}
+						change_pop_culture = {
+							target = cu:hua
+							value = 0.1
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+nanyangxinju.14 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = nanyangxinju.14.t
+	desc = nanyangxinju.14.d
+	flavor = nanyangxinju.14.f
+	event_image = {
+		video = "day_hz_muster"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = nanyangxinju.14.a
+		default_option = yes
+		create_country = {
+			origin = c:PHI
+			province = p:xD2AEEB
+			on_created = {
+				remove_primary_culture = cu:spanish
+				add_primary_culture = cu:hua
+				set_country_type = recognized
+				save_scope_as = hua_uprising_country_scope
+				c:DAY = {
+					create_diplomatic_pact = {
+						country = scope:hua_uprising_country_scope
+						type = protectorate
+					}
+				}
+				s:STATE_LUZON = {
+					set_owner_of_provinces = {
+						country = PREV
+						provinces = {
+							xD2AEEB
+							x5ED347
+							xECF5E9
+							xCDE626
+							x795BD8
+							x1C8BCF
+							xF4CD9C
+							x51BC8C
+							x33B5F8
+							x5C0D4C
+							xB08546
+							x95102A
+							x707061
+							xE173C4
+							x63FA56
+							xEB310E
+						}
+					}
+				}
+				c:PHI = {
+					every_scope_pop = {
+						limit = {
+							culture = cu:hua
+						}
+						move_pop = scope:hua_uprising_country_scope.capital
+					}
+				}
+				add_modifier = {
+					name = modifier_hua_uprising_support
+					days = 1825
+				}
+				create_diplomatic_play = {
+					target_country = c:PHI
+					type = dp_annex_war
+					annex_as_civil_war = yes
+					escalation = 80
+					add_initiator_backers = {
+						c:DAY
+					}
+					add_war_goal = {
+						holder = c:PHI
+						type = annex_country
+						target_country = scope:hua_uprising_country_scope
+					}
+				}
+			}
+		}
+	}
+}
+
+nanyangxinju.21 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = nanyangxinju.21.t
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { OR = { has_variable = completed_east_india_var c:DEI ?= { is_subject_of = root } c:HZN ?= { is_subject_of = root } c:XJE ?= { is_subject_of = root } } } desc = da_nanyangxinju_21_0.d }
+			triggered_desc = { desc = nanyangxinju.21.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { OR = { has_variable = completed_east_india_var c:DEI ?= { is_subject_of = root } c:HZN ?= { is_subject_of = root } c:XJE ?= { is_subject_of = root } } } desc = da_nanyangxinju_21_0.f }
+			triggered_desc = { desc = nanyangxinju.21.f }
+		}
+	}
+	event_image = {
+		video = "day_hz_market"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = nanyangxinju.21.a
+		default_option = yes
+		add_journal_entry = {
+			type = je_influence_east_india
+			target = root
+		}
+	}
+}
+
+nanyangxinju.22 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = nanyangxinju.22.t
+	desc = nanyangxinju.22.d
+	flavor = nanyangxinju.22.f
+	event_image = {
+		video = "day_hz_treaty"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = nanyangxinju.22.a
+		default_option = yes
+		if = {
+			limit = {
+				exists = c:HZN
+			}
+			s:STATE_SUNDA_ISLANDS = {
+				region_state:POR = {
+					if = {
+						limit = {
+							exists = this
+						}
+						set_state_owner = c:HZN
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				exists = c:XJD
+			}
+			s:STATE_SUNDA_ISLANDS = {
+				region_state:POR = {
+					if = {
+						limit = {
+							exists = this
+						}
+						set_state_owner = c:XJD
+					}
+				}
+			}
+		}
+		else = {
+			s:STATE_SUNDA_ISLANDS = {
+				region_state:POR = {
+					if = {
+						limit = {
+							exists = this
+						}
+						set_state_owner = c:DAY
+					}
+				}
+			}
+		}
+		s:STATE_GUANGDONG = {
+			region_state:POR = {
+				if = {
+					limit = {
+						exists = this
+					}
+					set_state_owner = c:DAY
+				}
+			}
+		}
+		c:POR = {
+			set_owes_obligation_to = {
+				country = c:DAY
+				setting = yes
+			}
+		}
+		change_relations = {
+			country = c:POR
+			value = 50
+		}
+		create_treaty = {
+			name = treaty_of_macau
+			first_country = c:DAY
+			second_country = c:POR
+			is_draft = no
+			binding_period = {
+				years = 5
+			}
+			articles_to_create = {
+				{
+					article = trade_privilege
+					source_country = c:DAY
+					target_country = c:POR
+				}
+				{
+					article = trade_privilege
+					source_country = c:POR
+					target_country = c:DAY
+				}
+				{
+					article = take_on_debt
+					source_country = c:DAY
+					target_country = c:POR
+				}
+			}
+		}
+	}
+	option = {
+		name = nanyangxinju.22.b
+		s:STATE_SUNDA_ISLANDS = {
+			add_claim = c:DAY
+		}
+		change_relations = {
+			country = c:POR
+			value = -30
+		}
+	}
+}
+
+nanyangxinju.23 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = nanyangxinju.23.t
+	desc = nanyangxinju.23.d
+	flavor = nanyangxinju.23.f
+	event_image = {
+		video = "day_hz_chart"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	immediate = {
+		# give britain sumatra if they helped you
+		if = {
+			limit = {
+				has_variable = british_sumatra_deal_var
+			}
+			every_state_in_indonesia = {
+				limit = {
+					OR = {
+						this.state_region = s:STATE_NORTH_SUMATRA
+						this.state_region = s:STATE_SOUTH_SUMATRA
+						this.state_region = s:STATE_ACEH
+					}
+					NOT = {
+						this.owner = c:GBR
+					}
+				}
+				set_state_owner = c:GBR
+				set_state_type = unincorporated
+			}
+		}
+		# create all the state scopes for later use
+		every_state_in_indonesia = {
+			limit = {
+				# 婆罗洲三州整体封给都护府；与选项一的区别在「直辖 vs 附庸」，
+				# 不在领土多少
+				OR = {
+					this.state_region = s:STATE_WEST_BORNEO
+					this.state_region = s:STATE_EAST_BORNEO
+					this.state_region = s:STATE_NORTH_BORNEO
+				}
+				NOT = {
+					c:LAN ?= owner
+				}
+			}
+			root = {
+				add_to_variable_list = {
+					target = PREV
+					name = xja_states_list
+				}
+			}
+		}
+		every_state_in_indonesia = {
+			limit = {
+				OR = {
+					this.state_region = s:STATE_CELEBES
+					this.state_region = s:STATE_MOLUCCAS
+					this.state_region = s:STATE_SUNDA_ISLANDS
+				}
+				NOT = {
+					this.owner = c:POR
+				}
+			}
+			root = {
+				add_to_variable_list = {
+					target = PREV
+					name = xjd_states_list
+				}
+			}
+		}
+		every_state_in_indonesia = {
+			limit = {
+				OR = {
+					this.state_region = s:STATE_WEST_JAVA
+					this.state_region = s:STATE_EAST_JAVA
+					this.state_region = s:STATE_CENTRAL_JAVA
+				}
+			}
+			root = {
+				add_to_variable_list = {
+					target = PREV
+					name = xje_states_list
+				}
+			}
+		}
+		every_state_in_indonesia = {
+			limit = {
+				OR = {
+					this.state_region = s:STATE_NORTH_SUMATRA
+					this.state_region = s:STATE_SOUTH_SUMATRA
+					this.state_region = s:STATE_ACEH
+				}
+			}
+			root = {
+				add_to_variable_list = {
+					target = PREV
+					name = xjf_states_list
+				}
+			}
+		}
+		every_state_in_indonesia = {
+			limit = {
+				OR = {
+					this.state_region = s:STATE_WEST_BORNEO
+					this.state_region = s:STATE_EAST_BORNEO
+					this.state_region = s:STATE_NORTH_BORNEO
+					this.state_region = s:STATE_CELEBES
+					this.state_region = s:STATE_MOLUCCAS
+					this.state_region = s:STATE_SUNDA_ISLANDS
+					this.state_region = s:STATE_WEST_JAVA
+					this.state_region = s:STATE_EAST_JAVA
+					this.state_region = s:STATE_CENTRAL_JAVA
+					this.state_region = s:STATE_NORTH_SUMATRA
+					this.state_region = s:STATE_SOUTH_SUMATRA
+					this.state_region = s:STATE_ACEH
+				}
+				NOT = {
+					this.owner = c:POR
+				}
+			}
+			root = {
+				add_to_variable_list = {
+					target = PREV
+					name = hzn_has_sumatra_list
+				}
+			}
+		}
+		every_state_in_indonesia = {
+			limit = {
+				OR = {
+					this.state_region = s:STATE_WEST_BORNEO
+					this.state_region = s:STATE_EAST_BORNEO
+					this.state_region = s:STATE_NORTH_BORNEO
+					this.state_region = s:STATE_CELEBES
+					this.state_region = s:STATE_MOLUCCAS
+					this.state_region = s:STATE_SUNDA_ISLANDS
+					this.state_region = s:STATE_WEST_JAVA
+					this.state_region = s:STATE_EAST_JAVA
+					this.state_region = s:STATE_CENTRAL_JAVA
+				}
+				NOT = {
+					this.owner = c:POR
+				}
+			}
+			root = {
+				add_to_variable_list = {
+					target = PREV
+					name = hzn_no_sumatra_list
+				}
+			}
+		}
+		# 自動吞併印度尼西亞全部州（含中立國與東印度附庸），免去玩家逐一宣戰的麻煩。
+		# 三個選項都會繼承這一步，選項只決定之後把哪些州轉給新附庸。
+		# 例外僅兩種：玩家自身領地、葡萄牙屬地、以及依英漢協約割讓給英國的蘇門答臘。
+		every_state_in_indonesia = {
+			limit = {
+				NOT = {
+					owner = c:DAY
+				}
+				NOT = {
+					owner = c:POR
+				}
+				# 蘭芳的領地不割讓：它的去留由 nanyangxinju.25 單獨決定
+				NOT = {
+					AND = { exists = c:LAN owner = c:LAN }
+				}
+				# 菲律賓（呂宋／棉蘭老／米沙鄢）屬於南洋線的另一塊拼圖，
+				# 由 je_reclaim_luzon 單獨處理，這裡不碰
+				NOT = {
+					OR = {
+						state_region = s:STATE_LUZON
+						state_region = s:STATE_MINDANAO
+						state_region = s:STATE_VISAYAS
+					}
+				}
+				NOT = {
+					AND = {
+						root = {
+							has_variable = british_sumatra_deal_var
+						}
+						OR = {
+							this.state_region = s:STATE_NORTH_SUMATRA
+							this.state_region = s:STATE_SOUTH_SUMATRA
+							this.state_region = s:STATE_ACEH
+						}
+					}
+				}
+			}
+			set_state_owner = c:DAY
+		}
+	}
+	option = {
+		name = nanyangxinju.23.a
+		default_option = yes
+		# add core
+		if = {
+			limit = {
+				has_variable = british_sumatra_deal_var
+			}
+			every_in_list = {
+				variable = hzn_no_sumatra_list
+				limit = {
+					NOT = {
+						c:DAY ?= owner
+					}
+				}
+				set_state_owner = c:DAY
+			}
+		}
+		else = {
+			every_in_list = {
+				variable = hzn_has_sumatra_list
+				limit = {
+					NOT = {
+						c:DAY ?= owner
+					}
+				}
+				set_state_owner = c:DAY
+			}
+		}
+		every_state_in_indonesia = {
+			limit = {
+				owner = c:DAY
+			}
+			set_state_type = incorporated
+		}
+	}
+	option = {
+		name = nanyangxinju.23.b
+		# release subjects
+		custom_tooltip = {
+			text = create_xja_tt
+			# immediate 已把婆罗洲（兰芳所属除外）划给 DAY，
+			# 所以这里从「DAY 拥有的婆罗洲州」里取首都。
+			# 原来的写法排除兰芳所属，一旦兰芳占着西婆罗洲就取不到州，
+			# scope 未定义导致 create_country 整个失败（XJA 不成立）。
+			random_state_in_indonesia = {
+				limit = {
+					OR = {
+						this.state_region = s:STATE_WEST_BORNEO
+						this.state_region = s:STATE_EAST_BORNEO
+						this.state_region = s:STATE_NORTH_BORNEO
+					}
+					owner = c:DAY
+				}
+				save_scope_as = west_borneo_scope
+			}
+			create_country = {
+				origin = root
+				tag = XJA
+				state = scope:west_borneo_scope
+			}
+			create_diplomatic_pact = {
+				country = c:XJA
+				type = colony
+			}
+			c:XJA ?= {
+				DAY_subject_laws_effect = yes
+				DAY_subject_strategy_effect = yes
+			}
+			every_in_list = {
+				variable = xja_states_list
+				limit = {
+					NOT = {
+						c:XJA ?= owner
+					}
+				}
+				set_state_owner = c:XJA
+			}
+		}
+		custom_tooltip = {
+			text = create_xjd_tt
+			random_state_in_indonesia = {
+			limit = {
+				this.state_region = s:STATE_MOLUCCAS
+			}
+			save_scope_as = moluccas_scope
+			}
+			create_country = {
+				origin = root
+				tag = XJD
+				state = scope:moluccas_scope
+			}
+			create_diplomatic_pact = {
+				country = c:XJD
+				type = colony
+			}
+			c:XJD ?= {
+				DAY_subject_laws_effect = yes
+				DAY_subject_strategy_effect = yes
+			}
+			every_in_list = {
+				variable = xjd_states_list
+				limit = {
+					NOT = {
+						c:XJD ?= owner
+					}
+				}
+				set_state_owner = c:XJD
+			}
+		}
+		custom_tooltip = {
+			text = create_xje_tt
+			random_state_in_indonesia = {
+			limit = {
+				this.state_region = s:STATE_WEST_JAVA
+			}
+			save_scope_as = west_java_scope
+			}
+			create_country = {
+				origin = root
+				tag = XJE
+				state = scope:west_java_scope
+			}
+			create_diplomatic_pact = {
+				country = c:XJE
+				type = colony
+			}
+			c:XJE ?= {
+				DAY_subject_laws_effect = yes
+				DAY_subject_strategy_effect = yes
+			}
+			every_in_list = {
+				variable = xje_states_list
+				limit = {
+					NOT = {
+						c:XJE ?= owner
+					}
+				}
+				set_state_owner = c:XJE
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_variable = british_sumatra_deal_var
+				}
+			}
+			custom_tooltip = {
+				text = create_xjf_tt
+				random_state_in_indonesia = {
+				limit = {
+					this.state_region = s:STATE_SOUTH_SUMATRA
+				}
+				save_scope_as = south_sumatra_scope
+				}
+				create_country = {
+					origin = root
+					tag = XJF
+					state = scope:south_sumatra_scope
+				}
+				create_diplomatic_pact = {
+					country = c:XJF
+					type = colony
+				}
+				c:XJF ?= {
+					DAY_subject_laws_effect = yes
+					DAY_subject_strategy_effect = yes
+				}
+				every_in_list = {
+					variable = xjf_states_list
+					limit = {
+						NOT = {
+							c:XJF ?= owner
+						}
+					}
+					set_state_owner = c:XJF
+				}
+			}
+		}
+	}
+	option = {
+		name = nanyangxinju.23.c
+		trigger = { OR = { NOT = { exists = c:HZN } c:HZN ?= { day_manageable = yes } } }
+		# release nanyang
+		custom_tooltip = {
+			text = create_hzn_tt
+			if = {
+				limit = { NOT = { exists = c:HZN } }
+				random_state_in_indonesia = {
+				limit = {
+					this.state_region = s:STATE_WEST_BORNEO
+				}
+				save_scope_as = west_borneo_scope
+				}
+				create_country = {
+					origin = root
+					tag = HZN
+					state = scope:west_borneo_scope
+				}
+				create_diplomatic_pact = {
+					country = c:HZN
+					type = dominion
+				}
+			}
+			if = {
+				limit = {
+					has_variable = british_sumatra_deal_var
+				}
+				every_in_list = {
+					variable = hzn_no_sumatra_list
+					limit = {
+						NOT = {
+							c:HZN ?= owner
+						}
+					}
+					set_state_owner = c:HZN
+				}
+			}
+			else = {
+				every_in_list = {
+					variable = hzn_has_sumatra_list
+					limit = {
+						NOT = {
+							c:HZN ?= owner
+						}
+					}
+					set_state_owner = c:HZN
+				}
+			}
+			c:HZN ?= {
+				DAY_subject_laws_effect = yes
+				DAY_subject_strategy_effect = yes
+			}
+		}
+		if = {
+			limit = {
+				exists = c:XJC
+			}
+			c:HZN ?= {
+				annex = c:XJC
+			}
+		}
+		# 若吕宋先于东印度归汉，建立都护府时一并交其管辖
+		if = {
+			limit = {
+				any_scope_state = {
+					owner = c:DAY
+					state_region = s:STATE_LUZON
+				}
+			}
+			custom_tooltip = hzn_takes_luzon_tt
+			every_state = {
+				limit = {
+					owner = c:DAY
+					state_region = s:STATE_LUZON
+				}
+				set_state_owner = c:HZN
+			}
+		}
+	}
+}
+
+nanyangxinju.24 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = nanyangxinju.24.t
+	desc = nanyangxinju.24.d
+	flavor = nanyangxinju.24.f
+	event_image = {
+		video = "day_hz_registry"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = nanyangxinju.24.a
+		default_option = yes
+		create_diplomatic_pact = {
+			country = c:LAN
+			type = protectorate
+		}
+	}
+}
+
+nanyangxinju.25 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = nanyangxinju.25.t
+	desc = nanyangxinju.25.d
+	flavor = nanyangxinju.25.f
+	event_image = {
+		video = "day_hz_council"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	trigger = {
+		exists = c:DAY
+		c:LAN ?= {
+			is_subject_of = c:DAY
+		}
+		has_variable = completed_east_india_var
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = nanyangxinju.25.a
+		default_option = yes
+		# 汉洲直辖兰芳：无论婆罗洲都护府（XJA）是否存在，都由汉洲本体接收
+		annex = c:LAN
+	}
+	option = {
+		name = nanyangxinju.25.e
+		if = {
+			limit = {
+				exists = c:XJA
+			}
+			# 交由婆罗洲的殖民政权接管，汉洲本土不直接吃下
+			c:XJA = {
+				annex = c:LAN
+			}
+		}
+		else = {
+			# 没有都护府可托付时，退回汉洲直辖
+			annex = c:LAN
+		}
+	}
+	option = {
+		name = nanyangxinju.25.b
+		if = {
+			limit = {
+				exists = c:XJA
+			}
+			c:LAN = {
+				annex = c:XJA
+			}
+		}
+		else = {
+			s:STATE_WEST_BORNEO = {
+				region_state:DAY ?= {
+					set_state_owner = c:LAN
+				}
+			}
+			s:STATE_NORTH_BORNEO = {
+				region_state:DAY ?= {
+					set_state_owner = c:LAN
+				}
+			}
+			s:STATE_EAST_BORNEO = {
+				region_state:DAY ?= {
+					set_state_owner = c:LAN
+				}
+			}
+		}
+		create_diplomatic_pact = {
+			country = c:LAN
+			type = puppet
+		}
+	}
+	option = {
+		name = nanyangxinju.25.c
+		if = {
+			limit = {
+				exists = c:XJA
+			}
+			# XJA 是臨時殼子，可能建都於婆羅洲任一州；把它在婆羅洲的全部領土還給蘭芳
+			every_state_in_indonesia = {
+				limit = {
+					OR = {
+						this.state_region = s:STATE_WEST_BORNEO
+						this.state_region = s:STATE_EAST_BORNEO
+						this.state_region = s:STATE_NORTH_BORNEO
+					}
+					owner = c:XJA
+				}
+				set_state_owner = c:LAN
+			}
+		}
+		else = {
+			s:STATE_WEST_BORNEO.region_state:DAY = {
+				set_state_owner = c:LAN
+			}
+		}
+		remove_diplomatic_pact = {
+			country = c:LAN
+			type = protectorate
+		}
+		create_treaty = {
+			name = treaty_of_lanfang
+			first_country = c:DAY
+			second_country = c:LAN
+			is_draft = no
+			binding_period = {
+				years = 99
+			}
+			articles_to_create = {
+				{
+					article = trade_privilege
+					source_country = c:DAY
+					target_country = c:LAN
+				}
+				{
+					article = trade_privilege
+					source_country = c:LAN
+					target_country = c:DAY
+				}
+				{
+					article = alliance
+				}
+			}
+		}
+	}
+}
+
+nanyangxinju.26 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = nanyangxinju.26.t
+	desc = nanyangxinju.26.d
+	flavor = nanyangxinju.26.f
+	event_image = {
+		video = "day_hz_treaty"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = nanyangxinju.26.a
+		default_option = yes
+		day_sumatra_agreement_effect = yes
+		change_relations = {
+			country = c:GBR
+			value = 30
+		}
+		create_diplomatic_play = {
+			target_country = c:DEI
+			escalation = 80
+			type = dp_annex_war
+			add_initiator_backers = {
+				c:GBR
+			}
+			add_target_backers = {
+				c:NET
+			}
+			add_war_goal = {
+				holder = c:GBR
+				type = enforce_treaty_article
+				primary_demand = yes
+				target_country = c:NET
+				article = {
+					article = foreign_investment_rights
+					source_country = c:GBR
+					target_country = c:NET
+				}
+			}
+			add_war_goal = {
+				holder = c:NET
+				type = humiliation
+				primary_demand = yes
+				target_country = c:GBR
+			}
+			add_war_goal = {
+				holder = c:DEI
+				type = conquer_state
+				target_state = s:STATE_HUAIBEI.region_state:DAY
+			}
+			add_war_goal = {
+				holder = c:DEI
+				type = conquer_state
+				target_state = s:STATE_HUAIXI.region_state:DAY
+			}
+			add_war_goal = {
+				holder = c:DEI
+				type = conquer_state
+				target_state = s:STATE_HUAINAN.region_state:DAY
+			}
+			add_war_goal = {
+				holder = c:DEI
+				type = conquer_state
+				target_state = s:STATE_HUAIDONG.region_state:DAY
+			}
+		}
+	}
+	after = {
+		change_infamy = -80
+	}
+}
+
+nanyangxinju.31 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	title = nanyangxinju.31.t
+	desc = nanyangxinju.31.d
+	flavor = nanyangxinju.31.f
+	event_image = {
+		video = "day_hz_passage"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	trigger = {
+		has_variable = completed_east_india_var
+		has_variable = completed_luzon_var
+	}
+	cooldown = {
+		days = never_fire_again_modifier_time
+	}
+	option = {
+		name = nanyangxinju.31.a
+		default_option = yes
+		# 南洋與中原兩線互不阻塞：中原線尚未起步時，由南洋終局接上主線；
+		# 若中原線已在進行（已選路線、已備戰、或已開戰），則不重複觸發。
+		if = {
+			limit = {
+				NOT = {
+					OR = {
+						has_variable = china_first_var
+						has_variable = prepare_for_war_var
+						has_variable = china_war_1_fired
+					}
+				}
+			}
+			# 同理：山河 JE 由 china_first_var 门控
+			set_variable = china_first_var
+			trigger_event = {
+				id = shoufushanhe.1
+				popup = yes
+			}
+		}
+		add_modifier = {
+			name = modifier_hegemon_of_south_china_sea
+			days = never_fire_again_modifier_time
+		}
+		custom_tooltip = {
+			text = claims_after_nanyang_tt
+			every_state_region = {
+				limit = {
+					OR = {
+						is_in_geographic_region = geographic_region_east_africa
+						is_in_geographic_region = geographic_region_indochina
+						is_in_geographic_region = geographic_region_india
+						this = s:STATE_SINAI
+						this = s:STATE_INDIAN_OCEAN_TERRITORY
+						this = s:STATE_YEMEN
+					}
+				}
+				add_claim = c:DAY
+			}
+		}
+	}
+}

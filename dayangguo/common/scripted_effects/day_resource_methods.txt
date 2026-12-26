@@ -1,0 +1,314 @@
+﻿day_production_effect = {
+	every_scope_state = {
+		if = {
+			limit = { has_building = building_rubber_plantation }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_rubber_plantation production_method = automatic_irrigation_building_rubber_plantation } can_activate_production_method = { building_type = building_rubber_plantation production_method = automatic_irrigation_building_rubber_plantation } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_rubber_plantation production_method = automatic_irrigation_building_rubber_plantation } } }
+					activate_production_method = { building_type = building_rubber_plantation production_method = automatic_irrigation_building_rubber_plantation }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_rubber_plantation }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_rubber_plantation production_method = slave_exploitation_rubber } can_activate_production_method = { building_type = building_rubber_plantation production_method = slave_exploitation_rubber } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_rubber_plantation production_method = slave_exploitation_rubber } } }
+					activate_production_method = { building_type = building_rubber_plantation production_method = slave_exploitation_rubber }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_rubber_plantation production_method = worker_exploitation_rubber } can_activate_production_method = { building_type = building_rubber_plantation production_method = worker_exploitation_rubber } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_rubber_plantation production_method = worker_exploitation_rubber } } }
+					activate_production_method = { building_type = building_rubber_plantation production_method = worker_exploitation_rubber }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_rubber_plantation }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_rubber_plantation production_method = pm_steam_rail_transport } can_activate_production_method = { building_type = building_rubber_plantation production_method = pm_steam_rail_transport } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_rubber_plantation production_method = pm_steam_rail_transport } } }
+					activate_production_method = { building_type = building_rubber_plantation production_method = pm_steam_rail_transport }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_logging_camp }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_logging_camp production_method = pm_electric_saw_mills } can_activate_production_method = { building_type = building_logging_camp production_method = pm_electric_saw_mills } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_logging_camp production_method = pm_electric_saw_mills } } }
+					activate_production_method = { building_type = building_logging_camp production_method = pm_electric_saw_mills }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_logging_camp production_method = pm_saw_mills } can_activate_production_method = { building_type = building_logging_camp production_method = pm_saw_mills } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_logging_camp production_method = pm_saw_mills } } }
+					activate_production_method = { building_type = building_logging_camp production_method = pm_saw_mills }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_oil_rig }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_oil_rig production_method = pm_combustion_derricks } can_activate_production_method = { building_type = building_oil_rig production_method = pm_combustion_derricks } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_oil_rig production_method = pm_combustion_derricks } } }
+					activate_production_method = { building_type = building_oil_rig production_method = pm_combustion_derricks }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_coal_mine }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_coal_mine production_method = pm_diesel_pump_building_coal_mine } can_activate_production_method = { building_type = building_coal_mine production_method = pm_diesel_pump_building_coal_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_coal_mine production_method = pm_diesel_pump_building_coal_mine } } }
+					activate_production_method = { building_type = building_coal_mine production_method = pm_diesel_pump_building_coal_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_coal_mine production_method = pm_condensing_engine_pump_building_coal_mine } can_activate_production_method = { building_type = building_coal_mine production_method = pm_condensing_engine_pump_building_coal_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_coal_mine production_method = pm_condensing_engine_pump_building_coal_mine } } }
+					activate_production_method = { building_type = building_coal_mine production_method = pm_condensing_engine_pump_building_coal_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_coal_mine production_method = pm_atmospheric_engine_pump_building_coal_mine } can_activate_production_method = { building_type = building_coal_mine production_method = pm_atmospheric_engine_pump_building_coal_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_coal_mine production_method = pm_atmospheric_engine_pump_building_coal_mine } } }
+					activate_production_method = { building_type = building_coal_mine production_method = pm_atmospheric_engine_pump_building_coal_mine }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_coal_mine }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_coal_mine production_method = pm_dynamite_building_coal_mine } can_activate_production_method = { building_type = building_coal_mine production_method = pm_dynamite_building_coal_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_coal_mine production_method = pm_dynamite_building_coal_mine } } }
+					activate_production_method = { building_type = building_coal_mine production_method = pm_dynamite_building_coal_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_coal_mine production_method = pm_nitroglycerin_building_coal_mine } can_activate_production_method = { building_type = building_coal_mine production_method = pm_nitroglycerin_building_coal_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_coal_mine production_method = pm_nitroglycerin_building_coal_mine } } }
+					activate_production_method = { building_type = building_coal_mine production_method = pm_nitroglycerin_building_coal_mine }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_iron_mine }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_iron_mine production_method = pm_diesel_pump_building_iron_mine } can_activate_production_method = { building_type = building_iron_mine production_method = pm_diesel_pump_building_iron_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_iron_mine production_method = pm_diesel_pump_building_iron_mine } } }
+					activate_production_method = { building_type = building_iron_mine production_method = pm_diesel_pump_building_iron_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_iron_mine production_method = pm_condensing_engine_pump_building_iron_mine } can_activate_production_method = { building_type = building_iron_mine production_method = pm_condensing_engine_pump_building_iron_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_iron_mine production_method = pm_condensing_engine_pump_building_iron_mine } } }
+					activate_production_method = { building_type = building_iron_mine production_method = pm_condensing_engine_pump_building_iron_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_iron_mine production_method = pm_atmospheric_engine_pump_building_iron_mine } can_activate_production_method = { building_type = building_iron_mine production_method = pm_atmospheric_engine_pump_building_iron_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_iron_mine production_method = pm_atmospheric_engine_pump_building_iron_mine } } }
+					activate_production_method = { building_type = building_iron_mine production_method = pm_atmospheric_engine_pump_building_iron_mine }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_iron_mine }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_iron_mine production_method = pm_dynamite_building_iron_mine } can_activate_production_method = { building_type = building_iron_mine production_method = pm_dynamite_building_iron_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_iron_mine production_method = pm_dynamite_building_iron_mine } } }
+					activate_production_method = { building_type = building_iron_mine production_method = pm_dynamite_building_iron_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_iron_mine production_method = pm_nitroglycerin_building_iron_mine } can_activate_production_method = { building_type = building_iron_mine production_method = pm_nitroglycerin_building_iron_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_iron_mine production_method = pm_nitroglycerin_building_iron_mine } } }
+					activate_production_method = { building_type = building_iron_mine production_method = pm_nitroglycerin_building_iron_mine }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_lead_mine }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_lead_mine production_method = pm_diesel_pump_building_lead_mine } can_activate_production_method = { building_type = building_lead_mine production_method = pm_diesel_pump_building_lead_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_lead_mine production_method = pm_diesel_pump_building_lead_mine } } }
+					activate_production_method = { building_type = building_lead_mine production_method = pm_diesel_pump_building_lead_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_lead_mine production_method = pm_condensing_engine_pump_building_lead_mine } can_activate_production_method = { building_type = building_lead_mine production_method = pm_condensing_engine_pump_building_lead_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_lead_mine production_method = pm_condensing_engine_pump_building_lead_mine } } }
+					activate_production_method = { building_type = building_lead_mine production_method = pm_condensing_engine_pump_building_lead_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_lead_mine production_method = pm_atmospheric_engine_pump_building_lead_mine } can_activate_production_method = { building_type = building_lead_mine production_method = pm_atmospheric_engine_pump_building_lead_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_lead_mine production_method = pm_atmospheric_engine_pump_building_lead_mine } } }
+					activate_production_method = { building_type = building_lead_mine production_method = pm_atmospheric_engine_pump_building_lead_mine }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_lead_mine }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_lead_mine production_method = pm_dynamite_building_lead_mine } can_activate_production_method = { building_type = building_lead_mine production_method = pm_dynamite_building_lead_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_lead_mine production_method = pm_dynamite_building_lead_mine } } }
+					activate_production_method = { building_type = building_lead_mine production_method = pm_dynamite_building_lead_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_lead_mine production_method = pm_nitroglycerin_building_lead_mine } can_activate_production_method = { building_type = building_lead_mine production_method = pm_nitroglycerin_building_lead_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_lead_mine production_method = pm_nitroglycerin_building_lead_mine } } }
+					activate_production_method = { building_type = building_lead_mine production_method = pm_nitroglycerin_building_lead_mine }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_sulfur_mine }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_sulfur_mine production_method = pm_diesel_pump_building_sulfur_mine } can_activate_production_method = { building_type = building_sulfur_mine production_method = pm_diesel_pump_building_sulfur_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_sulfur_mine production_method = pm_diesel_pump_building_sulfur_mine } } }
+					activate_production_method = { building_type = building_sulfur_mine production_method = pm_diesel_pump_building_sulfur_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_sulfur_mine production_method = pm_condensing_engine_pump_building_sulfur_mine } can_activate_production_method = { building_type = building_sulfur_mine production_method = pm_condensing_engine_pump_building_sulfur_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_sulfur_mine production_method = pm_condensing_engine_pump_building_sulfur_mine } } }
+					activate_production_method = { building_type = building_sulfur_mine production_method = pm_condensing_engine_pump_building_sulfur_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_sulfur_mine production_method = pm_atmospheric_engine_pump_building_sulfur_mine } can_activate_production_method = { building_type = building_sulfur_mine production_method = pm_atmospheric_engine_pump_building_sulfur_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_sulfur_mine production_method = pm_atmospheric_engine_pump_building_sulfur_mine } } }
+					activate_production_method = { building_type = building_sulfur_mine production_method = pm_atmospheric_engine_pump_building_sulfur_mine }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_sulfur_mine }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_sulfur_mine production_method = pm_dynamite_building_sulfur_mine } can_activate_production_method = { building_type = building_sulfur_mine production_method = pm_dynamite_building_sulfur_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_sulfur_mine production_method = pm_dynamite_building_sulfur_mine } } }
+					activate_production_method = { building_type = building_sulfur_mine production_method = pm_dynamite_building_sulfur_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_sulfur_mine production_method = pm_nitroglycerin_building_sulfur_mine } can_activate_production_method = { building_type = building_sulfur_mine production_method = pm_nitroglycerin_building_sulfur_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_sulfur_mine production_method = pm_nitroglycerin_building_sulfur_mine } } }
+					activate_production_method = { building_type = building_sulfur_mine production_method = pm_nitroglycerin_building_sulfur_mine }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_gold_mine }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_gold_mine production_method = pm_diesel_pump_building_gold_mine } can_activate_production_method = { building_type = building_gold_mine production_method = pm_diesel_pump_building_gold_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_gold_mine production_method = pm_diesel_pump_building_gold_mine } } }
+					activate_production_method = { building_type = building_gold_mine production_method = pm_diesel_pump_building_gold_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_gold_mine production_method = pm_condensing_engine_pump_building_gold_mine } can_activate_production_method = { building_type = building_gold_mine production_method = pm_condensing_engine_pump_building_gold_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_gold_mine production_method = pm_condensing_engine_pump_building_gold_mine } } }
+					activate_production_method = { building_type = building_gold_mine production_method = pm_condensing_engine_pump_building_gold_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_gold_mine production_method = pm_atmospheric_engine_pump_building_gold_mine } can_activate_production_method = { building_type = building_gold_mine production_method = pm_atmospheric_engine_pump_building_gold_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_gold_mine production_method = pm_atmospheric_engine_pump_building_gold_mine } } }
+					activate_production_method = { building_type = building_gold_mine production_method = pm_atmospheric_engine_pump_building_gold_mine }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_gold_mine }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_gold_mine production_method = pm_dynamite_building_gold_mine } can_activate_production_method = { building_type = building_gold_mine production_method = pm_dynamite_building_gold_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_gold_mine production_method = pm_dynamite_building_gold_mine } } }
+					activate_production_method = { building_type = building_gold_mine production_method = pm_dynamite_building_gold_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_gold_mine production_method = pm_nitroglycerin_building_gold_mine } can_activate_production_method = { building_type = building_gold_mine production_method = pm_nitroglycerin_building_gold_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_gold_mine production_method = pm_nitroglycerin_building_gold_mine } } }
+					activate_production_method = { building_type = building_gold_mine production_method = pm_nitroglycerin_building_gold_mine }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_copper_mine }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_copper_mine production_method = pm_diesel_pump_building_copper_mine } can_activate_production_method = { building_type = building_copper_mine production_method = pm_diesel_pump_building_copper_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_copper_mine production_method = pm_diesel_pump_building_copper_mine } } }
+					activate_production_method = { building_type = building_copper_mine production_method = pm_diesel_pump_building_copper_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_copper_mine production_method = pm_condensing_engine_pump_building_copper_mine } can_activate_production_method = { building_type = building_copper_mine production_method = pm_condensing_engine_pump_building_copper_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_copper_mine production_method = pm_condensing_engine_pump_building_copper_mine } } }
+					activate_production_method = { building_type = building_copper_mine production_method = pm_condensing_engine_pump_building_copper_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_copper_mine production_method = pm_atmospheric_engine_pump_building_copper_mine } can_activate_production_method = { building_type = building_copper_mine production_method = pm_atmospheric_engine_pump_building_copper_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_copper_mine production_method = pm_atmospheric_engine_pump_building_copper_mine } } }
+					activate_production_method = { building_type = building_copper_mine production_method = pm_atmospheric_engine_pump_building_copper_mine }
+				}
+			}
+		}
+		if = {
+			limit = { has_building = building_copper_mine }
+			if = {
+				limit = { OR = { is_production_method_active = { building_type = building_copper_mine production_method = pm_dynamite_building_copper_mine } can_activate_production_method = { building_type = building_copper_mine production_method = pm_dynamite_building_copper_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_copper_mine production_method = pm_dynamite_building_copper_mine } } }
+					activate_production_method = { building_type = building_copper_mine production_method = pm_dynamite_building_copper_mine }
+				}
+			}
+			else_if = {
+				limit = { OR = { is_production_method_active = { building_type = building_copper_mine production_method = pm_nitroglycerin_building_copper_mine } can_activate_production_method = { building_type = building_copper_mine production_method = pm_nitroglycerin_building_copper_mine } } }
+				if = {
+					limit = { NOT = { is_production_method_active = { building_type = building_copper_mine production_method = pm_nitroglycerin_building_copper_mine } } }
+					activate_production_method = { building_type = building_copper_mine production_method = pm_nitroglycerin_building_copper_mine }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,57 @@
+﻿# Both hooks are scoped to the diplomatic play, not its original initiator.
+# A mobilisation is news even if the other side later backs down.
+on_diplomatic_play_started = { on_actions = { dw_dispatch_north } }
+dw_dispatch_north = {
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = dw_sent_2 }
+				c:DAY ?= { NOT = { has_variable = china_unified_var } }
+				OR = {
+					AND = {
+						initiator ?= { c:CHI ?= this }
+						target ?= {
+							c:DAY ?= this
+							OR = {
+								has_variable = china_war_1_fired
+								has_variable = china_war_2_fired
+								has_variable = china_war_3_fired
+								has_variable = china_war_4_fired
+							}
+						}
+						is_diplomatic_play_type = dp_humiliation
+					}
+					AND = {
+						initiator ?= { c:DAY ?= this has_journal_entry = je_day_reclaim_china }
+						target ?= { c:CHI ?= this }
+						OR = { is_diplomatic_play_type = dp_return_state is_diplomatic_play_type = dp_conquer_state }
+					}
+				}
+			}
+			c:DAY ?= { dw_issue_2 = yes }
+		}
+	}
+}
+
+# Never announce the civil war simply because a movement formed or a play began.
+on_diplo_play_war_start = { on_actions = { dw_dispatch_civil dw_dispatch_north } }
+dw_dispatch_civil = {
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = dw_sent_1 }
+				OR = {
+					AND = {
+						initiator ?= { c:DAY ?= this }
+						target ?= { dw_is_revolt = yes }
+					}
+					AND = {
+						target ?= { c:DAY ?= this }
+						initiator ?= { dw_is_revolt = yes }
+					}
+				}
+			}
+			c:DAY ?= { dw_issue_1 = yes }
+		}
+	}
+}

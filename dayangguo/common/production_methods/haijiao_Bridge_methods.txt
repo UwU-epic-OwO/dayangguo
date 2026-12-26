@@ -1,0 +1,20 @@
+﻿pm_default_building_hongqiao = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+#		workforce_scaled = {
+#		}
+
+		level_scaled = {
+			building_employment_engineers_add = 200
+			building_employment_machinists_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			state_tax_capacity_add = 100 ##征税能力
+			country_construction_goods_cost_mult = -0.1 #建造商品花费
+			building_urban_center_throughput_add = 0.1 #城镇中心吞吐量
+			state_market_access_price_impact = 0.05 #市场接入度
+		}
+	}
+}#生产方式1

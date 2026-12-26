@@ -1,0 +1,280 @@
+﻿DAY_ig_traits_effect = {
+	ig:ig_rural_folk = {
+		set_ig_trait = ig_trait:ig_trait_hezuo
+	}
+	ig:ig_armed_forces = {
+		set_ig_trait = ig_trait:ig_trait_sha
+	}
+	ig:ig_industrialists = {
+		set_ig_trait = ig_trait:ig_trait_gongsi
+	}
+	ig:ig_trade_unions = {
+		set_ig_trait = ig_trait:ig_trait_gongkuang
+		set_ig_trait = ig_trait:ig_trait_lianhegongshe
+	}
+	ig:ig_petty_bourgeoisie = {
+		set_ig_trait = ig_trait:ig_trait_tiandi
+		set_ig_trait = ig_trait:ig_trait_lilv
+	}
+	ig:ig_intelligentsia = {
+		set_ig_trait = ig_trait:ig_trait_huayi
+	}
+}
+
+DAY_subject_laws_effect = {
+	set_variable = day_charter
+	activate_law = law_type:law_jiangjunfu
+	activate_law = law_type:law_keju
+	activate_law = law_type:law_panbo
+	activate_law = law_type:law_jiupin
+	activate_law = law_type:law_baojia
+	activate_law = law_type:law_tusi
+	activate_law = law_type:law_jiashu
+	activate_law = law_type:law_no_health_system
+	activate_law = law_type:law_censorship
+	activate_law = law_type:law_no_workers_rights
+	activate_law = law_type:law_child_labor_allowed
+	activate_law = law_type:law_no_social_security
+	activate_law = law_type:law_migration_controls
+	activate_law = law_type:law_colonial_exploitation
+	activate_law = law_type:law_commercialized_agriculture
+	activate_law = law_type:law_peasant_levies
+	activate_law = law_type:law_per_capita_based_taxation
+	if = {
+		limit = {
+			c:DAY ?= {
+				has_variable = british_sumatra_deal_var
+			}
+		}
+		activate_law = law_type:law_slavery_banned
+	}
+	else = {
+		activate_law = law_type:law_day_zhanqi
+	}
+}
+
+DAY_subject_strategy_effect = {
+	set_strategy = ai_strategy_colonial_extraction
+	ig:ig_industrialists ?= {
+		if = {
+			limit = {
+				has_ideology = ideology:ideology_laissez_faire
+			}
+			remove_ideology = ideology_laissez_faire
+			add_ideology = ideology_colonialist
+		}
+	}
+	ig:ig_armed_forces ?= {
+		add_ideology = ideology_oligarchic
+	}
+	ig:ig_landowners ?= {
+		if = {
+			limit = {
+				NOT = {
+					has_ideology = ideology:ideology_pro_slavery
+				}
+			}
+			add_ideology = ideology_pro_slavery
+		}
+		if = {
+			limit = {
+				has_ideology = ideology:ideology_paternalistic
+			}
+			remove_ideology = ideology_paternalistic
+		}
+		add_ideology = ideology_colonialist
+	}
+	ig:ig_intelligentsia ?= {
+		if = {
+			limit = {
+				has_ideology = ideology:ideology_anti_slavery
+			}
+			remove_ideology = ideology_anti_slavery
+		}
+	}
+}
+
+DAY_subject_government_effect = {
+	set_variable = day_is_special_subject_var
+	if = {
+		limit = {
+			NOT = {
+				country_has_primary_culture = cu:hua
+			}
+		}
+		every_primary_culture = {
+			prev = {
+				remove_primary_culture = prev
+			}
+		}
+		add_primary_culture = cu:hua
+	}
+}
+
+inherit_wuzugonghe1_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_variable = wuzugonghe1_var
+			}
+			OR = {
+				this.type ?= law_type:law_cultural_exclusion
+				this.type ?= law_type:law_multicultural
+			}
+		}
+		add_amendment = {
+			type = amendment_wuzugonghe_1
+			sponsor = owner.ig:ig_intelligentsia
+			cooldown = 1200
+		}
+	}
+}
+
+inherit_wuzugonghe2_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_variable = wuzugonghe2_var
+			}
+			OR = {
+				this.type ?= law_type:law_cultural_exclusion
+				this.type ?= law_type:law_multicultural
+			}
+		}
+		add_amendment = {
+			type = amendment_wuzugonghe_2
+			sponsor = owner.ig:ig_intelligentsia
+			cooldown = 1200
+		}
+	}
+}
+
+inherit_yuejiajun_effect = {
+	if = {
+		limit = {
+			NOT = { has_amendment = amendment_type:amendment_yuejiajun }
+			owner = {
+				has_variable = yuejiajun_var
+			}
+			OR = {
+				this.type ?= law_type:law_mass_conscription
+				this.type ?= law_type:law_professional_army
+			}
+		}
+		add_amendment = {
+			type = amendment_yuejiajun
+			sponsor = owner.ig:ig_armed_forces
+			cooldown = 1200
+		}
+	}
+}
+
+inherit_liangshuifa_effect = {
+	if = {
+		limit = {
+			NOT = { has_amendment = amendment_type:amendment_liangshuifa }
+			owner = {
+				has_variable = liangshuifa_var
+			}
+			OR = {
+				this.type ?= law_type:law_proportional_taxation
+				this.type ?= law_type:law_graduated_taxation
+			}
+		}
+		add_amendment = {
+			type = amendment_liangshuifa
+			sponsor = owner.ig:ig_petty_bourgeoisie
+			cooldown = 1200
+		}
+	}
+}
+
+inherit_nanyangshuishi_effect = {
+	if = {
+		limit = {
+			NOT = { has_amendment = amendment_type:amendment_nanyangshuishi }
+			owner = {
+				has_variable = nanyangshuishi_var
+			}
+			OR = {
+				this.type ?= law_type:law_jeune_ecole
+				this.type ?= law_type:law_professional_navy
+				this.type ?= law_type:law_diplomatic_navy
+			}
+		}
+		add_amendment = {
+			type = amendment_nanyangshuishi
+			sponsor = owner.ig:ig_armed_forces
+			cooldown = 1200
+		}
+	}
+}
+
+inherit_zhengtong_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_variable = zhengtong_var
+			}
+			OR = {
+				this.type ?= law_type:law_monarchy
+				this.type ?= law_type:law_social_monarchy
+			}
+		}
+		add_amendment = {
+			type = amendment_zhengtong
+			sponsor = owner.ig:ig_petty_bourgeoisie
+			cooldown = 1200
+		}
+	}
+}
+
+inherit_new_dynasty_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_variable = new_dynasty_var
+			}
+			OR = {
+				this.type ?= law_type:law_monarchy
+				this.type ?= law_type:law_social_monarchy
+			}
+		}
+		add_amendment = {
+			type = amendment_new_dynasty
+			sponsor = owner.ig:ig_petty_bourgeoisie
+			cooldown = 1200
+		}
+	}
+}
+
+inherit_juntianzhi_effect = {
+	if = {
+		limit = {
+			owner = { c:DAY ?= this has_variable = juntianzhi_var }
+			NOT = { has_amendment = amendment_type:amendment_juntianzhi }
+			OR = {
+				this.type ?= law_type:law_homesteading
+				this.type ?= law_type:law_serfdom
+				this.type ?= law_type:law_tenant_farmers
+				this.type ?= law_type:law_commercialized_agriculture
+				this.type ?= law_type:law_collectivized_agriculture
+			}
+		}
+		add_amendment = { type = amendment_juntianzhi sponsor = owner.ig:ig_rural_folk cooldown = 120 }
+	}
+}
+
+inherit_fast_pop_change_effect = {
+	if = {
+		limit = {
+			owner = { c:DAY ?= this has_variable = fast_pop_change_var }
+			NOT = { has_amendment = amendment_type:amendment_fast_pop_change }
+			OR = {
+				this.type ?= law_type:law_womens_suffrage
+				this.type ?= law_type:law_women_in_the_workplace
+			}
+		}
+		add_amendment = { type = amendment_fast_pop_change sponsor = owner.ig:ig_trade_unions cooldown = 0 }
+	}
+}

@@ -1,0 +1,22 @@
+﻿l_simp_chinese:
+ ######
+ hua: "华"
+ australian: "西洲"
+ huaidaotuzhu: "槐岛土著"
+ aborigine: "汉洲土著"
+ heritage_aus_euro_settler: "西洲移民"
+ language_zhouraohanyu: "汉洲华语"
+ language_aus_dutch: "西洲德语"
+ tradition_zhourao: "汉洲文化圈"
+
+ PLURAL_DEMONYM_hua: "华人"
+ SINGULAR_DEMONYM_hua: "华人"
+ PLURAL_DEMONYM_australian: "西洲人"
+ SINGULAR_DEMONYM_australian: "西洲人"
+ PLURAL_DEMONYM_HuaiDaoTuZhu: "槐岛土著"
+ SINGULAR_DEMONYM_HuaiDaoTuZhu: "槐岛土著"
+ PLURAL_DEMONYM_aborigine: "周饶土著"
+ SINGULAR_DEMONYM_aborigine: "周饶土著"
+
+
+

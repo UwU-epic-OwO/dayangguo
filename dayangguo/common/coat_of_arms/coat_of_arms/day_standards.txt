@@ -1,0 +1,804 @@
+﻿day_standard_free = {
+	pattern = "pattern_solid.tga"
+	color1 = "black"
+	colored_emblem = {
+		texture = "ce_wreath.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.84 0.84 } }
+	}
+	colored_emblem = {
+		texture = "ce_morning_star.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.49 0.49 } }
+	}
+}
+day_standard_free_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "black"
+	colored_emblem = {
+		texture = "ce_wreath.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.84 0.84 } }
+	}
+	colored_emblem = {
+		texture = "ce_morning_star.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.49 0.49 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_military = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+}
+day_standard_military_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_song = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	colored_emblem = {
+		texture = "ce_dragon_china_circle.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+}
+day_standard_song_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	colored_emblem = {
+		texture = "ce_dragon_china_circle.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_social = {
+	pattern = "pattern_solid.tga"
+	color1 = "red_light"
+	colored_emblem = {
+		texture = "ce_wreath.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.84 0.84 } }
+	}
+	colored_emblem = {
+		texture = "ce_sun_radiant.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.49 0.49 } }
+	}
+}
+day_standard_social_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "red_light"
+	colored_emblem = {
+		texture = "ce_wreath.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.84 0.84 } }
+	}
+	colored_emblem = {
+		texture = "ce_sun_radiant.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.49 0.49 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_charter = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_wreath.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.84 0.84 } }
+	}
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.49 0.49 } }
+	}
+}
+day_standard_charter_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_wreath.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.84 0.84 } }
+	}
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.49 0.49 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_crown = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+}
+day_standard_crown_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_faith = {
+	pattern = "pattern_solid.tga"
+	color1 = "purple"
+	colored_emblem = {
+		texture = "ce_wreath.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.84 0.84 } }
+	}
+	colored_emblem = {
+		texture = "ce_lotus.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.49 0.49 } }
+	}
+}
+day_standard_faith_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "purple"
+	colored_emblem = {
+		texture = "ce_wreath.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.84 0.84 } }
+	}
+	colored_emblem = {
+		texture = "ce_lotus.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.49 0.49 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_company = {
+	pattern = "pattern_solid.tga"
+	color1 = "brown"
+	colored_emblem = {
+		texture = "ce_star_and_gear.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+}
+day_standard_company_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "brown"
+	colored_emblem = {
+		texture = "ce_star_and_gear.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_party = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	colored_emblem = {
+		texture = "ce_hammer_sickle_star_ussr.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+}
+day_standard_party_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	colored_emblem = {
+		texture = "ce_hammer_sickle_star_ussr.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_syndicate = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	colored_emblem = {
+		texture = "ce_hammer_sickle_star_cogwheel.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+}
+day_standard_syndicate_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	colored_emblem = {
+		texture = "ce_hammer_sickle_star_cogwheel.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_council = {
+	pattern = "pattern_solid.tga"
+	color1 = "red_light"
+	colored_emblem = {
+		texture = "ce_hammer_sickle_star_wreath.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+}
+day_standard_council_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "red_light"
+	colored_emblem = {
+		texture = "ce_hammer_sickle_star_wreath.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_directorate = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_sun_radiant.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+}
+day_standard_directorate_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_sun_radiant.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_technate = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_star_and_gear.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+}
+day_standard_technate_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_star_and_gear.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_autocrat = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_sun_long_rays.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+}
+day_standard_autocrat_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_sun_long_rays.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_oligarchy = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+}
+day_standard_oligarchy_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_parliament = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_wreath.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.84 0.84 } }
+	}
+	colored_emblem = {
+		texture = "ce_morning_star.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.49 0.49 } }
+	}
+}
+day_standard_parliament_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_wreath.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.84 0.84 } }
+	}
+	colored_emblem = {
+		texture = "ce_morning_star.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.49 0.49 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_president = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue_light"
+	colored_emblem = {
+		texture = "ce_wreath.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.84 0.84 } }
+	}
+	colored_emblem = {
+		texture = "ce_morning_star.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.49 0.49 } }
+	}
+}
+day_standard_president_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue_light"
+	colored_emblem = {
+		texture = "ce_wreath.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.84 0.84 } }
+	}
+	colored_emblem = {
+		texture = "ce_morning_star.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.49 0.49 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_colonial = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+}
+day_standard_colonial_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue"
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_tribal = {
+	pattern = "pattern_solid.tga"
+	color1 = "green"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+}
+day_standard_tribal_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "green"
+	colored_emblem = {
+		texture = "ce_sun.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
+day_standard_fallback = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue_light"
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+}
+day_standard_fallback_united = {
+	pattern = "pattern_solid.tga"
+	color1 = "blue_light"
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.74 0.74 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.13 0.5 } scale = { 0.19 0.19 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "yellow_light"
+		color2 = "yellow_light"
+		color3 = "yellow_light"
+		instance = { position = { 0.87 0.5 } scale = { 0.19 0.19 } }
+	}
+}
