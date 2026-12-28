@@ -7,7 +7,7 @@
  je_reclaim_luzon_complete_tt: "使[concept_country]#bold 菲律宾#!成为汉洲附庸；或在菲律宾不复存在后，由汉洲或其附庸控制[GetStateRegion('STATE_LUZON').GetName]、[GetStateRegion('STATE_VISAYAS').GetName]与[GetStateRegion('STATE_MINDANAO').GetName]\n\n#italic 须在和谈中正式取得；仅军事占领不计。#!"
 
  # ---- 南洋：经略东印度 ----
- je_influence_east_india_complete_tt: "使[concept_country]#bold 东印度#!成为汉洲附庸；或在东印度不复存在后，控制[GetStateRegion('STATE_WEST_JAVA').GetName]、[GetStateRegion('STATE_CENTRAL_JAVA').GetName]、[GetStateRegion('STATE_WEST_BORNEO').GetName]与[GetStateRegion('STATE_EAST_BORNEO').GetName]\n\n#italic 须在和谈中正式取得；仅军事占领不计。#!"
+ je_influence_east_india_complete_tt: "击败[concept_country]#bold 东印度#!、吞并该国或取得宗主权。若该国已不存在，也可直接控制[GetStateRegion('STATE_WEST_JAVA').GetName]、[GetStateRegion('STATE_CENTRAL_JAVA').GetName]、[GetStateRegion('STATE_WEST_BORNEO').GetName]与[GetStateRegion('STATE_EAST_BORNEO').GetName]。"
 
  # ---- 华夷之辩：诸族整合 ----
  je_huayizhibian_integrate_complete_tt: "使槐岛土著、澳洲人、原住民与毛利四族的平均[concept_acceptance]#bold 文化接纳度#!均达 50，或通过[concept_law]#bold 多元文化法#!"

@@ -8,7 +8,7 @@
 	activation_description = {
 		always = yes
 	}
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_cannon.dds"
 	scripted_button = je_support_hua_uprising_button
 	is_shown_in_lobby = {
 		exists = c:DAY
@@ -91,7 +91,7 @@ je_influence_east_india = {
 	activation_description = {
 		always = yes
 	}
-	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_spices.dds"
 	scripted_button = je_reachout_to_lanfang_button
 	scripted_button = je_contact_the_british_button
 	scripted_button = je_use_force_button
@@ -111,15 +111,7 @@ je_influence_east_india = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
 			OR = {
-				c:DEI ?= {
-					is_subject_of = c:DAY
-				}
-				c:HZN ?= {
-					is_subject_of = c:DAY
-				}
-				c:XJE ?= {
-					is_subject_of = c:DAY
-				}
+				day_indies_success = yes
 				AND = {
 					NOT = {
 						exists = c:DEI
@@ -166,6 +158,9 @@ je_influence_east_india = {
 				popup = yes
 			}
 			set_variable = completed_east_india_var
+			if = { limit = { has_variable = day_indies_play } remove_variable = day_indies_play }
+			if = { limit = { has_variable = day_indies_victory } remove_variable = day_indies_victory }
+			if = { limit = { has_variable = day_indies_annexed } remove_variable = day_indies_annexed }
 			# 兰芳去向并入这里，避免玩家漏看决策菜单
 			if = {
 				limit = {

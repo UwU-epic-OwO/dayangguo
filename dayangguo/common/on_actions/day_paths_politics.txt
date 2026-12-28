@@ -1,0 +1,18 @@
+﻿on_monthly_pulse = { on_actions = { dpa_month } }
+dpa_month = {
+	effect = { c:DAY ?= { dpa_review = yes } }
+}
+on_law_activated = { on_actions = { dpa_law } }
+dpa_law = {
+	effect = {
+		owner ?= {
+			if = { limit = { c:DAY ?= this NOT = { has_variable = dpa_changing } } dpa_review = yes }
+		}
+	}
+}
+on_government_reformed = { on_actions = { dpa_cabinet } }
+dpa_cabinet = {
+	effect = {
+		if = { limit = { c:DAY ?= this NOT = { has_variable = dpa_changing } } dpa_review = yes }
+	}
+}

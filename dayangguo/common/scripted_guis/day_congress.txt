@@ -1,0 +1,315 @@
+﻿dc_qualified = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_power = yes NOT = { has_variable = dc_plan } }
+}
+
+dc_waiting = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_power = no NOT = { has_variable = dc_plan } }
+}
+
+dc_31 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes dx_civic = yes NOT = { has_variable = dc_plan } dc_free = yes }
+	effect = { dc_run_31 = yes }
+}
+
+dc_show_31 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes dx_civic = yes NOT = { has_variable = dc_plan } }
+}
+
+dc_stop_31 = {
+	scope = country
+	is_valid = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 31 dc_free = yes }
+	effect = { dc_run_stop_31 = yes }
+}
+
+dc_on_31 = {
+	scope = country
+	is_valid = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 31 }
+}
+
+dc_file_31 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_mixed = yes NOT = { has_variable = dx_e40 } NOT = { has_variable = dc_plan } game_date >= 1912.1.1 dx_live_31 = yes dc_free = yes }
+	effect = { dc_run_file_31 = yes }
+}
+
+dc_choose_31 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_mixed = yes NOT = { has_variable = dx_e40 } NOT = { has_variable = dc_plan } game_date >= 1912.1.1 dx_live_31 = yes }
+}
+
+dc_33 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes db_crown = yes NOT = { has_variable = dc_plan } dc_free = yes }
+	effect = { dc_run_33 = yes }
+}
+
+dc_show_33 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes db_crown = yes NOT = { has_variable = dc_plan } }
+}
+
+dc_stop_33 = {
+	scope = country
+	is_valid = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 33 dc_free = yes }
+	effect = { dc_run_stop_33 = yes }
+}
+
+dc_on_33 = {
+	scope = country
+	is_valid = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 33 }
+}
+
+dc_file_33 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_mixed = yes NOT = { has_variable = dx_e40 } NOT = { has_variable = dc_plan } game_date >= 1912.1.1 dx_live_33 = yes dc_free = yes }
+	effect = { dc_run_file_33 = yes }
+}
+
+dc_choose_33 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_mixed = yes NOT = { has_variable = dx_e40 } NOT = { has_variable = dc_plan } game_date >= 1912.1.1 dx_live_33 = yes }
+}
+
+dc_35 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes dx_red = yes NOT = { has_variable = dc_plan } dc_free = yes }
+	effect = { dc_run_35 = yes }
+}
+
+dc_show_35 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes dx_red = yes NOT = { has_variable = dc_plan } }
+}
+
+dc_stop_35 = {
+	scope = country
+	is_valid = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 35 dc_free = yes }
+	effect = { dc_run_stop_35 = yes }
+}
+
+dc_on_35 = {
+	scope = country
+	is_valid = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 35 }
+}
+
+dc_file_35 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_mixed = yes NOT = { has_variable = dx_e40 } NOT = { has_variable = dc_plan } game_date >= 1912.1.1 dx_live_35 = yes dc_free = yes }
+	effect = { dc_run_file_35 = yes }
+}
+
+dc_choose_35 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_mixed = yes NOT = { has_variable = dx_e40 } NOT = { has_variable = dc_plan } game_date >= 1912.1.1 dx_live_35 = yes }
+}
+
+dc_37 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes dx_black = yes NOT = { has_variable = dc_plan } dc_free = yes }
+	effect = { dc_run_37 = yes }
+}
+
+dc_show_37 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes dx_black = yes NOT = { has_variable = dc_plan } }
+}
+
+dc_stop_37 = {
+	scope = country
+	is_valid = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 37 dc_free = yes }
+	effect = { dc_run_stop_37 = yes }
+}
+
+dc_on_37 = {
+	scope = country
+	is_valid = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 37 }
+}
+
+dc_file_37 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_mixed = yes NOT = { has_variable = dx_e40 } NOT = { has_variable = dc_plan } game_date >= 1912.1.1 dx_live_37 = yes dc_free = yes }
+	effect = { dc_run_file_37 = yes }
+}
+
+dc_choose_37 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_mixed = yes NOT = { has_variable = dx_e40 } NOT = { has_variable = dc_plan } game_date >= 1912.1.1 dx_live_37 = yes }
+}
+
+dc_39 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes dc_other = yes NOT = { has_variable = dc_plan } dc_free = yes }
+	effect = { dc_run_39 = yes }
+}
+
+dc_show_39 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes dc_other = yes NOT = { has_variable = dc_plan } }
+}
+
+dc_stop_39 = {
+	scope = country
+	is_valid = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 39 dc_free = yes }
+	effect = { dc_run_stop_39 = yes }
+}
+
+dc_on_39 = {
+	scope = country
+	is_valid = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 39 }
+}
+
+dc_pause = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes NOT = { has_variable = dc_manual } }
+	effect = { dc_run_pause = yes }
+}
+
+dc_resume = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes has_variable = dc_manual }
+	effect = { dc_run_resume = yes }
+}
+
+dc_show_pause = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes NOT = { has_variable = dc_manual } }
+}
+
+dc_show_resume = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes has_variable = dc_manual }
+}
+
+dc_step_1 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan NOT = { var:dc_plan = 39 } NOT = { has_variable = dx_e1 }  dc_free = yes }
+	effect = { dc_run_step_1 = yes }
+}
+
+dc_show_step_1 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan NOT = { var:dc_plan = 39 } NOT = { has_variable = dx_e1 }  }
+}
+
+dc_step_30 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 31 NOT = { has_variable = dx_e30 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 31 dc_power = yes } } dx_civic = yes dc_free = yes }
+	effect = { dc_run_step_30 = yes }
+}
+
+dc_show_step_30 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 31 NOT = { has_variable = dx_e30 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 31 dc_power = yes } } dx_civic = yes }
+}
+
+dc_step_31 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 31 NOT = { has_variable = dx_e31 } has_variable = dx_e30 dx_civic = yes dc_free = yes }
+	effect = { dc_run_step_31 = yes }
+}
+
+dc_show_step_31 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 31 NOT = { has_variable = dx_e31 } has_variable = dx_e30 dx_civic = yes }
+}
+
+dc_step_32 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 33 NOT = { has_variable = dx_e32 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 33 dc_power = yes } } db_crown = yes dc_free = yes }
+	effect = { dc_run_step_32 = yes }
+}
+
+dc_show_step_32 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 33 NOT = { has_variable = dx_e32 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 33 dc_power = yes } } db_crown = yes }
+}
+
+dc_step_33 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 33 NOT = { has_variable = dx_e33 } has_variable = dx_e32 db_crown = yes dc_free = yes }
+	effect = { dc_run_step_33 = yes }
+}
+
+dc_show_step_33 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 33 NOT = { has_variable = dx_e33 } has_variable = dx_e32 db_crown = yes }
+}
+
+dc_step_34 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 35 NOT = { has_variable = dx_e34 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 35 dc_power = yes } } dx_red = yes dc_free = yes }
+	effect = { dc_run_step_34 = yes }
+}
+
+dc_show_step_34 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 35 NOT = { has_variable = dx_e34 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 35 dc_power = yes } } dx_red = yes }
+}
+
+dc_step_35 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 35 NOT = { has_variable = dx_e35 } has_variable = dx_e34 dx_red = yes dc_free = yes }
+	effect = { dc_run_step_35 = yes }
+}
+
+dc_show_step_35 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 35 NOT = { has_variable = dx_e35 } has_variable = dx_e34 dx_red = yes }
+}
+
+dc_step_36 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 37 NOT = { has_variable = dx_e36 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 37 dc_power = yes } } dx_black = yes dc_free = yes }
+	effect = { dc_run_step_36 = yes }
+}
+
+dc_show_step_36 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 37 NOT = { has_variable = dx_e36 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 37 dc_power = yes } } dx_black = yes }
+}
+
+dc_step_37 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 37 NOT = { has_variable = dx_e37 } has_variable = dx_e36 dx_black = yes dc_free = yes }
+	effect = { dc_run_step_37 = yes }
+}
+
+dc_show_step_37 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 37 NOT = { has_variable = dx_e37 } has_variable = dx_e36 dx_black = yes }
+}
+
+dc_step_40 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan NOT = { var:dc_plan = 39 } NOT = { has_variable = dx_e40 } OR = { game_date >= 1912.1.1 AND = { has_variable = dc_plan dc_power = yes } } dc_dispatch_ready = yes  dc_free = yes }
+	effect = { dc_run_step_40 = yes }
+}
+
+dc_show_step_40 = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan NOT = { var:dc_plan = 39 } NOT = { has_variable = dx_e40 } OR = { game_date >= 1912.1.1 AND = { has_variable = dc_plan dc_power = yes } } dc_dispatch_ready = yes  }
+}
+
+dc_settled = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan NOT = { var:dc_plan = 39 } NOR = { AND = { dc_available = yes dc_power = yes has_variable = dc_plan NOT = { var:dc_plan = 39 } NOT = { has_variable = dx_e1 }  } AND = { dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 31 NOT = { has_variable = dx_e30 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 31 dc_power = yes } } dx_civic = yes } AND = { dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 31 NOT = { has_variable = dx_e31 } has_variable = dx_e30 dx_civic = yes } AND = { dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 33 NOT = { has_variable = dx_e32 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 33 dc_power = yes } } db_crown = yes } AND = { dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 33 NOT = { has_variable = dx_e33 } has_variable = dx_e32 db_crown = yes } AND = { dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 35 NOT = { has_variable = dx_e34 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 35 dc_power = yes } } dx_red = yes } AND = { dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 35 NOT = { has_variable = dx_e35 } has_variable = dx_e34 dx_red = yes } AND = { dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 37 NOT = { has_variable = dx_e36 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 37 dc_power = yes } } dx_black = yes } AND = { dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 37 NOT = { has_variable = dx_e37 } has_variable = dx_e36 dx_black = yes } AND = { dc_available = yes dc_power = yes has_variable = dc_plan NOT = { var:dc_plan = 39 } NOT = { has_variable = dx_e40 } OR = { game_date >= 1912.1.1 AND = { has_variable = dc_plan dc_power = yes } } dc_dispatch_ready = yes  } } }
+}
+
+dc_general = {
+	scope = country
+	is_valid = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 39 }
+}
+
+dc_pending = {
+	scope = country
+	is_valid = { c:DAY ?= this dc_free = no }
+}
+
+dc_open = {
+	scope = country
+	is_valid = { c:DAY ?= this OR = { dc_available = yes has_variable = dc_plan } }
+}

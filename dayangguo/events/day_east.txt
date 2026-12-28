@@ -1,0 +1,911 @@
+﻿namespace = day_east
+
+day_east.10 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.10.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { scope:dye_host ?= { is_subject = yes } } desc = day_east.10.d0 }
+			triggered_desc = { desc = day_east.10.d1 }
+		} }
+	flavor = day_east.10.f
+	event_image = { video = "day_hz_market" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_tonkin = yes }
+	option = {
+		name = day_east.10.a
+		trigger = { dye_can_tonkin = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_TONKIN = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_red } in_default = no gold_reserves >= 100000 }
+		if = { limit = { dye_can_tonkin = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_TONKIN = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_red } in_default = no gold_reserves >= 100000 }
+			custom_tooltip = dye_trade_tt
+			add_treasury = -100000
+			change_relations = { country = scope:dye_host value = 20 }
+			ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+			add_modifier = { name = dye_trade months = 36 }
+			hidden_effect = { set_variable = dye_done_red }
+		}
+	}
+	option = {
+		name = day_east.10.b
+		trigger = { dye_can_tonkin = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_TONKIN = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_TONKIN } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+		if = { limit = { dye_can_tonkin = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_TONKIN = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_TONKIN } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+			custom_tooltip = dye_claim_tt
+			s:STATE_TONKIN = { add_claim = c:DAY }
+			change_infamy = 5
+			change_relations = { country = scope:dye_host value = -20 }
+			if = { limit = { NOT = { has_variable = dye_done_red } }
+				ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_red }
+			}
+		}
+	}
+	option = {
+		name = day_east.10.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.11 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.11.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { scope:dye_host ?= { is_subject = yes } } desc = day_east.11.d0 }
+			triggered_desc = { desc = day_east.11.d1 }
+		} }
+	flavor = day_east.11.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_annam = yes }
+	option = {
+		name = day_east.11.a
+		trigger = { dye_can_annam = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_ANNAM = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_red } in_default = no gold_reserves >= 100000 }
+		if = { limit = { dye_can_annam = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_ANNAM = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_red } in_default = no gold_reserves >= 100000 }
+			custom_tooltip = dye_trade_tt
+			add_treasury = -100000
+			change_relations = { country = scope:dye_host value = 20 }
+			ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+			add_modifier = { name = dye_trade months = 36 }
+			hidden_effect = { set_variable = dye_done_red }
+		}
+	}
+	option = {
+		name = day_east.11.b
+		trigger = { dye_can_annam = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_ANNAM = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_ANNAM } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+		if = { limit = { dye_can_annam = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_ANNAM = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_ANNAM } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+			custom_tooltip = dye_claim_tt
+			s:STATE_ANNAM = { add_claim = c:DAY }
+			change_infamy = 5
+			change_relations = { country = scope:dye_host value = -20 }
+			if = { limit = { NOT = { has_variable = dye_done_red } }
+				ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_red }
+			}
+		}
+	}
+	option = {
+		name = day_east.11.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.12 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.12.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { scope:dye_host ?= { is_subject = yes } } desc = day_east.12.d0 }
+			triggered_desc = { desc = day_east.12.d1 }
+		} }
+	flavor = day_east.12.f
+	event_image = { video = "day_hz_market" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_cambodia = yes }
+	option = {
+		name = day_east.12.a
+		trigger = { dye_can_cambodia = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_CAMBODIA = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_mekong } in_default = no gold_reserves >= 100000 }
+		if = { limit = { dye_can_cambodia = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_CAMBODIA = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_mekong } in_default = no gold_reserves >= 100000 }
+			custom_tooltip = dye_trade_tt
+			add_treasury = -100000
+			change_relations = { country = scope:dye_host value = 20 }
+			ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+			add_modifier = { name = dye_trade months = 36 }
+			hidden_effect = { set_variable = dye_done_mekong }
+		}
+	}
+	option = {
+		name = day_east.12.b
+		trigger = { dye_can_cambodia = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_CAMBODIA = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_CAMBODIA } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+		if = { limit = { dye_can_cambodia = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_CAMBODIA = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_CAMBODIA } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+			custom_tooltip = dye_claim_tt
+			s:STATE_CAMBODIA = { add_claim = c:DAY }
+			change_infamy = 5
+			change_relations = { country = scope:dye_host value = -20 }
+			if = { limit = { NOT = { has_variable = dye_done_mekong } }
+				ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_mekong }
+			}
+		}
+	}
+	option = {
+		name = day_east.12.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.13 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.13.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { scope:dye_host ?= { is_subject = yes } } desc = day_east.13.d0 }
+			triggered_desc = { desc = day_east.13.d1 }
+		} }
+	flavor = day_east.13.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_mekong = yes }
+	option = {
+		name = day_east.13.a
+		trigger = { dye_can_mekong = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_MEKONG = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_mekong } in_default = no gold_reserves >= 100000 }
+		if = { limit = { dye_can_mekong = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_MEKONG = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_mekong } in_default = no gold_reserves >= 100000 }
+			custom_tooltip = dye_trade_tt
+			add_treasury = -100000
+			change_relations = { country = scope:dye_host value = 20 }
+			ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+			add_modifier = { name = dye_trade months = 36 }
+			hidden_effect = { set_variable = dye_done_mekong }
+		}
+	}
+	option = {
+		name = day_east.13.b
+		trigger = { dye_can_mekong = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_MEKONG = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_MEKONG } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+		if = { limit = { dye_can_mekong = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_MEKONG = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_MEKONG } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+			custom_tooltip = dye_claim_tt
+			s:STATE_MEKONG = { add_claim = c:DAY }
+			change_infamy = 5
+			change_relations = { country = scope:dye_host value = -20 }
+			if = { limit = { NOT = { has_variable = dye_done_mekong } }
+				ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_mekong }
+			}
+		}
+	}
+	option = {
+		name = day_east.13.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.14 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.14.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { scope:dye_host ?= { is_subject = yes } } desc = day_east.14.d0 }
+			triggered_desc = { desc = day_east.14.d1 }
+		} }
+	flavor = day_east.14.f
+	event_image = { video = "day_hz_market" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_mandalay = yes }
+	option = {
+		name = day_east.14.a
+		trigger = { dye_can_mandalay = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_MANDALAY = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_irra } in_default = no gold_reserves >= 100000 }
+		if = { limit = { dye_can_mandalay = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_MANDALAY = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_irra } in_default = no gold_reserves >= 100000 }
+			custom_tooltip = dye_trade_tt
+			add_treasury = -100000
+			change_relations = { country = scope:dye_host value = 20 }
+			ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+			add_modifier = { name = dye_trade months = 36 }
+			hidden_effect = { set_variable = dye_done_irra }
+		}
+	}
+	option = {
+		name = day_east.14.b
+		trigger = { dye_can_mandalay = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_MANDALAY = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_MANDALAY } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+		if = { limit = { dye_can_mandalay = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_MANDALAY = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_MANDALAY } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+			custom_tooltip = dye_claim_tt
+			s:STATE_MANDALAY = { add_claim = c:DAY }
+			change_infamy = 5
+			change_relations = { country = scope:dye_host value = -20 }
+			if = { limit = { NOT = { has_variable = dye_done_irra } }
+				ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_irra }
+			}
+		}
+	}
+	option = {
+		name = day_east.14.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.15 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.15.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { scope:dye_host ?= { is_subject = yes } } desc = day_east.15.d0 }
+			triggered_desc = { desc = day_east.15.d1 }
+		} }
+	flavor = day_east.15.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_pegu = yes }
+	option = {
+		name = day_east.15.a
+		trigger = { dye_can_pegu = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_PEGU = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_irra } in_default = no gold_reserves >= 100000 }
+		if = { limit = { dye_can_pegu = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_PEGU = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_irra } in_default = no gold_reserves >= 100000 }
+			custom_tooltip = dye_trade_tt
+			add_treasury = -100000
+			change_relations = { country = scope:dye_host value = 20 }
+			ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+			add_modifier = { name = dye_trade months = 36 }
+			hidden_effect = { set_variable = dye_done_irra }
+		}
+	}
+	option = {
+		name = day_east.15.b
+		trigger = { dye_can_pegu = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_PEGU = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_PEGU } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+		if = { limit = { dye_can_pegu = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_PEGU = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_PEGU } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+			custom_tooltip = dye_claim_tt
+			s:STATE_PEGU = { add_claim = c:DAY }
+			change_infamy = 5
+			change_relations = { country = scope:dye_host value = -20 }
+			if = { limit = { NOT = { has_variable = dye_done_irra } }
+				ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_irra }
+			}
+		}
+	}
+	option = {
+		name = day_east.15.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.16 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.16.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { scope:dye_host ?= { is_subject = yes } } desc = day_east.16.d0 }
+			triggered_desc = { desc = day_east.16.d1 }
+		} }
+	flavor = day_east.16.f
+	event_image = { video = "day_hz_market" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_chiang_mai = yes }
+	option = {
+		name = day_east.16.a
+		trigger = { dye_can_chiang_mai = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_CHIANG_MAI = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_siam } in_default = no gold_reserves >= 100000 }
+		if = { limit = { dye_can_chiang_mai = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_CHIANG_MAI = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_siam } in_default = no gold_reserves >= 100000 }
+			custom_tooltip = dye_trade_tt
+			add_treasury = -100000
+			change_relations = { country = scope:dye_host value = 20 }
+			ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+			add_modifier = { name = dye_trade months = 36 }
+			hidden_effect = { set_variable = dye_done_siam }
+		}
+	}
+	option = {
+		name = day_east.16.b
+		trigger = { dye_can_chiang_mai = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_CHIANG_MAI = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_CHIANG_MAI } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+		if = { limit = { dye_can_chiang_mai = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_CHIANG_MAI = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_CHIANG_MAI } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+			custom_tooltip = dye_claim_tt
+			s:STATE_CHIANG_MAI = { add_claim = c:DAY }
+			change_infamy = 5
+			change_relations = { country = scope:dye_host value = -20 }
+			if = { limit = { NOT = { has_variable = dye_done_siam } }
+				ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_siam }
+			}
+		}
+	}
+	option = {
+		name = day_east.16.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.17 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.17.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { scope:dye_host ?= { is_subject = yes } } desc = day_east.17.d0 }
+			triggered_desc = { desc = day_east.17.d1 }
+		} }
+	flavor = day_east.17.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_bangkok = yes }
+	option = {
+		name = day_east.17.a
+		trigger = { dye_can_bangkok = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_BANGKOK = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_siam } in_default = no gold_reserves >= 100000 }
+		if = { limit = { dye_can_bangkok = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_BANGKOK = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_variable = dye_done_siam } in_default = no gold_reserves >= 100000 }
+			custom_tooltip = dye_trade_tt
+			add_treasury = -100000
+			change_relations = { country = scope:dye_host value = 20 }
+			ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+			add_modifier = { name = dye_trade months = 36 }
+			hidden_effect = { set_variable = dye_done_siam }
+		}
+	}
+	option = {
+		name = day_east.17.b
+		trigger = { dye_can_bangkok = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_BANGKOK = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_BANGKOK } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+		if = { limit = { dye_can_bangkok = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_BANGKOK = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_BANGKOK } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } }
+			custom_tooltip = dye_claim_tt
+			s:STATE_BANGKOK = { add_claim = c:DAY }
+			change_infamy = 5
+			change_relations = { country = scope:dye_host value = -20 }
+			if = { limit = { NOT = { has_variable = dye_done_siam } }
+				ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_siam }
+			}
+		}
+	}
+	option = {
+		name = day_east.17.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.60 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.60.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { dye_deal_pass = yes } desc = day_east.60.d0 }
+			triggered_desc = { trigger = { dye_deal_protect = yes } desc = day_east.60.d1 }
+			triggered_desc = { trigger = { scope:river_host ?= { is_country_type = decentralized } } desc = day_east.60.d2 }
+			triggered_desc = { trigger = { dye_deal_lord = yes } desc = day_east.60.d4 }
+			triggered_desc = { desc = day_east.60.d3 }
+		} }
+	flavor = day_east.60.f
+	event_image = { video = "day_hz_treaty" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	trigger = { dye_deal_valid = yes }
+	option = {
+		name = day_east.60.a
+		trigger = { dye_deal_valid = yes dye_deal_aid_ok = yes }
+		if = {
+			limit = { dye_deal_valid = yes dye_deal_aid_ok = yes }
+			custom_tooltip = dye_deal_aid
+			if = { limit = { scope:river_host ?= { relations:root < 50 NOT = { is_country_type = decentralized } } } add_treasury = -300000 scope:river_host = { add_treasury = 300000 change_relations = { country = c:DAY value = 40 } } }
+			if = { limit = { dye_deal_lord = yes scope:river_lord ?= { relations:root < 50 NOT = { is_country_type = decentralized } } } add_treasury = -300000 scope:river_lord = { add_treasury = 300000 change_relations = { country = c:DAY value = 40 } } }
+		}
+	}
+	option = {
+		name = day_east.60.b
+		trigger = { dye_deal_valid = yes dye_deal_ready = yes dye_deal_funded = yes }
+		if = {
+			limit = { dye_deal_valid = yes dye_deal_ready = yes dye_deal_funded = yes }
+			custom_tooltip = dye_deal_cash
+			if = {
+				limit = { dye_deal_pass = yes }
+				custom_tooltip = dye_deal_pass
+				transfer_subject = scope:river_host
+				if = {
+					limit = { scope:river_host ?= { day_manageable = yes NOT = { is_subject_type = subject_type_protectorate } } }
+					scope:river_host = { change_subject_type = subject_type_protectorate }
+				}
+				if = {
+					limit = { scope:river_host ?= { day_manageable = yes is_subject_type = subject_type_protectorate } }
+					add_treasury = -4000000
+					scope:river_lord = { add_treasury = 3000000 }
+					scope:river_host = { add_treasury = 1000000 }
+				}
+			}
+			else_if = {
+				limit = { dye_deal_protect = yes }
+				custom_tooltip = dye_deal_guard
+				create_diplomatic_pact = { country = scope:river_host type = protectorate }
+				if = {
+					limit = { scope:river_host ?= { day_manageable = yes is_subject_type = subject_type_protectorate } }
+					add_treasury = -3000000
+					scope:river_host = { add_treasury = 3000000 }
+				}
+			}
+			else = {
+				if = { limit = { var:dye_invoice = 2 } custom_tooltip = dye_deal_district }
+				else = { custom_tooltip = dye_deal_buy }
+				scope:river_place = { set_state_owner = c:DAY }
+				if = {
+					limit = {
+						scope:river_region ?= { any_scope_state = { is_treaty_port = no c:DAY ?= owner } }
+						NOT = { scope:river_host ?= { any_scope_state = { state_region = scope:river_region is_treaty_port = no } } }
+					}
+					if = {
+						limit = { var:dye_invoice = 2 }
+						add_treasury = -300000
+						scope:river_host ?= { add_treasury = 300000 }
+					}
+					else = {
+						add_treasury = -1000000
+						scope:river_host = { add_treasury = 1000000 }
+						if = {
+							limit = { var:dye_invoice = 5 }
+							add_treasury = -500000
+							scope:river_lord = { add_treasury = 500000 }
+						}
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = day_east.60.c
+		default_option = yes
+	}
+	after = {
+		if = { limit = { has_variable = dye_invoice } remove_variable = dye_invoice }
+		if = { limit = { has_variable = dye_window } remove_variable = dye_window }
+	}
+}
+
+day_east.20 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.20.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { scope:dye_host ?= { is_subject = yes } } desc = day_east.20.d0 }
+			triggered_desc = { desc = day_east.20.d1 }
+		} }
+	flavor = day_east.20.f
+	event_image = { video = "day_hz_treaty" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_kor_policy0 = yes }
+	option = {
+		name = day_east.20.a
+		trigger = { dye_can_kor_policy0 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } scope:dye_host ?= { is_subject = no OR = { relations:root < 25 root = { NOT = { has_variable = dye_done_kor_policy } } } } in_default = no gold_reserves >= 200000 }
+		if = { limit = { dye_can_kor_policy0 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } scope:dye_host ?= { is_subject = no OR = { relations:root < 25 root = { NOT = { has_variable = dye_done_kor_policy } } } } in_default = no gold_reserves >= 200000 }
+			custom_tooltip = dye_help
+			add_treasury = -200000
+			change_relations = { country = scope:dye_host value = 25 }
+			if = { limit = { NOT = { has_variable = dye_done_kor_policy } }
+				ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_kor_policy }
+			}
+		}
+	}
+	option = {
+		name = day_east.20.b
+		trigger = { dye_can_kor_policy0 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_SEOUL } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } scope:dye_host ?= { is_subject = no } }
+		if = { limit = { dye_can_kor_policy0 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_SEOUL } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } scope:dye_host ?= { is_subject = no } }
+			custom_tooltip = dye_claim_tt
+			s:STATE_SEOUL = { add_claim = c:DAY }
+			change_infamy = 5
+			change_relations = { country = scope:dye_host value = -20 }
+			if = { limit = { NOT = { has_variable = dye_done_kor_policy } }
+				ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_kor_policy }
+			}
+		}
+	}
+	option = {
+		name = day_east.20.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.21 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.21.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { scope:dye_host ?= { is_subject = yes } } desc = day_east.21.d0 }
+			triggered_desc = { desc = day_east.21.d1 }
+		} }
+	flavor = day_east.21.f
+	event_image = { video = "day_hz_treaty" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_kor_policy1 = yes }
+	option = {
+		name = day_east.21.a
+		trigger = { dye_can_kor_policy1 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOT = { has_variable = dye_done_kor_policy } in_default = no gold_reserves >= 200000 }
+		if = { limit = { dye_can_kor_policy1 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOT = { has_variable = dye_done_kor_policy } in_default = no gold_reserves >= 200000 }
+			custom_tooltip = dye_help
+			add_treasury = -200000
+			change_relations = { country = scope:dye_host value = 25 }
+			if = { limit = { NOT = { has_variable = dye_done_kor_policy } }
+				ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_kor_policy }
+			}
+		}
+	}
+	option = {
+		name = day_east.21.b
+		trigger = { dye_can_kor_policy1 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_SEOUL } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } }
+		if = { limit = { dye_can_kor_policy1 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_SEOUL } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } }
+			custom_tooltip = dye_claim_tt
+			s:STATE_SEOUL = { add_claim = c:DAY }
+			change_infamy = 5
+			change_relations = { country = scope:dye_host value = -20 }
+			if = { limit = { NOT = { has_variable = dye_done_kor_policy } }
+				ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_kor_policy }
+			}
+			custom_tooltip = dye_pledge_tt
+			scope:dye_suzerain = { change_relations = { country = c:DAY value = -15 } }
+		}
+	}
+	option = {
+		name = day_east.21.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.30 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.30.t
+	desc = day_east.30.d
+	flavor = day_east.30.f
+	event_image = { video = "day_hz_school" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_kor_allied = yes }
+	option = {
+		name = day_east.30.a
+		trigger = { dye_can_kor_allied = yes  }
+		if = { limit = { dye_can_kor_allied = yes  }
+			hidden_effect = { set_variable = dye_done_kor_allied }
+			custom_tooltip = dye_fund
+			add_treasury = -300000
+			add_modifier = { name = dye_ships months = 36 }
+			c:KOR = { add_modifier = { name = dye_ships months = 36 } }
+		}
+	}
+	option = {
+		name = day_east.30.b
+		trigger = { dye_can_kor_allied = yes  }
+		if = { limit = { dye_can_kor_allied = yes  }
+			hidden_effect = { set_variable = dye_done_kor_allied }
+			custom_tooltip = dye_fund
+			add_treasury = -300000
+			add_modifier = { name = dye_college months = 36 }
+			c:KOR = { add_modifier = { name = dye_college months = 36 } }
+		}
+	}
+	option = {
+		name = day_east.30.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.40 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.40.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { has_variable = china_unified_var } desc = day_east.40.d0 }
+			triggered_desc = { desc = day_east.40.d1 }
+		} }
+	flavor = day_east.40.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_kor_ward = yes }
+	option = {
+		name = day_east.40.a
+		trigger = { dye_can_kor_ward = yes  }
+		if = { limit = { dye_can_kor_ward = yes  }
+			c:KOR = { add_liberty_desire = -15 change_relations = { country = c:DAY value = 15 } }
+			hidden_effect = { set_variable = dye_done_kor_ward }
+		}
+	}
+	option = {
+		name = day_east.40.b
+		trigger = { dye_can_kor_ward = yes  }
+		if = { limit = { dye_can_kor_ward = yes  }
+			custom_tooltip = dye_joint_tt
+			c:KOR = { day_reg_council = yes }
+			hidden_effect = { set_variable = dye_done_kor_ward }
+		}
+	}
+	option = {
+		name = day_east.40.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.50 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.50.t
+	desc = day_east.50.d
+	flavor = day_east.50.f
+	event_image = { video = "day_hz_school" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_kor_works = yes }
+	option = {
+		name = day_east.50.a
+		trigger = { dye_can_kor_works = yes  }
+		if = { limit = { dye_can_kor_works = yes  }
+			add_treasury = -150000
+			s:STATE_SEOUL = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dye_school months = 60 } } }
+			hidden_effect = { set_variable = dye_done_kor_works }
+		}
+	}
+	option = {
+		name = day_east.50.b
+		trigger = { dye_can_kor_works = yes  }
+		if = { limit = { dye_can_kor_works = yes  }
+			add_treasury = -150000
+			s:STATE_SEOUL = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dye_coast months = 60 } } }
+			hidden_effect = { set_variable = dye_done_kor_works }
+		}
+	}
+	option = {
+		name = day_east.50.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.22 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.22.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { scope:dye_host ?= { is_subject = yes } } desc = day_east.22.d0 }
+			triggered_desc = { desc = day_east.22.d1 }
+		} }
+	flavor = day_east.22.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_jap_policy0 = yes }
+	option = {
+		name = day_east.22.a
+		trigger = { dye_can_jap_policy0 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_KANTO = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } scope:dye_host ?= { is_subject = no OR = { relations:root < 25 root = { NOT = { has_variable = dye_done_jap_policy } } } } in_default = no gold_reserves >= 200000 }
+		if = { limit = { dye_can_jap_policy0 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_KANTO = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } scope:dye_host ?= { is_subject = no OR = { relations:root < 25 root = { NOT = { has_variable = dye_done_jap_policy } } } } in_default = no gold_reserves >= 200000 }
+			custom_tooltip = dye_help
+			add_treasury = -200000
+			change_relations = { country = scope:dye_host value = 25 }
+			if = { limit = { NOT = { has_variable = dye_done_jap_policy } }
+				ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_jap_policy }
+			}
+		}
+	}
+	option = {
+		name = day_east.22.b
+		trigger = { dye_can_jap_policy0 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_KANTO = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_KANTO } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } scope:dye_host ?= { is_subject = no } }
+		if = { limit = { dye_can_jap_policy0 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_KANTO = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_KANTO } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } scope:dye_host ?= { is_subject = no } }
+			custom_tooltip = dye_claim_tt
+			s:STATE_KANTO = { add_claim = c:DAY }
+			change_infamy = 5
+			change_relations = { country = scope:dye_host value = -20 }
+			if = { limit = { NOT = { has_variable = dye_done_jap_policy } }
+				ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_jap_policy }
+			}
+		}
+	}
+	option = {
+		name = day_east.22.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.23 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.23.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { scope:dye_host ?= { is_subject = yes } } desc = day_east.23.d0 }
+			triggered_desc = { desc = day_east.23.d1 }
+		} }
+	flavor = day_east.23.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_jap_policy1 = yes }
+	option = {
+		name = day_east.23.a
+		trigger = { dye_can_jap_policy1 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_KANTO = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOT = { has_variable = dye_done_jap_policy } in_default = no gold_reserves >= 200000 }
+		if = { limit = { dye_can_jap_policy1 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_KANTO = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOT = { has_variable = dye_done_jap_policy } in_default = no gold_reserves >= 200000 }
+			custom_tooltip = dye_help
+			add_treasury = -200000
+			change_relations = { country = scope:dye_host value = 25 }
+			if = { limit = { NOT = { has_variable = dye_done_jap_policy } }
+				ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_jap_policy }
+			}
+		}
+	}
+	option = {
+		name = day_east.23.b
+		trigger = { dye_can_jap_policy1 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_KANTO = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_KANTO } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } }
+		if = { limit = { dye_can_jap_policy1 = yes scope:dye_host ?= { dye_deal_side = yes NOT = { is_subject_of = c:DAY } OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } s:STATE_KANTO = { any_scope_state = { is_treaty_port = no owner = scope:dye_host } } NOT = { has_claim = s:STATE_KANTO } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_host } is_in_same_power_bloc = scope:dye_host } OR = { scope:dye_host ?= { is_subject = no } AND = { exists = scope:dye_suzerain scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } NOR = { has_friendly_diplomatic_pact = { TARGET = scope:dye_suzerain } is_in_same_power_bloc = scope:dye_suzerain } } } scope:dye_host ?= { is_direct_subject_of = scope:dye_suzerain } }
+			custom_tooltip = dye_claim_tt
+			s:STATE_KANTO = { add_claim = c:DAY }
+			change_infamy = 5
+			change_relations = { country = scope:dye_host value = -20 }
+			if = { limit = { NOT = { has_variable = dye_done_jap_policy } }
+				ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+				hidden_effect = { set_variable = dye_done_jap_policy }
+			}
+			custom_tooltip = dye_pledge_tt
+			scope:dye_suzerain = { change_relations = { country = c:DAY value = -15 } }
+		}
+	}
+	option = {
+		name = day_east.23.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.31 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.31.t
+	desc = day_east.31.d
+	flavor = day_east.31.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_jap_allied = yes }
+	option = {
+		name = day_east.31.a
+		trigger = { dye_can_jap_allied = yes  }
+		if = { limit = { dye_can_jap_allied = yes  }
+			hidden_effect = { set_variable = dye_done_jap_allied }
+			custom_tooltip = dye_fund
+			add_treasury = -300000
+			add_modifier = { name = dye_ships months = 36 }
+			c:JAP = { add_modifier = { name = dye_ships months = 36 } }
+		}
+	}
+	option = {
+		name = day_east.31.b
+		trigger = { dye_can_jap_allied = yes  }
+		if = { limit = { dye_can_jap_allied = yes  }
+			hidden_effect = { set_variable = dye_done_jap_allied }
+			custom_tooltip = dye_fund
+			add_treasury = -300000
+			add_modifier = { name = dye_college months = 36 }
+			c:JAP = { add_modifier = { name = dye_college months = 36 } }
+		}
+	}
+	option = {
+		name = day_east.31.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.41 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.41.t
+	desc = day_east.41.d
+	flavor = day_east.41.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_jap_ward = yes }
+	option = {
+		name = day_east.41.a
+		trigger = { dye_can_jap_ward = yes  }
+		if = { limit = { dye_can_jap_ward = yes  }
+			c:JAP = { add_liberty_desire = -15 change_relations = { country = c:DAY value = 15 } }
+			hidden_effect = { set_variable = dye_done_jap_ward }
+		}
+	}
+	option = {
+		name = day_east.41.b
+		trigger = { dye_can_jap_ward = yes  }
+		if = { limit = { dye_can_jap_ward = yes  }
+			custom_tooltip = dye_joint_tt
+			c:JAP = { day_reg_council = yes }
+			hidden_effect = { set_variable = dye_done_jap_ward }
+		}
+	}
+	option = {
+		name = day_east.41.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}
+
+day_east.51 = {
+	type = country_event
+	placement = root.capital
+	gui_window = day_act_3
+	duration = 3
+	title = day_east.51.t
+	desc = day_east.51.d
+	flavor = day_east.51.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dye_can_jap_works = yes }
+	option = {
+		name = day_east.51.a
+		trigger = { dye_can_jap_works = yes  }
+		if = { limit = { dye_can_jap_works = yes  }
+			add_treasury = -150000
+			s:STATE_KANTO = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dye_school months = 60 } } }
+			hidden_effect = { set_variable = dye_done_jap_works }
+		}
+	}
+	option = {
+		name = day_east.51.b
+		trigger = { dye_can_jap_works = yes  }
+		if = { limit = { dye_can_jap_works = yes  }
+			add_treasury = -150000
+			s:STATE_KANTO = { every_scope_state = { limit = { is_treaty_port = no c:DAY ?= owner } add_modifier = { name = dye_coast months = 60 } } }
+			hidden_effect = { set_variable = dye_done_jap_works }
+		}
+	}
+	option = {
+		name = day_east.51.c
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = dye_window } remove_variable = dye_window } }
+}

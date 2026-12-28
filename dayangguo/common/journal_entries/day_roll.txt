@@ -1,6 +1,6 @@
 ﻿je_dr_china = {
 	group = je_group_day_homeland
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_roll.dds"
 	activation_description = { always = yes }
 	possible = { c:DAY ?= this has_variable = china_unified_var }
 	widget = { gui = "gui/journal_entry_widgets/day_roll.gui" name = "widget_dr_china" container = "custom_widget_container_3" }
@@ -9,7 +9,7 @@
 
 je_dr_rivers = {
 	group = je_group_day_seas
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_rivers.dds"
 	activation_description = { always = yes }
 	possible = { c:DAY ?= this dr_river_gate = yes }
 	widget = { gui = "gui/journal_entry_widgets/day_roll.gui" name = "widget_dr_rivers" container = "custom_widget_container_3" }

@@ -1,0 +1,7 @@
+﻿dj_locked = { day_manageable = yes has_law_or_variant = law_type:law_debt_slavery has_variable = day_lock }
+
+dj_case_1 = { has_journal_entry = je_db_debates NOT = { has_variable = dj_case_1_done } game_date >= 1868.1.1 OR = { has_variable = da_council game_date >= 1880.1.1 } }
+
+dj_case_2 = { has_journal_entry = je_db_debates NOT = { has_variable = dj_case_2_done } game_date >= 1874.1.1 any_scope_state = { any_scope_pop = { is_pop_type = laborers } } }
+
+dj_case_3 = { has_journal_entry = je_db_debates NOT = { has_variable = dj_case_3_done } game_date >= 1860.1.1 has_law_or_variant = law_type:law_slavery_banned any_subject_or_below = { dj_locked = yes } NOR = { has_variable = dym_contract_pending has_variable = dj_wait } }

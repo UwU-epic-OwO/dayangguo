@@ -2,12 +2,15 @@
 dx_watch = {
 	effect = {
 		c:DAY ?= {
+			dc_review = yes
 			if = {
 				limit = {
-					game_date >= 1888.1.1 game_date < 1936.1.1
+					OR = { game_date >= 1888.1.1 dc_power = yes }
+					game_date < 1936.1.1
 					NOT = { has_variable = dx_e50 }
 					OR = {
-						has_variable = da_route has_variable = da_settlement has_journal_entry = je_db_debates
+						dc_power = yes
+						has_variable = db_report has_journal_entry = je_db_debates
 						has_variable = china_unified_var has_variable = day_nanyang_pillar_done_var
 						game_date >= 1903.1.1
 					}
@@ -16,7 +19,7 @@ dx_watch = {
 					limit = { NOT = { has_journal_entry = je_dx_horizon } }
 					add_journal_entry = { type = je_dx_horizon target = root }
 				}
-				dx_tick = yes
+				if = { limit = { OR = { game_date >= 1888.1.1 has_variable = dc_plan } } dx_tick = yes }
 			}
 		}
 	}

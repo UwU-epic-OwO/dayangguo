@@ -8,7 +8,7 @@
 	activation_description = {
 		always = yes
 	}
-	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_bicorne.dds"
 	scripted_button = je_sign_treaty_of_qiongzhou_button
 	immediate = {
 		c:GBR = {
@@ -78,7 +78,7 @@ je_prepare_army = {
 	activation_description = {
 		always = yes
 	}
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_drum.dds"
 	modifiers_while_active = {
 		modifier_prepare_army
 	}
@@ -175,7 +175,7 @@ je_rebuild_qiongzhou = {
 	activation_description = {
 		always = yes
 	}
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_gate.dds"
 	immediate = {
 		s:STATE_GUANGDONG = {
 			region_state:DAY = {

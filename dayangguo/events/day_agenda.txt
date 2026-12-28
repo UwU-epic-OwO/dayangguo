@@ -1,0 +1,32 @@
+﻿namespace = day_agenda
+
+day_agenda.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = fa_title
+	desc = fa_which
+	flavor = fa_terms
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this enacting_any_law = yes exists = scope:fa_bill currently_enacting_law ?= scope:fa_bill }
+	option = {
+		name = fa_confirm
+		trigger = { c:DAY ?= this enacting_any_law = yes exists = scope:fa_bill currently_enacting_law ?= scope:fa_bill }
+		custom_tooltip = fa_price
+		if = {
+			limit = { c:DAY ?= this enacting_any_law = yes exists = scope:fa_bill currently_enacting_law ?= scope:fa_bill }
+			activate_law = currently_enacting_law.type
+			hidden_effect = {
+				if = { limit = { has_modifier = fa_cost } remove_modifier = fa_cost }
+				add_modifier = { name = fa_cost months = 12 }
+			}
+		}
+	}
+	option = {
+		name = fa_cancel
+		default_option = yes
+	}
+	after = { if = { limit = { has_variable = fa_window } remove_variable = fa_window } }
+}

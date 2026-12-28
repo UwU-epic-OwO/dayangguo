@@ -1,45 +1,16 @@
 ﻿# One lifetime for the opening settlement. Never infer the original mandate from the two unlock flags.
 # da_settlement: 1 compromise 2 monarchy 3 loyalist 4 rural 5 industrial.
-# da_route: 1 north 2 south 3 both. da_side, da_press, da_petition, da_scandal, da_brothers, da_throne, da_land, da_north: a=1 b=2 c=3.
 da_copy_book = {
-	if = { limit = { root = { has_variable = da_press } } set_variable = { name = da_press value = root.var:da_press } }
 	if = { limit = { root = { has_variable = da_petition } } set_variable = { name = da_petition value = root.var:da_petition } }
 	if = { limit = { root = { has_variable = da_scandal } } set_variable = { name = da_scandal value = root.var:da_scandal } }
 	if = { limit = { root = { has_variable = da_brothers } } set_variable = { name = da_brothers value = root.var:da_brothers } }
 	if = { limit = { root = { has_variable = da_throne } } set_variable = { name = da_throne value = root.var:da_throne } }
 	if = { limit = { root = { has_variable = da_land } } set_variable = { name = da_land value = root.var:da_land } }
-	if = { limit = { root = { has_variable = da_side } } set_variable = { name = da_side value = root.var:da_side } }
-	if = { limit = { root = { has_variable = da_representatives } } set_variable = { name = da_representatives value = root.var:da_representatives } }
 	if = { limit = { root = { has_variable = da_read_1 } } set_variable = { name = da_read_1 value = root.var:da_read_1 } }
 	if = { limit = { root = { has_variable = da_read_2 } } set_variable = { name = da_read_2 value = root.var:da_read_2 } }
 	if = { limit = { root = { has_variable = da_read_3 } } set_variable = { name = da_read_3 value = root.var:da_read_3 } }
 	if = { limit = { root = { has_variable = da_read_4 } } set_variable = { name = da_read_4 value = root.var:da_read_4 } }
 	if = { limit = { root = { has_variable = da_read_5 } } set_variable = { name = da_read_5 value = root.var:da_read_5 } }
-}
-
-da_record_laws = {
-	if = { limit = { NOT = { has_variable = da_recorded } }
-		set_variable = da_recorded
-		if = { limit = { active_law:lawgroup_land_reform ?= { has_amendment = amendment_type:amendment_juntianzhi } } if = { limit = { NOT = { has_variable = da_had_equal_land } } set_variable = da_had_equal_land } }
-		if = { limit = { active_law:lawgroup_distribution_of_power ?= { has_amendment = amendment_type:amendment_rural_folk_representative } } if = { limit = { NOT = { has_variable = da_had_elected_reps } } set_variable = da_had_elected_reps } }
-		if = { limit = { OR = { has_law = law_type:law_monarchy has_law = law_type:law_social_monarchy } } if = { limit = { NOT = { has_variable = da_had_royal } } set_variable = da_had_royal } }
-		if = { limit = { active_law:lawgroup_governance_principles ?= { has_amendment = amendment_type:amendment_zhengtong } } if = { limit = { NOT = { has_variable = da_had_orthodox } } set_variable = da_had_orthodox } }
-		if = { limit = { ruler ?= { is_character_alive = yes is_in_exile_pool = no has_template = day_zhao_jing_lan_character_template } } if = { limit = { NOT = { has_variable = da_had_zhao } } set_variable = da_had_zhao } }
-		# Numeric snapshot cannot change when the active law scope is replaced.
-		if = { limit = { NOT = { has_variable = da_vote } }
-			if = { limit = { has_law = law_type:law_wealth_voting } set_variable = { name = da_vote value = 1 } }
-			else_if = { limit = { has_law = law_type:law_landed_voting } set_variable = { name = da_vote value = 2 } }
-			else_if = { limit = { has_law = law_type:law_census_voting } set_variable = { name = da_vote value = 3 } }
-			else_if = { limit = { has_law = law_type:law_universal_suffrage } set_variable = { name = da_vote value = 4 } }
-			else_if = { limit = { has_law = law_type:law_autocracy } set_variable = { name = da_vote value = 5 } }
-			else_if = { limit = { has_law = law_type:law_oligarchy } set_variable = { name = da_vote value = 6 } }
-			else_if = { limit = { has_law = law_type:law_technocracy } set_variable = { name = da_vote value = 7 } }
-			else_if = { limit = { has_law = law_type:law_single_party_state } set_variable = { name = da_vote value = 8 } }
-			else_if = { limit = { has_law = law_type:law_anarchy } set_variable = { name = da_vote value = 9 } }
-			else_if = { limit = { has_law = law_type:law_elder_council } set_variable = { name = da_vote value = 10 } }
-			else = { set_variable = { name = da_vote value = 0 } }
-		}
-	}
 }
 
 da_industrial_campaign = {

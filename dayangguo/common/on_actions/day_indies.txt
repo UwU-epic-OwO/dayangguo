@@ -1,0 +1,102 @@
+﻿on_diplomatic_play_started = { on_actions = { day_indies_identify } }
+on_diplo_play_war_start = { on_actions = { day_indies_identify } }
+on_diplo_play_start = { on_actions = { day_indies_identify } }
+on_wargoal_added = { on_actions = { day_indies_identify } }
+day_indies_identify = {
+	effect = {
+		if = {
+			limit = {
+				c:DAY ?= { NOT = { has_variable = completed_east_india_var } }
+				OR = {
+					AND = { initiator ?= { c:DAY ?= this } target ?= { c:DEI ?= this } }
+					AND = { initiator ?= { c:DEI ?= this } target ?= { c:DAY ?= this } }
+					AND = { scope:initiator ?= { c:DAY ?= this } scope:target ?= { c:DEI ?= this } }
+					AND = {
+						initiator ?= { c:DAY ?= this }
+						target ?= { c:DEI ?= { is_direct_subject_of = prev } }
+						OR = {
+							AND = { is_diplomatic_play_type = dp_annex_war c:DAY ?= { has_variable = day_indies_demand } }
+							AND = {
+								any_scope_play_involved = { c:DEI ?= this }
+								c:DAY ?= {
+									OR = {
+										war_participant_has_war_goal_of_type_against = { type = annex_country target = c:DEI }
+										war_participant_has_war_goal_of_type_against = { type = conquer_state target = c:DEI }
+										war_participant_has_war_goal_of_type_against = { type = humiliation target = c:DEI }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			c:DAY = { set_variable = { name = day_indies_play value = root } }
+		}
+	}
+}
+
+on_won_war = { on_actions = { day_indies_won } }
+day_indies_won = {
+	effect = {
+		if = {
+			limit = {
+				c:DAY ?= this
+				NOT = { has_variable = completed_east_india_var }
+				OR = {
+					scope:enemy_country ?= { c:DEI ?= this }
+					AND = { exists = scope:diplomatic_play var:day_indies_play ?= scope:diplomatic_play }
+					scope:diplomatic_play ?= {
+						OR = {
+							AND = { initiator ?= { c:DAY ?= this } target ?= { c:DEI ?= this } }
+							AND = { initiator ?= { c:DEI ?= this } target ?= { c:DAY ?= this } }
+						}
+					}
+				}
+			}
+			set_variable = day_indies_victory
+		}
+	}
+}
+
+# A concession is conclusive only if it actually delivers the annexation.
+on_diplo_play_back_down = { on_actions = { day_indies_concession } }
+day_indies_concession = {
+	effect = {
+		if = {
+			limit = {
+				is_diplomatic_play_type = dp_annex_war
+				c:DAY ?= { var:day_indies_play ?= root }
+				scope:actor ?= { NOT = { c:DAY ?= this } }
+				initiator ?= { c:DAY ?= this }
+			}
+			c:DAY = { set_variable = { name = day_indies_annexed days = 30 } }
+		}
+	}
+}
+
+# Annexation can destroy the country before the war outcome callbacks.
+# The irreversibly enforced annexation must belong to this exact contest.
+on_wargoal_enforced = { on_actions = { day_indies_annexation } }
+day_indies_annexation = {
+	effect = {
+		if = {
+			limit = {
+				c:DAY ?= this
+				NOT = { has_variable = completed_east_india_var }
+				scope:target ?= { c:DEI ?= this }
+				exists = scope:diplomatic_play
+			}
+			set_variable = { name = day_indies_play value = scope:diplomatic_play }
+		}
+		if = {
+			limit = {
+				c:DAY ?= this
+				NOT = { has_variable = completed_east_india_var }
+				var:day_indies_play ?= scope:diplomatic_play
+				scope:diplomatic_play ?= { is_diplomatic_play_type = dp_annex_war }
+				OR = { NOT = { exists = c:DEI } scope:target ?= { c:DEI ?= this } }
+			}
+			set_variable = { name = day_indies_annexed days = 30 }
+		}
+	}
+}

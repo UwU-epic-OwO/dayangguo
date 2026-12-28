@@ -1,0 +1,37 @@
+﻿fa_retire = {
+	clicksound = "event:/SFX/UI/Military/commander_retire"
+	potential = {
+		scope:actor ?= { c:DAY ?= this is_player = yes }
+		owner ?= scope:actor
+		is_character_alive = yes
+		is_in_exile_pool = no
+		is_in_void = no
+		is_ruler_of_own_country = no
+		is_heir_of_own_country = no
+		is_immortal = no
+		OR = { is_interest_group_leader = yes has_role_of_type = agitator }
+	}
+	show_requirements = yes
+	possible = { is_busy = no }
+	effect = {
+		if = {
+			limit = {
+				scope:actor ?= { c:DAY ?= this is_player = yes }
+				owner ?= scope:actor
+				is_character_alive = yes
+				is_in_exile_pool = no
+				is_in_void = no
+				is_ruler_of_own_country = no
+				is_heir_of_own_country = no
+				is_immortal = no
+				OR = { is_interest_group_leader = yes has_role_of_type = agitator }
+				is_busy = no
+			}
+			interest_group ?= { add_modifier = { name = db_rebuff months = 24 } }
+			retire_character = yes
+		}
+	}
+	show_confirmation_box = yes
+	ai_will_do = { always = no }
+	ai_chance = { value = 0 }
+}

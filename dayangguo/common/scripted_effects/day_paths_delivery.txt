@@ -1,0 +1,341 @@
+﻿# A fresh treaty and a bloc seat are separate facts. Never destroy a bloc
+# leader's own organisation or try to move a country into a third party's bloc.
+dpc_accession = {
+	if = {
+		limit = {
+			c:DAY ?= { is_power_bloc_leader = yes }
+			is_power_bloc_leader = no
+			NOT = { is_in_same_power_bloc = c:DAY }
+			is_subject = no
+		}
+		join_power_bloc = c:DAY
+	}
+}
+dpc_cancel_bill = {
+	if = { limit = { enacting_any_law = yes } cancel_enactment = yes }
+}
+dpc_minimum = {
+	if = {
+		limit = { dpc_labour_minimum = no }
+		dpc_cancel_bill = yes
+		if = { limit = { NOT = { has_law_or_variant = law_type:law_slavery_banned } } activate_law = law_type:law_slavery_banned }
+		if = { limit = { NOT = { OR = { has_law_or_variant = law_type:law_right_to_associate has_law_or_variant = law_type:law_factory_councils } } } activate_law = law_type:law_right_to_associate }
+		if = { limit = { NOT = { has_law_or_variant = law_type:law_worker_protections } } activate_law = law_type:law_worker_protections }
+	}
+}
+dpc_labor_reform = {
+	if = {
+		limit = { dpc_met_3 = no }
+		dpc_cancel_bill = yes
+		dpc_minimum = yes
+		if = { limit = { has_law_or_variant = law_type:law_serfdom } activate_law = law_type:law_tenant_farmers }
+		if = { limit = { has_law = law_type:law_women_in_the_fields } activate_law = law_type:law_women_own_property }
+		if = { limit = { NOT = { has_law_or_variant = law_type:law_council_republic } } activate_law = law_type:law_council_republic }
+		if = { limit = { NOT = { has_law_or_variant = law_type:law_cooperative_ownership } } activate_law = law_type:law_cooperative_ownership }
+		if = { limit = { NOT = { OR = { has_law_or_variant = law_type:law_universal_suffrage has_law_or_variant = law_type:law_labour_suffrage has_law_or_variant = law_type:law_anarchy } } } activate_law = law_type:law_universal_suffrage }
+		if = { limit = { NOT = { OR = { has_law_or_variant = law_type:law_wage_subsidies has_law_or_variant = law_type:law_old_age_pension } } } activate_law = law_type:law_wage_subsidies }
+	}
+}
+dpc_labor_contract = {
+	dpc_labor_reform = yes
+	if = {
+		limit = { dpc_met_3 = yes }
+		set_variable = dpc_labor
+		if = { limit = { day_chartered = yes } set_variable = dt_autonomous }
+	}
+}
+dpc_maintain_on = {
+	if = { limit = { c:DAY ?= this dpa_active_red = yes } set_variable = dpc_maintain }
+}
+dpc_maintain_off = {
+	if = { limit = { c:DAY ?= this } if = { limit = { has_variable = dpc_maintain } remove_variable = dpc_maintain } }
+}
+dpc_revoke = {
+	if = {
+		limit = { dpc_can_revoke = yes }
+		if = { limit = { has_variable = dpc_labor } remove_variable = dpc_labor }
+		if = { limit = { has_variable = dpc_guard_crown } remove_variable = dpc_guard_crown }
+	}
+}
+dpc_guard_bill = {
+	if = {
+		limit = {
+			has_variable = dpc_guard_crown
+			has_variable = dpc_oath
+			c:DAY ?= { dpa_active_crown = yes }
+			dpc_foreign = yes
+			dpc_union = yes
+			dpc_threat_to_crown = yes
+		}
+		cancel_enactment = yes
+	}
+}
+dpc_protect_crown = {
+	if = {
+		limit = { dpc_can_protect_crown = yes }
+		set_variable = dpc_guard_crown
+		dpc_guard_bill = yes
+	}
+}
+dpc_end_constitution = {
+	if = { limit = { has_variable = dpc_constitution } remove_variable = dpc_constitution }
+	if = { limit = { has_modifier = dpc_devolution } remove_modifier = dpc_devolution }
+}
+# Ending a personal union can leave a hereditary AI country without a
+# sovereign until the next tick. Never replace an existing local ruler.
+dpc_restore_crown = {
+	if = {
+		limit = {
+			is_player = no
+			country_has_monarchy_law = yes
+			NOT = { is_subject_type = subject_type_personal_union }
+			OR = { NOT = { exists = ruler } overlord ?= { ruler ?= prev.ruler } }
+		}
+		create_character = { noble = yes ruler = yes }
+	}
+}
+dpc_split_crown = {
+	if = {
+		limit = { is_player = no is_subject_type = subject_type_personal_union }
+		change_subject_type = subject_type_protectorate
+		if = {
+			limit = { is_subject_type = subject_type_protectorate }
+			dpc_restore_crown = yes
+			if = { limit = { has_variable = dpc_oath } remove_variable = dpc_oath }
+			if = { limit = { has_variable = dpc_guard_crown } remove_variable = dpc_guard_crown }
+		}
+	}
+}
+# Run on the deferring sovereign only after the order has been validated.
+# Puppet law cannot retain vassals. Transfer each immediate child exactly once.
+dpc_reassign_children = {
+	save_temporary_scope_as = dpc_country
+	every_subject_or_below = {
+		limit = { is_direct_subject_of = scope:dpc_country }
+		save_temporary_scope_as = dpc_child
+		# Break the old union before transferring the country. A temporary
+		# personal union under a republic would share its elected president.
+		if = {
+			limit = {
+				is_subject_type = subject_type_personal_union
+				c:DAY ?= { dpc_throne = no }
+			}
+			dpc_split_crown = yes
+		}
+		c:DAY = { transfer_subject = scope:dpc_child }
+	}
+}
+dpc_direct_rule = {
+	dpc_reassign_children = yes
+	if = {
+		limit = { NOT = { any_subject_or_below = { always = yes } } }
+		save_temporary_scope_as = dpc_country
+		c:DAY = { annex = scope:dpc_country }
+	}
+}
+dpc_bind = {
+	save_temporary_scope_as = dpc_country
+	if = {
+		limit = { is_subject = no }
+		c:DAY = { create_diplomatic_pact = { country = scope:dpc_country type = $TYPE$ } }
+	}
+	else = {
+		if = {
+			limit = { NOT = { is_direct_subject_of = c:DAY } }
+			c:DAY = { transfer_subject = scope:dpc_country }
+		}
+		if = {
+			limit = { is_direct_subject_of = c:DAY NOT = { is_subject_type = $SUBJECT$ } }
+			change_subject_type = $SUBJECT$
+		}
+	}
+}
+dpc_subordinate = {
+	dpc_reassign_children = yes
+	if = {
+		limit = { NOT = { any_subject_or_below = { always = yes } } }
+		if = { limit = { is_subject_type = subject_type_personal_union } dpc_split_crown = yes }
+		dpc_bind = { TYPE = puppet SUBJECT = subject_type_puppet }
+	}
+}
+dpc_apply_1 = {
+	if = {
+		limit = { dpc_safe_1 = yes }
+
+		save_temporary_scope_as = dpc_country
+		if = {
+			limit = { dpc_defence = no }
+			c:DAY = {
+				create_treaty = {
+					first_country = c:DAY
+					second_country = scope:dpc_country
+					is_draft = no
+					binding_period = { years = 5 }
+					articles_to_create = { { article = defensive_pact } }
+				}
+			}
+		}
+		if = {
+			limit = { dpc_defence = yes }
+			if = { limit = { NOT = { has_modifier = dpc_grant } } add_modifier = { name = dpc_grant months = 60 } }
+			dpc_accession = yes
+		}
+	}
+}
+dpc_apply_2 = {
+	if = {
+		limit = { dpc_safe_2 = yes }
+
+		dpc_subordinate = yes
+		if = {
+			limit = { dpc_puppet = yes }
+			set_variable = dpc_constitution
+			if = { limit = { day_chartered = yes } set_variable = dt_autonomous }
+			if = { limit = { NOT = { has_modifier = dpc_devolution } } add_modifier = { name = dpc_devolution } }
+		}
+	}
+}
+dpc_apply_3 = {
+	if = {
+		limit = { dpc_safe_3 = yes }
+		dpc_direct_rule = yes
+	}
+}
+dpc_apply_4 = {
+	if = {
+		limit = { dpc_safe_4 = yes }
+
+		save_temporary_scope_as = dpc_country
+		c:DAY = {
+			create_treaty = {
+				first_country = c:DAY
+				second_country = scope:dpc_country
+				is_draft = no
+				binding_period = { years = 5 }
+				articles_to_create = {
+					{
+						article = guarantee_independence
+						source_country = c:DAY
+						target_country = scope:dpc_country
+					}
+				}
+			}
+		}
+		if = { limit = { dpc_guaranteed = yes } dpc_accession = yes }
+	}
+}
+dpc_apply_5 = {
+	if = {
+		limit = { dpc_safe_5 = yes }
+
+		if = {
+			limit = { country_has_monarchy_law = no }
+			dpc_cancel_bill = yes
+			if = { limit = { OR = { has_law_or_variant = law_type:law_anarchy has_law_or_variant = law_type:law_labour_suffrage } has_law_or_variant = law_type:law_command_economy } activate_law = law_type:law_interventionism }
+			if = { limit = { OR = { has_law_or_variant = law_type:law_anarchy has_law_or_variant = law_type:law_labour_suffrage } } activate_law = law_type:law_universal_suffrage }
+			if = { limit = { has_law_or_variant = law_type:law_cooperative_ownership } activate_law = law_type:law_interventionism }
+			activate_law = law_type:law_monarchy
+		}
+		if = {
+			limit = { country_has_monarchy_law = yes }
+			dpc_bind = { TYPE = personal_union SUBJECT = subject_type_personal_union }
+			if = {
+				limit = { is_direct_subject_of = c:DAY is_subject_type = subject_type_personal_union }
+				dpc_end_constitution = yes
+				dpc_revoke = yes
+				set_variable = dpc_oath
+				if = { limit = { day_chartered = yes } set_variable = dt_autonomous }
+			}
+		}
+	}
+}
+dpc_apply_6 = {
+	if = {
+		limit = { dpc_safe_6 = yes }
+		dpc_direct_rule = yes
+	}
+}
+dpc_apply_7 = {
+	if = {
+		limit = { dpc_safe_7 = yes }
+
+		dpc_minimum = yes
+		if = {
+			limit = { dpc_labour_minimum = yes }
+			if = { limit = { NOT = { has_modifier = dpc_workshops } } add_modifier = { name = dpc_workshops months = 60 } }
+			dpc_accession = yes
+		}
+	}
+}
+dpc_apply_8 = {
+	if = {
+		limit = { dpc_safe_8 = yes }
+		dpc_labor_contract = yes
+	}
+}
+dpc_apply_9 = {
+	if = {
+		limit = { dpc_safe_9 = yes }
+
+		dpc_labor_contract = yes
+		if = {
+			limit = { dpc_done_8 = yes }
+			make_independent = yes
+			if = {
+				limit = { is_subject = no }
+				dpc_end_constitution = yes
+				if = { limit = { has_variable = day_admin } day_release_effect = yes }
+			}
+		}
+	}
+}
+dpc_apply_10 = {
+	if = {
+		limit = { dpc_safe_10 = yes }
+		dpc_bind = { TYPE = protectorate SUBJECT = subject_type_protectorate }
+	}
+}
+dpc_apply_11 = {
+	if = {
+		limit = { dpc_safe_11 = yes }
+		dpc_subordinate = yes
+	}
+}
+dpc_apply_12 = {
+	if = {
+		limit = { dpc_safe_12 = yes }
+		dpc_direct_rule = yes
+	}
+}
+
+dpc_check_laws = {
+	if = {
+		limit = { has_variable = dpc_oath }
+		if = {
+			limit = {
+				NOT = { c:DAY ?= { prev = { is_direct_subject_of = c:DAY is_subject_type = subject_type_personal_union } } }
+			}
+			remove_variable = dpc_oath
+			if = { limit = { has_variable = dpc_guard_crown } remove_variable = dpc_guard_crown }
+		}
+		else = { dpc_guard_bill = yes }
+	}
+	if = {
+		limit = { has_variable = dpc_constitution NOT = { c:DAY ?= { prev = { dpc_puppet = yes } } } }
+		dpc_end_constitution = yes
+	}
+	if = {
+		limit = {
+			has_variable = dpc_labor
+			c:DAY ?= { has_variable = dpc_maintain dpa_active_red = yes }
+			OR = {
+				dpc_foreign = yes
+				AND = { dpv_safe = yes dpv_partner = yes }
+			}
+			dpc_reformable = yes
+			dpc_stable = yes
+			dpc_met_3 = no
+		}
+		dpc_labor_reform = yes
+	}
+}

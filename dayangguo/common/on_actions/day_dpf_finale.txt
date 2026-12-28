@@ -1,0 +1,13 @@
+﻿
+on_diplo_play_war_start = { on_actions = { dpf_offensive } }
+dpf_offensive = {
+	trigger = { initiator ?= { c:DAY ?= this } }
+	effect = { c:DAY = { set_variable = { name = dpf_breach days = 1825 } } }
+}
+on_monthly_pulse = { on_actions = { dpf_month } }
+dpf_month = {
+	effect = {
+		c:DAY ?= { if = { limit = { dpa_present = yes OR = { has_variable = dpf_stage dpb_active = yes has_variable = dpf_opened } }
+				dpf_review = yes } }
+	}
+}

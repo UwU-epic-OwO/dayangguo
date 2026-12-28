@@ -724,6 +724,130 @@
 		spacing = 4
 		visible = "[GetVariableSystem.HasValue('dr_china', 'home')]"
 		widget = {
+			size = { 490 232 }
+			icon = { size = { 490 232 } texture = "gfx/interface/day_chart/du_both.dds" alwaystransparent = yes }
+			icon = { position = { 135 62 } size = { 30 26 } texture = "gfx/interface/day_chart/states/du_beijing.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_beijing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 135 62 } size = { 30 26 } texture = "gfx/interface/day_chart/states/du_beijing.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_beijing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 132 84 } size = { 16 20 } texture = "gfx/interface/day_chart/states/du_zhili.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_zhili').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 132 84 } size = { 16 20 } texture = "gfx/interface/day_chart/states/du_zhili.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_zhili').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 138 90 } size = { 29 16 } texture = "gfx/interface/day_chart/states/du_shandong.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_shandong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 138 90 } size = { 29 16 } texture = "gfx/interface/day_chart/states/du_shandong.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_shandong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 121 79 } size = { 16 26 } texture = "gfx/interface/day_chart/states/du_shanxi.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_shanxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 121 79 } size = { 16 26 } texture = "gfx/interface/day_chart/states/du_shanxi.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_shanxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 121 96 } size = { 21 23 } texture = "gfx/interface/day_chart/states/du_henan.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_henan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 121 96 } size = { 21 23 } texture = "gfx/interface/day_chart/states/du_henan.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_henan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 105 86 } size = { 21 31 } texture = "gfx/interface/day_chart/states/du_xian.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_xian').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 105 86 } size = { 21 31 } texture = "gfx/interface/day_chart/states/du_xian.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_xian').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 56 72 } size = { 43 31 } texture = "gfx/interface/day_chart/states/du_gansu.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_gansu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 56 72 } size = { 43 31 } texture = "gfx/interface/day_chart/states/du_gansu.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_gansu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 91 86 } size = { 25 28 } texture = "gfx/interface/day_chart/states/du_ningxia.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_ningxia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 91 86 } size = { 25 28 } texture = "gfx/interface/day_chart/states/du_ningxia.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_ningxia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 147 103 } size = { 13 12 } texture = "gfx/interface/day_chart/states/du_jiangsu.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_jiangsu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 147 103 } size = { 13 12 } texture = "gfx/interface/day_chart/states/du_jiangsu.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_jiangsu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 148 110 } size = { 8 10 } texture = "gfx/interface/day_chart/states/du_nanjing.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_nanjing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 148 110 } size = { 8 10 } texture = "gfx/interface/day_chart/states/du_nanjing.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_nanjing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 154 113 } size = { 11 9 } texture = "gfx/interface/day_chart/states/du_suzhou.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_suzhou').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 154 113 } size = { 11 9 } texture = "gfx/interface/day_chart/states/du_suzhou.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_suzhou').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 135 103 } size = { 15 14 } texture = "gfx/interface/day_chart/states/du_northern_anhui.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_northern_anhui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 135 103 } size = { 15 14 } texture = "gfx/interface/day_chart/states/du_northern_anhui.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_northern_anhui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 140 114 } size = { 15 14 } texture = "gfx/interface/day_chart/states/du_southern_anhui.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_southern_anhui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 140 114 } size = { 15 14 } texture = "gfx/interface/day_chart/states/du_southern_anhui.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_southern_anhui').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 149 119 } size = { 17 17 } texture = "gfx/interface/day_chart/states/du_zhejiang.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_zhejiang').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 149 119 } size = { 17 17 } texture = "gfx/interface/day_chart/states/du_zhejiang.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_zhejiang').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 130 114 } size = { 13 14 } texture = "gfx/interface/day_chart/states/du_eastern_hubei.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_eastern_hubei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 130 114 } size = { 13 14 } texture = "gfx/interface/day_chart/states/du_eastern_hubei.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_eastern_hubei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 114 110 } size = { 19 17 } texture = "gfx/interface/day_chart/states/du_western_hubei.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_western_hubei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 114 110 } size = { 19 17 } texture = "gfx/interface/day_chart/states/du_western_hubei.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_western_hubei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 116 123 } size = { 20 17 } texture = "gfx/interface/day_chart/states/du_hunan.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_hunan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 116 123 } size = { 20 17 } texture = "gfx/interface/day_chart/states/du_hunan.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_hunan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 133 123 } size = { 18 23 } texture = "gfx/interface/day_chart/states/du_jiangxi.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_jiangxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 133 123 } size = { 18 23 } texture = "gfx/interface/day_chart/states/du_jiangxi.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_jiangxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 76 106 } size = { 32 34 } texture = "gfx/interface/day_chart/states/du_sichuan.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_sichuan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 76 106 } size = { 32 34 } texture = "gfx/interface/day_chart/states/du_sichuan.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_sichuan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 99 112 } size = { 23 19 } texture = "gfx/interface/day_chart/states/du_chongqing.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_chongqing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 99 112 } size = { 23 19 } texture = "gfx/interface/day_chart/states/du_chongqing.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_chongqing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 76 126 } size = { 31 32 } texture = "gfx/interface/day_chart/states/du_yunnan.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_yunnan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 76 126 } size = { 31 32 } texture = "gfx/interface/day_chart/states/du_yunnan.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_yunnan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 94 127 } size = { 25 18 } texture = "gfx/interface/day_chart/states/du_guizhou.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_guizhou').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 94 127 } size = { 25 18 } texture = "gfx/interface/day_chart/states/du_guizhou.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_guizhou').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 112 146 } size = { 22 23 } texture = "gfx/interface/day_chart/states/du_guangdong.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_guangdong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 112 146 } size = { 22 23 } texture = "gfx/interface/day_chart/states/du_guangdong.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_guangdong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 127 141 } size = { 20 14 } texture = "gfx/interface/day_chart/states/du_shaozhou.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_shaozhou').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 127 141 } size = { 20 14 } texture = "gfx/interface/day_chart/states/du_shaozhou.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_shaozhou').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 141 130 } size = { 18 19 } texture = "gfx/interface/day_chart/states/du_fujian.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_fujian').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 141 130 } size = { 18 19 } texture = "gfx/interface/day_chart/states/du_fujian.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_fujian').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 154 142 } size = { 10 13 } texture = "gfx/interface/day_chart/states/du_formosa.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_formosa').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 154 142 } size = { 10 13 } texture = "gfx/interface/day_chart/states/du_formosa.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_formosa').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 101 133 } size = { 34 24 } texture = "gfx/interface/day_chart/states/du_guangxi.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_guangxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 101 133 } size = { 34 24 } texture = "gfx/interface/day_chart/states/du_guangxi.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_guangxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 306 145 } size = { 11 14 } texture = "gfx/interface/day_chart/states/du_huijing.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_huijing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 306 145 } size = { 11 14 } texture = "gfx/interface/day_chart/states/du_huijing.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_huijing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 308 119 } size = { 19 28 } texture = "gfx/interface/day_chart/states/du_new_south_wales.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_new_south_wales').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 308 119 } size = { 19 28 } texture = "gfx/interface/day_chart/states/du_new_south_wales.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_new_south_wales').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 291 138 } size = { 19 26 } texture = "gfx/interface/day_chart/states/du_victoria.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_victoria').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 291 138 } size = { 19 26 } texture = "gfx/interface/day_chart/states/du_victoria.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_victoria').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 274 142 } size = { 25 20 } texture = "gfx/interface/day_chart/states/du_xunxi.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_xunxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 274 142 } size = { 25 20 } texture = "gfx/interface/day_chart/states/du_xunxi.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_xunxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 284 121 } size = { 35 25 } texture = "gfx/interface/day_chart/states/du_xunbei.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_xunbei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 284 121 } size = { 35 25 } texture = "gfx/interface/day_chart/states/du_xunbei.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_xunbei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 265 129 } size = { 23 23 } texture = "gfx/interface/day_chart/states/du_qianxi.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_qianxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 265 129 } size = { 23 23 } texture = "gfx/interface/day_chart/states/du_qianxi.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_qianxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 283 101 } size = { 34 34 } texture = "gfx/interface/day_chart/states/du_qiandong.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_qiandong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 283 101 } size = { 34 34 } texture = "gfx/interface/day_chart/states/du_qiandong.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_qiandong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 253 105 } size = { 43 29 } texture = "gfx/interface/day_chart/states/du_sunan.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_sunan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 253 105 } size = { 43 29 } texture = "gfx/interface/day_chart/states/du_sunan.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_sunan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 268 74 } size = { 33 36 } texture = "gfx/interface/day_chart/states/du_subei.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_subei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 268 74 } size = { 33 36 } texture = "gfx/interface/day_chart/states/du_subei.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_subei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 293 82 } size = { 34 40 } texture = "gfx/interface/day_chart/states/du_queensland.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_queensland').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 293 82 } size = { 34 40 } texture = "gfx/interface/day_chart/states/du_queensland.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_queensland').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 281 54 } size = { 20 36 } texture = "gfx/interface/day_chart/states/du_haijiao.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_haijiao').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 281 54 } size = { 20 36 } texture = "gfx/interface/day_chart/states/du_haijiao.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_haijiao').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 234 55 } size = { 36 29 } texture = "gfx/interface/day_chart/states/du_fengyi.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_fengyi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 234 55 } size = { 36 29 } texture = "gfx/interface/day_chart/states/du_fengyi.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_fengyi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 206 65 } size = { 32 30 } texture = "gfx/interface/day_chart/states/du_jinli.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_jinli').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 206 65 } size = { 32 30 } texture = "gfx/interface/day_chart/states/du_jinli.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_jinli').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 181 88 } size = { 34 34 } texture = "gfx/interface/day_chart/states/du_chiling.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_chiling').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 181 88 } size = { 34 34 } texture = "gfx/interface/day_chart/states/du_chiling.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_chiling').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 187 115 } size = { 15 32 } texture = "gfx/interface/day_chart/states/du_western_australia.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_western_australia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 187 115 } size = { 15 32 } texture = "gfx/interface/day_chart/states/du_western_australia.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_western_australia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 200 129 } size = { 37 17 } texture = "gfx/interface/day_chart/states/du_wuxi.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_wuxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 200 129 } size = { 37 17 } texture = "gfx/interface/day_chart/states/du_wuxi.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_wuxi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 235 124 } size = { 39 23 } texture = "gfx/interface/day_chart/states/du_south_australia.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_south_australia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 235 124 } size = { 39 23 } texture = "gfx/interface/day_chart/states/du_south_australia.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_south_australia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 231 77 } size = { 39 54 } texture = "gfx/interface/day_chart/states/du_northern_territory.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_northern_territory').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 231 77 } size = { 39 54 } texture = "gfx/interface/day_chart/states/du_northern_territory.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_northern_territory').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 194 91 } size = { 43 46 } texture = "gfx/interface/day_chart/states/du_jinsha.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_jinsha').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 194 91 } size = { 43 46 } texture = "gfx/interface/day_chart/states/du_jinsha.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_jinsha').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 241 16 } size = { 24 17 } texture = "gfx/interface/day_chart/states/du_huaixi.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_huaixi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 241 16 } size = { 24 17 } texture = "gfx/interface/day_chart/states/du_huaixi.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_huaixi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 259 18 } size = { 41 23 } texture = "gfx/interface/day_chart/states/du_huaibei.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_huaibei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 259 18 } size = { 41 23 } texture = "gfx/interface/day_chart/states/du_huaibei.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_huaibei').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 263 30 } size = { 36 25 } texture = "gfx/interface/day_chart/states/du_huainan.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_huainan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 263 30 } size = { 36 25 } texture = "gfx/interface/day_chart/states/du_huainan.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_huainan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 297 20 } size = { 33 38 } texture = "gfx/interface/day_chart/states/du_huaidong.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_huaidong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 297 20 } size = { 33 38 } texture = "gfx/interface/day_chart/states/du_huaidong.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_huaidong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 291 165 } size = { 18 18 } texture = "gfx/interface/day_chart/states/du_tasmania.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_tasmania').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 291 165 } size = { 18 18 } texture = "gfx/interface/day_chart/states/du_tasmania.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_tasmania').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 395 144 } size = { 38 42 } texture = "gfx/interface/day_chart/states/du_north_island.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_north_island').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 395 144 } size = { 38 42 } texture = "gfx/interface/day_chart/states/du_north_island.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_north_island').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 370 169 } size = { 32 47 } texture = "gfx/interface/day_chart/states/du_south_island.dds" color = { 0.37 0.67 0.51 0.61 } visible = "[GetScriptedGui('dr_shore_all_south_island').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 370 169 } size = { 32 47 } texture = "gfx/interface/day_chart/states/du_south_island.dds" color = { 0.99 0.78 0.31 0.75 } visible = "[GetScriptedGui('dr_shore_part_south_island').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			widget = { position = { 49 24 } size = { 76 30 } background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" } textbox = { parentanchor = center autoresize = yes text = "dr_home_china" alwaystransparent = yes } }
+			widget = { position = { 350 42 } size = { 76 30 } background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" } textbox = { parentanchor = center autoresize = yes text = "dr_home_zhou" alwaystransparent = yes } }
+		}
+		widget = {
+			size = { 490 33 }
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dr_shore_key" alwaystransparent = yes }
+		}
+
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		visible = "[GetVariableSystem.HasValue('dr_china', 'home')]"
+		widget = {
 			size = { 490 33 }
 			background = { using = entry_bg_fancy_dark }
 			visible = "[Not(Or(GetScriptedGui('dr_open_seat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('dr_open_roll').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
@@ -954,6 +1078,80 @@ flowcontainer = {
 			}
 
 		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dye_free_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			flowcontainer = {
+				ignoreinvisible = yes
+				spacing = 4
+				button = {
+					using = default_button
+					size = { 243 36 }
+					visible = "[GetScriptedGui('dye_missing_tonkin').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dye_talk_tonkin"
+					tooltip = "dye_river_tip"
+					enabled = "[GetScriptedGui('dye_open_tonkin').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dye_open_tonkin').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				widget = {
+					size = { 243 34 }
+					visible = "[Not(GetScriptedGui('dye_missing_tonkin').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "dye_held_tonkin" alwaystransparent = yes }
+				}
+
+			}
+			flowcontainer = {
+				ignoreinvisible = yes
+				spacing = 4
+				button = {
+					using = default_button
+					size = { 243 36 }
+					visible = "[GetScriptedGui('dye_missing_annam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dye_talk_annam"
+					tooltip = "dye_river_tip"
+					enabled = "[GetScriptedGui('dye_open_annam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dye_open_annam').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				widget = {
+					size = { 243 34 }
+					visible = "[Not(GetScriptedGui('dye_missing_annam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "dye_held_annam" alwaystransparent = yes }
+				}
+
+			}
+
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dye_free_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dye_buy_tonkin"
+				tooltip = "dye_buy_tip"
+				enabled = "[GetScriptedGui('dye_peace_tonkin').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dye_peace_tonkin').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dye_buy_annam"
+				tooltip = "dye_buy_tip"
+				enabled = "[GetScriptedGui('dye_peace_annam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dye_peace_annam').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 34 }
+			visible = "[GetScriptedGui('dye_sent_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dye_sent" alwaystransparent = yes }
+		}
 		button = {
 			using = default_button
 			size = { 490 36 }
@@ -1026,6 +1224,80 @@ flowcontainer = {
 				textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_down_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_down', 'dr_missing_down')]" alwaystransparent = yes }
 			}
 
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dye_free_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			flowcontainer = {
+				ignoreinvisible = yes
+				spacing = 4
+				button = {
+					using = default_button
+					size = { 243 36 }
+					visible = "[GetScriptedGui('dye_missing_cambodia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dye_talk_cambodia"
+					tooltip = "dye_river_tip"
+					enabled = "[GetScriptedGui('dye_open_cambodia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dye_open_cambodia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				widget = {
+					size = { 243 34 }
+					visible = "[Not(GetScriptedGui('dye_missing_cambodia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "dye_held_cambodia" alwaystransparent = yes }
+				}
+
+			}
+			flowcontainer = {
+				ignoreinvisible = yes
+				spacing = 4
+				button = {
+					using = default_button
+					size = { 243 36 }
+					visible = "[GetScriptedGui('dye_missing_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dye_talk_mekong"
+					tooltip = "dye_river_tip"
+					enabled = "[GetScriptedGui('dye_open_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dye_open_mekong').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				widget = {
+					size = { 243 34 }
+					visible = "[Not(GetScriptedGui('dye_missing_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "dye_held_mekong" alwaystransparent = yes }
+				}
+
+			}
+
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dye_free_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dye_buy_cambodia"
+				tooltip = "dye_buy_tip"
+				enabled = "[GetScriptedGui('dye_peace_cambodia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dye_peace_cambodia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dye_buy_mekong"
+				tooltip = "dye_buy_tip"
+				enabled = "[GetScriptedGui('dye_peace_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dye_peace_mekong').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 34 }
+			visible = "[GetScriptedGui('dye_sent_mekong').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dye_sent" alwaystransparent = yes }
 		}
 		button = {
 			using = default_button
@@ -1100,6 +1372,80 @@ flowcontainer = {
 			}
 
 		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dye_free_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			flowcontainer = {
+				ignoreinvisible = yes
+				spacing = 4
+				button = {
+					using = default_button
+					size = { 243 36 }
+					visible = "[GetScriptedGui('dye_missing_mandalay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dye_talk_mandalay"
+					tooltip = "dye_river_tip"
+					enabled = "[GetScriptedGui('dye_open_mandalay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dye_open_mandalay').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				widget = {
+					size = { 243 34 }
+					visible = "[Not(GetScriptedGui('dye_missing_mandalay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "dye_held_mandalay" alwaystransparent = yes }
+				}
+
+			}
+			flowcontainer = {
+				ignoreinvisible = yes
+				spacing = 4
+				button = {
+					using = default_button
+					size = { 243 36 }
+					visible = "[GetScriptedGui('dye_missing_pegu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dye_talk_pegu"
+					tooltip = "dye_river_tip"
+					enabled = "[GetScriptedGui('dye_open_pegu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dye_open_pegu').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				widget = {
+					size = { 243 34 }
+					visible = "[Not(GetScriptedGui('dye_missing_pegu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "dye_held_pegu" alwaystransparent = yes }
+				}
+
+			}
+
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dye_free_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dye_buy_mandalay"
+				tooltip = "dye_buy_tip"
+				enabled = "[GetScriptedGui('dye_peace_mandalay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dye_peace_mandalay').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dye_buy_pegu"
+				tooltip = "dye_buy_tip"
+				enabled = "[GetScriptedGui('dye_peace_pegu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dye_peace_pegu').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 34 }
+			visible = "[GetScriptedGui('dye_sent_irra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dye_sent" alwaystransparent = yes }
+		}
 		button = {
 			using = default_button
 			size = { 490 36 }
@@ -1172,6 +1518,80 @@ flowcontainer = {
 				textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "[SelectLocalization(GetScriptedGui('dr_down_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dr_down', 'dr_missing_down')]" alwaystransparent = yes }
 			}
 
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dye_free_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			flowcontainer = {
+				ignoreinvisible = yes
+				spacing = 4
+				button = {
+					using = default_button
+					size = { 243 36 }
+					visible = "[GetScriptedGui('dye_missing_chiang_mai').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dye_talk_chiang_mai"
+					tooltip = "dye_river_tip"
+					enabled = "[GetScriptedGui('dye_open_chiang_mai').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dye_open_chiang_mai').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				widget = {
+					size = { 243 34 }
+					visible = "[Not(GetScriptedGui('dye_missing_chiang_mai').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "dye_held_chiang_mai" alwaystransparent = yes }
+				}
+
+			}
+			flowcontainer = {
+				ignoreinvisible = yes
+				spacing = 4
+				button = {
+					using = default_button
+					size = { 243 36 }
+					visible = "[GetScriptedGui('dye_missing_bangkok').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dye_talk_bangkok"
+					tooltip = "dye_river_tip"
+					enabled = "[GetScriptedGui('dye_open_bangkok').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dye_open_bangkok').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				widget = {
+					size = { 243 34 }
+					visible = "[Not(GetScriptedGui('dye_missing_bangkok').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 233 fontsize = 16 fontsize_min = 12 text = "dye_held_bangkok" alwaystransparent = yes }
+				}
+
+			}
+
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetScriptedGui('dye_free_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dye_buy_chiang_mai"
+				tooltip = "dye_buy_tip"
+				enabled = "[GetScriptedGui('dye_peace_chiang_mai').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dye_peace_chiang_mai').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 243 36 }
+				text = "dye_buy_bangkok"
+				tooltip = "dye_buy_tip"
+				enabled = "[GetScriptedGui('dye_peace_bangkok').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dye_peace_bangkok').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 34 }
+			visible = "[GetScriptedGui('dye_sent_siam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dye_sent" alwaystransparent = yes }
 		}
 		button = {
 			using = default_button

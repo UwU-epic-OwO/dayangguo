@@ -1,0 +1,141 @@
+﻿namespace = day_congress
+
+day_congress.31 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = dc_title_31
+	desc = dc_open_31
+	flavor = dc_body_31
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this dc_available = yes dc_power = yes dx_civic = yes NOT = { has_variable = dc_plan } }
+	option = {
+		name = dc_file
+		trigger = { dc_available = yes dc_power = yes dx_civic = yes NOT = { has_variable = dc_plan } }
+		if = {
+			limit = { dc_available = yes dc_power = yes dx_civic = yes NOT = { has_variable = dc_plan } }
+			hidden_effect = {
+				if = { limit = { has_variable = dc_pick } remove_variable = dc_pick }
+				set_variable = { name = dc_plan value = 31 }
+			}
+			add_modifier = { name = dc_charge_31 days = never_fire_again_modifier_time }
+			custom_tooltip = dc_limit
+		}
+	}
+	option = { name = dc_leave default_option = yes }
+	after = { if = { limit = { has_variable = dc_window } remove_variable = dc_window } }
+}
+
+day_congress.33 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = dc_title_33
+	desc = dc_open_33
+	flavor = dc_body_33
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this dc_available = yes dc_power = yes db_crown = yes NOT = { has_variable = dc_plan } }
+	option = {
+		name = dc_file
+		trigger = { dc_available = yes dc_power = yes db_crown = yes NOT = { has_variable = dc_plan } }
+		if = {
+			limit = { dc_available = yes dc_power = yes db_crown = yes NOT = { has_variable = dc_plan } }
+			hidden_effect = {
+				if = { limit = { has_variable = dc_pick } remove_variable = dc_pick }
+				set_variable = { name = dc_plan value = 33 }
+			}
+			add_modifier = { name = dc_charge_33 days = never_fire_again_modifier_time }
+			custom_tooltip = dc_limit
+		}
+	}
+	option = { name = dc_leave default_option = yes }
+	after = { if = { limit = { has_variable = dc_window } remove_variable = dc_window } }
+}
+
+day_congress.35 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = dc_title_35
+	desc = dc_open_35
+	flavor = dc_body_35
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this dc_available = yes dc_power = yes dx_red = yes NOT = { has_variable = dc_plan } }
+	option = {
+		name = dc_file
+		trigger = { dc_available = yes dc_power = yes dx_red = yes NOT = { has_variable = dc_plan } }
+		if = {
+			limit = { dc_available = yes dc_power = yes dx_red = yes NOT = { has_variable = dc_plan } }
+			hidden_effect = {
+				if = { limit = { has_variable = dc_pick } remove_variable = dc_pick }
+				set_variable = { name = dc_plan value = 35 }
+			}
+			add_modifier = { name = dc_charge_35 days = never_fire_again_modifier_time }
+			custom_tooltip = dc_limit
+		}
+	}
+	option = { name = dc_leave default_option = yes }
+	after = { if = { limit = { has_variable = dc_window } remove_variable = dc_window } }
+}
+
+day_congress.37 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = dc_title_37
+	desc = dc_open_37
+	flavor = dc_body_37
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this dc_available = yes dc_power = yes dx_black = yes NOT = { has_variable = dc_plan } }
+	option = {
+		name = dc_file
+		trigger = { dc_available = yes dc_power = yes dx_black = yes NOT = { has_variable = dc_plan } }
+		if = {
+			limit = { dc_available = yes dc_power = yes dx_black = yes NOT = { has_variable = dc_plan } }
+			hidden_effect = {
+				if = { limit = { has_variable = dc_pick } remove_variable = dc_pick }
+				set_variable = { name = dc_plan value = 37 }
+			}
+			add_modifier = { name = dc_charge_37 days = never_fire_again_modifier_time }
+			custom_tooltip = dc_limit
+		}
+	}
+	option = { name = dc_leave default_option = yes }
+	after = { if = { limit = { has_variable = dc_window } remove_variable = dc_window } }
+}
+
+day_congress.39 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = dc_title_39
+	desc = dc_open_39
+	flavor = dc_body_39
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this dc_available = yes dc_power = yes dc_other = yes NOT = { has_variable = dc_plan } }
+	option = {
+		name = dc_file
+		trigger = { dc_available = yes dc_power = yes dc_other = yes NOT = { has_variable = dc_plan } }
+		if = {
+			limit = { dc_available = yes dc_power = yes dc_other = yes NOT = { has_variable = dc_plan } }
+			hidden_effect = {
+				if = { limit = { has_variable = dc_pick } remove_variable = dc_pick }
+				set_variable = { name = dc_plan value = 39 }
+			}
+			add_modifier = { name = dc_charge_39 days = never_fire_again_modifier_time }
+			custom_tooltip = dc_limit
+		}
+	}
+	option = { name = dc_leave default_option = yes }
+	after = { if = { limit = { has_variable = dc_window } remove_variable = dc_window } }
+}

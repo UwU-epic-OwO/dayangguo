@@ -17,7 +17,7 @@ je_nanyang_pillar = {
 	activation_description = {
 		always = yes
 	}
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_pennant.dds"
 
 	is_shown_when_inactive = {
 		c:DAY ?= this
@@ -103,7 +103,7 @@ je_return_home = {
 	activation_description = {
 		always = yes
 	}
-	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_junk.dds"
 
 	# 不设 is_shown_when_inactive：
 	# 重洋归舟要等 shoufushanhe.5 在广州/韶州入手后才可能激活，

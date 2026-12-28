@@ -1,0 +1,258 @@
+﻿dpc_host = {
+	c:DAY ?= { is_subject = no is_revolutionary = no is_secessionist = no }
+}
+dpc_foreign = {
+	dpc_host = yes
+	NOT = { c:DAY ?= this }
+	is_player = no
+	dws_eligible = yes
+	is_revolutionary = no
+	is_secessionist = no
+	OR = { is_subject = no is_subject_of = c:DAY }
+	# Check the entire chain only for indirect dependencies of DAY.
+	OR = {
+		is_subject = no
+		is_direct_subject_of = c:DAY
+		NOT = { any_country = {
+				is_player = yes
+				NOT = { c:DAY ?= this }
+				prev = { is_subject_of = prev }
+			} }
+	}
+}
+dpc_peace = {
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+}
+dpc_stable = {
+	dpc_peace = yes
+	c:DAY ?= { dpc_peace = yes }
+}
+dpc_no_human_dependants = {
+	NOT = { any_subject_or_below = { is_player = yes } }
+}
+dpc_state_government = {
+	NOR = {
+		is_subject_type = subject_type_chartered_company
+		is_subject_type = subject_type_crown_land
+		is_country_type = company
+	}
+}
+dpc_reformable = {
+	dpc_state_government = yes
+	NOT = { is_subject_type = subject_type_personal_union }
+	NOT = { any_subject_or_below = { is_subject_type = subject_type_personal_union } }
+}
+dpc_throne = {
+	country_has_monarchy_law = yes
+	NOT = { has_law = law_type:law_bakufu }
+	exists = ruler
+}
+dpc_union = {
+	is_direct_subject_of = c:DAY
+	is_subject_type = subject_type_personal_union
+	dpc_throne = yes
+	c:DAY ?= { dpc_throne = yes }
+	ruler ?= c:DAY.ruler
+}
+dpc_puppet = {
+	is_direct_subject_of = c:DAY
+	is_subject_type = subject_type_puppet
+}
+dpc_defence = {
+	OR = {
+		has_treaty_defensive_pact_with = { TARGET = c:DAY }
+		has_treaty_alliance_with = { TARGET = c:DAY }
+	}
+}
+dpc_guaranteed = {
+	has_treaty_guarantee_independence_with = { TARGET = c:DAY }
+}
+dpc_labour_minimum = {
+	has_law_or_variant = law_type:law_slavery_banned
+	has_law_or_variant = law_type:law_worker_protections
+	OR = { has_law_or_variant = law_type:law_right_to_associate has_law_or_variant = law_type:law_factory_councils }
+}
+dpc_met_1 = {
+	OR = {
+		AND = { c:DAY ?= this dx_civic = yes has_law_or_variant = law_type:law_universal_suffrage has_law_or_variant = law_type:law_multicultural }
+		dpc_done_2 = yes
+	}
+}
+dpc_met_2 = {
+	OR = {
+		AND = { c:DAY ?= this dpc_throne = yes }
+		dpc_union = yes
+	}
+}
+dpc_met_3 = {
+	dpc_labour_minimum = yes
+	NOT = { has_law_or_variant = law_type:law_serfdom }
+	db_public = yes
+	OR = { has_law_or_variant = law_type:law_universal_suffrage has_law_or_variant = law_type:law_labour_suffrage has_law_or_variant = law_type:law_anarchy }
+	OR = { has_law_or_variant = law_type:law_wage_subsidies has_law_or_variant = law_type:law_old_age_pension }
+}
+dpc_met_4 = {
+	OR = {
+		AND = { c:DAY ?= this is_subject = no }
+		is_subject_of = c:DAY
+	}
+}
+dpc_can_revoke = {
+	OR = { has_variable = dpc_labor has_variable = dpc_guard_crown }
+	is_player = no
+	NOT = { c:DAY ?= this }
+}
+dpc_can_protect_crown = {
+	has_variable = dpc_oath
+	NOT = { has_variable = dpc_guard_crown }
+	c:DAY ?= { dpa_active_crown = yes }
+	dpc_foreign = yes
+	dpc_union = yes
+}
+dpc_threat_to_crown = {
+	enacting_any_law = yes
+	OR = {
+		is_enacting_law = law_type:law_chiefdom
+		is_enacting_law = law_type:law_presidential_republic
+		is_enacting_law = law_type:law_parliamentary_republic
+		is_enacting_law = law_type:law_theocracy
+		is_enacting_law = law_type:law_council_republic
+		is_enacting_law = law_type:law_corporate_state
+		is_enacting_law = law_type:law_colonial_administration
+		is_enacting_law = law_type:law_jiangjunfu
+		is_enacting_law = law_type:law_bakufu
+	}
+}
+dpc_done_1 = { dpc_defence = yes has_modifier = dpc_grant }
+dpc_safe_1 = {
+	dpc_foreign = yes
+	is_subject = no NOT = { any_scope_treaty = { binds = c:DAY any_scope_article = { has_type = guarantee_independence } } }
+	dpc_done_1 = no
+}
+dpc_legal_1 = {
+	dpc_stable = yes
+	dpc_safe_1 = yes
+
+}
+dpc_done_2 = { dpc_puppet = yes has_variable = dpc_constitution has_modifier = dpc_devolution }
+dpc_safe_2 = {
+	dpc_foreign = yes
+	dpc_state_government = yes dpc_no_human_dependants = yes
+	dpc_done_2 = no
+}
+dpc_legal_2 = {
+	dpc_stable = yes
+	dpc_safe_2 = yes
+	NOT = { any_subject_or_below = { dpc_peace = no } }
+}
+dpc_done_3 = { NOT = { any_scope_state = { always = yes } } }
+dpc_safe_3 = {
+	dpc_foreign = yes
+	dpc_no_human_dependants = yes
+	dpc_done_3 = no
+}
+dpc_legal_3 = {
+	dpc_stable = yes
+	dpc_safe_3 = yes
+	NOT = { any_subject_or_below = { dpc_peace = no } }
+}
+dpc_done_4 = { dpc_guaranteed = yes }
+dpc_safe_4 = {
+	dpc_foreign = yes
+	is_subject = no dpc_defence = no country_rank <= c:DAY.country_rank
+	dpc_done_4 = no
+}
+dpc_legal_4 = {
+	dpc_stable = yes
+	dpc_safe_4 = yes
+
+}
+dpc_done_5 = { dpc_union = yes }
+dpc_safe_5 = {
+	dpc_foreign = yes
+	dpc_state_government = yes dpc_no_human_dependants = yes c:DAY ?= { dpc_throne = yes } NOT = { has_law = law_type:law_bakufu }
+	dpc_done_5 = no
+}
+dpc_legal_5 = {
+	dpc_stable = yes
+	dpc_safe_5 = yes
+	NOT = { any_subject_or_below = { dpc_peace = no } }
+}
+dpc_done_6 = { NOT = { any_scope_state = { always = yes } } }
+dpc_safe_6 = {
+	dpc_foreign = yes
+	dpc_no_human_dependants = yes
+	dpc_done_6 = no
+}
+dpc_legal_6 = {
+	dpc_stable = yes
+	dpc_safe_6 = yes
+	NOT = { any_subject_or_below = { dpc_peace = no } }
+}
+dpc_done_7 = { dpc_labour_minimum = yes has_modifier = dpc_workshops }
+dpc_safe_7 = {
+	dpc_foreign = yes
+	is_subject = no dpc_state_government = yes
+	dpc_done_7 = no
+}
+dpc_legal_7 = {
+	dpc_stable = yes
+	dpc_safe_7 = yes
+
+}
+dpc_done_8 = { dpc_met_3 = yes has_variable = dpc_labor }
+dpc_safe_8 = {
+	dpc_foreign = yes
+	dpc_reformable = yes
+	dpc_done_8 = no
+}
+dpc_legal_8 = {
+	dpc_stable = yes
+	dpc_safe_8 = yes
+
+}
+dpc_done_9 = { dpc_done_8 = yes is_subject = no }
+dpc_safe_9 = {
+	dpc_foreign = yes
+	dpc_reformable = yes is_subject_of = c:DAY dpc_no_human_dependants = yes
+	dpc_done_9 = no
+}
+dpc_legal_9 = {
+	dpc_stable = yes
+	dpc_safe_9 = yes
+	NOT = { any_subject_or_below = { dpc_peace = no } }
+}
+dpc_done_10 = { is_direct_subject_of = c:DAY is_subject_type = subject_type_protectorate }
+dpc_safe_10 = {
+	dpc_foreign = yes
+	is_subject = no dpc_state_government = yes dpc_no_human_dependants = yes
+	dpc_done_10 = no
+}
+dpc_legal_10 = {
+	dpc_stable = yes
+	dpc_safe_10 = yes
+	NOT = { any_subject_or_below = { dpc_peace = no } }
+}
+dpc_done_11 = { dpc_puppet = yes }
+dpc_safe_11 = {
+	dpc_foreign = yes
+	dpc_state_government = yes dpc_no_human_dependants = yes
+	dpc_done_11 = no
+}
+dpc_legal_11 = {
+	dpc_stable = yes
+	dpc_safe_11 = yes
+	NOT = { any_subject_or_below = { dpc_peace = no } }
+}
+dpc_done_12 = { NOT = { any_scope_state = { always = yes } } }
+dpc_safe_12 = {
+	dpc_foreign = yes
+	dpc_no_human_dependants = yes
+	dpc_done_12 = no
+}
+dpc_legal_12 = {
+	dpc_stable = yes
+	dpc_safe_12 = yes
+	NOT = { any_subject_or_below = { dpc_peace = no } }
+}

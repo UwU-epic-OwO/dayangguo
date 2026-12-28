@@ -1,0 +1,589 @@
+﻿dpf_open = {
+	scope = country
+	is_valid = { dpa_present = yes NOT = { has_variable = dpf_opened } OR = { has_variable = dpa_project has_variable = dpf_stage has_variable = dpf_at_war has_variable = dpf_requested } }
+	effect = {
+		if = { limit = { dpa_present = yes NOT = { has_variable = dpf_opened } OR = { has_variable = dpa_project has_variable = dpf_stage has_variable = dpf_at_war has_variable = dpf_requested } }
+			set_variable = dpf_opened
+			set_variable = { name = dpf_view value = 1 }set_variable = { name = dpf_page value = 0 } dpf_review = yes
+		}
+	}
+}
+
+dpf_close = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_opened  }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened  }
+			remove_variable = dpf_opened dpf_list = yes
+		}
+	}
+}
+
+dpf_refresh = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_opened  }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened  }
+			set_variable = { name = dpf_page value = 0 } dpf_review = yes
+		}
+	}
+}
+
+dpf_audit = {
+	scope = country
+	is_valid = { dpa_present = yes dpb_active = yes  }
+}
+
+dpf_pause = {
+	scope = country
+	is_valid = { dpa_present = yes dpb_active = no }
+}
+
+dpf_home = {
+	scope = country
+	is_valid = { dpa_present = yes dpb_active = yes dpb_met = no }
+}
+
+dpf_watch = {
+	scope = country
+	is_valid = { dpa_present = yes NOT = { has_variable = dpf_at_war } NOT = { has_variable = dpf_stage } }
+}
+
+dpf_talks = {
+	scope = country
+	is_valid = { dpa_present = yes var:dpf_stage ?= 1 }
+}
+
+dpf_formed = {
+	scope = country
+	is_valid = { dpa_present = yes var:dpf_stage ?= 2 }
+}
+
+dpf_calm = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_truce }
+}
+
+dpf_perfect = {
+	scope = country
+	is_valid = { dpa_present = yes NOT = { has_variable = dpf_at_war } dpb_active = yes dpf_concord = yes }
+}
+
+dpf_concord = {
+	scope = country
+	is_valid = { dpa_present = yes NOT = { has_variable = dpf_at_war } dpb_active = yes dpf_concord = yes NOT = { has_variable = dpf_truce } }
+	effect = {
+		if = { limit = { dpa_present = yes NOT = { has_variable = dpf_at_war } dpb_active = yes dpf_concord = yes NOT = { has_variable = dpf_truce } }
+			dpf_review = yes if = { limit = { dpf_concord = yes } set_variable = { name = dpf_truce days = 1825 }  }
+		}
+	}
+}
+
+dpf_wartime = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_at_war }
+}
+
+dpf_counted = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_requested }
+}
+
+dpf_unmet = {
+	scope = country
+	is_valid = { dpa_present = yes NOT = { has_variable = dpf_at_war } has_variable = dpf_unenforced }
+}
+
+dpf_defer = {
+	scope = country
+	is_valid = { dpa_present = yes NOT = { has_variable = dpf_at_war } var:dpf_stage ?= 2 NOT = { has_variable = dpf_defer } }
+	effect = {
+		if = { limit = { dpa_present = yes NOT = { has_variable = dpf_at_war } var:dpf_stage ?= 2 NOT = { has_variable = dpf_defer } }
+			set_variable = { name = dpf_defer days = 7 }
+		}
+	}
+}
+
+dpf_confirm_defer = {
+	scope = country
+	is_valid = { dpa_present = yes NOT = { has_variable = dpf_at_war } var:dpf_stage ?= 2 has_variable = dpf_defer }
+	effect = {
+		if = { limit = { dpa_present = yes NOT = { has_variable = dpf_at_war } var:dpf_stage ?= 2 has_variable = dpf_defer }
+			dpf_guarantees = yes
+		}
+	}
+}
+
+dpf_pact_civic = {
+	scope = country
+	is_valid = { dpa_present = yes dpf_special = yes dpa_active_civic = yes }
+	effect = {
+		if = { limit = { dpa_present = yes dpf_special = yes dpa_active_civic = yes }
+			dpf_special_pact = yes
+		}
+	}
+}
+
+dpf_line_civic = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_stage dpa_active_civic = yes }
+}
+
+dpf_pact_crown = {
+	scope = country
+	is_valid = { dpa_present = yes dpf_special = yes dpa_active_crown = yes }
+	effect = {
+		if = { limit = { dpa_present = yes dpf_special = yes dpa_active_crown = yes }
+			dpf_special_pact = yes
+		}
+	}
+}
+
+dpf_line_crown = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_stage dpa_active_crown = yes }
+}
+
+dpf_pact_red = {
+	scope = country
+	is_valid = { dpa_present = yes dpf_special = yes dpa_active_red = yes }
+	effect = {
+		if = { limit = { dpa_present = yes dpf_special = yes dpa_active_red = yes }
+			dpf_special_pact = yes
+		}
+	}
+}
+
+dpf_line_red = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_stage dpa_active_red = yes }
+}
+
+dpf_pact_black = {
+	scope = country
+	is_valid = { dpa_present = yes dpf_special = yes dpa_active_black = yes }
+	effect = {
+		if = { limit = { dpa_present = yes dpf_special = yes dpa_active_black = yes }
+			dpf_special_pact = yes
+		}
+	}
+}
+
+dpf_line_black = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_stage dpa_active_black = yes }
+}
+
+dpf_powers = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_opened  }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened  }
+			set_variable = { name = dpf_view value = 1 }set_variable = { name = dpf_page value = 0 } dpf_list = yes
+		}
+	}
+}
+
+dpf_enemies = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_opened  }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened  }
+			set_variable = { name = dpf_view value = 2 }set_variable = { name = dpf_page value = 0 } dpf_list = yes
+		}
+	}
+}
+
+dpf_friends = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_opened  }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened  }
+			set_variable = { name = dpf_view value = 3 }set_variable = { name = dpf_page value = 0 } dpf_list = yes
+		}
+	}
+}
+
+dpf_receipts = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_opened  }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened  }
+			set_variable = { name = dpf_view value = 4 }set_variable = { name = dpf_page value = 0 } dpf_list = yes
+		}
+	}
+}
+
+dpf_gaps = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_opened dpb_active = yes }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened dpb_active = yes }
+			set_variable = { name = dpf_view value = 5 }set_variable = { name = dpf_page value = 0 } dpf_list = yes
+		}
+	}
+}
+
+dpf_prev = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_opened var:dpf_page > 0 }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened var:dpf_page > 0 }
+			change_variable = { name = dpf_page subtract = 1 } dpf_list = yes
+		}
+	}
+}
+
+dpf_next = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_opened var:dpf_next = 1 }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened var:dpf_next = 1 }
+			change_variable = { name = dpf_page add = 1 } dpf_list = yes
+		}
+	}
+}
+
+dpf_stat_bound = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { has_variable = dpf_guarantee } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_stat_league = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { has_variable = dpf_member } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_stat_resist = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { dpf_resists = yes NOT = { has_variable = dpf_member } } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_stat_neutral = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { dpf_available = yes dpf_resists = no } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_stat_other = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { dpf_available = no NOT = { has_variable = dpf_guarantee } } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_negotiators = {
+	scope = country
+	is_valid = { dpa_present = yes var:dpf_view = 1 }
+}
+
+dpf_stat_goal_1 = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { dpf_claimable = yes dpf_proposal_1 = yes } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_stat_goal_2 = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { dpf_claimable = yes dpf_proposal_2 = yes } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_stat_goal_3 = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { dpf_claimable = yes dpf_proposal_3 = yes } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_stat_goal_4 = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { dpf_claimable = yes dpf_proposal_4 = yes } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_stat_hum = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { dpf_claimable = no c:DAY.var:dpf_leader ?= this } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_stat_none = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { dpf_claimable = no NOT = { c:DAY.var:dpf_leader ?= this } } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_stat_chief = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { c:DAY.var:dpf_leader ?= this } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_targets = {
+	scope = country
+	is_valid = { dpa_present = yes var:dpf_view = 2 }
+}
+
+dpf_stat_1 = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { var:dpf_receipt ?= 1 } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_stat_2 = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { var:dpf_receipt ?= 2 } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_stat_3 = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { var:dpf_receipt ?= 3 } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_stat_4 = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { var:dpf_receipt ?= 4 } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_stat_5 = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes scope:ledger_country ?= { var:dpf_receipt ?= 5 } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+}
+
+dpf_results = {
+	scope = country
+	is_valid = { dpa_present = yes var:dpf_view = 4 }
+}
+
+dpf_pick = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes has_variable = dpf_opened NOT = { has_variable = dpf_at_war } dpb_active = yes NOT = { var:dpf_stage ?= 2 } scope:ledger_country ?= { dpf_available = yes NOT = { has_variable = dpf_pick } } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened NOT = { has_variable = dpf_at_war } dpb_active = yes NOT = { var:dpf_stage ?= 2 } scope:ledger_country ?= { dpf_available = yes NOT = { has_variable = dpf_pick } } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+			scope:ledger_country = { set_variable = dpf_pick } if = { limit = { has_variable = dpf_approve } remove_variable = dpf_approve } dpf_roster = yes dpf_list = yes
+		}
+	}
+}
+
+dpf_drop = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes has_variable = dpf_opened NOT = { has_variable = dpf_at_war } dpb_active = yes NOT = { var:dpf_stage ?= 2 } scope:ledger_country ?= { has_variable = dpf_pick } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened NOT = { has_variable = dpf_at_war } dpb_active = yes NOT = { var:dpf_stage ?= 2 } scope:ledger_country ?= { has_variable = dpf_pick } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+			scope:ledger_country = { remove_variable = dpf_pick } if = { limit = { has_variable = dpf_approve } remove_variable = dpf_approve } dpf_roster = yes dpf_list = yes
+		}
+	}
+}
+
+dpf_pay = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes has_variable = dpf_opened NOT = { has_variable = dpf_at_war } scope:ledger_country ?= { dpf_offer = yes var:dpf_price > 0 } gold_reserves >= scope:ledger_country.var:dpf_price in_default = no is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened NOT = { has_variable = dpf_at_war } scope:ledger_country ?= { dpf_offer = yes var:dpf_price > 0 } gold_reserves >= scope:ledger_country.var:dpf_price in_default = no is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+			dpf_pay = yes
+		}
+	}
+}
+
+dpf_break = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes has_variable = dpf_opened NOT = { has_variable = dpf_at_war } scope:ledger_country ?= { has_variable = dpf_guarantee NOT = { has_variable = dpf_revoke } } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened NOT = { has_variable = dpf_at_war } scope:ledger_country ?= { has_variable = dpf_guarantee NOT = { has_variable = dpf_revoke } } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+			scope:ledger_country = { set_variable = { name = dpf_revoke days = 7 } }
+		}
+	}
+}
+
+dpf_revoke = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes has_variable = dpf_opened NOT = { has_variable = dpf_at_war } scope:ledger_country ?= { has_variable = dpf_guarantee has_variable = dpf_revoke } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened NOT = { has_variable = dpf_at_war } scope:ledger_country ?= { has_variable = dpf_guarantee has_variable = dpf_revoke } is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+			scope:ledger_country = { remove_variable = dpf_guarantee remove_variable = dpf_revoke } change_infamy = 10 set_variable = { name = dpf_breach days = 1825 } dpf_review = yes
+		}
+	}
+}
+
+dpf_fix = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes has_variable = dpf_opened var:dpf_view = 5 dpf_remedy_ready = yes is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened var:dpf_view = 5 dpf_remedy_ready = yes is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+			dpf_remedy = yes
+		}
+	}
+}
+
+dpf_recover = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { dpa_present = yes has_variable = dpf_opened NOT = { has_variable = dpf_at_war } var:dpf_view = 4 dpf_recover_ready = yes is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+	effect = {
+		if = { limit = { dpa_present = yes has_variable = dpf_opened NOT = { has_variable = dpf_at_war } var:dpf_view = 4 dpf_recover_ready = yes is_target_in_variable_list = { name = dpf_rows target = scope:ledger_country } }
+			dpf_recover = yes
+		}
+	}
+}
+
+dpf_thresholds = {
+	scope = country
+	is_valid = { dpa_present = yes var:dpf_view = 1 }
+}
+
+dpf_terms = {
+	scope = country
+	is_valid = { dpa_present = yes var:dpf_view = 1 }
+}
+
+dpf_allies_note = {
+	scope = country
+	is_valid = { dpa_present = yes var:dpf_view = 3 }
+}
+
+dpf_result_note = {
+	scope = country
+	is_valid = { dpa_present = yes var:dpf_view = 4 }
+}
+
+dpf_gaps_note = {
+	scope = country
+	is_valid = { dpa_present = yes var:dpf_view = 5 }
+}
+
+dpf_prepare = {
+	scope = country
+	is_valid = { dpa_present = yes NOT = { has_variable = dpf_at_war } dpb_active = yes var:dpf_foe_n >= 2 dpf_attack_ready = yes NOT = { has_variable = dpf_approve } }
+	effect = {
+		if = { limit = { dpa_present = yes NOT = { has_variable = dpf_at_war } dpb_active = yes var:dpf_foe_n >= 2 dpf_attack_ready = yes NOT = { has_variable = dpf_approve } }
+			dpf_prepare = yes
+		}
+	}
+}
+
+dpf_launch = {
+	scope = country
+	is_valid = { dpa_present = yes NOT = { has_variable = dpf_at_war } dpb_active = yes var:dpf_foe_n >= 2 dpf_attack_ready = yes has_variable = dpf_approve }
+	effect = {
+		if = { limit = { dpa_present = yes NOT = { has_variable = dpf_at_war } dpb_active = yes var:dpf_foe_n >= 2 dpf_attack_ready = yes has_variable = dpf_approve }
+			dpf_launch = yes
+		}
+	}
+}
+
+dpf_ask_settle = {
+	scope = country
+	is_valid = { dpa_present = yes dpf_settle_ready = yes }
+	effect = {
+		if = { limit = { dpa_present = yes dpf_settle_ready = yes }
+			set_variable = { name = dpf_ok_settle days = 7 }
+		}
+	}
+}
+
+dpf_yes_settle = {
+	scope = country
+	is_valid = { dpa_present = yes dpf_settle_ready = yes has_variable = dpf_ok_settle }
+	effect = {
+		if = { limit = { dpa_present = yes dpf_settle_ready = yes has_variable = dpf_ok_settle }
+			remove_variable = dpf_ok_settle dpf_settle = yes
+		}
+	}
+}
+
+dpf_bar_settle = {
+	scope = country
+	is_valid = { dpa_present = yes dpf_live = yes }
+}
+
+dpf_ask_end = {
+	scope = country
+	is_valid = { dpa_present = yes dpf_end_ready = yes }
+	effect = {
+		if = { limit = { dpa_present = yes dpf_end_ready = yes }
+			set_variable = { name = dpf_ok_end days = 7 }
+		}
+	}
+}
+
+dpf_yes_end = {
+	scope = country
+	is_valid = { dpa_present = yes dpf_end_ready = yes has_variable = dpf_ok_end }
+	effect = {
+		if = { limit = { dpa_present = yes dpf_end_ready = yes has_variable = dpf_ok_end }
+			remove_variable = dpf_ok_end dpf_end = yes
+		}
+	}
+}
+
+dpf_bar_end = {
+	scope = country
+	is_valid = { dpa_present = yes dpf_live = yes }
+}
+
+dpf_treaty = {
+	scope = country
+	is_valid = { dpa_present = yes dpf_treaty_ready = yes }
+	effect = {
+		if = { limit = { dpa_present = yes dpf_treaty_ready = yes }
+			dpf_treaty = yes
+		}
+	}
+}
+
+dpf_remnants = {
+	scope = country
+	is_valid = { dpa_present = yes dpf_remnants_ready = yes }
+	effect = {
+		if = { limit = { dpa_present = yes dpf_remnants_ready = yes }
+			dpf_remnants = yes
+		}
+	}
+}
+
+dpf_won_civic = {
+	scope = country
+	is_valid = { dpa_present = yes dpb_active = yes var:dpa_project = 1 has_variable = dpf_won_civic }
+}
+
+dpf_won_crown = {
+	scope = country
+	is_valid = { dpa_present = yes dpb_active = yes var:dpa_project = 2 has_variable = dpf_won_crown }
+}
+
+dpf_won_red = {
+	scope = country
+	is_valid = { dpa_present = yes dpb_active = yes var:dpa_project = 3 has_variable = dpf_won_red }
+}
+
+dpf_won_black = {
+	scope = country
+	is_valid = { dpa_present = yes dpb_active = yes var:dpa_project = 4 has_variable = dpf_won_black }
+}
+
+dpf_win = {
+	scope = country
+	is_valid = { dpa_present = yes dpf_victory_ready = yes }
+	effect = {
+		if = { limit = { dpa_present = yes dpf_victory_ready = yes }
+			dpf_win = yes
+		}
+	}
+}
+
+dpf_visible = {
+	scope = country
+	is_valid = { dpa_present = yes has_variable = dpf_opened  }
+}

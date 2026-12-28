@@ -40,10 +40,12 @@ db_rostrum = {
 	NOT = { any_scope_character = { has_template = day_shen_yan_qiu_character_template } }
 }
 db_can_hear = {
-	NOT = { has_variable = db_ruling }
-	has_variable = db_recess_started
-	NOT = { has_variable = db_recess }
+	NOR = { has_variable = db_ruling has_variable = db_report }
+	OR = {
+		has_variable = fa_writ
+		AND = { has_variable = db_recess_started NOT = { has_variable = db_recess } is_at_war = no }
+	}
 	NOT = { has_variable = dr_meet }
 	NOT = { has_variable = dr_pending }
-	db_victories = yes is_at_war = no db_two_shores = yes
+	db_victories = yes db_two_shores = yes
 }

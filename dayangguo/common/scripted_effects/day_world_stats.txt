@@ -1,0 +1,153 @@
+﻿# Country (DAY). Rebuild a snapshot only on explicit refresh.
+dws_refresh = {
+	if = {
+		limit = { c:DAY ?= this }
+		if = { limit = { has_variable = dws_ready } remove_variable = dws_ready }
+		if = { limit = { has_variable = dws_bloc_present } remove_variable = dws_bloc_present }
+		if = {
+			limit = { has_variable_list = dws_all }
+			every_in_list = {
+				variable = dws_all
+				if = { limit = { has_variable = dws_own_pop } remove_variable = dws_own_pop }
+				if = { limit = { has_variable = dws_own_gdp } remove_variable = dws_own_gdp }
+				if = { limit = { has_variable = dws_own_pp } remove_variable = dws_own_pp }
+				if = { limit = { has_variable = dws_own_gp } remove_variable = dws_own_gp }
+				if = { limit = { has_variable = dws_tree_pop } remove_variable = dws_tree_pop }
+				if = { limit = { has_variable = dws_tree_gdp } remove_variable = dws_tree_gdp }
+				if = { limit = { has_variable = dws_tree_pp } remove_variable = dws_tree_pp }
+				if = { limit = { has_variable = dws_tree_gp } remove_variable = dws_tree_gp }
+				if = { limit = { has_variable = dws_native_gp } remove_variable = dws_native_gp }
+				if = { limit = { has_variable = dws_foreign_subject } remove_variable = dws_foreign_subject }
+				if = { limit = { has_variable = dws_major } remove_variable = dws_major }
+				if = { limit = { has_variable = dws_outside } remove_variable = dws_outside }
+				if = { limit = { has_variable = dws_sovereign } remove_variable = dws_sovereign }
+				if = { limit = { has_variable = dws_in_realm } remove_variable = dws_in_realm }
+				if = { limit = { has_variable = dws_in_bloc } remove_variable = dws_in_bloc }
+				if = { limit = { has_variable = dws_in_union } remove_variable = dws_in_union }
+			}
+			clear_variable_list = dws_all
+		}
+		set_variable = { name = dws_world_pop value = 0 }
+		set_variable = { name = dws_world_gdp value = 0 }
+		set_variable = { name = dws_world_n value = 0 }
+		set_variable = { name = dws_home_pop value = 0 }
+		set_variable = { name = dws_home_gdp value = 0 }
+		set_variable = { name = dws_home_n value = 0 }
+		set_variable = { name = dws_realm_pop value = 0 }
+		set_variable = { name = dws_realm_gdp value = 0 }
+		set_variable = { name = dws_realm_n value = 0 }
+		set_variable = { name = dws_bloc_pop value = 0 }
+		set_variable = { name = dws_bloc_gdp value = 0 }
+		set_variable = { name = dws_bloc_n value = 0 }
+		set_variable = { name = dws_union_pop value = 0 }
+		set_variable = { name = dws_union_gdp value = 0 }
+		set_variable = { name = dws_union_n value = 0 }
+		set_variable = { name = dws_independent value = 0 }
+		set_variable = { name = dws_great value = 0 }
+		set_variable = { name = dws_powers value = 0 }
+		set_variable = { name = dws_external value = 0 }
+		if = { limit = { is_in_power_bloc = yes } set_variable = dws_bloc_present }
+
+		# First pass: each state belongs to one government. No occupational control.
+		every_country = {
+			limit = { dws_eligible = yes }
+			save_temporary_scope_as = dws_row
+			set_variable = { name = dws_own_pop value = dws_sum_pop }
+			set_variable = { name = dws_own_gdp value = dws_sum_gdp }
+			c:DAY = {
+				add_to_variable_list = { name = dws_all target = scope:dws_row }
+				change_variable = { name = dws_world_n add = 1 }
+				change_variable = { name = dws_world_pop add = scope:dws_row.var:dws_own_pop }
+				change_variable = { name = dws_world_gdp add = scope:dws_row.var:dws_own_gdp }
+			}
+			if = {
+				limit = { c:DAY ?= this }
+				set_variable = dws_in_realm
+				set_variable = dws_in_bloc
+				change_variable = { name = dws_home_n add = 1 }
+				change_variable = { name = dws_home_pop add = scope:dws_row.var:dws_own_pop }
+				change_variable = { name = dws_home_gdp add = scope:dws_row.var:dws_own_gdp }
+			}
+			else_if = {
+				limit = { c:DAY = { has_variable = dws_bloc_present } is_in_same_power_bloc = c:DAY }
+				set_variable = dws_in_bloc
+			}
+		}
+		every_subject_or_below = {
+			limit = { has_variable = dws_own_pop }
+			set_variable = dws_in_realm
+		}
+
+		# Second pass: descendants never contribute their own subtree twice.
+		every_in_list = {
+			variable = dws_all
+			save_temporary_scope_as = dws_row
+			set_variable = { name = dws_tree_pop value = dws_branch_pop }
+			set_variable = { name = dws_tree_gdp value = dws_branch_gdp }
+			set_variable = { name = dws_own_pp value = dws_share_own_pop }
+			set_variable = { name = dws_own_gp value = dws_share_own_gdp }
+			set_variable = { name = dws_tree_pp value = dws_share_tree_pop }
+			set_variable = { name = dws_tree_gp value = dws_share_tree_gdp }
+			if = {
+				limit = { has_variable = dws_in_realm }
+				c:DAY = {
+					change_variable = { name = dws_realm_n add = 1 }
+					change_variable = { name = dws_realm_pop add = scope:dws_row.var:dws_own_pop }
+					change_variable = { name = dws_realm_gdp add = scope:dws_row.var:dws_own_gdp }
+				}
+			}
+			if = {
+				limit = { has_variable = dws_in_bloc }
+				c:DAY = {
+					change_variable = { name = dws_bloc_n add = 1 }
+					change_variable = { name = dws_bloc_pop add = scope:dws_row.var:dws_own_pop }
+					change_variable = { name = dws_bloc_gdp add = scope:dws_row.var:dws_own_gdp }
+				}
+			}
+			if = {
+				limit = { OR = { has_variable = dws_in_realm has_variable = dws_in_bloc } }
+				set_variable = dws_in_union
+				c:DAY = {
+					change_variable = { name = dws_union_n add = 1 }
+					change_variable = { name = dws_union_pop add = scope:dws_row.var:dws_own_pop }
+					change_variable = { name = dws_union_gdp add = scope:dws_row.var:dws_own_gdp }
+				}
+			}
+			if = {
+				limit = { country_rank = rank_value:great_power }
+				set_variable = dws_native_gp
+				c:DAY = { change_variable = { name = dws_great add = 1 } }
+			}
+			if = {
+				limit = { is_subject = yes }
+				set_variable = dws_foreign_subject
+			}
+			else_if = {
+				limit = { dws_independent_country = yes }
+				set_variable = dws_sovereign
+				c:DAY = { change_variable = { name = dws_independent add = 1 } }
+				if = {
+					limit = { dws_power_size = yes }
+					set_variable = dws_major
+					c:DAY = { change_variable = { name = dws_powers add = 1 } }
+					if = {
+						limit = { NOT = { has_variable = dws_in_union } }
+						set_variable = dws_outside
+						c:DAY = { change_variable = { name = dws_external add = 1 } }
+					}
+				}
+			}
+		}
+		set_variable = { name = dws_world_pp value = dws_share_world_pop }
+		set_variable = { name = dws_world_gp value = dws_share_world_gdp }
+		set_variable = { name = dws_home_pp value = dws_share_home_pop }
+		set_variable = { name = dws_home_gp value = dws_share_home_gdp }
+		set_variable = { name = dws_realm_pp value = dws_share_realm_pop }
+		set_variable = { name = dws_realm_gp value = dws_share_realm_gdp }
+		set_variable = { name = dws_bloc_pp value = dws_share_bloc_pop }
+		set_variable = { name = dws_bloc_gp value = dws_share_bloc_gdp }
+		set_variable = { name = dws_union_pp value = dws_share_union_pop }
+		set_variable = { name = dws_union_gp value = dws_share_union_gdp }
+		set_variable = dws_ready
+	}
+}

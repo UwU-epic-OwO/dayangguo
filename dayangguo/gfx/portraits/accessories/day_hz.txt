@@ -1,148 +1,148 @@
 ﻿day_hz_male_song_early_everyday = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_early_everyday_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_early_everyday_entity" }
 }
 day_hz_male_song_early_formal = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_early_formal_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_early_formal_entity" }
 }
 day_hz_male_song_early_officer = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_early_officer_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_early_officer_entity" }
 }
 day_hz_male_song_early_sovereign = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_early_sovereign_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_early_sovereign_entity" }
 }
 day_hz_male_song_late_everyday = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_late_everyday_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_late_everyday_entity" }
 }
 day_hz_male_song_late_formal = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_late_formal_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_late_formal_entity" }
 }
 day_hz_male_song_late_officer = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_late_officer_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_late_officer_entity" }
 }
 day_hz_male_song_late_sovereign = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_late_sovereign_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_song_late_sovereign_entity" }
 }
 day_hz_male_sea_early_everyday = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_sea_early_everyday_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_sea_early_everyday_entity" }
 }
 day_hz_male_sea_early_formal = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_sea_early_formal_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_sea_early_formal_entity" }
 }
 day_hz_male_sea_early_officer = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_sea_early_officer_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_sea_early_officer_entity" }
 }
 day_hz_male_sea_late_everyday = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_sea_late_everyday_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_sea_late_everyday_entity" }
 }
 day_hz_male_sea_late_formal = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_sea_late_formal_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_sea_late_formal_entity" }
 }
 day_hz_male_sea_late_officer = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_sea_late_officer_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_male_sea_late_officer_entity" }
 }
 day_hz_female_song_early_everyday = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_early_everyday_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_early_everyday_entity" }
 }
 day_hz_female_song_early_formal = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_early_formal_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_early_formal_entity" }
 }
 day_hz_female_song_early_officer = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_early_officer_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_early_officer_entity" }
 }
 day_hz_female_song_early_sovereign = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_early_sovereign_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_early_sovereign_entity" }
 }
 day_hz_female_song_late_everyday = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_late_everyday_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_late_everyday_entity" }
 }
 day_hz_female_song_late_formal = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_late_formal_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_late_formal_entity" }
 }
 day_hz_female_song_late_officer = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_late_officer_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_late_officer_entity" }
 }
 day_hz_female_song_late_sovereign = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_late_sovereign_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_song_late_sovereign_entity" }
 }
 day_hz_female_sea_early_everyday = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_sea_early_everyday_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_sea_early_everyday_entity" }
 }
 day_hz_female_sea_early_formal = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_sea_early_formal_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_sea_early_formal_entity" }
 }
 day_hz_female_sea_early_officer = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_sea_early_officer_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_sea_early_officer_entity" }
 }
 day_hz_female_sea_late_everyday = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_sea_late_everyday_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_sea_late_everyday_entity" }
 }
 day_hz_female_sea_late_formal = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_sea_late_formal_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_sea_late_formal_entity" }
 }
 day_hz_female_sea_late_officer = {
-    set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
-    entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_sea_late_officer_entity" }
+	set_tags = "shrink_arms,shrink_legs,shrink_chest,shrink_belly"
+	entity = { required_tags = "" shared_pose_entity = torso entity = "day_hz_female_sea_late_officer_entity" }
 }
 day_hz_male_song_early_hair = {
-    entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_male_song_early_hair_entity" }
+	entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_male_song_early_hair_entity" }
 }
 day_hz_male_song_late_hair = {
-    entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_male_song_late_hair_entity" }
+	entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_male_song_late_hair_entity" }
 }
 day_hz_male_sea_early_hair = {
-    entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_male_sea_early_hair_entity" }
+	entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_male_sea_early_hair_entity" }
 }
 day_hz_male_sea_late_hair = {
-    entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_male_sea_late_hair_entity" }
+	entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_male_sea_late_hair_entity" }
 }
 day_hz_male_work_early_hair = {
-    entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_male_work_early_hair_entity" }
+	entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_male_work_early_hair_entity" }
 }
 day_hz_male_work_late_hair = {
-    entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_male_work_late_hair_entity" }
+	entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_male_work_late_hair_entity" }
 }
 day_hz_female_song_early_hair = {
-    entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_female_song_early_hair_entity" }
+	entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_female_song_early_hair_entity" }
 }
 day_hz_female_song_late_hair = {
-    entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_female_song_late_hair_entity" }
+	entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_female_song_late_hair_entity" }
 }
 day_hz_female_sea_early_hair = {
-    entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_female_sea_early_hair_entity" }
+	entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_female_sea_early_hair_entity" }
 }
 day_hz_female_sea_late_hair = {
-    entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_female_sea_late_hair_entity" }
+	entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_female_sea_late_hair_entity" }
 }
 day_hz_female_work_early_hair = {
-    entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_female_work_early_hair_entity" }
+	entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_female_work_early_hair_entity" }
 }
 day_hz_female_work_late_hair = {
-    entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_female_work_late_hair_entity" }
+	entity = { required_tags = "" shared_pose_entity = head entity = "day_hz_female_work_late_hair_entity" }
 }

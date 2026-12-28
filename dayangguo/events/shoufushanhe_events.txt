@@ -40,9 +40,6 @@ shoufushanhe.1 = {
 	option = {
 		name = shoufushanhe.1.a
 		trigger = { da_qiongzhou_talks_possible = yes }
-		hidden_effect = {
-			if = { limit = { NOT = { has_variable = da_north } } set_variable = { name = da_north value = 1 } }
-		}
 		add_journal_entry = {
 			type = je_collaborate_with_gbr
 			target = root
@@ -58,9 +55,6 @@ shoufushanhe.1 = {
 	}
 	option = {
 		name = shoufushanhe.1.b
-		hidden_effect = {
-			if = { limit = { NOT = { has_variable = da_north } } set_variable = { name = da_north value = 2 } }
-		}
 		default_option = yes
 		add_journal_entry = {
 			type = je_prepare_army

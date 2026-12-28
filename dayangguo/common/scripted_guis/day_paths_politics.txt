@@ -1,0 +1,152 @@
+﻿dpa_power = {
+	scope = country
+	is_valid = { dpa_power = yes }
+}
+
+dpa_has_project = {
+	scope = country
+	is_valid = { has_variable = dpa_project }
+}
+
+dpa_paused = {
+	scope = country
+	is_valid = { has_variable = dpa_paused }
+}
+
+dpa_busy = {
+	scope = country
+	is_valid = { has_variable = dpa_window }
+}
+
+dpa_civic = {
+	scope = country
+	is_valid = { dpa_civic = yes }
+}
+
+dpa_current_civic = {
+	scope = country
+	is_valid = { has_variable = dpa_project var:dpa_project = 1 }
+}
+
+dpa_active_civic = {
+	scope = country
+	is_valid = { dpa_active_civic = yes }
+}
+
+dpa_start_civic = {
+	scope = country
+	is_valid = { dpa_open_slot = yes dpa_can_start_civic = yes }
+	effect = { dpa_run_start_civic = yes }
+}
+
+dpa_crown = {
+	scope = country
+	is_valid = { dpa_crown = yes }
+}
+
+dpa_current_crown = {
+	scope = country
+	is_valid = { has_variable = dpa_project var:dpa_project = 2 }
+}
+
+dpa_active_crown = {
+	scope = country
+	is_valid = { dpa_active_crown = yes }
+}
+
+dpa_start_crown = {
+	scope = country
+	is_valid = { dpa_open_slot = yes dpa_can_start_crown = yes }
+	effect = { dpa_run_start_crown = yes }
+}
+
+dpa_red = {
+	scope = country
+	is_valid = { dpa_red = yes }
+}
+
+dpa_current_red = {
+	scope = country
+	is_valid = { has_variable = dpa_project var:dpa_project = 3 }
+}
+
+dpa_active_red = {
+	scope = country
+	is_valid = { dpa_active_red = yes }
+}
+
+dpa_start_red = {
+	scope = country
+	is_valid = { dpa_open_slot = yes dpa_can_start_red = yes }
+	effect = { dpa_run_start_red = yes }
+}
+
+dpa_black = {
+	scope = country
+	is_valid = { dpa_black = yes }
+}
+
+dpa_current_black = {
+	scope = country
+	is_valid = { has_variable = dpa_project var:dpa_project = 4 }
+}
+
+dpa_active_black = {
+	scope = country
+	is_valid = { dpa_active_black = yes }
+}
+
+dpa_start_black = {
+	scope = country
+	is_valid = { dpa_open_slot = yes dpa_can_start_black = yes }
+	effect = { dpa_run_start_black = yes }
+}
+
+dpa_pause = {
+	scope = country
+	is_valid = { dpa_open_slot = yes has_variable = dpa_project NOT = { has_variable = dpa_paused } }
+	effect = { dpa_run_pause = yes }
+}
+
+dpa_resume = {
+	scope = country
+	is_valid = { dpa_open_slot = yes has_variable = dpa_paused dpa_still_eligible = yes }
+	effect = { dpa_run_resume = yes }
+}
+
+dpa_leave = {
+	scope = country
+	is_valid = { dpa_open_slot = yes has_variable = dpa_project }
+	effect = { dpa_run_leave = yes }
+}
+
+dpa_union_offer = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { is_player = yes dpa_union_select = yes }
+	effect = { dpa_run_union_offer = yes }
+}
+
+dpa_reform_civic = {
+	scope = country
+	is_valid = { dpa_open_slot = yes  }
+	effect = { dpa_run_reform_civic = yes }
+}
+
+dpa_reform_crown = {
+	scope = country
+	is_valid = { dpa_open_slot = yes  }
+	effect = { dpa_run_reform_crown = yes }
+}
+
+dpa_reform_red = {
+	scope = country
+	is_valid = { dpa_open_slot = yes  }
+	effect = { dpa_run_reform_red = yes }
+}
+
+dpa_reform_black = {
+	scope = country
+	is_valid = { dpa_open_slot = yes  }
+	effect = { dpa_run_reform_black = yes }
+}

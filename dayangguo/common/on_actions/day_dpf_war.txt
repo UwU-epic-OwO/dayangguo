@@ -1,0 +1,27 @@
+﻿
+on_diplomatic_play_started = { on_actions = { dpf_assign_rosters } }
+dpf_assign_rosters = {
+	trigger = { c:DAY ?= { has_variable = dpf_arming } }
+	effect = { dpf_assign_attack = yes dpf_assign_defend = yes }
+}
+on_diplo_play_war_start = { on_actions = { dpf_confirm_start } }
+dpf_confirm_start = {
+	trigger = { c:DAY.var:dpf_play ?= this }
+	effect = { dpf_mark_started = yes }
+}
+on_war_end = { on_actions = { dpf_confirm_end } }
+dpf_confirm_end = {
+	trigger = { c:DAY.var:dpf_play ?= this }
+	effect = { c:DAY ?= { dpf_close_war = yes } }
+}
+# If DAY capitulates separately the rest of the alliance may still be at war.
+on_monthly_pulse_country = { on_actions = { dpf_check_departure } }
+dpf_check_departure = {
+	trigger = { c:DAY ?= this has_variable = dpf_at_war }
+	effect = { dpf_watch_war = yes }
+}
+on_become_subject = { on_actions = { dpf_cancel_recovery } }
+dpf_cancel_recovery = {
+	trigger = { has_variable = dpf_recovery }
+	effect = { remove_variable = dpf_recovery }
+}

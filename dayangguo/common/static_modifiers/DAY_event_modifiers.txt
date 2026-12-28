@@ -350,40 +350,11 @@ modifier_taoyuan_autonomy = {
 	country_infamy_decay_mult = 0.1
 }
 
-# ============================================================
-# 终局：中华世纪
-#
-# 一个给赢家、一个给输家。赢家的那份不写得太夸张——真正的奖励是
-# 「全世界重新排队」这件事本身；输家的那份才要疼到骨子里。
-# ============================================================
-
-# 汉洲：万邦来朝（永久）
+# Inert aliases for old saves. No country receives or loses anything.
 modifier_day_chinese_century = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	country_prestige_add = 150
-	country_legitimacy_govt_total_clout_add = 25
-	country_radicals_from_conquest_mult = -0.5
-	state_standard_of_living_add = 1
 }
 
-# 其他国家：耻辱的世纪（100 年）
-#
-# 「大幅降低威望」→ 平减 -100 再乘 -50%，基本清空；
-# 「增加贷款利率」→ 国家借钱的成本直接抬一档；
-# 「降低军队士气」→ 两条：
-#     unit_morale_damage_mult 是「**对敌军造成的**士气打击」（原版 desc：
-#     「一支单位对敌军造成的士气打击」），所以负数才是削弱——正数会是白送一个增益。
-#     unit_morale_recovery_mult 是「遭受打击后恢复得多快」，负数即恢复变慢。
-# 另外三条是我加的：科研停滞、建设乏力、国家权威受损。
-# 目的是让这些国家在一百年里**确实做不了什么**，而不只是数字难看。
 modifier_day_century_of_humiliation = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_prestige_add = -100
-	country_prestige_mult = -0.5
-	country_loan_interest_rate_add = 0.05
-	unit_morale_damage_mult = -0.25
-	unit_morale_recovery_mult = -0.3
-	country_tech_research_speed_mult = -0.15
-	state_construction_mult = -0.25
-	country_authority_mult = -0.2
 }

@@ -1,0 +1,11 @@
+﻿on_monthly_pulse = { on_actions = { dwm_update } }
+dwm_update = {
+	effect = {
+		c:DAY ?= {
+			if = {
+				limit = { has_variable = dwm_monthly dwm_opened = yes has_journal_entry = je_dx_horizon }
+				dwm_scan = yes
+			}
+		}
+	}
+}

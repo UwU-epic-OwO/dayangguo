@@ -41,6 +41,7 @@
  day_give_indian_ocean_territory_name: "$STATE_INDIAN_OCEAN_TERRITORY$"
  day_give_kachin_name: "$STATE_KACHIN$"
  day_give_kanak_name: "$STATE_KANAK$"
+ day_give_kenya_name: "$STATE_KENYA$"
  day_give_kurnool_name: "$STATE_KURNOOL$"
  day_give_laos_name: "$STATE_LAOS$"
  day_give_luzon_name: "$STATE_LUZON$"
@@ -81,3 +82,5 @@
  day_give_west_borneo_name: "$STATE_WEST_BORNEO$"
  day_give_west_java_name: "$STATE_WEST_JAVA$"
  day_give_west_micronesia_name: "$STATE_WEST_MICRONESIA$"
+ day_give_zambezia_name: "$STATE_ZAMBEZIA$"
+ day_give_zanzibar_name: "$STATE_ZANZIBAR$"

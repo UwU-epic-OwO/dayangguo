@@ -319,10 +319,6 @@ DAY_monthly_events = {
 			# 定鼎之议（迁都）决策也跟着永不出现。改由本钩子驱动，与 JE 生命周期无关。
 			day_reclaim_flavor_pulse = yes
 		}
-		# 中华世纪（终局日志）的激活检查。同样是「条件达成即应发生」，
-		# 所以放在这个每月钩子里，而不是 JE 自己的 on_monthly_pulse
-		# ——那个只在 JE 已激活后才跑，用它激活自己等于永远不跑。
-		day_chinese_century_activate = yes
 	}
 	random_events = {
 		chance_to_happen = 100

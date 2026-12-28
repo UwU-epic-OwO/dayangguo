@@ -291,7 +291,7 @@
  nanyangxinju.21.a: "交涉与海上部署一并筹备。"
 
  je_influence_east_india: "影响东印度"
- je_influence_east_india_reason: "各港商人愿意借出仓房，是看中了汉洲船队常年来往的生意。要让他们敢于公开履约，我们还得取得保护航路的权力。可以争取群岛政权归附，以海军施压，必要时动武。各地的守军只肯服从在这里长久驻足的人。"
+ je_influence_east_india_reason: "从巴达维亚到亚齐，各港商人都在等一封确切的回信。汉洲若能击败东印度，或接掌它的宗主权，各岛小邦便一同来议归属。无需再逐岛用兵。兰芳、菲律宾和英汉旧约另案办理。"
  je_influence_east_india_lobby: "荷属东印度群岛，从苏门答腊到爪哇，从香料群岛到婆罗洲，幅员辽阔，物产丰饶。荷兰东印度公司虽已倒闭，但荷兰政府直接接管后控制更为严密。汉洲若想在南洋真正成为一极，就必须将这片群岛纳入势力范围——无论是通过合作、威慑，还是武力。"
 
  dei_not_exist_tt: "东印度公司已经不复存在"
@@ -301,9 +301,9 @@
  je_reachout_to_lanfang_button: "联系兰芳"
  je_reachout_to_lanfang_button_desc: "以保护兰芳共和国为名，介入婆罗洲局势，争取兰芳归附汉洲。"
  je_use_force_button: "武力征服，全取东印度"
- je_use_force_button_desc: "东印度是我们汉洲天然的疆界，而过去的我们已经隐忍了太久。我们不求外援，不受条约，只相信自己的[concept_war]#bold 武力#!。"
+ je_use_force_button_desc: "陆海军力量均超过东印度，可发起吞并博弈。赢得这场[concept_war]或对方让步交割后，一次接管群岛小邦，再选直辖、分封或大都护。"
  je_threaten_using_navy_button: "集结舰队，武力威慑"
- je_threaten_using_navy_button_desc: "只要我们拥有压倒性的[concept_war]#bold 海军优势#!，就能以海军封锁逼迫荷兰贱卖东印度。"
+ je_threaten_using_navy_button_desc: "以[concept_war]相迫，向荷兰支付 £100,000，接掌东印度并整合群岛。确认接管后才支付，荷兰关系 −20。"
  je_contact_the_british_button: "伙同英国，瓜分荷兰"
  je_contact_the_british_button_desc: "我们可以许诺[concept_state_region]#bold 苏门答腊#!给英国，来换取他们在国际上对荷兰施压，从而获得荷兰在东印度剩下的利益。"
 
@@ -610,13 +610,13 @@
  claims_after_nanyang_tt: "#v 获得对印度，印度支那，东非，也门，印度洋领地和西奈的宣称#!"
  claims_after_china_tt: "#v 获得对东北亚，西伯利亚，中亚，和喜马拉雅的宣称#!"
 
- release_special_subjects_decision_on: "藩政　·　颁行都护府法制"
- release_special_subjects_decision_on_desc: "#bold 现行：仅授特许藩署#!\n今后释放藩属时，授以都护府法制。既有藩属不变。经略藩属日志开启后，改在日志中办理。"
+ release_special_subjects_decision_on: "藩政 · 扩大模板范围"
+ release_special_subjects_decision_on_desc: "今后释放的合资格附庸也采用现选模板。既有附庸不变。日志开启后在《经略藩属》中办理。"
 
- release_special_subject_tt: "将附庸的[Concept('concept_primary_cultures', '$concept_primary_culture|q$')|l]设置为[GetCulture('hua').GetName]\n为附庸制定[GetLawType('law_jiangjunfu').GetName]，[GetLawType('law_tusi').GetName]，[GetLawType('law_jiupin').GetName]，[GetLawType('law_keju').GetName]，[GetLawType('law_panbo').GetName]，[GetLawType('law_baojia').GetName]，[GetLawType('law_jiashu').GetName]，[GetLawType('law_day_zhanqi').GetName]（若已与英国达成苏门答腊协定，则禁奴）等法律"
+ release_special_subject_tt: "扩大范围后，新释放的合资格直属非玩家属国也采用当前模板。都护旧制会改主流文化并可能拆除工厂。两套自治法保留当地文化。苏门答腊协定优先。"
 
  release_special_subjects_decision_off: "藩政　·　仅授特许藩署"
- release_special_subjects_decision_off_desc: "#bold 现行：授予所有新藩#!\n今后仅特许藩署沿用都护府法制。既有藩属的法律不随之改变。"
+ release_special_subjects_decision_off_desc: "仅对新设特许藩署使用当前模板。既有藩属法律不变。"
  nanyangxinju.25.e: "以婆罗洲都护府吞并兰芳"
  hzn_takes_luzon_tt: "吕宋既已先归汉洲，此处一并交由南洋都护府管辖"
 

@@ -1,0 +1,188 @@
+﻿dwm_enter = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = no }
+	effect = { dwm_do_enter = yes }
+}
+
+dwm_leave = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes  }
+	effect = { dwm_do_leave = yes }
+}
+
+dwm_refresh = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes  }
+	effect = { dwm_do_refresh = yes }
+}
+
+dwm_auto = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes NOT = { has_variable = dwm_monthly } }
+	effect = { dwm_do_auto = yes }
+}
+
+dwm_pause = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes has_variable = dwm_monthly }
+	effect = { dwm_do_pause = yes }
+}
+
+dwm_empty = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes var:dwm_count = 0 }
+
+}
+
+dwm_filled = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes var:dwm_count > 0 }
+
+}
+
+dwm_has_bloc = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes has_variable = dws_bloc_present }
+
+}
+
+dwm_no_bloc = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes NOT = { has_variable = dws_bloc_present } }
+
+}
+
+dwm_tree = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes var:dwm_view <= 2 }
+
+}
+
+dwm_own = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes var:dwm_view > 2 }
+
+}
+
+dwm_view_external = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes OR = { NOT = { var:dwm_view = 0 } has_variable = dpb_filter } }
+	effect = { dwm_do_view_external = yes }
+}
+
+dwm_view_powers = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes OR = { NOT = { var:dwm_view = 1 } has_variable = dpb_filter } }
+	effect = { dwm_do_view_powers = yes }
+}
+
+dwm_view_independent = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes OR = { NOT = { var:dwm_view = 2 } has_variable = dpb_filter } }
+	effect = { dwm_do_view_independent = yes }
+}
+
+dwm_view_all = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes OR = { NOT = { var:dwm_view = 3 } has_variable = dpb_filter } }
+	effect = { dwm_do_view_all = yes }
+}
+
+dwm_view_bloc = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes OR = { NOT = { var:dwm_view = 4 } has_variable = dpb_filter } }
+	effect = { dwm_do_view_bloc = yes }
+}
+
+dwm_view_realm = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes OR = { NOT = { var:dwm_view = 5 } has_variable = dpb_filter } }
+	effect = { dwm_do_view_realm = yes }
+}
+
+dwm_view_pinned = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes OR = { NOT = { var:dwm_view = 6 } has_variable = dpb_filter } }
+	effect = { dwm_do_view_pinned = yes }
+}
+
+dwm_by_pop = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes NOT = { has_variable = dwm_people } }
+	effect = { dwm_do_by_pop = yes }
+}
+
+dwm_by_gdp = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes has_variable = dwm_people }
+	effect = { dwm_do_by_gdp = yes }
+}
+
+dwm_prev = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes var:dwm_page > 1 }
+	effect = { dwm_do_prev = yes }
+}
+
+dwm_next = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes var:dwm_page < var:dwm_pages }
+	effect = { dwm_do_next = yes }
+}
+
+dwm_row_live = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes is_target_in_variable_list = { name = dwm_rows target = scope:ledger_country } scope:ledger_country ?= { dwm_in_view = yes } }
+
+}
+
+dwm_pin = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes is_target_in_variable_list = { name = dwm_rows target = scope:ledger_country } scope:ledger_country ?= { dwm_in_view = yes NOT = { has_variable = dwm_pin } } }
+	effect = { dwm_do_pin = yes }
+}
+
+dwm_pin_page = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes has_variable_list = dwm_rows any_in_list = { variable = dwm_rows dwm_in_view = yes NOT = { has_variable = dwm_pin } } }
+	effect = { dwm_do_pin_page = yes }
+}
+
+dwm_unpin = {
+	scope = country
+	saved_scopes = { ledger_country }
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes is_target_in_variable_list = { name = dwm_rows target = scope:ledger_country } scope:ledger_country ?= { dwm_in_view = yes has_variable = dwm_pin } }
+	effect = { dwm_do_unpin = yes }
+}
+
+dwm_unpin_page = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes has_variable_list = dwm_rows any_in_list = { variable = dwm_rows dwm_in_view = yes has_variable = dwm_pin } }
+	effect = { dwm_do_unpin_page = yes }
+}

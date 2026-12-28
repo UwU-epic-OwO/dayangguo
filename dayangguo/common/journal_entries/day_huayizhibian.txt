@@ -9,7 +9,7 @@
 	activation_description = {
 		always = yes
 	}
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_jade.dds"
 	scripted_button = je_huayizhibian_integrate_huaidaotuzhu_button
 	scripted_button = je_huayizhibian_integrate_australian_button
 	scripted_button = je_huayizhibian_integrate_aborigine_button

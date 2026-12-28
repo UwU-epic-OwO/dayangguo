@@ -1,6 +1,6 @@
 ﻿je_day_subjects = {
 	group = je_group_day_seas
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_tablets.dds"
 	activation_description = { always = yes }
 	is_shown_when_inactive = { c:DAY ?= this }
 	possible = {

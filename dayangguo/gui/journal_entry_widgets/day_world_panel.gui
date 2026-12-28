@@ -1,0 +1,2424 @@
+﻿flowcontainer = {
+	direction = vertical
+	spacing = 4
+	ignoreinvisible = yes
+	name = "widget_dwm_world"
+	button = {
+		size = { 490 36 }
+		using = default_button_primary_action
+		text = "dpu_ready"
+		tooltip = "dpu_toggle_tip"
+		onclick = "[GetVariableSystem.Toggle('dpu_folio')]"
+	}
+	flowcontainer = {
+		direction = vertical
+		spacing = 4
+		ignoreinvisible = yes
+		visible = "[GetVariableSystem.Exists('dpu_folio')]"
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			button = {
+				size = { 120 34 }
+				using = glow_button
+				background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+				background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[Or(Not(GetVariableSystem.Exists('dpu_route')),GetVariableSystem.HasValue('dpu_route', 'civic'))]" }
+				text = "dpu_name_civic"
+				onclick = "[GetVariableSystem.Set('dpu_route', 'civic')]"
+			}
+			button = {
+				size = { 120 34 }
+				using = glow_button
+				background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+				background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dpu_route', 'crown')]" }
+				text = "dpu_name_crown"
+				onclick = "[GetVariableSystem.Set('dpu_route', 'crown')]"
+			}
+			button = {
+				size = { 120 34 }
+				using = glow_button
+				background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+				background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dpu_route', 'red')]" }
+				text = "dpu_name_red"
+				onclick = "[GetVariableSystem.Set('dpu_route', 'red')]"
+			}
+			button = {
+				size = { 118 34 }
+				using = glow_button
+				background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+				background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dpu_route', 'black')]" }
+				text = "dpu_name_black"
+				onclick = "[GetVariableSystem.Set('dpu_route', 'black')]"
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+			visible = "[Or(Not(GetVariableSystem.Exists('dpu_route')),GetVariableSystem.HasValue('dpu_route', 'civic'))]"
+			icon = { size = { 238 119 } texture = "gfx/interface/day_projects/charter_pop.dds" alwaystransparent = yes }
+			flowcontainer = {
+				direction = vertical
+				spacing = 8
+				ignoreinvisible = yes
+
+				widget = {
+					size = { 248 40 }
+
+
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 244 fontsize = 22 fontsize_min = 11 raw_text = "#b [Localize('dpu_name_civic')]#!" alwaystransparent = yes }
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+					ignoreinvisible = yes
+
+					widget = {
+						size = { 120 26 }
+						visible = "[GetScriptedGui('dpa_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_power_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 116 fontsize = 15 fontsize_min = 11 raw_text = "#P [Localize('dpu_power')]#!" alwaystransparent = yes }
+					}
+					widget = {
+						size = { 120 26 }
+						visible = "[Not(GetScriptedGui('dpa_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" tooltip = "dpu_power_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 116 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dpu_low')]" alwaystransparent = yes }
+					}
+					widget = {
+						size = { 124 26 }
+						visible = "[GetScriptedGui('dpa_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpa_start_civic_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 120 fontsize = 15 fontsize_min = 11 raw_text = "#P [Localize('dpu_fit')]#!" alwaystransparent = yes }
+					}
+					widget = {
+						size = { 124 26 }
+						visible = "[Not(GetScriptedGui('dpa_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" tooltip = "dpa_start_civic_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 120 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dpu_change')]" alwaystransparent = yes }
+					}
+
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+					ignoreinvisible = yes
+
+					button = {
+						using = default_button
+						size = { 120 32 }
+
+						text = "dpa_reform_civic_label"
+						tooltip = "dpa_reform_civic_tip"
+						enabled = "[GetScriptedGui('dpa_reform_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpa_reform_civic').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+					button = {
+						using = default_button
+						size = { 124 32 }
+
+						text = "dpa_start_civic_label"
+						tooltip = "dpa_start_civic_tip"
+						enabled = "[GetScriptedGui('dpa_start_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpa_start_civic').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+
+				}
+
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+			visible = "[GetVariableSystem.HasValue('dpu_route', 'crown')]"
+			icon = { size = { 238 119 } texture = "gfx/interface/day_projects/oath.dds" alwaystransparent = yes }
+			flowcontainer = {
+				direction = vertical
+				spacing = 8
+				ignoreinvisible = yes
+
+				widget = {
+					size = { 248 40 }
+
+
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 244 fontsize = 22 fontsize_min = 11 raw_text = "#b [Localize('dpu_name_crown')]#!" alwaystransparent = yes }
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+					ignoreinvisible = yes
+
+					widget = {
+						size = { 120 26 }
+						visible = "[GetScriptedGui('dpa_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_power_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 116 fontsize = 15 fontsize_min = 11 raw_text = "#P [Localize('dpu_power')]#!" alwaystransparent = yes }
+					}
+					widget = {
+						size = { 120 26 }
+						visible = "[Not(GetScriptedGui('dpa_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" tooltip = "dpu_power_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 116 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dpu_low')]" alwaystransparent = yes }
+					}
+					widget = {
+						size = { 124 26 }
+						visible = "[GetScriptedGui('dpa_crown').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpa_start_crown_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 120 fontsize = 15 fontsize_min = 11 raw_text = "#P [Localize('dpu_fit')]#!" alwaystransparent = yes }
+					}
+					widget = {
+						size = { 124 26 }
+						visible = "[Not(GetScriptedGui('dpa_crown').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" tooltip = "dpa_start_crown_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 120 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dpu_change')]" alwaystransparent = yes }
+					}
+
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+					ignoreinvisible = yes
+
+					button = {
+						using = default_button
+						size = { 120 32 }
+
+						text = "dpa_reform_crown_label"
+						tooltip = "dpa_reform_crown_tip"
+						enabled = "[GetScriptedGui('dpa_reform_crown').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpa_reform_crown').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+					button = {
+						using = default_button
+						size = { 124 32 }
+
+						text = "dpa_start_crown_label"
+						tooltip = "dpa_start_crown_tip"
+						enabled = "[GetScriptedGui('dpa_start_crown').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpa_start_crown').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+
+				}
+
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+			visible = "[GetVariableSystem.HasValue('dpu_route', 'red')]"
+			icon = { size = { 238 119 } texture = "gfx/interface/day_projects/congress.dds" alwaystransparent = yes }
+			flowcontainer = {
+				direction = vertical
+				spacing = 8
+				ignoreinvisible = yes
+
+				widget = {
+					size = { 248 40 }
+
+
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 244 fontsize = 22 fontsize_min = 11 raw_text = "#b [Localize('dpu_name_red')]#!" alwaystransparent = yes }
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+					ignoreinvisible = yes
+
+					widget = {
+						size = { 120 26 }
+						visible = "[GetScriptedGui('dpa_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_power_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 116 fontsize = 15 fontsize_min = 11 raw_text = "#P [Localize('dpu_power')]#!" alwaystransparent = yes }
+					}
+					widget = {
+						size = { 120 26 }
+						visible = "[Not(GetScriptedGui('dpa_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" tooltip = "dpu_power_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 116 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dpu_low')]" alwaystransparent = yes }
+					}
+					widget = {
+						size = { 124 26 }
+						visible = "[GetScriptedGui('dpa_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpa_start_red_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 120 fontsize = 15 fontsize_min = 11 raw_text = "#P [Localize('dpu_fit')]#!" alwaystransparent = yes }
+					}
+					widget = {
+						size = { 124 26 }
+						visible = "[Not(GetScriptedGui('dpa_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" tooltip = "dpa_start_red_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 120 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dpu_change')]" alwaystransparent = yes }
+					}
+
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+					ignoreinvisible = yes
+
+					button = {
+						using = default_button
+						size = { 120 32 }
+
+						text = "dpa_reform_red_label"
+						tooltip = "dpa_reform_red_tip"
+						enabled = "[GetScriptedGui('dpa_reform_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpa_reform_red').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+					button = {
+						using = default_button
+						size = { 124 32 }
+
+						text = "dpa_start_red_label"
+						tooltip = "dpa_start_red_tip"
+						enabled = "[GetScriptedGui('dpa_start_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpa_start_red').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+
+				}
+
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+			visible = "[GetVariableSystem.HasValue('dpu_route', 'black')]"
+			icon = { size = { 238 119 } texture = "gfx/interface/day_projects/dominion.dds" alwaystransparent = yes }
+			flowcontainer = {
+				direction = vertical
+				spacing = 8
+				ignoreinvisible = yes
+
+				widget = {
+					size = { 248 40 }
+
+
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 244 fontsize = 22 fontsize_min = 11 raw_text = "#b [Localize('dpu_name_black')]#!" alwaystransparent = yes }
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+					ignoreinvisible = yes
+
+					widget = {
+						size = { 120 26 }
+						visible = "[GetScriptedGui('dpa_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_power_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 116 fontsize = 15 fontsize_min = 11 raw_text = "#P [Localize('dpu_power')]#!" alwaystransparent = yes }
+					}
+					widget = {
+						size = { 120 26 }
+						visible = "[Not(GetScriptedGui('dpa_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" tooltip = "dpu_power_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 116 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dpu_low')]" alwaystransparent = yes }
+					}
+					widget = {
+						size = { 124 26 }
+						visible = "[GetScriptedGui('dpa_black').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpa_start_black_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 120 fontsize = 15 fontsize_min = 11 raw_text = "#P [Localize('dpu_fit')]#!" alwaystransparent = yes }
+					}
+					widget = {
+						size = { 124 26 }
+						visible = "[Not(GetScriptedGui('dpa_black').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" tooltip = "dpa_start_black_tip"
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 120 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dpu_change')]" alwaystransparent = yes }
+					}
+
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+					ignoreinvisible = yes
+
+					button = {
+						using = default_button
+						size = { 120 32 }
+
+						text = "dpa_reform_black_label"
+						tooltip = "dpa_reform_black_tip"
+						enabled = "[GetScriptedGui('dpa_reform_black').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpa_reform_black').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+					button = {
+						using = default_button
+						size = { 124 32 }
+
+						text = "dpa_start_black_label"
+						tooltip = "dpa_start_black_tip"
+						enabled = "[GetScriptedGui('dpa_start_black').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpa_start_black').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+
+				}
+
+			}
+
+		}
+
+	}
+	widget = {
+		size = { 490 28 }
+		visible = "[GetScriptedGui('dpa_paused').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+		background = { using = entry_bg_fancy_dark }
+		textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpu_paused')]" alwaystransparent = yes }
+	}
+	flowcontainer = {
+		direction = horizontal
+		spacing = 4
+		ignoreinvisible = yes
+		visible = "[GetScriptedGui('dpa_has_project').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		widget = {
+			size = { 222 32 }
+			visible = "[GetScriptedGui('dpa_current_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+
+			textbox = { parentanchor = center autoresize = yes max_width = 218 fontsize = 16 fontsize_min = 11 raw_text = "#variable [Localize('dpu_name_civic')]#!" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 222 32 }
+			visible = "[GetScriptedGui('dpa_current_crown').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+
+			textbox = { parentanchor = center autoresize = yes max_width = 218 fontsize = 16 fontsize_min = 11 raw_text = "#variable [Localize('dpu_name_crown')]#!" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 222 32 }
+			visible = "[GetScriptedGui('dpa_current_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+
+			textbox = { parentanchor = center autoresize = yes max_width = 218 fontsize = 16 fontsize_min = 11 raw_text = "#variable [Localize('dpu_name_red')]#!" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 222 32 }
+			visible = "[GetScriptedGui('dpa_current_black').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+
+			textbox = { parentanchor = center autoresize = yes max_width = 218 fontsize = 16 fontsize_min = 11 raw_text = "#variable [Localize('dpu_name_black')]#!" alwaystransparent = yes }
+		}
+		button = {
+			using = default_button
+			size = { 128 32 }
+			visible = "[GetScriptedGui('dpa_pause').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			text = "dpa_pause_label"
+			tooltip = "dpa_pause_tip"
+			enabled = "[GetScriptedGui('dpa_pause').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dpa_pause').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		button = {
+			visible = "[GetScriptedGui('dpa_paused').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			using = default_button
+			size = { 128 32 }
+
+			text = "dpa_resume_label"
+			tooltip = "dpa_resume_tip"
+			enabled = "[GetScriptedGui('dpa_resume').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dpa_resume').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		button = {
+			using = default_button
+			size = { 128 32 }
+
+			text = "dpa_leave_label"
+			tooltip = "dpa_leave_tip"
+			enabled = "[GetScriptedGui('dpa_leave').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dpa_leave').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+
+	}
+	button = {
+		using = default_button
+		size = { 490 32 }
+		visible = "[GetScriptedGui('dpf_open').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		text = "dpf_open"
+		tooltip = "dpf_open_tip"
+		enabled = "[GetScriptedGui('dpf_open').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('dpf_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	flowcontainer = {
+		direction = vertical
+		spacing = 4
+		ignoreinvisible = yes
+		visible = "[GetScriptedGui('dpf_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			button = {
+				using = default_button
+				size = { 300 32 }
+
+				text = "dpf_close"
+				tooltip = "dpf_close_tip"
+				enabled = "[GetScriptedGui('dpf_close').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_close').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 186 32 }
+
+				text = "dpf_refresh"
+				tooltip = "dpf_refresh_tip"
+				enabled = "[GetScriptedGui('dpf_refresh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_audit').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_audit')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_pause').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_pause')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_home').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_home')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_watch').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_watch')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_talks').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_talks')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_formed').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_formed')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_calm').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_calm')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_perfect').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_perfect')]" alwaystransparent = yes }
+		}
+		button = {
+			using = default_button
+			size = { 490 32 }
+			visible = "[GetScriptedGui('dpf_concord').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			text = "dpf_concord"
+			tooltip = "dpf_concord_tip"
+			enabled = "[GetScriptedGui('dpf_concord').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dpf_concord').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_wartime').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_wartime')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_counted').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_counted')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_unmet').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_unmet')]" alwaystransparent = yes }
+		}
+		button = {
+			using = default_button
+			size = { 490 32 }
+			visible = "[GetScriptedGui('dpf_defer').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			text = "dpf_defer"
+			tooltip = "dpf_defer_tip"
+			enabled = "[GetScriptedGui('dpf_defer').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dpf_defer').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		button = {
+			using = default_button
+			size = { 490 32 }
+			visible = "[GetScriptedGui('dpf_confirm_defer').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			text = "dpf_confirm_defer"
+			tooltip = "dpf_confirm_defer_tip"
+			enabled = "[GetScriptedGui('dpf_confirm_defer').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dpf_confirm_defer').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+			visible = "[GetScriptedGui('dpf_line_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			button = {
+				using = default_button
+				size = { 490 32 }
+
+				text = "dpf_pact_civic"
+				tooltip = "dpf_pact_civic_tip"
+				enabled = "[GetScriptedGui('dpf_pact_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_pact_civic').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+			visible = "[GetScriptedGui('dpf_line_crown').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			button = {
+				using = default_button
+				size = { 490 32 }
+
+				text = "dpf_pact_crown"
+				tooltip = "dpf_pact_crown_tip"
+				enabled = "[GetScriptedGui('dpf_pact_crown').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_pact_crown').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+			visible = "[GetScriptedGui('dpf_line_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			button = {
+				using = default_button
+				size = { 490 32 }
+
+				text = "dpf_pact_red"
+				tooltip = "dpf_pact_red_tip"
+				enabled = "[GetScriptedGui('dpf_pact_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_pact_red').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+			visible = "[GetScriptedGui('dpf_line_black').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			button = {
+				using = default_button
+				size = { 490 32 }
+
+				text = "dpf_pact_black"
+				tooltip = "dpf_pact_black_tip"
+				enabled = "[GetScriptedGui('dpf_pact_black').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_pact_black').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			button = {
+				using = default_button
+				size = { 94 32 }
+
+				text = "dpf_powers"
+				tooltip = "dpf_powers_tip"
+				enabled = "[GetScriptedGui('dpf_powers').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_powers').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 94 32 }
+
+				text = "dpf_enemies"
+				tooltip = "dpf_enemies_tip"
+				enabled = "[GetScriptedGui('dpf_enemies').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_enemies').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 94 32 }
+
+				text = "dpf_friends"
+				tooltip = "dpf_friends_tip"
+				enabled = "[GetScriptedGui('dpf_friends').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_friends').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 94 32 }
+
+				text = "dpf_receipts"
+				tooltip = "dpf_receipts_tip"
+				enabled = "[GetScriptedGui('dpf_receipts').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_receipts').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 94 32 }
+
+				text = "dpf_gaps"
+				tooltip = "dpf_gaps_tip"
+				enabled = "[GetScriptedGui('dpf_gaps').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_gaps').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			button = {
+				using = default_button
+				size = { 110 32 }
+
+				text = "dpf_prev"
+				tooltip = "dpf_prev_tip"
+				enabled = "[GetScriptedGui('dpf_prev').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_prev').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 262 30 }
+
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 258 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_total')]" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 110 32 }
+
+				text = "dpf_next"
+				tooltip = "dpf_next_tip"
+				enabled = "[GetScriptedGui('dpf_next').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_next').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		flowcontainer = {
+			direction = vertical
+			spacing = 4
+			ignoreinvisible = yes
+			datamodel = "[GetPlayer.MakeScope.GetList('dpf_rows')]"
+			item = {
+				flowcontainer = {
+					direction = vertical
+					spacing = 1
+					ignoreinvisible = yes
+					datacontext = "[Scope.GetCountry]"
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+						ignoreinvisible = yes
+
+						widget = {
+							size = { 185 30 }
+
+
+							background = { using = entry_bg_fancy_dark }
+							textbox = { parentanchor = center autoresize = yes max_width = 181 fontsize = 16 fontsize_min = 11 raw_text = "[Country.GetFlagTextIcon] [Country.GetNameNoFormatting]" alwaystransparent = yes }
+						}
+						flowcontainer = {
+							direction = horizontal
+							spacing = 4
+							ignoreinvisible = yes
+							visible = "[GetScriptedGui('dpf_negotiators').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+							widget = {
+								size = { 146 30 }
+								visible = "[GetScriptedGui('dpf_stat_bound').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 142 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_bound')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 146 30 }
+								visible = "[GetScriptedGui('dpf_stat_league').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 142 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_league')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 146 30 }
+								visible = "[GetScriptedGui('dpf_stat_resist').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 142 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_resist')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 146 30 }
+								visible = "[GetScriptedGui('dpf_stat_neutral').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 142 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_neutral')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 146 30 }
+								visible = "[GetScriptedGui('dpf_stat_other').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 142 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_other')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 148 30 }
+
+
+
+								textbox = { parentanchor = center autoresize = yes max_width = 144 fontsize = 16 fontsize_min = 11 raw_text = "[Country.GetRelationsWith(GetPlayer)|+=] / [Country.MakeScope.Var('dpf_threshold').GetValue|0]" alwaystransparent = yes }
+							}
+
+						}
+						flowcontainer = {
+							direction = horizontal
+							spacing = 4
+							ignoreinvisible = yes
+							visible = "[GetScriptedGui('dpf_targets').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+							widget = {
+								size = { 146 30 }
+								visible = "[GetScriptedGui('dpf_stat_goal_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 142 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_goal_1')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 146 30 }
+								visible = "[GetScriptedGui('dpf_stat_goal_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 142 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_goal_2')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 146 30 }
+								visible = "[GetScriptedGui('dpf_stat_goal_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 142 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_goal_3')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 146 30 }
+								visible = "[GetScriptedGui('dpf_stat_goal_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 142 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_goal_4')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 146 30 }
+								visible = "[GetScriptedGui('dpf_stat_hum').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 142 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_hum')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 146 30 }
+								visible = "[GetScriptedGui('dpf_stat_none').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 142 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_none')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 112 30 }
+								visible = "[GetScriptedGui('dpf_stat_chief').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_chief')]" alwaystransparent = yes }
+							}
+
+						}
+						flowcontainer = {
+							direction = horizontal
+							spacing = 4
+							ignoreinvisible = yes
+							visible = "[GetScriptedGui('dpf_results').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+							widget = {
+								size = { 290 30 }
+								visible = "[GetScriptedGui('dpf_stat_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 286 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_1')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 290 30 }
+								visible = "[GetScriptedGui('dpf_stat_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 286 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_2')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 290 30 }
+								visible = "[GetScriptedGui('dpf_stat_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 286 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_3')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 290 30 }
+								visible = "[GetScriptedGui('dpf_stat_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 286 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_4')]" alwaystransparent = yes }
+							}
+							widget = {
+								size = { 290 30 }
+								visible = "[GetScriptedGui('dpf_stat_5').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+
+								background = { using = entry_bg_fancy_dark }
+								textbox = { parentanchor = center autoresize = yes max_width = 286 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_stat_5')]" alwaystransparent = yes }
+							}
+
+						}
+
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+						ignoreinvisible = yes
+
+						button = {
+							using = default_button
+							size = { 140 32 }
+							visible = "[GetScriptedGui('dpf_pick').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							text = "dpf_pick"
+							tooltip = "dpf_pick_tip"
+							enabled = "[GetScriptedGui('dpf_pick').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							onclick = "[GetScriptedGui('dpf_pick').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+						}
+						button = {
+							using = default_button
+							size = { 140 32 }
+							visible = "[GetScriptedGui('dpf_drop').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							text = "dpf_drop"
+							tooltip = "dpf_drop_tip"
+							enabled = "[GetScriptedGui('dpf_drop').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							onclick = "[GetScriptedGui('dpf_drop').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+						}
+						button = {
+							using = default_button
+							size = { 154 32 }
+							visible = "[GetScriptedGui('dpf_pay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							text = "dpf_pay"
+							tooltip = "dpf_pay_tip"
+							enabled = "[GetScriptedGui('dpf_pay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							onclick = "[GetScriptedGui('dpf_pay').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+						}
+						button = {
+							using = default_button
+							size = { 154 32 }
+							visible = "[GetScriptedGui('dpf_break').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							text = "dpf_break"
+							tooltip = "dpf_break_tip"
+							enabled = "[GetScriptedGui('dpf_break').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							onclick = "[GetScriptedGui('dpf_break').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+						}
+						button = {
+							using = default_button
+							size = { 154 32 }
+							visible = "[GetScriptedGui('dpf_revoke').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							text = "dpf_revoke"
+							tooltip = "dpf_revoke_tip"
+							enabled = "[GetScriptedGui('dpf_revoke').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							onclick = "[GetScriptedGui('dpf_revoke').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+						}
+						button = {
+							using = default_button
+							size = { 168 32 }
+							visible = "[GetScriptedGui('dpf_fix').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							text = "dpf_fix"
+							tooltip = "dpf_fix_tip"
+							enabled = "[GetScriptedGui('dpf_fix').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							onclick = "[GetScriptedGui('dpf_fix').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+						}
+						button = {
+							using = default_button
+							size = { 165 32 }
+							visible = "[GetScriptedGui('dpf_recover').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							text = "dpf_recover"
+							tooltip = "dpf_recover_tip"
+							enabled = "[GetScriptedGui('dpf_recover').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							onclick = "[GetScriptedGui('dpf_recover').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+						}
+
+					}
+
+				}
+			}
+
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_thresholds').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_thresholds')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_terms').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpf_pay_tip"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_blocked')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_allies_note').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_allies_note')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_result_note').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_result_note')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_gaps_note').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_gaps_note')]" alwaystransparent = yes }
+		}
+		button = {
+			using = default_button
+			size = { 490 32 }
+			visible = "[GetScriptedGui('dpf_prepare').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			text = "dpf_prepare"
+			tooltip = "dpf_prepare_tip"
+			enabled = "[GetScriptedGui('dpf_prepare').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dpf_prepare').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		button = {
+			using = default_button
+			size = { 490 32 }
+			visible = "[GetScriptedGui('dpf_launch').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			text = "dpf_launch"
+			tooltip = "dpf_launch_tip"
+			enabled = "[GetScriptedGui('dpf_launch').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dpf_launch').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+			visible = "[GetScriptedGui('dpf_bar_settle').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			button = {
+				using = default_button
+				size = { 240 32 }
+
+				text = "dpf_ask_settle"
+				tooltip = "dpf_ask_settle_tip"
+				enabled = "[GetScriptedGui('dpf_ask_settle').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_ask_settle').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 244 32 }
+				visible = "[GetScriptedGui('dpf_yes_settle').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dpf_yes_settle"
+				tooltip = "dpf_yes_settle_tip"
+				enabled = "[GetScriptedGui('dpf_yes_settle').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_yes_settle').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+			visible = "[GetScriptedGui('dpf_bar_end').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			button = {
+				using = default_button
+				size = { 240 32 }
+
+				text = "dpf_ask_end"
+				tooltip = "dpf_ask_end_tip"
+				enabled = "[GetScriptedGui('dpf_ask_end').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_ask_end').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 244 32 }
+				visible = "[GetScriptedGui('dpf_yes_end').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dpf_yes_end"
+				tooltip = "dpf_yes_end_tip"
+				enabled = "[GetScriptedGui('dpf_yes_end').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_yes_end').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			button = {
+				using = default_button
+				size = { 240 32 }
+
+				text = "dpf_treaty"
+				tooltip = "dpf_treaty_tip"
+				enabled = "[GetScriptedGui('dpf_treaty').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_treaty').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 244 32 }
+
+				text = "dpf_remnants"
+				tooltip = "dpf_remnants_tip"
+				enabled = "[GetScriptedGui('dpf_remnants').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dpf_remnants').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_won_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_won_civic')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_won_crown').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_won_crown')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_won_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_won_red')]" alwaystransparent = yes }
+		}
+		widget = {
+			size = { 490 30 }
+			visible = "[GetScriptedGui('dpf_won_black').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpf_won_black')]" alwaystransparent = yes }
+		}
+		button = {
+			using = default_button
+			size = { 490 32 }
+
+			text = "dpf_win"
+			tooltip = "dpf_win_tip"
+			enabled = "[GetScriptedGui('dpf_win').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dpf_win').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+
+	}
+	button = {
+		using = default_button
+		size = { 490 32 }
+		visible = "[GetScriptedGui('dwm_enter').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		text = "dwm_enter"
+		tooltip = "dwm_help"
+		enabled = "[GetScriptedGui('dwm_enter').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('dwm_enter').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	flowcontainer = {
+		direction = vertical
+		spacing = 4
+		ignoreinvisible = yes
+		visible = "[GetScriptedGui('dwm_leave').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			widget = {
+				size = { 138 32 }
+
+				tooltip = "dwm_help"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 134 fontsize = 16 fontsize_min = 11 raw_text = "#b [Localize('dwm_title')]#!" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 98 32 }
+
+				text = "dwm_refresh"
+				tooltip = "dwm_update_tip"
+				enabled = "[GetScriptedGui('dwm_refresh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dwm_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 126 32 }
+				visible = "[GetScriptedGui('dwm_auto').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dwm_auto"
+				tooltip = "dwm_cadence"
+				enabled = "[GetScriptedGui('dwm_auto').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dwm_auto').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 126 32 }
+				visible = "[GetScriptedGui('dwm_pause').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dwm_pause"
+				tooltip = "dwm_cadence"
+				enabled = "[GetScriptedGui('dwm_pause').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dwm_pause').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 116 32 }
+
+				text = "dwm_leave"
+				tooltip = "dwm_close_tip"
+				enabled = "[GetScriptedGui('dwm_leave').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dwm_leave').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			widget = {
+				size = { 118 25 }
+
+				tooltip = "dwm_scale"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 114 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_counts')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 54 25 }
+
+				tooltip = "dwm_scale"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 50 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_entities')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 151 25 }
+
+				tooltip = "dwm_scale"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 147 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_population')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 155 25 }
+
+				tooltip = "dwm_scale"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 151 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_gdp')]" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			widget = {
+				size = { 118 30 }
+
+				tooltip = "dwm_scale"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 114 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_world')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 54 30 }
+
+				tooltip = "dwm_scale"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 50 fontsize = 16 fontsize_min = 11 raw_text = "[GetPlayer.MakeScope.Var('dws_world_n').GetValue|0]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 151 30 }
+
+				tooltip = "dwm_scale"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 147 fontsize = 15 fontsize_min = 11 raw_text = "[GetPlayer.MakeScope.Var('dws_world_pop').GetValue|2*]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 155 30 }
+
+				tooltip = "dwm_scale"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 151 fontsize = 15 fontsize_min = 11 raw_text = "£[GetPlayer.MakeScope.Var('dws_world_gdp').GetValue|2*]" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			widget = {
+				size = { 118 30 }
+
+				tooltip = "dwm_home_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 114 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_home')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 54 30 }
+
+				tooltip = "dwm_home_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 50 fontsize = 16 fontsize_min = 11 raw_text = "[GetPlayer.MakeScope.Var('dws_home_n').GetValue|0]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 151 30 }
+
+				tooltip = "dwm_home_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 147 fontsize = 15 fontsize_min = 11 raw_text = "[GetPlayer.MakeScope.Var('dws_home_pop').GetValue|2*]  #variable [GetPlayer.MakeScope.Var('dws_home_pp').GetValue|2]%#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 155 30 }
+
+				tooltip = "dwm_home_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 151 fontsize = 15 fontsize_min = 11 raw_text = "£[GetPlayer.MakeScope.Var('dws_home_gdp').GetValue|2*]  #variable [GetPlayer.MakeScope.Var('dws_home_gp').GetValue|2]%#!" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			widget = {
+				size = { 118 30 }
+
+				tooltip = "dwm_realm_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 114 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_realm')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 54 30 }
+
+				tooltip = "dwm_realm_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 50 fontsize = 16 fontsize_min = 11 raw_text = "[GetPlayer.MakeScope.Var('dws_realm_n').GetValue|0]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 151 30 }
+
+				tooltip = "dwm_realm_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 147 fontsize = 15 fontsize_min = 11 raw_text = "[GetPlayer.MakeScope.Var('dws_realm_pop').GetValue|2*]  #variable [GetPlayer.MakeScope.Var('dws_realm_pp').GetValue|2]%#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 155 30 }
+
+				tooltip = "dwm_realm_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 151 fontsize = 15 fontsize_min = 11 raw_text = "£[GetPlayer.MakeScope.Var('dws_realm_gdp').GetValue|2*]  #variable [GetPlayer.MakeScope.Var('dws_realm_gp').GetValue|2]%#!" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			widget = {
+				size = { 118 30 }
+				visible = "[GetScriptedGui('dwm_has_bloc').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				tooltip = "dwm_bloc_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 114 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_bloc')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 118 30 }
+				visible = "[GetScriptedGui('dwm_no_bloc').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				tooltip = "dwm_bloc_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 114 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_nobloc')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 54 30 }
+
+				tooltip = "dwm_bloc_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 50 fontsize = 16 fontsize_min = 11 raw_text = "[GetPlayer.MakeScope.Var('dws_bloc_n').GetValue|0]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 151 30 }
+
+				tooltip = "dwm_bloc_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 147 fontsize = 15 fontsize_min = 11 raw_text = "[GetPlayer.MakeScope.Var('dws_bloc_pop').GetValue|2*]  #variable [GetPlayer.MakeScope.Var('dws_bloc_pp').GetValue|2]%#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 155 30 }
+
+				tooltip = "dwm_bloc_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 151 fontsize = 15 fontsize_min = 11 raw_text = "£[GetPlayer.MakeScope.Var('dws_bloc_gdp').GetValue|2*]  #variable [GetPlayer.MakeScope.Var('dws_bloc_gp').GetValue|2]%#!" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			widget = {
+				size = { 118 30 }
+
+				tooltip = "dwm_union_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 114 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_union')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 54 30 }
+
+				tooltip = "dwm_union_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 50 fontsize = 16 fontsize_min = 11 raw_text = "[GetPlayer.MakeScope.Var('dws_union_n').GetValue|0]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 151 30 }
+
+				tooltip = "dwm_union_tip"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 147 fontsize = 15 fontsize_min = 11 raw_text = "[GetPlayer.MakeScope.Var('dws_union_pop').GetValue|2*]  #variable [GetPlayer.MakeScope.Var('dws_union_pp').GetValue|2]%#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 155 30 }
+
+				tooltip = "dwm_union_tip"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 151 fontsize = 15 fontsize_min = 11 raw_text = "£[GetPlayer.MakeScope.Var('dws_union_gdp').GetValue|2*]  #variable [GetPlayer.MakeScope.Var('dws_union_gp').GetValue|2]%#!" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			widget = {
+				size = { 126 30 }
+
+				tooltip = "dwm_rank_tip"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 122 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_independent')]  #variable [GetPlayer.MakeScope.Var('dws_independent').GetValue|0]#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 86 30 }
+
+				tooltip = "dwm_rank_tip"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 82 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_great')]  #variable [GetPlayer.MakeScope.Var('dws_great').GetValue|0]#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 132 30 }
+
+				tooltip = "dwm_rank_tip"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 128 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_powers')]  #variable [GetPlayer.MakeScope.Var('dws_powers').GetValue|0]#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 134 30 }
+
+				tooltip = "dwm_rank_tip"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 130 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_external')]  #variable [GetPlayer.MakeScope.Var('dws_external').GetValue|0]#!" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			button = {
+				using = default_button
+				size = { 117 32 }
+
+				text = "dwm_view_external"
+				tooltip = "dwm_view_tip"
+				enabled = "[GetScriptedGui('dwm_view_external').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dwm_view_external').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 106 32 }
+
+				text = "dwm_view_powers"
+				tooltip = "dwm_view_tip"
+				enabled = "[GetScriptedGui('dwm_view_powers').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dwm_view_powers').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 119 32 }
+
+				text = "dwm_view_independent"
+				tooltip = "dwm_view_tip"
+				enabled = "[GetScriptedGui('dwm_view_independent').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dwm_view_independent').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 136 32 }
+
+				text = "dwm_view_all"
+				tooltip = "dwm_view_tip"
+				enabled = "[GetScriptedGui('dwm_view_all').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dwm_view_all').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			button = {
+				using = default_button
+				size = { 103 32 }
+
+				text = "dwm_view_bloc"
+				tooltip = "dwm_view_tip"
+				enabled = "[GetScriptedGui('dwm_view_bloc').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dwm_view_bloc').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 126 32 }
+
+				text = "dwm_view_realm"
+				tooltip = "dwm_view_tip"
+				enabled = "[GetScriptedGui('dwm_view_realm').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dwm_view_realm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 126 32 }
+
+				text = "dwm_view_pinned"
+				tooltip = "dwm_view_tip"
+				enabled = "[GetScriptedGui('dwm_view_pinned').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dwm_view_pinned').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 123 32 }
+
+				tooltip = "dwm_view_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 119 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dwm_matches')] [GetPlayer.MakeScope.Var('dwm_count').GetValue|0]" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+			ignoreinvisible = yes
+
+			widget = {
+				size = { 128 32 }
+				visible = "[GetScriptedGui('dwm_tree').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				tooltip = "dwm_view_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 124 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dwm_tree')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 128 32 }
+				visible = "[GetScriptedGui('dwm_own').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				tooltip = "dwm_view_tip"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 124 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dwm_own')]" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 111 32 }
+
+				text = "dwm_by_pop"
+				tooltip = "dwm_order_tip"
+				enabled = "[GetScriptedGui('dwm_by_pop').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dwm_by_pop').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 109 32 }
+
+				text = "dwm_by_gdp"
+				tooltip = "dwm_order_tip"
+				enabled = "[GetScriptedGui('dwm_by_gdp').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dwm_by_gdp').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 130 32 }
+				visible = "[GetScriptedGui('dwm_auto').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				tooltip = "dwm_cadence"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 126 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dwm_manual')]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 130 32 }
+				visible = "[GetScriptedGui('dwm_pause').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				tooltip = "dwm_cadence"
+
+				textbox = { parentanchor = center autoresize = yes max_width = 126 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dwm_monthly')]" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = vertical
+			spacing = 4
+			ignoreinvisible = yes
+			visible = "[GetScriptedGui('dpb_active').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_totals').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_progress"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpu_indexed')]  [GetPlayer.MakeScope.Var('dpb_pp').GetValue|2]% [Localize('dwm_population')]   [GetPlayer.MakeScope.Var('dpb_gp').GetValue|2]% GDP     [Localize('dpu_left')] [GetPlayer.MakeScope.Var('dpb_missing_n').GetValue|0]" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_final').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_progress"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpu_last')]" alwaystransparent = yes }
+			}
+			flowcontainer = {
+				direction = horizontal
+				spacing = 4
+				ignoreinvisible = yes
+				visible = "[GetScriptedGui('dpa_active_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				button = {
+					using = default_button
+					size = { 160 32 }
+
+					text = "dpu_select_1"
+					tooltip = "dpu_terms_1"
+					enabled = "[GetScriptedGui('dpb_select_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_select_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				button = {
+					using = default_button
+					size = { 160 32 }
+
+					text = "dpu_select_2"
+					tooltip = "dpu_terms_2"
+					enabled = "[GetScriptedGui('dpb_select_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_select_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				button = {
+					using = default_button
+					size = { 162 32 }
+
+					text = "dpu_select_3"
+					tooltip = "dpu_terms_3"
+					enabled = "[GetScriptedGui('dpb_select_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_select_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+
+			}
+			flowcontainer = {
+				direction = horizontal
+				spacing = 4
+				ignoreinvisible = yes
+				visible = "[GetScriptedGui('dpa_active_crown').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				button = {
+					using = default_button
+					size = { 160 32 }
+
+					text = "dpu_select_4"
+					tooltip = "dpu_terms_4"
+					enabled = "[GetScriptedGui('dpb_select_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_select_4').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				button = {
+					using = default_button
+					size = { 160 32 }
+
+					text = "dpu_select_5"
+					tooltip = "dpu_terms_5"
+					enabled = "[GetScriptedGui('dpb_select_5').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_select_5').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				button = {
+					using = default_button
+					size = { 162 32 }
+
+					text = "dpu_select_6"
+					tooltip = "dpu_terms_6"
+					enabled = "[GetScriptedGui('dpb_select_6').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_select_6').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+
+			}
+			flowcontainer = {
+				direction = horizontal
+				spacing = 4
+				ignoreinvisible = yes
+				visible = "[GetScriptedGui('dpa_active_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				button = {
+					using = default_button
+					size = { 160 32 }
+
+					text = "dpu_select_7"
+					tooltip = "dpu_terms_7"
+					enabled = "[GetScriptedGui('dpb_select_7').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_select_7').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				button = {
+					using = default_button
+					size = { 160 32 }
+
+					text = "dpu_select_8"
+					tooltip = "dpu_terms_8"
+					enabled = "[GetScriptedGui('dpb_select_8').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_select_8').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				button = {
+					using = default_button
+					size = { 162 32 }
+
+					text = "dpu_select_9"
+					tooltip = "dpu_terms_9"
+					enabled = "[GetScriptedGui('dpb_select_9').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_select_9').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+
+			}
+			flowcontainer = {
+				direction = horizontal
+				spacing = 4
+				ignoreinvisible = yes
+				visible = "[GetScriptedGui('dpa_active_black').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				button = {
+					using = default_button
+					size = { 160 32 }
+
+					text = "dpu_select_10"
+					tooltip = "dpu_terms_10"
+					enabled = "[GetScriptedGui('dpb_select_10').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_select_10').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				button = {
+					using = default_button
+					size = { 160 32 }
+
+					text = "dpu_select_11"
+					tooltip = "dpu_terms_11"
+					enabled = "[GetScriptedGui('dpb_select_11').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_select_11').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				button = {
+					using = default_button
+					size = { 162 32 }
+
+					text = "dpu_select_12"
+					tooltip = "dpu_terms_12"
+					enabled = "[GetScriptedGui('dpb_select_12').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_select_12').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+
+			}
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_chosen_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_terms_1"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 17 fontsize_min = 11 raw_text = "#variable [Localize('dpu_select_1')]#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_chosen_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_terms_2"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 17 fontsize_min = 11 raw_text = "#variable [Localize('dpu_select_2')]#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_chosen_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_terms_3"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 17 fontsize_min = 11 raw_text = "#variable [Localize('dpu_select_3')]#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_chosen_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_terms_4"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 17 fontsize_min = 11 raw_text = "#variable [Localize('dpu_select_4')]#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_chosen_5').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_terms_5"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 17 fontsize_min = 11 raw_text = "#variable [Localize('dpu_select_5')]#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_chosen_6').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_terms_6"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 17 fontsize_min = 11 raw_text = "#variable [Localize('dpu_select_6')]#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_chosen_7').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_terms_7"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 17 fontsize_min = 11 raw_text = "#variable [Localize('dpu_select_7')]#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_chosen_8').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_terms_8"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 17 fontsize_min = 11 raw_text = "#variable [Localize('dpu_select_8')]#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_chosen_9').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_terms_9"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 17 fontsize_min = 11 raw_text = "#variable [Localize('dpu_select_9')]#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_chosen_10').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_terms_10"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 17 fontsize_min = 11 raw_text = "#variable [Localize('dpu_select_10')]#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_chosen_11').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_terms_11"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 17 fontsize_min = 11 raw_text = "#variable [Localize('dpu_select_11')]#!" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_chosen_12').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_terms_12"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 17 fontsize_min = 11 raw_text = "#variable [Localize('dpu_select_12')]#!" alwaystransparent = yes }
+			}
+			flowcontainer = {
+				direction = horizontal
+				spacing = 4
+				ignoreinvisible = yes
+
+				button = {
+					using = default_button
+					size = { 490 32 }
+					visible = "[GetScriptedGui('dpb_name_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dpu_name_civic_act"
+					tooltip = "dpu_proclaim"
+					enabled = "[GetScriptedGui('dpb_name_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_name_civic').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				button = {
+					using = default_button
+					size = { 490 32 }
+					visible = "[GetScriptedGui('dpb_name_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dpu_name_red_act"
+					tooltip = "dpu_proclaim"
+					enabled = "[GetScriptedGui('dpb_name_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_name_red').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				button = {
+					using = default_button
+					size = { 490 32 }
+					visible = "[GetScriptedGui('dpb_restore').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dpu_restore"
+					tooltip = "dpu_proclaim"
+					enabled = "[GetScriptedGui('dpb_restore').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_restore').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+
+			}
+			widget = {
+				size = { 490 28 }
+				visible = "[GetScriptedGui('dpb_standby').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_terms"
+
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpu_choose')]" alwaystransparent = yes }
+			}
+			flowcontainer = {
+				direction = horizontal
+				spacing = 4
+				ignoreinvisible = yes
+
+				button = {
+					using = default_button
+					size = { 144 32 }
+					visible = "[GetScriptedGui('dpb_maintain').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dpu_maintain"
+					tooltip = "dpu_repair"
+					enabled = "[GetScriptedGui('dpb_maintain').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_maintain').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				button = {
+					using = default_button
+					size = { 144 32 }
+					visible = "[GetScriptedGui('dpb_stop').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dpu_stop"
+					tooltip = "dpu_repair"
+					enabled = "[GetScriptedGui('dpb_stop').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dpb_stop').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+
+			}
+			flowcontainer = {
+				direction = vertical
+				spacing = 4
+				ignoreinvisible = yes
+				visible = "[GetScriptedGui('dpb_free').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+					ignoreinvisible = yes
+
+					button = {
+						using = default_button
+						size = { 110 32 }
+
+						text = "dpu_filter_1"
+						tooltip = "dpu_filter"
+						enabled = "[GetScriptedGui('dpb_filter_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpb_filter_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+					button = {
+						using = default_button
+						size = { 115 32 }
+
+						text = "dpu_filter_2"
+						tooltip = "dpu_filter"
+						enabled = "[GetScriptedGui('dpb_filter_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpb_filter_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+					button = {
+						using = default_button
+						size = { 125 32 }
+						visible = "[GetScriptedGui('dpb_grant').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						text = "dpu_grant"
+						tooltip = "dpu_grant_tip"
+						enabled = "[GetScriptedGui('dpb_grant').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpb_grant').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+					button = {
+						using = default_button
+						size = { 125 32 }
+						visible = "[GetScriptedGui('dpb_regular').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						text = "dpu_regular"
+						tooltip = "dpu_grant_tip"
+						enabled = "[GetScriptedGui('dpb_regular').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpb_regular').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+					ignoreinvisible = yes
+
+					button = {
+						using = default_button
+						size = { 132 32 }
+
+						text = "dpu_page"
+						tooltip = "dpu_quote"
+						enabled = "[GetScriptedGui('dpb_page').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpb_page').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+					button = {
+						using = default_button
+						size = { 132 32 }
+
+						text = "dpu_all"
+						tooltip = "dpu_quote"
+						enabled = "[GetScriptedGui('dpb_all').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpb_all').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+					widget = {
+						size = { 200 32 }
+
+
+
+						textbox = { parentanchor = center autoresize = yes max_width = 196 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dwm_population')] / GDP" alwaystransparent = yes }
+					}
+
+				}
+				widget = {
+					size = { 490 28 }
+					visible = "[GetScriptedGui('dpb_result').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_cost"
+
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpu_issued')] [GetPlayer.MakeScope.Var('dpb_succeeded').GetValue|0] / [GetPlayer.MakeScope.Var('dpb_requested').GetValue|0]    [Localize('dpu_paid')] £[GetPlayer.MakeScope.Var('dpb_paid').GetValue|0]" alwaystransparent = yes }
+				}
+
+			}
+			flowcontainer = {
+				direction = vertical
+				spacing = 4
+				ignoreinvisible = yes
+				visible = "[GetScriptedGui('dpb_pending').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				widget = {
+					size = { 490 28 }
+					tooltip = "dpu_cost"
+
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[GetPlayer.MakeScope.Var('dpb_size_n').GetValue|0] [Localize('dpu_count')]    [GetPlayer.MakeScope.Var('dpb_batch_pop').GetValue|2*] [Localize('dwm_population')]   £[GetPlayer.MakeScope.Var('dpb_batch_gdp').GetValue|2*] GDP    £[GetPlayer.MakeScope.Var('dpb_total').GetValue|0]" alwaystransparent = yes }
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+					ignoreinvisible = yes
+
+					button = {
+						using = default_button
+						size = { 118 32 }
+
+						text = "dpu_filter_3"
+						tooltip = "dpu_filter"
+						enabled = "[GetScriptedGui('dpb_filter_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpb_filter_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+					button = {
+						using = default_button
+						size = { 95 32 }
+
+						text = "dpu_cancel"
+						tooltip = "dpu_quote"
+						enabled = "[GetScriptedGui('dpb_cancel').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpb_cancel').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+					button = {
+						using = default_button
+						size = { 178 32 }
+						visible = "[GetScriptedGui('dpb_seal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						text = "dpu_seal"
+						tooltip = "dpu_cost"
+						enabled = "[GetScriptedGui('dpb_seal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpb_seal').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+					button = {
+						using = default_button
+						size = { 178 32 }
+						visible = "[GetScriptedGui('dpb_confirm').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						text = "dpu_confirm"
+						tooltip = "dpu_cost"
+						enabled = "[GetScriptedGui('dpb_confirm').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						onclick = "[GetScriptedGui('dpb_confirm').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					}
+					widget = {
+						size = { 184 28 }
+						visible = "[GetScriptedGui('dpb_short').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "dpu_cost"
+
+						background = { using = entry_bg_fancy_dark }
+						textbox = { parentanchor = center autoresize = yes max_width = 180 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpu_short')]" alwaystransparent = yes }
+					}
+
+				}
+
+			}
+
+		}
+		widget = {
+			size = { 490 38 }
+			visible = "[GetScriptedGui('dwm_empty').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			tooltip = "dwm_pin_tip"
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dwm_none')]" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			direction = vertical
+			spacing = 4
+			ignoreinvisible = yes
+			visible = "[GetScriptedGui('dwm_filled').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			flowcontainer = {
+				direction = horizontal
+				spacing = 4
+				ignoreinvisible = yes
+
+				button = {
+					using = default_button
+					size = { 92 32 }
+
+					text = "dwm_prev"
+					tooltip = "dwm_page_tip"
+					enabled = "[GetScriptedGui('dwm_prev').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dwm_prev').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				widget = {
+					size = { 76 32 }
+
+					tooltip = "dwm_page_tip"
+
+					textbox = { parentanchor = center autoresize = yes max_width = 72 fontsize = 16 fontsize_min = 11 raw_text = "[GetPlayer.MakeScope.Var('dwm_page').GetValue|0] / [GetPlayer.MakeScope.Var('dwm_pages').GetValue|0]" alwaystransparent = yes }
+				}
+				button = {
+					using = default_button
+					size = { 80 32 }
+
+					text = "dwm_next"
+					tooltip = "dwm_page_tip"
+					enabled = "[GetScriptedGui('dwm_next').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dwm_next').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				button = {
+					using = default_button
+					size = { 109 32 }
+
+					text = "dwm_pin_page"
+					tooltip = "dwm_pin_tip"
+					enabled = "[GetScriptedGui('dwm_pin_page').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dwm_pin_page').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				button = {
+					using = default_button
+					size = { 117 32 }
+
+					text = "dwm_unpin_page"
+					tooltip = "dwm_pin_tip"
+					enabled = "[GetScriptedGui('dwm_unpin_page').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					onclick = "[GetScriptedGui('dwm_unpin_page').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+
+			}
+			flowcontainer = {
+				direction = horizontal
+				spacing = 4
+				ignoreinvisible = yes
+
+				widget = {
+					size = { 173 25 }
+
+					tooltip = "dwm_share_tip"
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 169 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_country')]" alwaystransparent = yes }
+				}
+				widget = {
+					size = { 110 25 }
+
+					tooltip = "dwm_share_tip"
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 106 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_population')]" alwaystransparent = yes }
+				}
+				widget = {
+					size = { 113 25 }
+
+					tooltip = "dwm_share_tip"
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 109 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_gdp')]" alwaystransparent = yes }
+				}
+				widget = {
+					size = { 82 25 }
+
+					tooltip = "dwm_share_tip"
+					background = { using = entry_bg_fancy_dark }
+					textbox = { parentanchor = center autoresize = yes max_width = 78 fontsize = 15 fontsize_min = 11 raw_text = "[Localize('dwm_view_pinned')]" alwaystransparent = yes }
+				}
+
+			}
+			flowcontainer = {
+				direction = vertical
+				spacing = 4
+				ignoreinvisible = yes
+				datamodel = "[GetPlayer.MakeScope.GetList('dwm_rows')]"
+				item = {
+					flowcontainer = {
+						direction = vertical
+						spacing = 1
+						ignoreinvisible = yes
+						datacontext = "[Scope.GetCountry]"
+						flowcontainer = {
+							direction = horizontal
+							spacing = 4
+							ignoreinvisible = yes
+
+							button = {
+								using = glow_button
+								size = { 173 42 }
+								background = { using = entry_bg_fancy_dark }
+								tooltip = "dwm_open_tip"
+								enabled = "[GetScriptedGui('dwm_row_live').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								onclick = "[InformationPanelBar.OpenCountryPanel(Country.Self)]"
+								textbox = { parentanchor = top|hcenter position = { 0 1 } autoresize = yes max_width = 167 elide = right fontsize = 15 fontsize_min = 10 raw_text = "[Country.GetFlagTextIcon] #variable [Country.GetNameNoFormatting]#!" alwaystransparent = yes }
+								textbox = { parentanchor = bottom|hcenter position = { 0 -2 } autoresize = yes max_width = 167 fontsize = 13 fontsize_min = 10 raw_text = "#variable [Country.GetCustom('dwm_kind')]#!" alwaystransparent = yes }
+							}
+							flowcontainer = {
+								direction = horizontal
+								spacing = 4
+								ignoreinvisible = yes
+								visible = "[GetScriptedGui('dwm_tree').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+								flowcontainer = {
+									direction = vertical
+									spacing = 0
+									ignoreinvisible = yes
+
+									widget = {
+										size = { 110 22 }
+
+										tooltip = "dwm_share_tip"
+
+										textbox = { parentanchor = center autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 raw_text = "[Country.MakeScope.Var('dws_tree_pop').GetValue|2*]" alwaystransparent = yes }
+									}
+									widget = {
+										size = { 110 20 }
+
+										tooltip = "dwm_share_tip"
+
+										textbox = { parentanchor = center autoresize = yes max_width = 106 fontsize = 14 fontsize_min = 11 raw_text = "#variable [Country.MakeScope.Var('dws_tree_pp').GetValue|2]%#!" alwaystransparent = yes }
+									}
+
+								}
+								flowcontainer = {
+									direction = vertical
+									spacing = 0
+									ignoreinvisible = yes
+
+									widget = {
+										size = { 113 22 }
+
+										tooltip = "dwm_share_tip"
+
+										textbox = { parentanchor = center autoresize = yes max_width = 109 fontsize = 16 fontsize_min = 11 raw_text = "£[Country.MakeScope.Var('dws_tree_gdp').GetValue|2*]" alwaystransparent = yes }
+									}
+									widget = {
+										size = { 113 20 }
+
+										tooltip = "dwm_share_tip"
+
+										textbox = { parentanchor = center autoresize = yes max_width = 109 fontsize = 14 fontsize_min = 11 raw_text = "#variable [Country.MakeScope.Var('dws_tree_gp').GetValue|2]%#!" alwaystransparent = yes }
+									}
+
+								}
+
+							}
+							flowcontainer = {
+								direction = horizontal
+								spacing = 4
+								ignoreinvisible = yes
+								visible = "[GetScriptedGui('dwm_own').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+								flowcontainer = {
+									direction = vertical
+									spacing = 0
+									ignoreinvisible = yes
+
+									widget = {
+										size = { 110 22 }
+
+										tooltip = "dwm_share_tip"
+
+										textbox = { parentanchor = center autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 raw_text = "[Country.MakeScope.Var('dws_own_pop').GetValue|2*]" alwaystransparent = yes }
+									}
+									widget = {
+										size = { 110 20 }
+
+										tooltip = "dwm_share_tip"
+
+										textbox = { parentanchor = center autoresize = yes max_width = 106 fontsize = 14 fontsize_min = 11 raw_text = "#variable [Country.MakeScope.Var('dws_own_pp').GetValue|2]%#!" alwaystransparent = yes }
+									}
+
+								}
+								flowcontainer = {
+									direction = vertical
+									spacing = 0
+									ignoreinvisible = yes
+
+									widget = {
+										size = { 113 22 }
+
+										tooltip = "dwm_share_tip"
+
+										textbox = { parentanchor = center autoresize = yes max_width = 109 fontsize = 16 fontsize_min = 11 raw_text = "£[Country.MakeScope.Var('dws_own_gdp').GetValue|2*]" alwaystransparent = yes }
+									}
+									widget = {
+										size = { 113 20 }
+
+										tooltip = "dwm_share_tip"
+
+										textbox = { parentanchor = center autoresize = yes max_width = 109 fontsize = 14 fontsize_min = 11 raw_text = "#variable [Country.MakeScope.Var('dws_own_gp').GetValue|2]%#!" alwaystransparent = yes }
+									}
+
+								}
+
+							}
+							button = {
+								using = default_button
+								size = { 82 32 }
+								visible = "[GetScriptedGui('dwm_pin').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								text = "dwm_pin"
+								tooltip = "dwm_pin_tip"
+								enabled = "[GetScriptedGui('dwm_pin').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								onclick = "[GetScriptedGui('dwm_pin').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							}
+							button = {
+								using = default_button
+								size = { 82 32 }
+								visible = "[GetScriptedGui('dwm_unpin').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								text = "dwm_unpin"
+								tooltip = "dwm_pin_tip"
+								enabled = "[GetScriptedGui('dwm_unpin').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								onclick = "[GetScriptedGui('dwm_unpin').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							}
+
+						}
+						flowcontainer = {
+							direction = horizontal
+							spacing = 4
+							ignoreinvisible = yes
+							visible = "[GetScriptedGui('dpb_can_act').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+							flowcontainer = {
+								direction = horizontal
+								spacing = 4
+								ignoreinvisible = yes
+								visible = "[GetScriptedGui('dpb_free').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+								widget = {
+									size = { 212 32 }
+
+
+
+									textbox = { parentanchor = center autoresize = yes max_width = 208 fontsize = 15 fontsize_min = 11 raw_text = "[Country.GetCustom('dpb_reason')]   £[Country.MakeScope.Var('dpb_cost').GetValue|1*]" alwaystransparent = yes }
+								}
+								button = {
+									using = default_button
+									size = { 78 32 }
+
+									text = "dpu_one"
+									tooltip = "dpu_quote"
+									enabled = "[GetScriptedGui('dpb_one').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+									onclick = "[GetScriptedGui('dpb_one').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								}
+								button = {
+									using = default_button
+									size = { 72 32 }
+									visible = "[GetScriptedGui('dpb_skip').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+									text = "dpu_skip"
+									tooltip = "dpu_omit"
+									enabled = "[GetScriptedGui('dpb_skip').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+									onclick = "[GetScriptedGui('dpb_skip').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								}
+								button = {
+									using = default_button
+									size = { 72 32 }
+									visible = "[GetScriptedGui('dpb_include').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+									text = "dpu_include"
+									tooltip = "dpu_omit"
+									enabled = "[GetScriptedGui('dpb_include').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+									onclick = "[GetScriptedGui('dpb_include').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								}
+
+							}
+							button = {
+								using = default_button
+								size = { 84 32 }
+
+								text = "dpw_open_label"
+								tooltip = "dpw_tip"
+								enabled = "[GetScriptedGui('dpw_open').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								onclick = "[GetScriptedGui('dpw_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							}
+
+						}
+						flowcontainer = {
+							direction = horizontal
+							spacing = 4
+							ignoreinvisible = yes
+							visible = "[GetScriptedGui('dpb_can_act').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+							button = {
+								using = default_button
+								size = { 165 32 }
+								visible = "[GetScriptedGui('dpb_protect').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								text = "dpu_protect"
+								tooltip = "dpu_oath"
+								enabled = "[GetScriptedGui('dpb_protect').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								onclick = "[GetScriptedGui('dpb_protect').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							}
+							button = {
+								using = default_button
+								size = { 150 32 }
+								visible = "[GetScriptedGui('dpb_revoke').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								text = "dpu_revoke"
+								tooltip = "dpu_repair"
+								enabled = "[GetScriptedGui('dpb_revoke').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								onclick = "[GetScriptedGui('dpb_revoke').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							}
+							button = {
+								using = default_button
+								size = { 156 32 }
+								visible = "[GetScriptedGui('dpa_union_offer').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								text = "dpa_union_offer_label"
+								tooltip = "dpa_union_offer_tip"
+								enabled = "[GetScriptedGui('dpa_union_offer').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+								onclick = "[GetScriptedGui('dpa_union_offer').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]"
+							}
+
+						}
+						widget = {
+							size = { 490 28 }
+							visible = "[GetScriptedGui('dpb_quoted').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ledger_country',Country.MakeScope).End)]" tooltip = "dpu_cost"
+
+							background = { using = entry_bg_fancy_dark }
+							textbox = { parentanchor = center autoresize = yes max_width = 486 fontsize = 16 fontsize_min = 11 raw_text = "[Localize('dpu_children')] [Country.MakeScope.Var('dpb_children').GetValue|0]      [Localize('dpu_quote_row')]  £[Country.MakeScope.Var('dpb_quote').GetValue|0]" alwaystransparent = yes }
+						}
+
+					}
+				}
+
+			}
+
+		}
+
+	}
+
+}

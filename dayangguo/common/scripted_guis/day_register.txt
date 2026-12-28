@@ -1,24 +1,4 @@
-﻿day_status_je_day_chinese_century_0 = {
-	scope = country
-	is_valid = { hidden_trigger = { global_country_ranking = 1 } }
-}
-
-day_status_je_day_chinese_century_1 = {
-	scope = country
-	is_valid = { hidden_trigger = { has_global_highest_gdp = yes } }
-}
-
-day_status_je_day_chinese_century_2 = {
-	scope = country
-	is_valid = { hidden_trigger = { average_sol >= 20 } }
-}
-
-day_status_je_day_chinese_century_3 = {
-	scope = country
-	is_valid = { hidden_trigger = { literacy_rate >= 0.9 } }
-}
-
-day_status_je_huayizhibian_integrate_0 = {
+﻿day_status_je_huayizhibian_integrate_0 = {
 	scope = country
 	is_valid = { hidden_trigger = { has_law_or_variant = law_type:law_multicultural } }
 }
@@ -145,7 +125,7 @@ day_status_je_reclaim_luzon_3 = {
 
 day_status_je_influence_east_india_0 = {
 	scope = country
-	is_valid = { hidden_trigger = { OR = { c:DEI ?= { is_subject_of = c:DAY } c:HZN ?= { is_subject_of = c:DAY } c:XJE ?= { is_subject_of = c:DAY } } } }
+	is_valid = { hidden_trigger = { day_indies_success = yes } }
 }
 
 day_status_je_influence_east_india_1 = {

@@ -1,0 +1,1 @@
+﻿dpv_cost = { value = dws_sum_gdp multiply = 0.02 min = 10000 ceiling = yes }

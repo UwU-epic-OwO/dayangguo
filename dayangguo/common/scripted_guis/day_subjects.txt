@@ -146,9 +146,10 @@ day_ui_restore = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_can_restore = yes }
+		NOT = { has_variable = dt_pending }
+		scope:ward = { dt_eligible = yes day_can_restore = yes }
 	}
-	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_restore = yes } } }
+	effect = { dt_review = yes }
 }
 
 day_ui_refresh = {
@@ -717,6 +718,14 @@ day_part_kanto = {
 	scope = country
 	is_valid = { day_manageable = yes has_state_in_state_region = STATE_KANTO NOT = { owns_entire_state_region = STATE_KANTO } }
 }
+day_full_kenya = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_KENYA }
+}
+day_part_kenya = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_KENYA NOT = { owns_entire_state_region = STATE_KENYA } }
+}
 day_full_kurnool = {
 	scope = country
 	is_valid = { day_manageable = yes owns_entire_state_region = STATE_KURNOOL }
@@ -1188,6 +1197,14 @@ day_full_yangho = {
 day_part_yangho = {
 	scope = country
 	is_valid = { day_manageable = yes has_state_in_state_region = STATE_YANGHO NOT = { owns_entire_state_region = STATE_YANGHO } }
+}
+day_full_zambezia = {
+	scope = country
+	is_valid = { day_manageable = yes owns_entire_state_region = STATE_ZAMBEZIA }
+}
+day_part_zambezia = {
+	scope = country
+	is_valid = { day_manageable = yes has_state_in_state_region = STATE_ZAMBEZIA NOT = { owns_entire_state_region = STATE_ZAMBEZIA } }
 }
 day_full_zanzibar = {
 	scope = country

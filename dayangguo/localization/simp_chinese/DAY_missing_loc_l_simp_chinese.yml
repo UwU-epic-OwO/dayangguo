@@ -23,8 +23,8 @@
  je_rebuild_qiongzhou_desc: "琼州既下，城郭残破。当兴工业、开学堂、安流民、平动乱，使琼州自军镇之地渐成汉洲南向之根基。此地若治，则[concept_strategic_region]#bold 南洋之路#!畅通。"
 
  # ---- 既有决策的工具提示（原先缺失；名称与描述已存在于 DAY_je_events 中）----
- release_special_subjects_decision_on_tooltip: "对今后释放的藩属施行都护府法制。"
- release_special_subjects_decision_off_tooltip: "今后仅特许藩署沿用都护府法制。"
+ release_special_subjects_decision_on_tooltip: "向新释放的合资格附庸颁行现选模板。"
+ release_special_subjects_decision_off_tooltip: "今后仅新设特许藩署采用现选模板。"
  add_han_primary_culture_decision_tooltip: "将汉文化加入汉洲的[concept_primary_cultures]#bold 主流文化#!。"
  launch_war_guangdong_decision_tooltip: "向清廷宣战，索取[concept_state_region]#bold 广东西部#!（广州）与#bold 广东东部#!（韶州）。"
  conquer_southern_china_decision_tooltip: "发起[concept_war]#bold 北伐#!，进取长江流域。"

@@ -1,0 +1,399 @@
+﻿dye_open_tonkin = {
+	if = { limit = { c:DAY ?= this dye_can_tonkin = yes NOT = { has_variable = dye_window } }
+		s:STATE_TONKIN = { ordered_scope_state = { limit = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } }  } order_by = state_population position = 0 owner = { save_scope_as = dye_host } } }
+		scope:dye_host ?= { overlord ?= { save_scope_as = dye_suzerain } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.10 popup = yes }
+	}
+}
+
+dye_open_annam = {
+	if = { limit = { c:DAY ?= this dye_can_annam = yes NOT = { has_variable = dye_window } }
+		s:STATE_ANNAM = { ordered_scope_state = { limit = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } }  } order_by = state_population position = 0 owner = { save_scope_as = dye_host } } }
+		scope:dye_host ?= { overlord ?= { save_scope_as = dye_suzerain } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.11 popup = yes }
+	}
+}
+
+dye_open_cambodia = {
+	if = { limit = { c:DAY ?= this dye_can_cambodia = yes NOT = { has_variable = dye_window } }
+		s:STATE_CAMBODIA = { ordered_scope_state = { limit = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } }  } order_by = state_population position = 0 owner = { save_scope_as = dye_host } } }
+		scope:dye_host ?= { overlord ?= { save_scope_as = dye_suzerain } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.12 popup = yes }
+	}
+}
+
+dye_open_mekong = {
+	if = { limit = { c:DAY ?= this dye_can_mekong = yes NOT = { has_variable = dye_window } }
+		s:STATE_MEKONG = { ordered_scope_state = { limit = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } }  } order_by = state_population position = 0 owner = { save_scope_as = dye_host } } }
+		scope:dye_host ?= { overlord ?= { save_scope_as = dye_suzerain } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.13 popup = yes }
+	}
+}
+
+dye_open_mandalay = {
+	if = { limit = { c:DAY ?= this dye_can_mandalay = yes NOT = { has_variable = dye_window } }
+		s:STATE_MANDALAY = { ordered_scope_state = { limit = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } }  } order_by = state_population position = 0 owner = { save_scope_as = dye_host } } }
+		scope:dye_host ?= { overlord ?= { save_scope_as = dye_suzerain } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.14 popup = yes }
+	}
+}
+
+dye_open_pegu = {
+	if = { limit = { c:DAY ?= this dye_can_pegu = yes NOT = { has_variable = dye_window } }
+		s:STATE_PEGU = { ordered_scope_state = { limit = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } }  } order_by = state_population position = 0 owner = { save_scope_as = dye_host } } }
+		scope:dye_host ?= { overlord ?= { save_scope_as = dye_suzerain } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.15 popup = yes }
+	}
+}
+
+dye_open_chiang_mai = {
+	if = { limit = { c:DAY ?= this dye_can_chiang_mai = yes NOT = { has_variable = dye_window } }
+		s:STATE_CHIANG_MAI = { ordered_scope_state = { limit = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } }  } order_by = state_population position = 0 owner = { save_scope_as = dye_host } } }
+		scope:dye_host ?= { overlord ?= { save_scope_as = dye_suzerain } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.16 popup = yes }
+	}
+}
+
+dye_open_bangkok = {
+	if = { limit = { c:DAY ?= this dye_can_bangkok = yes NOT = { has_variable = dye_window } }
+		s:STATE_BANGKOK = { ordered_scope_state = { limit = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } }  } order_by = state_population position = 0 owner = { save_scope_as = dye_host } } }
+		scope:dye_host ?= { overlord ?= { save_scope_as = dye_suzerain } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.17 popup = yes }
+	}
+}
+
+dye_peace_tonkin = {
+	if = {
+		limit = { dye_deal_open = yes NOT = { has_variable = dr_settled_red } s:STATE_TONKIN = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+		s:STATE_TONKIN = {
+			save_scope_as = river_region
+			ordered_scope_state = {
+				limit = { dye_deal_eligible = yes }
+				order_by = state_population
+				position = 0
+				save_scope_as = river_place
+				owner = {
+					save_scope_as = river_host
+					if = { limit = { is_subject = yes } overlord = { save_scope_as = river_lord } }
+				}
+			}
+		}
+		if = { limit = { dye_deal_pass = yes } set_variable = { name = dye_invoice value = 4 days = 10 } }
+		else_if = { limit = { dye_deal_protect = yes } set_variable = { name = dye_invoice value = 3 days = 10 } }
+		else_if = { limit = { scope:river_host ?= { is_country_type = decentralized } } set_variable = { name = dye_invoice value = 2 days = 10 } }
+		else_if = { limit = { dye_deal_lord = yes } set_variable = { name = dye_invoice value = 5 days = 10 } }
+		else = { set_variable = { name = dye_invoice value = 1 days = 10 } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.60 popup = yes }
+	}
+}
+
+dye_peace_annam = {
+	if = {
+		limit = { dye_deal_open = yes NOT = { has_variable = dr_settled_red } s:STATE_ANNAM = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+		s:STATE_ANNAM = {
+			save_scope_as = river_region
+			ordered_scope_state = {
+				limit = { dye_deal_eligible = yes }
+				order_by = state_population
+				position = 0
+				save_scope_as = river_place
+				owner = {
+					save_scope_as = river_host
+					if = { limit = { is_subject = yes } overlord = { save_scope_as = river_lord } }
+				}
+			}
+		}
+		if = { limit = { dye_deal_pass = yes } set_variable = { name = dye_invoice value = 4 days = 10 } }
+		else_if = { limit = { dye_deal_protect = yes } set_variable = { name = dye_invoice value = 3 days = 10 } }
+		else_if = { limit = { scope:river_host ?= { is_country_type = decentralized } } set_variable = { name = dye_invoice value = 2 days = 10 } }
+		else_if = { limit = { dye_deal_lord = yes } set_variable = { name = dye_invoice value = 5 days = 10 } }
+		else = { set_variable = { name = dye_invoice value = 1 days = 10 } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.60 popup = yes }
+	}
+}
+
+dye_peace_cambodia = {
+	if = {
+		limit = { dye_deal_open = yes NOT = { has_variable = dr_settled_mekong } s:STATE_CAMBODIA = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+		s:STATE_CAMBODIA = {
+			save_scope_as = river_region
+			ordered_scope_state = {
+				limit = { dye_deal_eligible = yes }
+				order_by = state_population
+				position = 0
+				save_scope_as = river_place
+				owner = {
+					save_scope_as = river_host
+					if = { limit = { is_subject = yes } overlord = { save_scope_as = river_lord } }
+				}
+			}
+		}
+		if = { limit = { dye_deal_pass = yes } set_variable = { name = dye_invoice value = 4 days = 10 } }
+		else_if = { limit = { dye_deal_protect = yes } set_variable = { name = dye_invoice value = 3 days = 10 } }
+		else_if = { limit = { scope:river_host ?= { is_country_type = decentralized } } set_variable = { name = dye_invoice value = 2 days = 10 } }
+		else_if = { limit = { dye_deal_lord = yes } set_variable = { name = dye_invoice value = 5 days = 10 } }
+		else = { set_variable = { name = dye_invoice value = 1 days = 10 } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.60 popup = yes }
+	}
+}
+
+dye_peace_mekong = {
+	if = {
+		limit = { dye_deal_open = yes NOT = { has_variable = dr_settled_mekong } s:STATE_MEKONG = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+		s:STATE_MEKONG = {
+			save_scope_as = river_region
+			ordered_scope_state = {
+				limit = { dye_deal_eligible = yes }
+				order_by = state_population
+				position = 0
+				save_scope_as = river_place
+				owner = {
+					save_scope_as = river_host
+					if = { limit = { is_subject = yes } overlord = { save_scope_as = river_lord } }
+				}
+			}
+		}
+		if = { limit = { dye_deal_pass = yes } set_variable = { name = dye_invoice value = 4 days = 10 } }
+		else_if = { limit = { dye_deal_protect = yes } set_variable = { name = dye_invoice value = 3 days = 10 } }
+		else_if = { limit = { scope:river_host ?= { is_country_type = decentralized } } set_variable = { name = dye_invoice value = 2 days = 10 } }
+		else_if = { limit = { dye_deal_lord = yes } set_variable = { name = dye_invoice value = 5 days = 10 } }
+		else = { set_variable = { name = dye_invoice value = 1 days = 10 } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.60 popup = yes }
+	}
+}
+
+dye_peace_mandalay = {
+	if = {
+		limit = { dye_deal_open = yes NOT = { has_variable = dr_settled_irra } s:STATE_MANDALAY = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+		s:STATE_MANDALAY = {
+			save_scope_as = river_region
+			ordered_scope_state = {
+				limit = { dye_deal_eligible = yes }
+				order_by = state_population
+				position = 0
+				save_scope_as = river_place
+				owner = {
+					save_scope_as = river_host
+					if = { limit = { is_subject = yes } overlord = { save_scope_as = river_lord } }
+				}
+			}
+		}
+		if = { limit = { dye_deal_pass = yes } set_variable = { name = dye_invoice value = 4 days = 10 } }
+		else_if = { limit = { dye_deal_protect = yes } set_variable = { name = dye_invoice value = 3 days = 10 } }
+		else_if = { limit = { scope:river_host ?= { is_country_type = decentralized } } set_variable = { name = dye_invoice value = 2 days = 10 } }
+		else_if = { limit = { dye_deal_lord = yes } set_variable = { name = dye_invoice value = 5 days = 10 } }
+		else = { set_variable = { name = dye_invoice value = 1 days = 10 } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.60 popup = yes }
+	}
+}
+
+dye_peace_pegu = {
+	if = {
+		limit = { dye_deal_open = yes NOT = { has_variable = dr_settled_irra } s:STATE_PEGU = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+		s:STATE_PEGU = {
+			save_scope_as = river_region
+			ordered_scope_state = {
+				limit = { dye_deal_eligible = yes }
+				order_by = state_population
+				position = 0
+				save_scope_as = river_place
+				owner = {
+					save_scope_as = river_host
+					if = { limit = { is_subject = yes } overlord = { save_scope_as = river_lord } }
+				}
+			}
+		}
+		if = { limit = { dye_deal_pass = yes } set_variable = { name = dye_invoice value = 4 days = 10 } }
+		else_if = { limit = { dye_deal_protect = yes } set_variable = { name = dye_invoice value = 3 days = 10 } }
+		else_if = { limit = { scope:river_host ?= { is_country_type = decentralized } } set_variable = { name = dye_invoice value = 2 days = 10 } }
+		else_if = { limit = { dye_deal_lord = yes } set_variable = { name = dye_invoice value = 5 days = 10 } }
+		else = { set_variable = { name = dye_invoice value = 1 days = 10 } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.60 popup = yes }
+	}
+}
+
+dye_peace_chiang_mai = {
+	if = {
+		limit = { dye_deal_open = yes NOT = { has_variable = dr_settled_siam } s:STATE_CHIANG_MAI = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+		s:STATE_CHIANG_MAI = {
+			save_scope_as = river_region
+			ordered_scope_state = {
+				limit = { dye_deal_eligible = yes }
+				order_by = state_population
+				position = 0
+				save_scope_as = river_place
+				owner = {
+					save_scope_as = river_host
+					if = { limit = { is_subject = yes } overlord = { save_scope_as = river_lord } }
+				}
+			}
+		}
+		if = { limit = { dye_deal_pass = yes } set_variable = { name = dye_invoice value = 4 days = 10 } }
+		else_if = { limit = { dye_deal_protect = yes } set_variable = { name = dye_invoice value = 3 days = 10 } }
+		else_if = { limit = { scope:river_host ?= { is_country_type = decentralized } } set_variable = { name = dye_invoice value = 2 days = 10 } }
+		else_if = { limit = { dye_deal_lord = yes } set_variable = { name = dye_invoice value = 5 days = 10 } }
+		else = { set_variable = { name = dye_invoice value = 1 days = 10 } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.60 popup = yes }
+	}
+}
+
+dye_peace_bangkok = {
+	if = {
+		limit = { dye_deal_open = yes NOT = { has_variable = dr_settled_siam } s:STATE_BANGKOK = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+		s:STATE_BANGKOK = {
+			save_scope_as = river_region
+			ordered_scope_state = {
+				limit = { dye_deal_eligible = yes }
+				order_by = state_population
+				position = 0
+				save_scope_as = river_place
+				owner = {
+					save_scope_as = river_host
+					if = { limit = { is_subject = yes } overlord = { save_scope_as = river_lord } }
+				}
+			}
+		}
+		if = { limit = { dye_deal_pass = yes } set_variable = { name = dye_invoice value = 4 days = 10 } }
+		else_if = { limit = { dye_deal_protect = yes } set_variable = { name = dye_invoice value = 3 days = 10 } }
+		else_if = { limit = { scope:river_host ?= { is_country_type = decentralized } } set_variable = { name = dye_invoice value = 2 days = 10 } }
+		else_if = { limit = { dye_deal_lord = yes } set_variable = { name = dye_invoice value = 5 days = 10 } }
+		else = { set_variable = { name = dye_invoice value = 1 days = 10 } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.60 popup = yes }
+	}
+}
+
+dye_open_kor_peace = {
+	if = {
+		limit = { dye_can_kor_peace = yes NOT = { has_variable = dye_window } }
+		s:STATE_SEOUL = {
+			save_scope_as = river_region
+			ordered_scope_state = {
+				limit = { dye_deal_eligible = yes is_capital = yes c:KOR ?= owner }
+				order_by = state_population
+				position = 0
+				save_scope_as = river_place
+				owner = {
+					save_scope_as = river_host
+					if = { limit = { is_subject = yes } overlord = { save_scope_as = river_lord } }
+				}
+			}
+		}
+		if = { limit = { dye_deal_pass = yes } set_variable = { name = dye_invoice value = 4 days = 10 } }
+		else_if = { limit = { dye_deal_protect = yes } set_variable = { name = dye_invoice value = 3 days = 10 } }
+		else_if = { limit = { scope:river_host ?= { is_country_type = decentralized } } set_variable = { name = dye_invoice value = 2 days = 10 } }
+		else_if = { limit = { dye_deal_lord = yes } set_variable = { name = dye_invoice value = 5 days = 10 } }
+		else = { set_variable = { name = dye_invoice value = 1 days = 10 } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.60 popup = yes }
+	}
+}
+
+dye_open_kor_policy0 = {
+	if = { limit = { c:DAY ?= this dye_can_kor_policy0 = yes NOT = { has_variable = dye_window } }
+		if = { limit = { dye_kor_contact = yes }
+			c:KOR = { save_scope_as = dye_host }
+		}
+		else = { s:STATE_SEOUL = { ordered_scope_state = { limit = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } owner = { is_subject = no } } order_by = state_population position = 0 owner = { save_scope_as = dye_host } } } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.20 popup = yes }
+	}
+}
+
+dye_open_kor_policy1 = {
+	if = { limit = { c:DAY ?= this dye_can_kor_policy1 = yes NOT = { has_variable = dye_window } }
+		if = { limit = { dye_kor_contact = yes }
+			c:KOR = { save_scope_as = dye_host }
+		}
+		else = { s:STATE_SEOUL = { ordered_scope_state = { limit = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } owner = { is_subject = yes } } order_by = state_population position = 0 owner = { save_scope_as = dye_host } } } }
+		scope:dye_host ?= { overlord ?= { save_scope_as = dye_suzerain } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.21 popup = yes }
+	}
+}
+
+dye_open_kor_allied = {
+	if = { limit = { c:DAY ?= this dye_can_kor_allied = yes NOT = { has_variable = dye_window } }
+
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.30 popup = yes }
+	}
+}
+
+dye_open_kor_ward = {
+	if = { limit = { c:DAY ?= this dye_can_kor_ward = yes NOT = { has_variable = dye_window } }
+
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.40 popup = yes }
+	}
+}
+
+dye_open_kor_works = {
+	if = { limit = { c:DAY ?= this dye_can_kor_works = yes NOT = { has_variable = dye_window } }
+
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.50 popup = yes }
+	}
+}
+
+dye_open_jap_policy0 = {
+	if = { limit = { c:DAY ?= this dye_can_jap_policy0 = yes NOT = { has_variable = dye_window } }
+		if = { limit = { dye_jap_contact = yes }
+			c:JAP = { save_scope_as = dye_host }
+		}
+		else = { s:STATE_KANTO = { ordered_scope_state = { limit = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } owner = { is_subject = no } } order_by = state_population position = 0 owner = { save_scope_as = dye_host } } } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.22 popup = yes }
+	}
+}
+
+dye_open_jap_policy1 = {
+	if = { limit = { c:DAY ?= this dye_can_jap_policy1 = yes NOT = { has_variable = dye_window } }
+		if = { limit = { dye_jap_contact = yes }
+			c:JAP = { save_scope_as = dye_host }
+		}
+		else = { s:STATE_KANTO = { ordered_scope_state = { limit = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } owner = { is_subject = yes } } order_by = state_population position = 0 owner = { save_scope_as = dye_host } } } }
+		scope:dye_host ?= { overlord ?= { save_scope_as = dye_suzerain } }
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.23 popup = yes }
+	}
+}
+
+dye_open_jap_allied = {
+	if = { limit = { c:DAY ?= this dye_can_jap_allied = yes NOT = { has_variable = dye_window } }
+
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.31 popup = yes }
+	}
+}
+
+dye_open_jap_ward = {
+	if = { limit = { c:DAY ?= this dye_can_jap_ward = yes NOT = { has_variable = dye_window } }
+
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.41 popup = yes }
+	}
+}
+
+dye_open_jap_works = {
+	if = { limit = { c:DAY ?= this dye_can_jap_works = yes NOT = { has_variable = dye_window } }
+
+		set_variable = { name = dye_window days = 10 }
+		trigger_event = { id = day_east.51 popup = yes }
+	}
+}

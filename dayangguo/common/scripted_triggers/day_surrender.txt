@@ -1,0 +1,41 @@
+﻿dps_target = {
+	dpf_has_claim = yes
+	dpw_sovereign = yes
+	NOT = {
+		any_scope_war = {
+			NOT = { c:DAY.var:dpf_play ?= diplomatic_play }
+			save_temporary_scope_as = dps_other_war
+			c:DAY ?= { any_scope_war = { this = scope:dps_other_war } }
+		}
+	}
+}
+
+dps_capitals = {
+	capital ?= { controller ?= { c:DAY ?= this } }
+	c:DAY ?= { capital ?= { controller ?= { c:DAY ?= this } } }
+}
+
+dps_exhausted = {
+	any_scope_war = {
+		c:DAY.var:dpf_play ?= diplomatic_play
+		has_war_support = { target = prev value <= 25 }
+	}
+}
+
+dpf_can_surrender = {
+	dps_target = yes
+	OR = { dps_capitals = yes dps_exhausted = yes }
+}
+
+dps_open = {
+	c:DAY ?= this
+	is_player = yes
+	dpf_live = yes
+	scope:dps_enemy ?= { dps_target = yes }
+}
+
+dps_selected = {
+	dps_open = yes
+	var:dps_review ?= scope:dps_enemy
+	var:dps_review_play ?= var:dpf_play
+}

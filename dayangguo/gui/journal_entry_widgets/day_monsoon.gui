@@ -1,0 +1,913 @@
+﻿flowcontainer = {
+	direction = vertical
+	ignoreinvisible = yes
+	spacing = 4
+	name = "widget_dym_ocean"
+	flowcontainer = {
+		ignoreinvisible = yes
+		spacing = 4
+		button = {
+			using = default_button
+			size = { 243 35 }
+			text = "dym_india"
+			onclick = "[GetVariableSystem.Set('dym_page', 'india')]"
+		}
+		button = {
+			using = default_button
+			size = { 243 35 }
+			text = "dym_ocean"
+			onclick = "[GetVariableSystem.Set('dym_page', 'ocean')]"
+		}
+	}
+	widget = {
+		size = { 490 34 }
+		background = { using = entry_bg_fancy_dark }
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_key" alwaystransparent = yes }
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		visible = "[Not(GetVariableSystem.HasValue('dym_page', 'ocean'))]"
+		widget = {
+			size = { 490 304 }
+			icon = { size = { 490 304 } texture = "gfx/interface/day_chart/india.dds" alwaystransparent = yes }
+			icon = { position = { 192 214 } size = { 39 48 } texture = "gfx/interface/day_chart/states/india_madras_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_madras').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 192 214 } size = { 39 48 } texture = "gfx/interface/day_chart/states/india_madras_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_madras').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 217 158 } size = { 65 59 } texture = "gfx/interface/day_chart/states/india_circars_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_circars').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 217 158 } size = { 65 59 } texture = "gfx/interface/day_chart/states/india_circars_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_circars').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 171 206 } size = { 41 27 } texture = "gfx/interface/day_chart/states/india_mysore_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_mysore').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 171 206 } size = { 41 27 } texture = "gfx/interface/day_chart/states/india_mysore_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_mysore').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 177 227 } size = { 24 33 } texture = "gfx/interface/day_chart/states/india_travancore_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_travancore').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 177 227 } size = { 24 33 } texture = "gfx/interface/day_chart/states/india_travancore_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_travancore').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 146 246 } size = { 100 55 } texture = "gfx/interface/day_chart/states/india_ceylon_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_ceylon').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 146 246 } size = { 100 55 } texture = "gfx/interface/day_chart/states/india_ceylon_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_ceylon').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 294 100 } size = { 32 49 } texture = "gfx/interface/day_chart/states/india_west_bengal_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_west_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 294 100 } size = { 32 49 } texture = "gfx/interface/day_chart/states/india_west_bengal_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_west_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 308 105 } size = { 47 49 } texture = "gfx/interface/day_chart/states/india_east_bengal_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_east_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 308 105 } size = { 47 49 } texture = "gfx/interface/day_chart/states/india_east_bengal_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_east_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 324 92 } size = { 77 53 } texture = "gfx/interface/day_chart/states/india_assam_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_assam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 324 92 } size = { 77 53 } texture = "gfx/interface/day_chart/states/india_assam_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_assam').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 253 140 } size = { 50 31 } texture = "gfx/interface/day_chart/states/india_orissa_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_orissa').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 253 140 } size = { 50 31 } texture = "gfx/interface/day_chart/states/india_orissa_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_orissa').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 260 97 } size = { 48 48 } texture = "gfx/interface/day_chart/states/india_bihar_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_bihar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 260 97 } size = { 48 48 } texture = "gfx/interface/day_chart/states/india_bihar_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_bihar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 108 121 } size = { 62 46 } texture = "gfx/interface/day_chart/states/india_gujarat_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_gujarat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 108 121 } size = { 62 46 } texture = "gfx/interface/day_chart/states/india_gujarat_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_gujarat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 165 102 } size = { 52 48 } texture = "gfx/interface/day_chart/states/india_malwa_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_malwa').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 165 102 } size = { 52 48 } texture = "gfx/interface/day_chart/states/india_malwa_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_malwa').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 121 73 } size = { 88 62 } texture = "gfx/interface/day_chart/states/india_rajputana_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_rajputana').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 121 73 } size = { 88 62 } texture = "gfx/interface/day_chart/states/india_rajputana_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_rajputana').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 153 144 } size = { 36 68 } texture = "gfx/interface/day_chart/states/india_bombay_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_bombay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 153 144 } size = { 36 68 } texture = "gfx/interface/day_chart/states/india_bombay_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_bombay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 172 156 } size = { 68 47 } texture = "gfx/interface/day_chart/states/india_hyderabad_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_hyderabad').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 172 156 } size = { 68 47 } texture = "gfx/interface/day_chart/states/india_hyderabad_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_hyderabad').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 182 193 } size = { 40 25 } texture = "gfx/interface/day_chart/states/india_kurnool_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_kurnool').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 182 193 } size = { 40 25 } texture = "gfx/interface/day_chart/states/india_kurnool_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_kurnool').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 184 123 } size = { 75 59 } texture = "gfx/interface/day_chart/states/india_central_provinces_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_central_provinces').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 184 123 } size = { 75 59 } texture = "gfx/interface/day_chart/states/india_central_provinces_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_central_provinces').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 117 11 } size = { 51 51 } texture = "gfx/interface/day_chart/states/india_pashtunistan_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_pashtunistan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 117 11 } size = { 51 51 } texture = "gfx/interface/day_chart/states/india_pashtunistan_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_pashtunistan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 33 69 } size = { 89 51 } texture = "gfx/interface/day_chart/states/india_baluchistan_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_baluchistan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 33 69 } size = { 89 51 } texture = "gfx/interface/day_chart/states/india_baluchistan_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_baluchistan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 86 55 } size = { 43 23 } texture = "gfx/interface/day_chart/states/india_quetta_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_quetta').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 86 55 } size = { 43 23 } texture = "gfx/interface/day_chart/states/india_quetta_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_quetta').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 119 36 } size = { 60 59 } texture = "gfx/interface/day_chart/states/india_punjab_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_punjab').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 119 36 } size = { 60 59 } texture = "gfx/interface/day_chart/states/india_punjab_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_punjab').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 163 45 } size = { 53 33 } texture = "gfx/interface/day_chart/states/india_hill_punjab_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_hill_punjab').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 163 45 } size = { 53 33 } texture = "gfx/interface/day_chart/states/india_hill_punjab_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_hill_punjab').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 90 85 } size = { 45 46 } texture = "gfx/interface/day_chart/states/india_sindh_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_sindh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 90 85 } size = { 45 46 } texture = "gfx/interface/day_chart/states/india_sindh_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_sindh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 170 70 } size = { 32 24 } texture = "gfx/interface/day_chart/states/india_delhi_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_delhi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 170 70 } size = { 32 24 } texture = "gfx/interface/day_chart/states/india_delhi_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_delhi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 197 62 } size = { 53 60 } texture = "gfx/interface/day_chart/states/india_agra_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_agra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 197 62 } size = { 53 60 } texture = "gfx/interface/day_chart/states/india_agra_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_agra').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 223 87 } size = { 51 43 } texture = "gfx/interface/day_chart/states/india_awadh_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_awadh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 223 87 } size = { 51 43 } texture = "gfx/interface/day_chart/states/india_awadh_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_awadh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 208 106 } size = { 63 44 } texture = "gfx/interface/day_chart/states/india_bundelkhand_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_india_full_bundelkhand').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 208 106 } size = { 63 44 } texture = "gfx/interface/day_chart/states/india_bundelkhand_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_india_part_bundelkhand').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			button = {
+				using = glow_button
+				position = { 297 110 }
+				size = { 90 34 }
+				background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+				background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dym_site', 'west_bengal')]" }
+				text = "dym_west_bengal"
+				tooltip = "STATE_WEST_BENGAL"
+				onclick = "[GetVariableSystem.Set('dym_site', 'west_bengal')]"
+			}
+			button = {
+				using = glow_button
+				position = { 177 224 }
+				size = { 90 34 }
+				background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+				background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dym_site', 'madras')]" }
+				text = "dym_madras"
+				tooltip = "STATE_MADRAS"
+				onclick = "[GetVariableSystem.Set('dym_site', 'madras')]"
+			}
+			button = {
+				using = glow_button
+				position = { 61 124 }
+				size = { 90 34 }
+				background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+				background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dym_site', 'gujarat')]" }
+				text = "dym_gujarat"
+				tooltip = "STATE_GUJARAT"
+				onclick = "[GetVariableSystem.Set('dym_site', 'gujarat')]"
+			}
+			button = {
+				using = glow_button
+				position = { 99 176 }
+				size = { 90 34 }
+				background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+				background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dym_site', 'bombay')]" }
+				text = "dym_bombay"
+				tooltip = "STATE_BOMBAY"
+				onclick = "[GetVariableSystem.Set('dym_site', 'bombay')]"
+			}
+			button = {
+				using = glow_button
+				position = { 47 64 }
+				size = { 90 34 }
+				background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+				background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dym_site', 'sindh')]" }
+				text = "dym_sindh"
+				tooltip = "STATE_SINDH"
+				onclick = "[GetVariableSystem.Set('dym_site', 'sindh')]"
+			}
+			button = {
+				using = glow_button
+				position = { 185 63 }
+				size = { 90 34 }
+				background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+				background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dym_site', 'delhi')]" }
+				text = "dym_delhi"
+				tooltip = "STATE_DELHI"
+				onclick = "[GetVariableSystem.Set('dym_site', 'delhi')]"
+			}
+		}
+		button = {
+			using = default_button
+			size = { 490 36 }
+			visible = "[GetScriptedGui('dym_offer_india').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			text = "dym_roads_india"
+			tooltip = "dym_roads_tip"
+			enabled = "[GetScriptedGui('dym_roads_india').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dym_roads_india').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		widget = {
+			size = { 490 34 }
+			visible = "[GetScriptedGui('dym_funded_india').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_roads_none" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetVariableSystem.HasValue('dym_site', 'west_bengal')]"
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_talk_west_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_talk"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_west_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_west_bengal').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_sealed_west_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_sealed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_claim_west_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_claim_more"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_west_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_west_bengal').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_quote_west_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_buy"
+				tooltip = "dym_buy_tip"
+				enabled = "[GetScriptedGui('dym_open_buy_west_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_buy_west_bengal').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_closed_west_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_closed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_works_west_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_india_works"
+				tooltip = "dym_works_tip"
+				enabled = "[GetScriptedGui('dym_open_west_bengal_works').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_west_bengal_works').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_paid_west_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_worked" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_ours_west_bengal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_hands" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 32 }
+				background = { using = entry_bg_fancy_dark }
+				tooltip = "day_found_tzb_tt"
+				textbox = { parentanchor = center autoresize = yes fontsize = 16 max_width = 480 text = "dym_use" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetVariableSystem.HasValue('dym_site', 'madras')]"
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_talk_madras').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_talk"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_madras').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_madras').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_sealed_madras').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_sealed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_claim_madras').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_claim_more"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_madras').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_madras').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_quote_madras').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_buy"
+				tooltip = "dym_buy_tip"
+				enabled = "[GetScriptedGui('dym_open_buy_madras').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_buy_madras').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_closed_madras').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_closed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_works_madras').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_india_works"
+				tooltip = "dym_works_tip"
+				enabled = "[GetScriptedGui('dym_open_madras_works').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_madras_works').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_paid_madras').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_worked" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_ours_madras').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_hands" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 32 }
+				background = { using = entry_bg_fancy_dark }
+				tooltip = "day_found_tza_tt"
+				textbox = { parentanchor = center autoresize = yes fontsize = 16 max_width = 480 text = "dym_use" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetVariableSystem.HasValue('dym_site', 'gujarat')]"
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_talk_gujarat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_talk"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_gujarat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_gujarat').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_sealed_gujarat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_sealed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_claim_gujarat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_claim_more"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_gujarat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_gujarat').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_quote_gujarat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_buy"
+				tooltip = "dym_buy_tip"
+				enabled = "[GetScriptedGui('dym_open_buy_gujarat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_buy_gujarat').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_closed_gujarat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_closed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_works_gujarat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_india_works"
+				tooltip = "dym_works_tip"
+				enabled = "[GetScriptedGui('dym_open_gujarat_works').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_gujarat_works').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_paid_gujarat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_worked" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_ours_gujarat').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_hands" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 32 }
+				background = { using = entry_bg_fancy_dark }
+				tooltip = "day_found_tzc_tt"
+				textbox = { parentanchor = center autoresize = yes fontsize = 16 max_width = 480 text = "dym_use" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetVariableSystem.HasValue('dym_site', 'bombay')]"
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_talk_bombay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_talk"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_bombay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_bombay').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_sealed_bombay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_sealed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_claim_bombay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_claim_more"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_bombay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_bombay').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_quote_bombay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_buy"
+				tooltip = "dym_buy_tip"
+				enabled = "[GetScriptedGui('dym_open_buy_bombay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_buy_bombay').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_closed_bombay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_closed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_works_bombay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_india_works"
+				tooltip = "dym_works_tip"
+				enabled = "[GetScriptedGui('dym_open_bombay_works').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_bombay_works').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_paid_bombay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_worked" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_ours_bombay').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_hands" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 32 }
+				background = { using = entry_bg_fancy_dark }
+				tooltip = "day_found_tzd_tt"
+				textbox = { parentanchor = center autoresize = yes fontsize = 16 max_width = 480 text = "dym_use" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetVariableSystem.HasValue('dym_site', 'sindh')]"
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_talk_sindh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_talk"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_sindh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_sindh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_sealed_sindh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_sealed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_claim_sindh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_claim_more"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_sindh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_sindh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_quote_sindh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_buy"
+				tooltip = "dym_buy_tip"
+				enabled = "[GetScriptedGui('dym_open_buy_sindh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_buy_sindh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_closed_sindh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_closed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_works_sindh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_india_works"
+				tooltip = "dym_works_tip"
+				enabled = "[GetScriptedGui('dym_open_sindh_works').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_sindh_works').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_paid_sindh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_worked" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_ours_sindh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_hands" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 32 }
+				background = { using = entry_bg_fancy_dark }
+				tooltip = "day_found_tze_tt"
+				textbox = { parentanchor = center autoresize = yes fontsize = 16 max_width = 480 text = "dym_use" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetVariableSystem.HasValue('dym_site', 'delhi')]"
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_talk_delhi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_talk"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_delhi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_delhi').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_sealed_delhi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_sealed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_claim_delhi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_claim_more"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_delhi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_delhi').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_quote_delhi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_buy"
+				tooltip = "dym_buy_tip"
+				enabled = "[GetScriptedGui('dym_open_buy_delhi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_buy_delhi').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_closed_delhi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_closed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_works_delhi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_india_works"
+				tooltip = "dym_works_tip"
+				enabled = "[GetScriptedGui('dym_open_delhi_works').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_delhi_works').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_paid_delhi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_worked" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_ours_delhi').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_hands" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 32 }
+				background = { using = entry_bg_fancy_dark }
+				tooltip = "day_found_tzf_tt"
+				textbox = { parentanchor = center autoresize = yes fontsize = 16 max_width = 480 text = "dym_use" alwaystransparent = yes }
+			}
+
+		}
+		widget = {
+			size = { 490 34 }
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_india_hint" alwaystransparent = yes }
+		}
+
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		visible = "[GetVariableSystem.HasValue('dym_page', 'ocean')]"
+		widget = {
+			size = { 490 304 }
+			icon = { size = { 490 304 } texture = "gfx/interface/day_chart/ocean.dds" alwaystransparent = yes }
+			icon = { position = { 167 217 } size = { 31 53 } texture = "gfx/interface/day_chart/states/ocean_north_madagascar_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_ocean_full_north_madagascar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 167 217 } size = { 31 53 } texture = "gfx/interface/day_chart/states/ocean_north_madagascar_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_ocean_part_north_madagascar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 158 216 } size = { 28 74 } texture = "gfx/interface/day_chart/states/ocean_south_madagascar_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_ocean_full_south_madagascar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 158 216 } size = { 28 74 } texture = "gfx/interface/day_chart/states/ocean_south_madagascar_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_ocean_part_south_madagascar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 98 34 } size = { 15 18 } texture = "gfx/interface/day_chart/states/ocean_sinai_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_ocean_full_sinai').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 98 34 } size = { 15 18 } texture = "gfx/interface/day_chart/states/ocean_sinai_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_ocean_part_sinai').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 313 132 } size = { 56 79 } texture = "gfx/interface/day_chart/states/ocean_ceylon_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_ocean_full_ceylon').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 313 132 } size = { 56 79 } texture = "gfx/interface/day_chart/states/ocean_ceylon_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_ocean_part_ceylon').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 223 193 } size = { 15 77 } texture = "gfx/interface/day_chart/states/ocean_indian_ocean_territory_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_ocean_full_indian_ocean_territory').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 223 193 } size = { 15 77 } texture = "gfx/interface/day_chart/states/ocean_indian_ocean_territory_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_ocean_part_indian_ocean_territory').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 126 190 } size = { 17 34 } texture = "gfx/interface/day_chart/states/ocean_zanzibar_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_ocean_full_zanzibar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 126 190 } size = { 17 34 } texture = "gfx/interface/day_chart/states/ocean_zanzibar_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_ocean_part_zanzibar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 120 156 } size = { 31 40 } texture = "gfx/interface/day_chart/states/ocean_kenya_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_ocean_full_kenya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 120 156 } size = { 31 40 } texture = "gfx/interface/day_chart/states/ocean_kenya_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_ocean_part_kenya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 87 236 } size = { 39 34 } texture = "gfx/interface/day_chart/states/ocean_zambezia_full.dds" color = { 0.35 0.68 0.50 0.84 } visible = "[GetScriptedGui('dym_ocean_full_zambezia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			icon = { position = { 87 236 } size = { 39 34 } texture = "gfx/interface/day_chart/states/ocean_zambezia_part.dds" color = { 0.98 0.73 0.27 0.98 } visible = "[GetScriptedGui('dym_ocean_part_zambezia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+			button = {
+				using = glow_button
+				position = { 135 196 }
+				size = { 90 34 }
+				background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+				background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dym_site', 'zanzibar')]" }
+				text = "dym_zanzibar"
+				tooltip = "STATE_ZANZIBAR"
+				onclick = "[GetVariableSystem.Set('dym_site', 'zanzibar')]"
+			}
+			button = {
+				using = glow_button
+				position = { 114 149 }
+				size = { 90 34 }
+				background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+				background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dym_site', 'kenya')]" }
+				text = "dym_kenya"
+				tooltip = "STATE_KENYA"
+				onclick = "[GetVariableSystem.Set('dym_site', 'kenya')]"
+			}
+			button = {
+				using = glow_button
+				position = { 48 241 }
+				size = { 90 34 }
+				background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+				background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('dym_site', 'zambezia')]" }
+				text = "dym_zambezia"
+				tooltip = "STATE_ZAMBEZIA"
+				onclick = "[GetVariableSystem.Set('dym_site', 'zambezia')]"
+			}
+		}
+		button = {
+			using = default_button
+			size = { 490 36 }
+			visible = "[GetScriptedGui('dym_offer_ocean').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			text = "dym_roads_ocean"
+			tooltip = "dym_roads_tip"
+			enabled = "[GetScriptedGui('dym_roads_ocean').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('dym_roads_ocean').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		widget = {
+			size = { 490 34 }
+			visible = "[GetScriptedGui('dym_funded_ocean').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_roads_none" alwaystransparent = yes }
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetVariableSystem.HasValue('dym_site', 'zanzibar')]"
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_talk_zanzibar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_talk"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_zanzibar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_zanzibar').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_sealed_zanzibar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_sealed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_claim_zanzibar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_claim_more"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_zanzibar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_zanzibar').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_quote_zanzibar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_buy"
+				tooltip = "dym_buy_tip"
+				enabled = "[GetScriptedGui('dym_open_buy_zanzibar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_buy_zanzibar').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_closed_zanzibar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_closed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_works_zanzibar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_ocean_works"
+				tooltip = "dym_works_tip"
+				enabled = "[GetScriptedGui('dym_open_zanzibar_works').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_zanzibar_works').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_paid_zanzibar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_worked" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_ours_zanzibar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_hands" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 32 }
+				background = { using = entry_bg_fancy_dark }
+				tooltip = "day_found_xjb_tt"
+				textbox = { parentanchor = center autoresize = yes fontsize = 16 max_width = 480 text = "dym_coast" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetVariableSystem.HasValue('dym_site', 'kenya')]"
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_talk_kenya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_talk"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_kenya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_kenya').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_sealed_kenya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_sealed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_claim_kenya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_claim_more"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_kenya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_kenya').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_quote_kenya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_buy"
+				tooltip = "dym_buy_tip"
+				enabled = "[GetScriptedGui('dym_open_buy_kenya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_buy_kenya').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_closed_kenya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_closed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_works_kenya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_ocean_works"
+				tooltip = "dym_works_tip"
+				enabled = "[GetScriptedGui('dym_open_kenya_works').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_kenya_works').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_paid_kenya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_worked" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_ours_kenya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_hands" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 32 }
+				background = { using = entry_bg_fancy_dark }
+				tooltip = "day_found_xjb_tt"
+				textbox = { parentanchor = center autoresize = yes fontsize = 16 max_width = 480 text = "dym_coast" alwaystransparent = yes }
+			}
+
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			visible = "[GetVariableSystem.HasValue('dym_site', 'zambezia')]"
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_talk_zambezia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_talk"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_zambezia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_zambezia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_sealed_zambezia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_sealed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_claim_zambezia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_claim_more"
+				tooltip = "dym_talk_tip"
+				enabled = "[GetScriptedGui('dym_open_zambezia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_zambezia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_quote_zambezia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_buy"
+				tooltip = "dym_buy_tip"
+				enabled = "[GetScriptedGui('dym_open_buy_zambezia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_buy_zambezia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_closed_zambezia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_closed" alwaystransparent = yes }
+			}
+			button = {
+				using = default_button
+				size = { 490 36 }
+				visible = "[GetScriptedGui('dym_works_zambezia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				text = "dym_ocean_works"
+				tooltip = "dym_works_tip"
+				enabled = "[GetScriptedGui('dym_open_zambezia_works').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dym_open_zambezia_works').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_paid_zambezia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_worked" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 34 }
+				visible = "[GetScriptedGui('dym_ours_zambezia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				background = { using = entry_bg_fancy_dark }
+				textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_hands" alwaystransparent = yes }
+			}
+			widget = {
+				size = { 490 32 }
+				background = { using = entry_bg_fancy_dark }
+				tooltip = "day_found_xjb_tt"
+				textbox = { parentanchor = center autoresize = yes fontsize = 16 max_width = 480 text = "dym_coast" alwaystransparent = yes }
+			}
+
+		}
+		widget = {
+			size = { 490 34 }
+			background = { using = entry_bg_fancy_dark }
+			textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_ocean_hint" alwaystransparent = yes }
+		}
+
+	}
+	widget = {
+		size = { 490 34 }
+		visible = "[GetScriptedGui('dym_paused').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		background = { using = entry_bg_fancy_dark }
+		textbox = { parentanchor = center autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 12 text = "dym_pause" alwaystransparent = yes }
+	}
+
+}

@@ -14,7 +14,7 @@ je_day_monuments = {
 	activation_description = {
 		always = yes
 	}
-	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_stele.dds"
 
 	# 手里有任何一处碑位州就激活
 	possible = {

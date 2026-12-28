@@ -1,0 +1,126 @@
+﻿namespace = day_jiangnan
+
+day_jiangnan.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_jiangnan.1.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { has_variable = da_council has_variable = da_settlement var:da_settlement = 1 } desc = day_jiangnan.1.d0 }
+			triggered_desc = { trigger = { has_variable = da_council has_variable = da_settlement var:da_settlement = 2 } desc = day_jiangnan.1.d1 }
+			triggered_desc = { trigger = { has_variable = da_council has_variable = da_settlement var:da_settlement = 3 } desc = day_jiangnan.1.d2 }
+			triggered_desc = { trigger = { has_variable = da_council has_variable = da_settlement var:da_settlement = 4 } desc = day_jiangnan.1.d3 }
+			triggered_desc = { trigger = { has_variable = da_council has_variable = da_settlement var:da_settlement = 5 } desc = day_jiangnan.1.d4 }
+			triggered_desc = { desc = day_jiangnan.1.d5 }
+		} }
+	flavor = day_jiangnan.1.f
+	event_image = { video = "day_hz_guild" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dj_case_1 = yes }
+	option = {
+		name = day_jiangnan.1.a
+		ig:ig_trade_unions ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_rural_folk ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+	option = {
+		name = day_jiangnan.1.b
+		ig:ig_rural_folk ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+		ig:ig_rural_folk ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+	option = {
+		name = day_jiangnan.1.c
+
+		default_option = yes
+	}
+	after = {
+		set_variable = dj_case_1_done
+		if = { limit = { has_variable = db_busy } remove_variable = db_busy }
+		set_variable = { name = db_gap days = 120 }
+	}
+}
+
+day_jiangnan.2 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_jiangnan.2.t
+	desc = day_jiangnan.2.d
+	flavor = day_jiangnan.2.f
+	event_image = { video = "day_hz_market" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dj_case_2 = yes }
+	option = {
+		name = day_jiangnan.2.a
+		ig:ig_trade_unions ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_rural_folk ?= { add_modifier = { name = db_rebuff months = 24 } }
+		if = { limit = { is_enacting_law = law_type:law_cooperative_ownership }
+			add_enactment_modifier = { name = rf_bill }
+		}
+	}
+	option = {
+		name = day_jiangnan.2.b
+		ig:ig_rural_folk ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+		ig:ig_rural_folk ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+	}
+	option = {
+		name = day_jiangnan.2.c
+
+		default_option = yes
+	}
+	after = {
+		set_variable = dj_case_2_done
+		if = { limit = { has_variable = db_busy } remove_variable = db_busy }
+		set_variable = { name = db_gap days = 120 }
+	}
+}
+
+day_jiangnan.3 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_jiangnan.3.t
+	desc = day_jiangnan.3.d
+	flavor = day_jiangnan.3.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dj_case_3 = yes }
+	option = {
+		name = day_jiangnan.3.a
+		trigger = { has_law_or_variant = law_type:law_slavery_banned scope:dj_ward ?= { dj_locked = yes } }
+		if = { limit = { has_law_or_variant = law_type:law_slavery_banned scope:dj_ward ?= { dj_locked = yes } }
+			scope:dj_ward = { day_order_lock = yes }
+			ig:ig_trade_unions ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+			ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } }
+			ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } }
+		}
+	}
+	option = {
+		name = day_jiangnan.3.b
+		trigger = { has_law_or_variant = law_type:law_slavery_banned scope:dj_ward ?= { dj_locked = yes } }
+		if = { limit = { has_law_or_variant = law_type:law_slavery_banned scope:dj_ward ?= { dj_locked = yes } }
+			ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+			ig:ig_industrialists ?= { add_modifier = { name = db_voice months = 24 } }
+			ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+		}
+	}
+	option = {
+		name = day_jiangnan.3.c
+
+		default_option = yes
+	}
+	after = {
+		set_variable = dj_case_3_done
+		if = { limit = { has_variable = db_busy } remove_variable = db_busy }
+		set_variable = { name = db_gap days = 120 }
+	}
+}

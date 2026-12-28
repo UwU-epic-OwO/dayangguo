@@ -1,271 +1,271 @@
 ﻿game_object_locator = {
-    name = "day_building_jiaoyu_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 7496.25 0 679.25 }
-            rotation = { 0 0.92778182 0 0.37312317 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_building_jiaoyu_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 7496.25 0 679.25 }
+			rotation = { 0 0.92778182 0 0.37312317 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_building_xiyue_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 7495 0 676.25 }
-            rotation = { 0 0.92778182 0 0.37312317 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_building_xiyue_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 7495 0 676.25 }
+			rotation = { 0 0.92778182 0 0.37312317 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_building_waijiao_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 7494.25 0 673.25 }
-            rotation = { 0 0.92778182 0 0.37312317 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_building_waijiao_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 7494.25 0 673.25 }
+			rotation = { 0 0.92778182 0 0.37312317 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_shang_wu_bu_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 7473.5 0 608.25 }
-            rotation = { 0 0.98302832 0 -0.18345387 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_shang_wu_bu_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 7473.5 0 608.25 }
+			rotation = { 0 0.98302832 0 -0.18345387 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_jun_bu_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 7484.75 0 678.5 }
-            rotation = { 0 0.91987874 0 -0.39220289 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_jun_bu_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 7484.75 0 678.5 }
+			rotation = { 0 0.91987874 0 -0.39220289 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_yi_min_bu_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 7484.5 0 609.25 }
-            rotation = { 0 0.98302832 0 -0.18345387 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_yi_min_bu_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 7484.5 0 609.25 }
+			rotation = { 0 0.98302832 0 -0.18345387 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_haijiao_bridge_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 7494.25 0 662.5 }
-            rotation = { 0 0.00000000 0 1.00000000 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_haijiao_bridge_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 7494.25 0 662.5 }
+			rotation = { 0 0.00000000 0 1.00000000 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_yashan_monument_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 6670.5 0 2047 }
-            rotation = { 0 0.99668902 0 -0.08130809 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_yashan_monument_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 6670.5 0 2047 }
+			rotation = { 0 0.99668902 0 -0.08130809 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_zhuzi_monument_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 6762.25 0 2098.5 }
-            rotation = { 0 0.90747729 0 0.42010113 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_zhuzi_monument_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 6762.25 0 2098.5 }
+			rotation = { 0 0.90747729 0 0.42010113 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_jiaxuan_monument_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 6730.25 0 2188 }
-            rotation = { 0 0.99994701 0 0.01029500 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_jiaxuan_monument_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 6730.25 0 2188 }
+			rotation = { 0 0.99994701 0 0.01029500 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_wenshan_monument_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 6737.5 0 2189 }
-            rotation = { 0 0.99994701 0 0.01029500 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_wenshan_monument_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 6737.5 0 2189 }
+			rotation = { 0 0.99994701 0 0.01029500 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_lugong_monument_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 6839 0 2218.5 }
-            rotation = { 0 0.94979461 0 0.31287410 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_lugong_monument_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 6839 0 2218.5 }
+			rotation = { 0 0.94979461 0 0.31287410 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_zonggong_monument_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 6840.75 0 2223.75 }
-            rotation = { 0 0.89284161 0 -0.45037081 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_zonggong_monument_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 6840.75 0 2223.75 }
+			rotation = { 0 0.89284161 0 -0.45037081 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_yuewang_monument_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 6685 0 2333.75 }
-            rotation = { 0 0.80640992 0 -0.59135695 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_yuewang_monument_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 6685 0 2333.75 }
+			rotation = { 0 0.80640992 0 -0.59135695 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_bianjing_monument_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 6690 0 2336.5 }
-            rotation = { 0 0.98837043 0 0.15206542 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_bianjing_monument_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 6690 0 2336.5 }
+			rotation = { 0 0.98837043 0 0.15206542 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_qiwang_monument_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 6578.25 0 2322 }
-            rotation = { 0 0.98343512 0 -0.18126050 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_qiwang_monument_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 6578.25 0 2322 }
+			rotation = { 0 0.98343512 0 -0.18126050 }
+			scale = { 1 1 1 }
+		}
+	}
 }
 
 game_object_locator = {
-    name = "day_yanyun_monument_locator"
-    clamp_to_water_level = no
-    render_under_water = no
-    generated_content = no
-    layer = "static"
-    instances = {
-        {
-            id = 1
-            position = { 6746.75 0 2480.75 }
-            rotation = { 0 0.94862403 0 -0.31640553 }
-            scale = { 1 1 1 }
-        }
-    }
+	name = "day_yanyun_monument_locator"
+	clamp_to_water_level = no
+	render_under_water = no
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 6746.75 0 2480.75 }
+			rotation = { 0 0.94862403 0 -0.31640553 }
+			scale = { 1 1 1 }
+		}
+	}
 }

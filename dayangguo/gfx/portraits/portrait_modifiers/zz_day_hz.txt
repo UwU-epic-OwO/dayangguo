@@ -1,282 +1,282 @@
 ﻿INJECT:clothes = {
-    day_hz_song_early_everyday_set = {
-        dna_modifiers = {
-            accessory = { mode = add gene = day_hz_garment template = day_hz_song_early_everyday range = { 0 1 } }
-            accessory = { mode = add gene = day_hz_coiffure template = day_hz_work_early_hair range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = {
-                add = 20000000
-                day_hz_person = yes
-                day_hz_is_court = yes
-                day_hz_is_late = no
-                day_hz_is_sovereign = no
-                day_hz_in_uniform = no
-                day_hz_dress_up = no
-            }
-        }
-    }
-    day_hz_song_early_formal_set = {
-        dna_modifiers = {
-            accessory = { mode = add gene = day_hz_garment template = day_hz_song_early_formal range = { 0 1 } }
-            accessory = { mode = add gene = day_hz_coiffure template = day_hz_song_early_hair range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = {
-                add = 20000000
-                day_hz_person = yes
-                day_hz_is_court = yes
-                day_hz_is_late = no
-                day_hz_is_sovereign = no
-                day_hz_in_uniform = no
-                day_hz_dress_up = yes
-            }
-        }
-    }
-    day_hz_song_early_officer_set = {
-        dna_modifiers = {
-            accessory = { mode = add gene = day_hz_garment template = day_hz_song_early_officer range = { 0 1 } }
-            accessory = { mode = add gene = day_hz_coiffure template = day_hz_song_early_hair range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = {
-                add = 20000000
-                day_hz_person = yes
-                day_hz_is_court = yes
-                day_hz_is_late = no
-                day_hz_is_sovereign = no
-                day_hz_in_uniform = yes
-            }
-        }
-    }
-    day_hz_song_early_sovereign_set = {
-        dna_modifiers = {
-            accessory = { mode = add gene = day_hz_garment template = day_hz_song_early_sovereign range = { 0 1 } }
-            accessory = { mode = add gene = day_hz_coiffure template = day_hz_song_early_hair range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = {
-                add = 20000000
-                day_hz_person = yes
-                day_hz_is_court = yes
-                day_hz_is_late = no
-                day_hz_is_sovereign = yes
-            }
-        }
-    }
-    day_hz_song_late_everyday_set = {
-        dna_modifiers = {
-            accessory = { mode = add gene = day_hz_garment template = day_hz_song_late_everyday range = { 0 1 } }
-            accessory = { mode = add gene = day_hz_coiffure template = day_hz_work_late_hair range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = {
-                add = 20000000
-                day_hz_person = yes
-                day_hz_is_court = yes
-                day_hz_is_late = yes
-                day_hz_is_sovereign = no
-                day_hz_in_uniform = no
-                day_hz_dress_up = no
-            }
-        }
-    }
-    day_hz_song_late_formal_set = {
-        dna_modifiers = {
-            accessory = { mode = add gene = day_hz_garment template = day_hz_song_late_formal range = { 0 1 } }
-            accessory = { mode = add gene = day_hz_coiffure template = day_hz_song_late_hair range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = {
-                add = 20000000
-                day_hz_person = yes
-                day_hz_is_court = yes
-                day_hz_is_late = yes
-                day_hz_is_sovereign = no
-                day_hz_in_uniform = no
-                day_hz_dress_up = yes
-            }
-        }
-    }
-    day_hz_song_late_officer_set = {
-        dna_modifiers = {
-            accessory = { mode = add gene = day_hz_garment template = day_hz_song_late_officer range = { 0 1 } }
-            accessory = { mode = add gene = day_hz_coiffure template = day_hz_song_late_hair range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = {
-                add = 20000000
-                day_hz_person = yes
-                day_hz_is_court = yes
-                day_hz_is_late = yes
-                day_hz_is_sovereign = no
-                day_hz_in_uniform = yes
-            }
-        }
-    }
-    day_hz_song_late_sovereign_set = {
-        dna_modifiers = {
-            accessory = { mode = add gene = day_hz_garment template = day_hz_song_late_sovereign range = { 0 1 } }
-            accessory = { mode = add gene = day_hz_coiffure template = day_hz_song_late_hair range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = {
-                add = 20000000
-                day_hz_person = yes
-                day_hz_is_court = yes
-                day_hz_is_late = yes
-                day_hz_is_sovereign = yes
-            }
-        }
-    }
-    day_hz_sea_early_everyday_set = {
-        dna_modifiers = {
-            accessory = { mode = add gene = day_hz_garment template = day_hz_sea_early_everyday range = { 0 1 } }
-            accessory = { mode = add gene = day_hz_coiffure template = day_hz_work_early_hair range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = {
-                add = 20000000
-                day_hz_person = yes
-                day_hz_is_court = no
-                day_hz_is_late = no
-                day_hz_is_sovereign = no
-                day_hz_in_uniform = no
-                day_hz_dress_up = no
-            }
-        }
-    }
-    day_hz_sea_early_formal_set = {
-        dna_modifiers = {
-            accessory = { mode = add gene = day_hz_garment template = day_hz_sea_early_formal range = { 0 1 } }
-            accessory = { mode = add gene = day_hz_coiffure template = day_hz_sea_early_hair range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = {
-                add = 20000000
-                day_hz_person = yes
-                day_hz_is_court = no
-                day_hz_is_late = no
-                day_hz_is_sovereign = no
-                day_hz_in_uniform = no
-                day_hz_dress_up = yes
-            }
-        }
-    }
-    day_hz_sea_early_officer_set = {
-        dna_modifiers = {
-            accessory = { mode = add gene = day_hz_garment template = day_hz_sea_early_officer range = { 0 1 } }
-            accessory = { mode = add gene = day_hz_coiffure template = day_hz_sea_early_hair range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = {
-                add = 20000000
-                day_hz_person = yes
-                day_hz_is_court = no
-                day_hz_is_late = no
-                day_hz_is_sovereign = no
-                day_hz_in_uniform = yes
-            }
-        }
-    }
-    day_hz_sea_late_everyday_set = {
-        dna_modifiers = {
-            accessory = { mode = add gene = day_hz_garment template = day_hz_sea_late_everyday range = { 0 1 } }
-            accessory = { mode = add gene = day_hz_coiffure template = day_hz_work_late_hair range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = {
-                add = 20000000
-                day_hz_person = yes
-                day_hz_is_court = no
-                day_hz_is_late = yes
-                day_hz_is_sovereign = no
-                day_hz_in_uniform = no
-                day_hz_dress_up = no
-            }
-        }
-    }
-    day_hz_sea_late_formal_set = {
-        dna_modifiers = {
-            accessory = { mode = add gene = day_hz_garment template = day_hz_sea_late_formal range = { 0 1 } }
-            accessory = { mode = add gene = day_hz_coiffure template = day_hz_sea_late_hair range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = {
-                add = 20000000
-                day_hz_person = yes
-                day_hz_is_court = no
-                day_hz_is_late = yes
-                day_hz_is_sovereign = no
-                day_hz_in_uniform = no
-                day_hz_dress_up = yes
-            }
-        }
-    }
-    day_hz_sea_late_officer_set = {
-        dna_modifiers = {
-            accessory = { mode = add gene = day_hz_garment template = day_hz_sea_late_officer range = { 0 1 } }
-            accessory = { mode = add gene = day_hz_coiffure template = day_hz_sea_late_hair range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = {
-                add = 20000000
-                day_hz_person = yes
-                day_hz_is_court = no
-                day_hz_is_late = yes
-                day_hz_is_sovereign = no
-                day_hz_in_uniform = yes
-            }
-        }
-    }
+	day_hz_song_early_everyday_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = day_hz_garment template = day_hz_song_early_everyday range = { 0 1 } }
+			accessory = { mode = add gene = day_hz_coiffure template = day_hz_work_early_hair range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000000
+				day_hz_person = yes
+				day_hz_is_court = yes
+				day_hz_is_late = no
+				day_hz_is_sovereign = no
+				day_hz_in_uniform = no
+				day_hz_dress_up = no
+			}
+		}
+	}
+	day_hz_song_early_formal_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = day_hz_garment template = day_hz_song_early_formal range = { 0 1 } }
+			accessory = { mode = add gene = day_hz_coiffure template = day_hz_song_early_hair range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000000
+				day_hz_person = yes
+				day_hz_is_court = yes
+				day_hz_is_late = no
+				day_hz_is_sovereign = no
+				day_hz_in_uniform = no
+				day_hz_dress_up = yes
+			}
+		}
+	}
+	day_hz_song_early_officer_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = day_hz_garment template = day_hz_song_early_officer range = { 0 1 } }
+			accessory = { mode = add gene = day_hz_coiffure template = day_hz_song_early_hair range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000000
+				day_hz_person = yes
+				day_hz_is_court = yes
+				day_hz_is_late = no
+				day_hz_is_sovereign = no
+				day_hz_in_uniform = yes
+			}
+		}
+	}
+	day_hz_song_early_sovereign_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = day_hz_garment template = day_hz_song_early_sovereign range = { 0 1 } }
+			accessory = { mode = add gene = day_hz_coiffure template = day_hz_song_early_hair range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000000
+				day_hz_person = yes
+				day_hz_is_court = yes
+				day_hz_is_late = no
+				day_hz_is_sovereign = yes
+			}
+		}
+	}
+	day_hz_song_late_everyday_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = day_hz_garment template = day_hz_song_late_everyday range = { 0 1 } }
+			accessory = { mode = add gene = day_hz_coiffure template = day_hz_work_late_hair range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000000
+				day_hz_person = yes
+				day_hz_is_court = yes
+				day_hz_is_late = yes
+				day_hz_is_sovereign = no
+				day_hz_in_uniform = no
+				day_hz_dress_up = no
+			}
+		}
+	}
+	day_hz_song_late_formal_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = day_hz_garment template = day_hz_song_late_formal range = { 0 1 } }
+			accessory = { mode = add gene = day_hz_coiffure template = day_hz_song_late_hair range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000000
+				day_hz_person = yes
+				day_hz_is_court = yes
+				day_hz_is_late = yes
+				day_hz_is_sovereign = no
+				day_hz_in_uniform = no
+				day_hz_dress_up = yes
+			}
+		}
+	}
+	day_hz_song_late_officer_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = day_hz_garment template = day_hz_song_late_officer range = { 0 1 } }
+			accessory = { mode = add gene = day_hz_coiffure template = day_hz_song_late_hair range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000000
+				day_hz_person = yes
+				day_hz_is_court = yes
+				day_hz_is_late = yes
+				day_hz_is_sovereign = no
+				day_hz_in_uniform = yes
+			}
+		}
+	}
+	day_hz_song_late_sovereign_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = day_hz_garment template = day_hz_song_late_sovereign range = { 0 1 } }
+			accessory = { mode = add gene = day_hz_coiffure template = day_hz_song_late_hair range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000000
+				day_hz_person = yes
+				day_hz_is_court = yes
+				day_hz_is_late = yes
+				day_hz_is_sovereign = yes
+			}
+		}
+	}
+	day_hz_sea_early_everyday_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = day_hz_garment template = day_hz_sea_early_everyday range = { 0 1 } }
+			accessory = { mode = add gene = day_hz_coiffure template = day_hz_work_early_hair range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000000
+				day_hz_person = yes
+				day_hz_is_court = no
+				day_hz_is_late = no
+				day_hz_is_sovereign = no
+				day_hz_in_uniform = no
+				day_hz_dress_up = no
+			}
+		}
+	}
+	day_hz_sea_early_formal_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = day_hz_garment template = day_hz_sea_early_formal range = { 0 1 } }
+			accessory = { mode = add gene = day_hz_coiffure template = day_hz_sea_early_hair range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000000
+				day_hz_person = yes
+				day_hz_is_court = no
+				day_hz_is_late = no
+				day_hz_is_sovereign = no
+				day_hz_in_uniform = no
+				day_hz_dress_up = yes
+			}
+		}
+	}
+	day_hz_sea_early_officer_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = day_hz_garment template = day_hz_sea_early_officer range = { 0 1 } }
+			accessory = { mode = add gene = day_hz_coiffure template = day_hz_sea_early_hair range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000000
+				day_hz_person = yes
+				day_hz_is_court = no
+				day_hz_is_late = no
+				day_hz_is_sovereign = no
+				day_hz_in_uniform = yes
+			}
+		}
+	}
+	day_hz_sea_late_everyday_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = day_hz_garment template = day_hz_sea_late_everyday range = { 0 1 } }
+			accessory = { mode = add gene = day_hz_coiffure template = day_hz_work_late_hair range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000000
+				day_hz_person = yes
+				day_hz_is_court = no
+				day_hz_is_late = yes
+				day_hz_is_sovereign = no
+				day_hz_in_uniform = no
+				day_hz_dress_up = no
+			}
+		}
+	}
+	day_hz_sea_late_formal_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = day_hz_garment template = day_hz_sea_late_formal range = { 0 1 } }
+			accessory = { mode = add gene = day_hz_coiffure template = day_hz_sea_late_hair range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000000
+				day_hz_person = yes
+				day_hz_is_court = no
+				day_hz_is_late = yes
+				day_hz_is_sovereign = no
+				day_hz_in_uniform = no
+				day_hz_dress_up = yes
+			}
+		}
+	}
+	day_hz_sea_late_officer_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = day_hz_garment template = day_hz_sea_late_officer range = { 0 1 } }
+			accessory = { mode = add gene = day_hz_coiffure template = day_hz_sea_late_hair range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 20000000
+				day_hz_person = yes
+				day_hz_is_court = no
+				day_hz_is_late = yes
+				day_hz_is_sovereign = no
+				day_hz_in_uniform = yes
+			}
+		}
+	}
 }
 
 INJECT:hairstyles = {
-    day_hz_skip_hairstyles = {
-        dna_modifiers = {
-            accessory = { mode = replace gene = hairstyles template = no_hairstyles range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = { add = 20000000 day_hz_person = yes }
-        }
-    }
+	day_hz_skip_hairstyles = {
+		dna_modifiers = {
+			accessory = { mode = replace gene = hairstyles template = no_hairstyles range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = { add = 20000000 day_hz_person = yes }
+		}
+	}
 }
 
 INJECT:headgear = {
-    day_hz_skip_headgear = {
-        dna_modifiers = {
-            accessory = { mode = add gene = headgear template = no_headgear range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = { add = 20000000 day_hz_person = yes }
-        }
-    }
+	day_hz_skip_headgear = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = no_headgear range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = { add = 20000000 day_hz_person = yes }
+		}
+	}
 }
 
 INJECT:accessories = {
-    day_hz_skip_accessories = {
-        dna_modifiers = {
-            accessory = { mode = add gene = necklaces template = no_necklace range = { 0 1 } }
-        }
-        weight = {
-            base = 0
-            modifier = { add = 20000000 day_hz_person = yes }
-        }
-    }
+	day_hz_skip_accessories = {
+		dna_modifiers = {
+			accessory = { mode = add gene = necklaces template = no_necklace range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = { add = 20000000 day_hz_person = yes }
+		}
+	}
 }

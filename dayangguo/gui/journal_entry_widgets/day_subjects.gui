@@ -9,6 +9,74 @@
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[GetScriptedGui('day_policy_host').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		# BEGIN CHARTERS
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			button = {
+				using = default_button
+				size = { 160 32 }
+				text = "[SelectLocalization(GetScriptedGui('dc_dt_mark_old').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dt_mark_old', 'dt_old')]"
+				tooltip = "dt_tip_old"
+				enabled = "[GetScriptedGui('dc_dt_old').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dc_dt_old').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 160 32 }
+				text = "[SelectLocalization(GetScriptedGui('dc_dt_mark_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dt_mark_civic', 'dt_civic')]"
+				tooltip = "dt_tip_civic"
+				enabled = "[GetScriptedGui('dc_dt_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dc_dt_civic').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 160 32 }
+				text = "[SelectLocalization(GetScriptedGui('dc_dt_mark_labor').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dt_mark_labor', 'dt_labor')]"
+				tooltip = "dt_tip_labor"
+				enabled = "[GetScriptedGui('dc_dt_labor').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dc_dt_labor').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+		
+		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			button = {
+				using = default_button
+				size = { 119 34 }
+				text = "dt_start_rail_label"
+				tooltip = "dt_start_rail_tip"
+				enabled = "[GetScriptedGui('dc_dt_start_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dc_dt_start_rail').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 119 34 }
+				text = "dt_stop_rail_label"
+				tooltip = "dt_stop_rail_tip"
+				enabled = "[GetScriptedGui('dc_dt_stop_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dc_dt_stop_rail').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 119 34 }
+				text = "dt_start_prod_label"
+				tooltip = "dt_start_prod_tip"
+				enabled = "[GetScriptedGui('dc_dt_start_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dc_dt_start_prod').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 119 34 }
+				text = "dt_stop_prod_label"
+				tooltip = "dt_stop_prod_tip"
+				enabled = "[GetScriptedGui('dc_dt_stop_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dc_dt_stop_prod').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+		
+		}
+		# END CHARTERS
 		flowcontainer = {
 			spacing = 4
 			widget = {
@@ -1940,6 +2008,38 @@ flowcontainer = {
 				size = { 17 34 }
 				texture = "gfx/interface/day_chart/states/ocean_zanzibar_part.dds"
 				visible = "[GetScriptedGui('day_part_zanzibar').IsValid(GuiScope.SetRoot(Country.MakeScope).End)]"
+				color = "[Country.GetMapColor]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 120 156 }
+				size = { 31 40 }
+				texture = "gfx/interface/day_chart/states/ocean_kenya_full.dds"
+				visible = "[GetScriptedGui('day_full_kenya').IsValid(GuiScope.SetRoot(Country.MakeScope).End)]"
+				color = "[Country.GetMapColor]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 120 156 }
+				size = { 31 40 }
+				texture = "gfx/interface/day_chart/states/ocean_kenya_part.dds"
+				visible = "[GetScriptedGui('day_part_kenya').IsValid(GuiScope.SetRoot(Country.MakeScope).End)]"
+				color = "[Country.GetMapColor]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 87 236 }
+				size = { 39 34 }
+				texture = "gfx/interface/day_chart/states/ocean_zambezia_full.dds"
+				visible = "[GetScriptedGui('day_full_zambezia').IsValid(GuiScope.SetRoot(Country.MakeScope).End)]"
+				color = "[Country.GetMapColor]"
+				alwaystransparent = yes
+			}
+			icon = {
+				position = { 87 236 }
+				size = { 39 34 }
+				texture = "gfx/interface/day_chart/states/ocean_zambezia_part.dds"
+				visible = "[GetScriptedGui('day_part_zambezia').IsValid(GuiScope.SetRoot(Country.MakeScope).End)]"
 				color = "[Country.GetMapColor]"
 				alwaystransparent = yes
 			}
@@ -4763,6 +4863,49 @@ flowcontainer = {
 								}
 							}
 							flowcontainer = {
+								visible = "[GetScriptedGui('day_give_kenya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								ignoreinvisible = yes
+								spacing = 4
+								widget = {
+									size = { 202 34 }
+									background = { using = entry_bg }
+									textbox = {
+										parentanchor = center
+										autoresize = yes
+										max_width = 190
+										fontsize_min = 12
+										text = "day_give_kenya_name"
+										alwaystransparent = yes
+									}
+								}
+								button = {
+									using = glow_button
+									background = { using = dark_area }
+									size = { 284 34 }
+									visible = "[Not(And(GetVariableSystem.HasValue('day_confirm_land_to', Country.GetIDString), GetVariableSystem.HasValue('day_confirm_land', 'STATE_KENYA')))]"
+									text = "[SelectLocalization(GetScriptedGui('day_give_kenya_last').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End),'day_handover_merge','day_handover_choose')]"
+									tooltip = "day_handover_hint"
+									onclick = "[GetVariableSystem.Set('day_confirm_land', 'STATE_KENYA')]"
+									onclick = "[GetVariableSystem.Set('day_confirm_land_to', Country.GetIDString)]"
+								}
+								button = {
+									using = default_button_action
+									size = { 208 34 }
+									visible = "[And(GetVariableSystem.HasValue('day_confirm_land_to', Country.GetIDString), GetVariableSystem.HasValue('day_confirm_land', 'STATE_KENYA'))]"
+									text = "[SelectLocalization(GetScriptedGui('day_give_kenya_last').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End),'day_handover_absorb','day_handover_confirm')]"
+									tooltip = "day_handover_warning"
+									onclick = "[GetScriptedGui('day_give_kenya').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+									onclick = "[GetVariableSystem.Clear('day_confirm_land_to')]"
+								}
+								button = {
+									using = default_button
+									size = { 72 34 }
+									visible = "[And(GetVariableSystem.HasValue('day_confirm_land_to', Country.GetIDString), GetVariableSystem.HasValue('day_confirm_land', 'STATE_KENYA'))]"
+									text = "day_handover_cancel"
+									onclick = "[GetVariableSystem.Clear('day_confirm_land_to')]"
+								}
+							}
+							flowcontainer = {
 								visible = "[GetScriptedGui('day_give_kurnool').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 								ignoreinvisible = yes
 								spacing = 4
@@ -6478,6 +6621,92 @@ flowcontainer = {
 									using = default_button
 									size = { 72 34 }
 									visible = "[And(GetVariableSystem.HasValue('day_confirm_land_to', Country.GetIDString), GetVariableSystem.HasValue('day_confirm_land', 'STATE_WEST_MICRONESIA'))]"
+									text = "day_handover_cancel"
+									onclick = "[GetVariableSystem.Clear('day_confirm_land_to')]"
+								}
+							}
+							flowcontainer = {
+								visible = "[GetScriptedGui('day_give_zambezia').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								ignoreinvisible = yes
+								spacing = 4
+								widget = {
+									size = { 202 34 }
+									background = { using = entry_bg }
+									textbox = {
+										parentanchor = center
+										autoresize = yes
+										max_width = 190
+										fontsize_min = 12
+										text = "day_give_zambezia_name"
+										alwaystransparent = yes
+									}
+								}
+								button = {
+									using = glow_button
+									background = { using = dark_area }
+									size = { 284 34 }
+									visible = "[Not(And(GetVariableSystem.HasValue('day_confirm_land_to', Country.GetIDString), GetVariableSystem.HasValue('day_confirm_land', 'STATE_ZAMBEZIA')))]"
+									text = "[SelectLocalization(GetScriptedGui('day_give_zambezia_last').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End),'day_handover_merge','day_handover_choose')]"
+									tooltip = "day_handover_hint"
+									onclick = "[GetVariableSystem.Set('day_confirm_land', 'STATE_ZAMBEZIA')]"
+									onclick = "[GetVariableSystem.Set('day_confirm_land_to', Country.GetIDString)]"
+								}
+								button = {
+									using = default_button_action
+									size = { 208 34 }
+									visible = "[And(GetVariableSystem.HasValue('day_confirm_land_to', Country.GetIDString), GetVariableSystem.HasValue('day_confirm_land', 'STATE_ZAMBEZIA'))]"
+									text = "[SelectLocalization(GetScriptedGui('day_give_zambezia_last').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End),'day_handover_absorb','day_handover_confirm')]"
+									tooltip = "day_handover_warning"
+									onclick = "[GetScriptedGui('day_give_zambezia').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+									onclick = "[GetVariableSystem.Clear('day_confirm_land_to')]"
+								}
+								button = {
+									using = default_button
+									size = { 72 34 }
+									visible = "[And(GetVariableSystem.HasValue('day_confirm_land_to', Country.GetIDString), GetVariableSystem.HasValue('day_confirm_land', 'STATE_ZAMBEZIA'))]"
+									text = "day_handover_cancel"
+									onclick = "[GetVariableSystem.Clear('day_confirm_land_to')]"
+								}
+							}
+							flowcontainer = {
+								visible = "[GetScriptedGui('day_give_zanzibar').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								ignoreinvisible = yes
+								spacing = 4
+								widget = {
+									size = { 202 34 }
+									background = { using = entry_bg }
+									textbox = {
+										parentanchor = center
+										autoresize = yes
+										max_width = 190
+										fontsize_min = 12
+										text = "day_give_zanzibar_name"
+										alwaystransparent = yes
+									}
+								}
+								button = {
+									using = glow_button
+									background = { using = dark_area }
+									size = { 284 34 }
+									visible = "[Not(And(GetVariableSystem.HasValue('day_confirm_land_to', Country.GetIDString), GetVariableSystem.HasValue('day_confirm_land', 'STATE_ZANZIBAR')))]"
+									text = "[SelectLocalization(GetScriptedGui('day_give_zanzibar_last').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End),'day_handover_merge','day_handover_choose')]"
+									tooltip = "day_handover_hint"
+									onclick = "[GetVariableSystem.Set('day_confirm_land', 'STATE_ZANZIBAR')]"
+									onclick = "[GetVariableSystem.Set('day_confirm_land_to', Country.GetIDString)]"
+								}
+								button = {
+									using = default_button_action
+									size = { 208 34 }
+									visible = "[And(GetVariableSystem.HasValue('day_confirm_land_to', Country.GetIDString), GetVariableSystem.HasValue('day_confirm_land', 'STATE_ZANZIBAR'))]"
+									text = "[SelectLocalization(GetScriptedGui('day_give_zanzibar_last').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End),'day_handover_absorb','day_handover_confirm')]"
+									tooltip = "day_handover_warning"
+									onclick = "[GetScriptedGui('day_give_zanzibar').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+									onclick = "[GetVariableSystem.Clear('day_confirm_land_to')]"
+								}
+								button = {
+									using = default_button
+									size = { 72 34 }
+									visible = "[And(GetVariableSystem.HasValue('day_confirm_land_to', Country.GetIDString), GetVariableSystem.HasValue('day_confirm_land', 'STATE_ZANZIBAR'))]"
 									text = "day_handover_cancel"
 									onclick = "[GetVariableSystem.Clear('day_confirm_land_to')]"
 								}

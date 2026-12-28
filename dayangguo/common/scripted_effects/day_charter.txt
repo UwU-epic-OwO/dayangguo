@@ -1,0 +1,50 @@
+﻿dt_set_old = { if = { limit = { c:DAY ?= this always = yes } if = { limit = { has_variable = dt_template } remove_variable = dt_template } } }
+
+dt_set_civic = { if = { limit = { c:DAY ?= this has_technology_researched = democracy } set_variable = { name = dt_template value = 2 } } }
+
+dt_set_labor = { if = { limit = { c:DAY ?= this has_technology_researched = socialism } set_variable = { name = dt_template value = 3 } } }
+
+dt_start_rail = { if = { limit = { c:DAY ?= this any_subject_or_below = { day_manageable = yes NOT = { has_variable = day_rail } } } every_subject_or_below = { limit = { day_manageable = yes NOT = { has_variable = day_rail } } day_order_rail = yes set_variable = dt_bulk_rail } } }
+
+dt_stop_rail = { if = { limit = { c:DAY ?= this any_subject_or_below = { day_manageable = yes has_variable = day_rail has_variable = dt_bulk_rail } } every_subject_or_below = { limit = { day_manageable = yes has_variable = day_rail has_variable = dt_bulk_rail } day_order_rail = yes } } }
+
+dt_start_prod = { if = { limit = { c:DAY ?= this any_subject_or_below = { day_manageable = yes NOT = { has_variable = day_prod } } } every_subject_or_below = { limit = { day_manageable = yes NOT = { has_variable = day_prod } } day_order_prod = yes set_variable = dt_bulk_prod } } }
+
+dt_stop_prod = { if = { limit = { c:DAY ?= this any_subject_or_below = { day_manageable = yes has_variable = day_prod has_variable = dt_bulk_prod } } every_subject_or_below = { limit = { day_manageable = yes has_variable = day_prod has_variable = dt_bulk_prod } day_order_prod = yes } } }
+
+dt_review = {
+	if = { limit = { c:DAY ?= this NOT = { has_variable = dt_pending } scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
+		set_variable = { name = dt_pending days = 12 }
+		if = { limit = { dt_old = yes } trigger_event = { id = day_charter.1 popup = yes } }
+		if = { limit = { dt_civic = yes } trigger_event = { id = day_charter.2 popup = yes } }
+		if = { limit = { dt_labor = yes } trigger_event = { id = day_charter.3 popup = yes } }
+	}
+}
+
+dt_apply = {
+	set_variable = day_charter
+	set_variable = dt_autonomous
+	if = { limit = { has_law_or_variant = law_type:law_serfdom } activate_law = law_type:law_tenant_farmers }
+	if = { limit = { has_law = law_type:law_women_in_the_fields } activate_law = law_type:law_women_own_property }
+	activate_law = law_type:law_slavery_banned
+	activate_law = law_type:law_right_of_assembly
+	activate_law = law_type:law_right_to_associate
+	activate_law = law_type:law_appointed_bureaucrats
+	activate_law = law_type:law_dedicated_police
+	activate_law = law_type:law_cultural_exclusion
+	activate_law = law_type:law_total_separation
+	activate_law = law_type:law_public_schools
+	if = {
+		limit = { c:DAY ?= { dt_labor = yes } }
+		activate_law = law_type:law_council_republic
+		activate_law = law_type:law_universal_suffrage
+		activate_law = law_type:law_cooperative_ownership
+		activate_law = law_type:law_worker_protections
+	}
+	else = {
+		activate_law = law_type:law_census_voting
+		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_interventionism
+		activate_law = law_type:law_regulatory_bodies
+	}
+}

@@ -1,0 +1,9 @@
+﻿dt_eligible = { day_manageable = yes NOR = { is_subject_type = subject_type_personal_union is_subject_type = subject_type_crown_land is_subject_type = subject_type_chartered_company } }
+
+dt_modern = { dt_eligible = yes c:DAY ?= { has_variable = dt_template } }
+
+dt_old = { NOT = { has_variable = dt_template } }
+
+dt_civic = { has_variable = dt_template var:dt_template = 2 }
+
+dt_labor = { has_variable = dt_template var:dt_template = 3 }

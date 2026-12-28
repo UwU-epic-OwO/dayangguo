@@ -1,0 +1,129 @@
+﻿dws_sum_pop = {
+	value = 0
+	every_scope_state = { add = state_population }
+}
+dws_branch_pop = {
+	value = var:dws_own_pop
+	every_subject_or_below = {
+		limit = { has_variable = dws_own_pop }
+		add = var:dws_own_pop
+	}
+}
+dws_twenty_pop = {
+	value = var:dws_tree_pop
+	multiply = 20
+}
+
+dws_share_world_pop = {
+	value = var:dws_world_pop
+	divide = { value = c:DAY.var:dws_world_pop divide = 100 min = 0.001 }
+	min = 0
+	max = 100
+}
+
+dws_share_home_pop = {
+	value = var:dws_home_pop
+	divide = { value = c:DAY.var:dws_world_pop divide = 100 min = 0.001 }
+	min = 0
+	max = 100
+}
+
+dws_share_realm_pop = {
+	value = var:dws_realm_pop
+	divide = { value = c:DAY.var:dws_world_pop divide = 100 min = 0.001 }
+	min = 0
+	max = 100
+}
+
+dws_share_bloc_pop = {
+	value = var:dws_bloc_pop
+	divide = { value = c:DAY.var:dws_world_pop divide = 100 min = 0.001 }
+	min = 0
+	max = 100
+}
+
+dws_share_union_pop = {
+	value = var:dws_union_pop
+	divide = { value = c:DAY.var:dws_world_pop divide = 100 min = 0.001 }
+	min = 0
+	max = 100
+}
+
+dws_share_own_pop = {
+	value = var:dws_own_pop
+	divide = { value = c:DAY.var:dws_world_pop divide = 100 min = 0.001 }
+	min = 0
+	max = 100
+}
+
+dws_share_tree_pop = {
+	value = var:dws_tree_pop
+	divide = { value = c:DAY.var:dws_world_pop divide = 100 min = 0.001 }
+	min = 0
+	max = 100
+}
+
+dws_sum_gdp = {
+	value = 0
+	every_scope_state = { add = gdp }
+}
+dws_branch_gdp = {
+	value = var:dws_own_gdp
+	every_subject_or_below = {
+		limit = { has_variable = dws_own_gdp }
+		add = var:dws_own_gdp
+	}
+}
+dws_twenty_gdp = {
+	value = var:dws_tree_gdp
+	multiply = 20
+}
+
+dws_share_world_gdp = {
+	value = var:dws_world_gdp
+	divide = { value = c:DAY.var:dws_world_gdp divide = 100 min = 0.001 }
+	min = 0
+	max = 100
+}
+
+dws_share_home_gdp = {
+	value = var:dws_home_gdp
+	divide = { value = c:DAY.var:dws_world_gdp divide = 100 min = 0.001 }
+	min = 0
+	max = 100
+}
+
+dws_share_realm_gdp = {
+	value = var:dws_realm_gdp
+	divide = { value = c:DAY.var:dws_world_gdp divide = 100 min = 0.001 }
+	min = 0
+	max = 100
+}
+
+dws_share_bloc_gdp = {
+	value = var:dws_bloc_gdp
+	divide = { value = c:DAY.var:dws_world_gdp divide = 100 min = 0.001 }
+	min = 0
+	max = 100
+}
+
+dws_share_union_gdp = {
+	value = var:dws_union_gdp
+	divide = { value = c:DAY.var:dws_world_gdp divide = 100 min = 0.001 }
+	min = 0
+	max = 100
+}
+
+dws_share_own_gdp = {
+	value = var:dws_own_gdp
+	divide = { value = c:DAY.var:dws_world_gdp divide = 100 min = 0.001 }
+	min = 0
+	max = 100
+}
+
+dws_share_tree_gdp = {
+	value = var:dws_tree_gdp
+	divide = { value = c:DAY.var:dws_world_gdp divide = 100 min = 0.001 }
+	min = 0
+	max = 100
+}

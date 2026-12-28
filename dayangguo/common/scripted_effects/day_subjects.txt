@@ -100,6 +100,7 @@ day_toggle_lock_effect = {
 }
 
 day_toggle_prod_effect = {
+	if = { limit = { has_variable = dt_bulk_prod } remove_variable = dt_bulk_prod }
 	if = { limit = { has_variable = day_prod } remove_variable = day_prod  }
 	else = {
 		set_variable = day_prod
@@ -109,6 +110,7 @@ day_toggle_prod_effect = {
 }
 
 day_toggle_rail_effect = {
+	if = { limit = { has_variable = dt_bulk_rail } remove_variable = dt_bulk_rail }
 	if = { limit = { has_variable = day_rail } remove_variable = day_rail  }
 	else = {
 		set_variable = day_rail
@@ -145,6 +147,8 @@ day_toggle_receive_effect = {
 }
 
 day_release_effect = {
+	if = { limit = { has_variable = dt_bulk_rail } remove_variable = dt_bulk_rail }
+	if = { limit = { has_variable = dt_bulk_prod } remove_variable = dt_bulk_prod }
 	day_clear_regional = yes
 	if = { limit = { has_variable = day_lock } remove_variable = day_lock remove_modifier = day_statutes }
 	if = { limit = { has_variable = day_prod } remove_variable = day_prod  }
@@ -254,7 +258,7 @@ day_order_receive = {
 }
 
 day_order_restore = {
-	if = { limit = { day_manageable = yes day_can_restore = yes } day_restore_effect = yes }
+	if = { limit = { dt_eligible = yes day_can_restore = yes } day_restore_effect = yes }
 }
 
 day_order_refresh = {
@@ -323,6 +327,7 @@ day_order_auto = {
 }
 
 day_move_indian = {
+	# Only a successful Indian order advances the contract story.
 	ordered_scope_state = {
 		limit = { NOT = { is_in_geographic_region = geographic_region_india } }
 		order_by = day_priority
@@ -341,6 +346,7 @@ day_move_indian = {
 					order_by = total_size
 					position = 0
 					day_manual_move = yes
+					c:DAY = { dym_contract_check = yes }
 				}
 			}
 		}
@@ -352,7 +358,7 @@ day_breach_effect = {
 		remove_variable = british_sumatra_deal_var
 		if = { limit = { exists = c:GBR } change_relations = { country = c:GBR value = -80 } }
 		every_subject_or_below = {
-			limit = { day_manageable = yes day_chartered = yes }
+			limit = { day_manageable = yes day_chartered = yes NOT = { has_variable = dt_autonomous } }
 			activate_law = law_type:law_day_zhanqi
 		}
 	}

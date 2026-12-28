@@ -4,11 +4,16 @@
 		name = "widget_day_register_je_day_political_crisis"
 		container = "custom_widget_container_1"
 	}
+	widget = {
+		gui = "gui/journal_entry_widgets/day_agenda.gui"
+		name = "widget_day_agenda"
+		container = "custom_widget_container_3"
+	}
 	activation_description = {
 		always = yes
 	}
 	group = je_group_day_court
-	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_ballot.dds"
 	scripted_button = je_grant_rural_folk_privilege_button
 	is_shown_in_lobby = {
 		exists = c:DAY
@@ -322,7 +327,7 @@ je_day_civil_war = {
 	activation_description = {
 		always = yes
 	}
-	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_sabres.dds"
 	group = je_group_day_court
 
 
@@ -383,7 +388,7 @@ je_day_civil_war_rebuild = {
 	activation_description = {
 		always = yes
 	}
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_rebuild.dds"
 	group = je_group_day_court
 	modifiers_while_active = {
 		modifier_civil_war_rebuild

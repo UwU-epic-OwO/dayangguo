@@ -1,0 +1,109 @@
+﻿namespace = day_charter
+
+day_charter.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_charter.1.t
+	desc = day_charter.1.d
+	flavor = day_charter.1.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dt_old = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
+	option = {
+		name = day_charter.1.a
+		trigger = { dt_old = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
+		if = { limit = { dt_old = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
+			scope:ward = { day_order_restore = yes }
+		}
+	}
+	option = {
+		name = day_charter.1.b
+		trigger = { dt_old = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } scope:ward ?= { NOT = { has_variable = day_lock } } }
+		if = { limit = { dt_old = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } scope:ward ?= { NOT = { has_variable = day_lock } } }
+			scope:ward = { day_order_restore = yes day_order_lock = yes }
+		}
+	}
+	option = {
+		name = day_charter.1.c
+
+		default_option = yes
+	}
+	after = {
+		if = { limit = { has_variable = dt_pending } remove_variable = dt_pending }
+	}
+}
+
+day_charter.2 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_charter.2.t
+	desc = day_charter.2.d
+	flavor = day_charter.2.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dt_civic = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
+	option = {
+		name = day_charter.2.a
+		trigger = { dt_civic = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
+		if = { limit = { dt_civic = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
+			scope:ward = { day_order_restore = yes }
+		}
+	}
+	option = {
+		name = day_charter.2.b
+		trigger = { dt_civic = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } scope:ward ?= { NOT = { has_variable = day_lock } } }
+		if = { limit = { dt_civic = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } scope:ward ?= { NOT = { has_variable = day_lock } } }
+			scope:ward = { day_order_restore = yes day_order_lock = yes }
+		}
+	}
+	option = {
+		name = day_charter.2.c
+
+		default_option = yes
+	}
+	after = {
+		if = { limit = { has_variable = dt_pending } remove_variable = dt_pending }
+	}
+}
+
+day_charter.3 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_charter.3.t
+	desc = day_charter.3.d
+	flavor = day_charter.3.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this dt_labor = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
+	option = {
+		name = day_charter.3.a
+		trigger = { dt_labor = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
+		if = { limit = { dt_labor = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
+			scope:ward = { day_order_restore = yes }
+		}
+	}
+	option = {
+		name = day_charter.3.b
+		trigger = { dt_labor = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } scope:ward ?= { NOT = { has_variable = day_lock } } }
+		if = { limit = { dt_labor = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } scope:ward ?= { NOT = { has_variable = day_lock } } }
+			scope:ward = { day_order_restore = yes day_order_lock = yes }
+		}
+	}
+	option = {
+		name = day_charter.3.c
+
+		default_option = yes
+	}
+	after = {
+		if = { limit = { has_variable = dt_pending } remove_variable = dt_pending }
+	}
+}

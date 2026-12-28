@@ -31,10 +31,16 @@ widget = {
 			alpha = 0
 		}
 
-		### v3 Hanzhou static background
+		### Hanzhou title loop and still
 		background = {
 		    texture = "gfx/frontend/interface/illustrations/frontend/day_hanzhou_menu.dds"
 		    fittype = centercrop
+		}
+		video_icon = {
+		    video = "gfx/frontend/interface/illustrations/frontend/day_hanzhou_four.bk2"
+		    size = { 100% 100% }
+		    alwaystransparent = yes
+		    loop = yes
 		}
 		### to here
 	}

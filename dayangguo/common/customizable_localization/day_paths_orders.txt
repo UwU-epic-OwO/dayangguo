@@ -1,0 +1,16 @@
+﻿dpb_reason = { type = country
+	text = { trigger = { c:DAY ?= this } localization_key = dpb_reason_self }
+	text = { trigger = { is_player = yes } localization_key = dpb_reason_player }
+	text = { trigger = { has_variable = dpb_skip } localization_key = dpb_reason_skipped }
+	text = { trigger = { dpb_done = yes } localization_key = dpb_reason_done }
+	text = { trigger = { dpb_peace = no } localization_key = dpb_reason_war }
+	text = { trigger = { dpb_legal = no } localization_key = dpb_reason_illegal }
+	text = { trigger = { dpb_constitution = no } localization_key = dpb_reason_law }
+	text = { trigger = { dpb_economy = no } localization_key = dpb_reason_gdp }
+	text = { trigger = { dpb_trust = no } localization_key = dpb_reason_trust }
+	text = { trigger = { dpb_backing = no c:DAY = { var:dpa_project = 4 } } localization_key = dpb_reason_army }
+	text = { trigger = { dpb_backing = no c:DAY = { var:dpa_project = 2 } } localization_key = dpb_reason_crown }
+	text = { trigger = { dpb_backing = no } localization_key = dpb_reason_sol }
+	text = { trigger = { has_variable = dpb_eligible } localization_key = dpb_reason_ok }
+	text = {  localization_key = dpb_reason_other }
+}

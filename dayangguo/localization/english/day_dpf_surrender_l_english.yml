@@ -1,0 +1,13 @@
+﻿l_english:
+ dps_review: "Review terms"
+ dps_cancel: "Cancel"
+ dps_confirm: "Accept surrender"
+ dps_header: "Surrendering country"
+ dps_hint: "Enemy war support at or below 25%, or Hanzhou controls both capital states. Only this war counts."
+ dps_warning: "Force this country to capitulate. All valid demands against it and its subjects, including allied claims, may apply regardless of the boxes ticked in the draft peace deal."
+ dps_subject: "Direct subject"
+ dps_claims: "Demands · claimant → target"
+ dps_capital: "Hanzhou controls both capitals"
+ dps_low: "War support ≤25%"
+ dps_locked: "The game currently blocks capitulation."
+ dps_expiry: "Review lasts seven days. Confirmation takes effect immediately."

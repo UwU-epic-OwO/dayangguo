@@ -1,0 +1,16 @@
+﻿dws_eligible = {
+	NOT = { is_country_type = decentralized }
+	any_scope_state = { always = yes }
+}
+dws_independent_country = {
+	is_subject = no
+	is_revolutionary = no
+	is_secessionist = no
+}
+dws_power_size = {
+	OR = {
+		country_rank = rank_value:great_power
+		AND = { c:DAY = { var:dws_world_pop > 0 } dws_twenty_pop >= c:DAY.var:dws_world_pop }
+		AND = { c:DAY = { var:dws_world_gdp > 0 } dws_twenty_gdp >= c:DAY.var:dws_world_gdp }
+	}
+}

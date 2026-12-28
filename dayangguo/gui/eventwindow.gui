@@ -1272,3 +1272,101 @@ dw_broadsheet = {
 		texture = "gfx/interface/day_world/victory.dds"
 	}
 }
+
+dw_broadsheet = {
+	name = "dw_ww_edict"
+	blockoverride "dw_illustration" {
+		texture = "gfx/interface/day_world/edict.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_liberation"
+	blockoverride "dw_illustration" {
+		texture = "gfx/interface/day_world/liberation.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_workers"
+	blockoverride "dw_illustration" {
+		texture = "gfx/interface/day_world/workers.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_thunder"
+	blockoverride "dw_illustration" {
+		texture = "gfx/interface/day_world/thunder.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_lastflag"
+	blockoverride "dw_illustration" {
+		texture = "gfx/interface/day_world/lastflag.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_charter_pop"
+	blockoverride "dw_illustration" {
+		texture = "gfx/interface/day_world/charter_pop.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_alarm_pop"
+	blockoverride "dw_illustration" {
+		texture = "gfx/interface/day_world/alarm_pop.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_assembly_pop"
+	blockoverride "dw_illustration" {
+		texture = "gfx/interface/day_world/assembly_pop.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_coalition"
+	blockoverride "dw_illustration" {
+		texture = "gfx/interface/day_world/coalition.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_dispatch"
+	blockoverride "dw_illustration" {
+		texture = "gfx/interface/day_world/dispatch.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_oath"
+	blockoverride "dw_illustration" {
+		texture = "gfx/interface/day_world/oath.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_diadem"
+	blockoverride "dw_illustration" {
+		texture = "gfx/interface/day_world/diadem.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_congress"
+	blockoverride "dw_illustration" {
+		texture = "gfx/interface/day_world/congress.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_dominion"
+	blockoverride "dw_illustration" {
+		texture = "gfx/interface/day_world/dominion.dds"
+	}
+}

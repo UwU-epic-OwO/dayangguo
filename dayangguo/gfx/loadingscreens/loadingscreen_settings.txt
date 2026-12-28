@@ -9,6 +9,6 @@
 
 # Hanzhou keeps the existing loading pool available.
 entry = {
-    texture = "gfx/loadingscreens/day_hanzhou_landfall.dds"
-    weight = 64
+	texture = "gfx/loadingscreens/day_hanzhou_landfall.dds"
+	weight = 64
 }

@@ -1,0 +1,196 @@
+﻿day_indies_collect = {
+	# Absorb whole local polities in one operation. Otherwise ceding the last coastal
+	# state first can strand an HQ before the game retires the country.
+	every_country = {
+		limit = {
+			capital ?= { day_indies_island = yes }
+			day_indies_local = yes
+			NOT = { is_country_type = decentralized }
+			NOT = { any_subject_or_below = { always = yes } }
+			NOT = { any_scope_state = { day_indies_island = no } }
+			NOT = { c:DAY ?= { has_variable = british_sumatra_deal_var } any_scope_state = { OR = { state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } } }
+		}
+		c:DAY = { annex = prev }
+	}
+	if = {
+		limit = { has_variable = british_sumatra_deal_var c:GBR ?= { is_player = no } }
+		every_country = {
+			limit = {
+				capital ?= { OR = { state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } }
+				day_indies_local = yes
+				NOT = { is_country_type = decentralized }
+				NOT = { any_subject_or_below = { always = yes } }
+				NOT = { any_scope_state = { OR = { is_treaty_port = yes NOT = { OR = { state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } } } } }
+			}
+			c:GBR = { annex = prev }
+		}
+	}
+	every_state_in_indonesia = {
+		limit = {
+			day_indies_island = yes
+			OR = { owner = { day_indies_local = yes } AND = { c:DAY ?= owner is_capital = no } }
+		}
+		if = {
+			limit = { OR = { state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } c:DAY ?= { has_variable = british_sumatra_deal_var } }
+			if = {
+				limit = { c:GBR ?= { is_player = no } }
+				set_state_owner = c:GBR
+				set_state_type = unincorporated
+			}
+		}
+		else_if = {
+			limit = { NOT = { c:DAY ?= owner } }
+			set_state_owner = c:DAY
+		}
+	}
+}
+day_indies_xja = {
+	if = {
+		limit = { NOT = { exists = c:XJA } any_scope_state = { day_indies_home = yes OR = { state_region = s:STATE_WEST_BORNEO state_region = s:STATE_EAST_BORNEO state_region = s:STATE_NORTH_BORNEO } } }
+		ordered_scope_state = {
+			limit = { day_indies_home = yes OR = { state_region = s:STATE_WEST_BORNEO state_region = s:STATE_EAST_BORNEO state_region = s:STATE_NORTH_BORNEO } }
+			order_by = state_population
+			position = 0
+			save_scope_as = indies_seat_xja
+		}
+		create_country = { origin = root tag = XJA state = scope:indies_seat_xja }
+		if = {
+			limit = { exists = c:XJA }
+			create_diplomatic_pact = { country = c:XJA type = colony }
+			c:XJA ?= {
+				if = {
+					limit = { day_manageable = yes }
+					DAY_subject_laws_effect = yes
+					DAY_subject_strategy_effect = yes
+				}
+			}
+		}
+	}
+	if = {
+		limit = { c:XJA ?= { day_manageable = yes } }
+		every_scope_state = {
+			limit = { day_indies_home = yes OR = { state_region = s:STATE_WEST_BORNEO state_region = s:STATE_EAST_BORNEO state_region = s:STATE_NORTH_BORNEO } }
+			set_state_owner = c:XJA
+		}
+	}
+}
+day_indies_xjd = {
+	if = {
+		limit = { NOT = { exists = c:XJD } any_scope_state = { day_indies_home = yes OR = { state_region = s:STATE_CELEBES state_region = s:STATE_MOLUCCAS state_region = s:STATE_SUNDA_ISLANDS } } }
+		ordered_scope_state = {
+			limit = { day_indies_home = yes OR = { state_region = s:STATE_CELEBES state_region = s:STATE_MOLUCCAS state_region = s:STATE_SUNDA_ISLANDS } }
+			order_by = state_population
+			position = 0
+			save_scope_as = indies_seat_xjd
+		}
+		create_country = { origin = root tag = XJD state = scope:indies_seat_xjd }
+		if = {
+			limit = { exists = c:XJD }
+			create_diplomatic_pact = { country = c:XJD type = colony }
+			c:XJD ?= {
+				if = {
+					limit = { day_manageable = yes }
+					DAY_subject_laws_effect = yes
+					DAY_subject_strategy_effect = yes
+				}
+			}
+		}
+	}
+	if = {
+		limit = { c:XJD ?= { day_manageable = yes } }
+		every_scope_state = {
+			limit = { day_indies_home = yes OR = { state_region = s:STATE_CELEBES state_region = s:STATE_MOLUCCAS state_region = s:STATE_SUNDA_ISLANDS } }
+			set_state_owner = c:XJD
+		}
+	}
+}
+day_indies_xje = {
+	if = {
+		limit = { NOT = { exists = c:XJE } any_scope_state = { day_indies_home = yes OR = { state_region = s:STATE_WEST_JAVA state_region = s:STATE_CENTRAL_JAVA state_region = s:STATE_EAST_JAVA } } }
+		ordered_scope_state = {
+			limit = { day_indies_home = yes OR = { state_region = s:STATE_WEST_JAVA state_region = s:STATE_CENTRAL_JAVA state_region = s:STATE_EAST_JAVA } }
+			order_by = state_population
+			position = 0
+			save_scope_as = indies_seat_xje
+		}
+		create_country = { origin = root tag = XJE state = scope:indies_seat_xje }
+		if = {
+			limit = { exists = c:XJE }
+			create_diplomatic_pact = { country = c:XJE type = colony }
+			c:XJE ?= {
+				if = {
+					limit = { day_manageable = yes }
+					DAY_subject_laws_effect = yes
+					DAY_subject_strategy_effect = yes
+				}
+			}
+		}
+	}
+	if = {
+		limit = { c:XJE ?= { day_manageable = yes } }
+		every_scope_state = {
+			limit = { day_indies_home = yes OR = { state_region = s:STATE_WEST_JAVA state_region = s:STATE_CENTRAL_JAVA state_region = s:STATE_EAST_JAVA } }
+			set_state_owner = c:XJE
+		}
+	}
+}
+day_indies_xjf = {
+	if = {
+		limit = { NOT = { exists = c:XJF } any_scope_state = { day_indies_home = yes OR = { state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } } }
+		ordered_scope_state = {
+			limit = { day_indies_home = yes OR = { state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } }
+			order_by = state_population
+			position = 0
+			save_scope_as = indies_seat_xjf
+		}
+		create_country = { origin = root tag = XJF state = scope:indies_seat_xjf }
+		if = {
+			limit = { exists = c:XJF }
+			create_diplomatic_pact = { country = c:XJF type = colony }
+			c:XJF ?= {
+				if = {
+					limit = { day_manageable = yes }
+					DAY_subject_laws_effect = yes
+					DAY_subject_strategy_effect = yes
+				}
+			}
+		}
+	}
+	if = {
+		limit = { c:XJF ?= { day_manageable = yes } }
+		every_scope_state = {
+			limit = { day_indies_home = yes OR = { state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } }
+			set_state_owner = c:XJF
+		}
+	}
+}
+day_indies_hzn = {
+	if = {
+		limit = { NOT = { exists = c:HZN } any_scope_state = { day_indies_home = yes OR = { state_region = s:STATE_WEST_BORNEO state_region = s:STATE_EAST_BORNEO state_region = s:STATE_NORTH_BORNEO state_region = s:STATE_CELEBES state_region = s:STATE_MOLUCCAS state_region = s:STATE_SUNDA_ISLANDS state_region = s:STATE_WEST_JAVA state_region = s:STATE_CENTRAL_JAVA state_region = s:STATE_EAST_JAVA state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } } }
+		ordered_scope_state = {
+			limit = { day_indies_home = yes OR = { state_region = s:STATE_WEST_BORNEO state_region = s:STATE_EAST_BORNEO state_region = s:STATE_NORTH_BORNEO state_region = s:STATE_CELEBES state_region = s:STATE_MOLUCCAS state_region = s:STATE_SUNDA_ISLANDS state_region = s:STATE_WEST_JAVA state_region = s:STATE_CENTRAL_JAVA state_region = s:STATE_EAST_JAVA state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } }
+			order_by = state_population
+			position = 0
+			save_scope_as = indies_seat_hzn
+		}
+		create_country = { origin = root tag = HZN state = scope:indies_seat_hzn }
+		if = {
+			limit = { exists = c:HZN }
+			create_diplomatic_pact = { country = c:HZN type = dominion }
+			c:HZN ?= {
+				if = {
+					limit = { day_manageable = yes }
+					DAY_subject_laws_effect = yes
+					DAY_subject_strategy_effect = yes
+				}
+			}
+		}
+	}
+	if = {
+		limit = { c:HZN ?= { day_manageable = yes } }
+		every_scope_state = {
+			limit = { day_indies_home = yes OR = { state_region = s:STATE_WEST_BORNEO state_region = s:STATE_EAST_BORNEO state_region = s:STATE_NORTH_BORNEO state_region = s:STATE_CELEBES state_region = s:STATE_MOLUCCAS state_region = s:STATE_SUNDA_ISLANDS state_region = s:STATE_WEST_JAVA state_region = s:STATE_CENTRAL_JAVA state_region = s:STATE_EAST_JAVA state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } }
+			set_state_owner = c:HZN
+		}
+	}
+}

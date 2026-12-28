@@ -196,6 +196,12 @@ day_give_kanak_ready = {
 	c:DAY ?= { is_at_war = no }
 	OR = { AND = { c:XJS ?= this s:STATE_KANAK = { any_scope_state = { day_handover_land = { TO = c:XJS } } } } }
 }
+day_give_kenya_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJB ?= this s:STATE_KENYA = { any_scope_state = { day_handover_land = { TO = c:XJB } } } } }
+}
 day_give_kurnool_ready = {
 	day_manageable = yes
 	is_at_war = no
@@ -435,4 +441,16 @@ day_give_west_micronesia_ready = {
 	is_at_war = no
 	c:DAY ?= { is_at_war = no }
 	OR = { AND = { c:XJS ?= this s:STATE_WEST_MICRONESIA = { any_scope_state = { day_handover_land = { TO = c:XJS } } } } }
+}
+day_give_zambezia_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJB ?= this s:STATE_ZAMBEZIA = { any_scope_state = { day_handover_land = { TO = c:XJB } } } } }
+}
+day_give_zanzibar_ready = {
+	day_manageable = yes
+	is_at_war = no
+	c:DAY ?= { is_at_war = no }
+	OR = { AND = { c:XJB ?= this s:STATE_ZANZIBAR = { any_scope_state = { day_handover_land = { TO = c:XJB } } } } }
 }

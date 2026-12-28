@@ -1,0 +1,240 @@
+﻿dye_peace = {
+	is_at_war = no is_diplomatic_play_committed_participant = no
+}
+
+dye_can_tonkin = {
+	has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_red } OR = { NOT = { has_variable = dye_done_red } NOT = { has_claim = s:STATE_TONKIN } } s:STATE_TONKIN = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } } } NOT = { has_variable = dr_r_pending } dye_peace = yes
+}
+
+dye_can_annam = {
+	has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_red } OR = { NOT = { has_variable = dye_done_red } NOT = { has_claim = s:STATE_ANNAM } } s:STATE_ANNAM = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } } } NOT = { has_variable = dr_r_pending } dye_peace = yes
+}
+
+dye_can_cambodia = {
+	has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_mekong } OR = { NOT = { has_variable = dye_done_mekong } NOT = { has_claim = s:STATE_CAMBODIA } } s:STATE_CAMBODIA = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } } } NOT = { has_variable = dr_r_pending } dye_peace = yes
+}
+
+dye_can_mekong = {
+	has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_mekong } OR = { NOT = { has_variable = dye_done_mekong } NOT = { has_claim = s:STATE_MEKONG } } s:STATE_MEKONG = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } } } NOT = { has_variable = dr_r_pending } dye_peace = yes
+}
+
+dye_can_mandalay = {
+	has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_irra } OR = { NOT = { has_variable = dye_done_irra } NOT = { has_claim = s:STATE_MANDALAY } } s:STATE_MANDALAY = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } } } NOT = { has_variable = dr_r_pending } dye_peace = yes
+}
+
+dye_can_pegu = {
+	has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_irra } OR = { NOT = { has_variable = dye_done_irra } NOT = { has_claim = s:STATE_PEGU } } s:STATE_PEGU = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } } } NOT = { has_variable = dr_r_pending } dye_peace = yes
+}
+
+dye_can_chiang_mai = {
+	has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_siam } OR = { NOT = { has_variable = dye_done_siam } NOT = { has_claim = s:STATE_CHIANG_MAI } } s:STATE_CHIANG_MAI = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } } } NOT = { has_variable = dr_r_pending } dye_peace = yes
+}
+
+dye_can_bangkok = {
+	has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_siam } OR = { NOT = { has_variable = dye_done_siam } NOT = { has_claim = s:STATE_BANGKOK } } s:STATE_BANGKOK = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } } } NOT = { has_variable = dr_r_pending } dye_peace = yes
+}
+
+dye_deal_buyer = {
+	c:DAY ?= this is_subject = no country_rank >= rank_value:major_power in_default = no dye_peace = yes
+}
+
+dye_deal_open = {
+	dye_deal_buyer = yes has_journal_entry = je_dr_rivers NOT = { has_variable = dr_r_pending }
+}
+
+dye_deal_side = {
+	is_player = no dye_peace = yes is_revolutionary = no is_secessionist = no NOT = { c:DAY ?= this }
+}
+
+dye_deal_small = {
+	num_states <= 6
+	country_rank < rank_value:major_power
+	NOT = { country_rank = rank_value:unrecognized_major_power }
+	OR = { is_country_type = recognized is_country_type = unrecognized }
+	modifier:country_cannot_be_subjugated_bool ?= no
+	NOR = {
+		any_subject_or_below = { count > 2 }
+		any_subject_or_below = { OR = { num_states > 2 is_player = yes dye_peace = no } }
+	}
+}
+
+dye_deal_eligible = {
+	is_treaty_port = no
+	owner = {
+		dye_deal_side = yes
+		NOR = {
+			is_direct_subject_of = c:DAY
+			is_subject_type = subject_type_personal_union
+			is_subject_type = subject_type_crown_land
+			is_subject_type = subject_type_chartered_company
+		}
+		OR = { is_subject = no overlord ?= { dye_deal_side = yes OR = { is_subject = no day_manageable = yes } } }
+	}
+	OR = {
+		owner = { is_subject = no is_country_type = decentralized }
+		AND = { is_capital = yes owner = { dye_deal_small = yes } }
+		AND = { is_capital = no owner = { any_scope_state = { is_capital = yes is_treaty_port = no } } }
+	}
+}
+
+dye_can_kor_peace = {
+	dye_deal_buyer = yes has_journal_entry = je_dye_east NOT = { c:KOR ?= { is_subject_of = c:DAY } } s:STATE_SEOUL = { any_scope_state = { dye_deal_eligible = yes is_capital = yes c:KOR ?= owner } }
+}
+
+dye_deal_lord = {
+	exists = scope:river_lord scope:river_host ?= { is_subject = yes is_direct_subject_of = scope:river_lord }
+}
+
+dye_deal_pass = {
+	dye_deal_lord = yes scope:river_place ?= { is_capital = yes }
+}
+
+dye_deal_protect = {
+	scope:river_host ?= { is_subject = no NOT = { is_country_type = decentralized } } scope:river_place ?= { is_capital = yes }
+}
+
+dye_deal_quote = {
+	has_variable = dye_invoice
+	OR = {
+		AND = { var:dye_invoice = 4 dye_deal_pass = yes }
+		AND = { var:dye_invoice = 3 dye_deal_protect = yes }
+		AND = { var:dye_invoice = 2 scope:river_host ?= { is_subject = no is_country_type = decentralized } }
+		AND = { var:dye_invoice = 5 dye_deal_lord = yes scope:river_place ?= { is_capital = no } }
+		AND = { var:dye_invoice = 1 scope:river_place ?= { is_capital = no } scope:river_host ?= { is_subject = no NOT = { is_country_type = decentralized } } }
+	}
+}
+
+dye_deal_valid = {
+	has_variable = dye_window scope:river_place ?= { dye_deal_eligible = yes owner = scope:river_host state_region = scope:river_region } dye_deal_quote = yes
+	OR = {
+		AND = { dye_deal_open = yes OR = { AND = { NOT = { has_variable = dr_settled_red } scope:river_place ?= { state_region = s:STATE_TONKIN } } AND = { NOT = { has_variable = dr_settled_red } scope:river_place ?= { state_region = s:STATE_ANNAM } } AND = { NOT = { has_variable = dr_settled_mekong } scope:river_place ?= { state_region = s:STATE_CAMBODIA } } AND = { NOT = { has_variable = dr_settled_mekong } scope:river_place ?= { state_region = s:STATE_MEKONG } } AND = { NOT = { has_variable = dr_settled_irra } scope:river_place ?= { state_region = s:STATE_MANDALAY } } AND = { NOT = { has_variable = dr_settled_irra } scope:river_place ?= { state_region = s:STATE_PEGU } } AND = { NOT = { has_variable = dr_settled_siam } scope:river_place ?= { state_region = s:STATE_CHIANG_MAI } } AND = { NOT = { has_variable = dr_settled_siam } scope:river_place ?= { state_region = s:STATE_BANGKOK } } } }
+		AND = { dye_deal_buyer = yes has_journal_entry = je_dye_east NOT = { c:KOR ?= { is_subject_of = c:DAY } } scope:river_place ?= { state_region = s:STATE_SEOUL dye_deal_eligible = yes is_capital = yes c:KOR ?= owner } }
+	}
+}
+
+dye_deal_ready = {
+	scope:river_host ?= { OR = { is_country_type = decentralized relations:root >= 50 } }
+	OR = { scope:river_host ?= { is_subject = no } scope:river_lord ?= { relations:root >= 50 } }
+}
+
+dye_deal_funded = {
+	OR = {
+		AND = { var:dye_invoice = 1 gold_reserves >= 1000000 }
+		AND = { var:dye_invoice = 2 gold_reserves >= 300000 }
+		AND = { var:dye_invoice = 3 gold_reserves >= 3000000 }
+		AND = { var:dye_invoice = 4 gold_reserves >= 4000000 }
+		AND = { var:dye_invoice = 5 gold_reserves >= 1500000 }
+	}
+}
+
+dye_deal_aid_ok = {
+	dye_deal_ready = no gold_reserves >= 300000 OR = { gold_reserves >= 600000 NOT = { AND = { dye_deal_lord = yes scope:river_lord ?= { relations:root < 50 NOT = { is_country_type = decentralized } } scope:river_host ?= { relations:root < 50 NOT = { is_country_type = decentralized } } } } }
+}
+
+dye_kor_direct = {
+	c:KOR ?= { day_manageable = yes }
+}
+
+dye_kor_own = {
+	s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } NOT = { s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no NOT = { c:DAY ?= owner } } } }
+}
+
+dye_kor_outside = {
+	NOT = { c:KOR ?= { is_subject_of = c:DAY } } s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } } }
+}
+
+dye_kor_contact = {
+	dye_kor_outside = yes s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no c:KOR ?= owner } }
+}
+
+dye_kor_partner = {
+	dye_kor_contact = yes is_subject = no c:KOR ?= { is_subject = no } OR = { is_in_same_power_bloc = c:KOR any_scope_treaty = { binds = c:KOR any_scope_article = { OR = { has_type = alliance has_type = defensive_pact } } } }
+}
+
+dye_kor_project = {
+	dye_kor_contact = yes is_subject = no c:KOR ?= { is_subject = no dye_deal_side = yes } OR = { dye_kor_partner = yes c:KOR ?= { relations:root >= 25 } }
+}
+
+dye_kor_mode0 = {
+	dye_kor_outside = yes NOT = { dye_kor_partner = yes } s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } owner = { is_subject = no } } } OR = { NOT = { dye_kor_contact = yes } c:KOR ?= { is_subject = no dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } }
+}
+
+dye_can_kor_policy0 = {
+	has_journal_entry = je_dye_east dye_kor_mode0 = yes OR = { NOT = { has_variable = dye_done_kor_policy } NOT = { has_claim = s:STATE_SEOUL } c:KOR ?= { is_subject = no relations:root < 25 } } dye_peace = yes
+}
+
+dye_kor_mode1 = {
+	dye_kor_outside = yes NOT = { dye_kor_partner = yes } s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } owner = { is_subject = yes } } } OR = { NOT = { dye_kor_contact = yes } c:KOR ?= { is_subject = yes dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } }
+}
+
+dye_can_kor_policy1 = {
+	has_journal_entry = je_dye_east dye_kor_mode1 = yes OR = { NOT = { has_variable = dye_done_kor_policy } NOT = { has_claim = s:STATE_SEOUL } } dye_peace = yes
+}
+
+dye_can_kor_allied = {
+	has_journal_entry = je_dye_east dye_kor_project = yes NOT = { has_variable = dye_done_kor_allied } in_default = no gold_reserves >= 300000 c:KOR ?= { dye_peace = yes } dye_peace = yes
+}
+
+dye_can_kor_ward = {
+	has_journal_entry = je_dye_east dye_kor_direct = yes NOT = { has_variable = dye_done_kor_ward } c:KOR ?= { day_can_integrate = yes dye_peace = yes } dye_peace = yes
+}
+
+dye_can_kor_works = {
+	has_journal_entry = je_dye_east dye_kor_own = yes NOT = { c:KOR ?= { is_subject_of = c:DAY } } NOT = { has_variable = dye_done_kor_works } in_default = no gold_reserves >= 150000 dye_peace = yes
+}
+
+dye_jap_direct = {
+	c:JAP ?= { day_manageable = yes }
+}
+
+dye_jap_own = {
+	s:STATE_KANTO = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } NOT = { s:STATE_KANTO = { any_scope_state = { is_treaty_port = no NOT = { c:DAY ?= owner } } } }
+}
+
+dye_jap_outside = {
+	NOT = { c:JAP ?= { is_subject_of = c:DAY } } s:STATE_KANTO = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } } }
+}
+
+dye_jap_contact = {
+	dye_jap_outside = yes s:STATE_KANTO = { any_scope_state = { is_treaty_port = no c:JAP ?= owner } }
+}
+
+dye_jap_partner = {
+	dye_jap_contact = yes is_subject = no c:JAP ?= { is_subject = no } OR = { is_in_same_power_bloc = c:JAP any_scope_treaty = { binds = c:JAP any_scope_article = { OR = { has_type = alliance has_type = defensive_pact } } } }
+}
+
+dye_jap_project = {
+	dye_jap_contact = yes is_subject = no c:JAP ?= { is_subject = no dye_deal_side = yes } OR = { dye_jap_partner = yes c:JAP ?= { relations:root >= 25 } }
+}
+
+dye_jap_mode0 = {
+	dye_jap_outside = yes NOT = { dye_jap_partner = yes } s:STATE_KANTO = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } owner = { is_subject = no } } } OR = { NOT = { dye_jap_contact = yes } c:JAP ?= { is_subject = no dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } }
+}
+
+dye_can_jap_policy0 = {
+	has_journal_entry = je_dye_east dye_jap_mode0 = yes OR = { NOT = { has_variable = dye_done_jap_policy } NOT = { has_claim = s:STATE_KANTO } c:JAP ?= { is_subject = no relations:root < 25 } } dye_peace = yes
+}
+
+dye_jap_mode1 = {
+	dye_jap_outside = yes NOT = { dye_jap_partner = yes } s:STATE_KANTO = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } owner = { dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } owner = { is_subject = yes } } } OR = { NOT = { dye_jap_contact = yes } c:JAP ?= { is_subject = yes dye_deal_side = yes OR = { is_subject = no overlord ?= { dye_deal_side = yes } } } }
+}
+
+dye_can_jap_policy1 = {
+	has_journal_entry = je_dye_east dye_jap_mode1 = yes OR = { NOT = { has_variable = dye_done_jap_policy } NOT = { has_claim = s:STATE_KANTO } } dye_peace = yes
+}
+
+dye_can_jap_allied = {
+	has_journal_entry = je_dye_east dye_jap_project = yes NOT = { has_variable = dye_done_jap_allied } in_default = no gold_reserves >= 300000 c:JAP ?= { dye_peace = yes } dye_peace = yes
+}
+
+dye_can_jap_ward = {
+	has_journal_entry = je_dye_east dye_jap_direct = yes NOT = { has_variable = dye_done_jap_ward } c:JAP ?= { day_can_integrate = yes dye_peace = yes } dye_peace = yes
+}
+
+dye_can_jap_works = {
+	has_journal_entry = je_dye_east dye_jap_own = yes NOT = { c:JAP ?= { is_subject_of = c:DAY } } NOT = { has_variable = dye_done_jap_works } in_default = no gold_reserves >= 150000 dye_peace = yes
+}
+
+dye_show = {
+	OR = { dr_river_gate = yes country_rank >= rank_value:great_power c:KOR ?= { is_subject_of = c:DAY } c:JAP ?= { is_subject_of = c:DAY } dye_kor_own = yes dye_jap_own = yes }
+}

@@ -1,0 +1,163 @@
+﻿dpw_do_open = {
+	if = {
+		limit = { dpw_select = yes }
+		scope:ledger_country = { save_scope_as = dpw_country }
+		set_variable = { name = dpw_review value = scope:dpw_country days = 6 }
+		if = { limit = { dpa_active_civic = yes } trigger_event = { id = day_paths_conflict.1 popup = yes } }
+		else_if = { limit = { dpa_active_crown = yes } trigger_event = { id = day_paths_conflict.2 popup = yes } }
+		else_if = { limit = { dpa_active_red = yes } trigger_event = { id = day_paths_conflict.3 popup = yes } }
+		else_if = { limit = { dpa_active_black = yes } trigger_event = { id = day_paths_conflict.4 popup = yes } }
+	}
+}
+
+dpw_play_1 = {
+	if = {
+		limit = { dpw_confirm_1 = yes }
+		set_variable = dpw_issuing
+		create_diplomatic_play = {
+			target_country = scope:dpw_country
+			type = dp_dpw_federate
+
+		}
+		remove_variable = dpw_issuing
+		if = {
+			limit = { is_diplomatic_play_enemy_of = scope:dpw_country }
+			change_infamy = 5
+			dpf_pressure = yes
+		}
+	}
+}
+
+dpw_war_1 = {
+	if = {
+		limit = { dpw_confirm_1 = yes }
+		set_variable = dpw_issuing
+		create_diplomatic_play = {
+			target_country = scope:dpw_country
+			type = dp_dpw_federate
+			war = yes
+			add_war_goal = { holder = scope:dpw_country type = humiliation primary_demand = yes target_country = c:DAY }
+
+		}
+		remove_variable = dpw_issuing
+		if = {
+			limit = { is_diplomatic_play_enemy_of = scope:dpw_country }
+			change_infamy = 10
+			dpf_pressure = yes
+		}
+	}
+}
+
+dpw_play_2 = {
+	if = {
+		limit = { dpw_confirm_2 = yes }
+		set_variable = dpw_issuing
+		create_diplomatic_play = {
+			target_country = scope:dpw_country
+			type = dp_dpw_crown
+
+		}
+		remove_variable = dpw_issuing
+		if = {
+			limit = { is_diplomatic_play_enemy_of = scope:dpw_country }
+			change_infamy = 5
+			dpf_pressure = yes
+		}
+	}
+}
+
+dpw_war_2 = {
+	if = {
+		limit = { dpw_confirm_2 = yes }
+		set_variable = dpw_issuing
+		create_diplomatic_play = {
+			target_country = scope:dpw_country
+			type = dp_dpw_crown
+			war = yes
+			add_war_goal = { holder = scope:dpw_country type = humiliation primary_demand = yes target_country = c:DAY }
+
+		}
+		remove_variable = dpw_issuing
+		if = {
+			limit = { is_diplomatic_play_enemy_of = scope:dpw_country }
+			change_infamy = 10
+			dpf_pressure = yes
+		}
+	}
+}
+
+dpw_play_3 = {
+	if = {
+		limit = { dpw_confirm_3 = yes }
+		set_variable = dpw_issuing
+		create_diplomatic_play = {
+			target_country = scope:dpw_country
+			type = dp_dpw_workers
+
+		}
+		remove_variable = dpw_issuing
+		if = {
+			limit = { is_diplomatic_play_enemy_of = scope:dpw_country }
+			change_infamy = 5
+			dpf_pressure = yes
+		}
+	}
+}
+
+dpw_war_3 = {
+	if = {
+		limit = { dpw_confirm_3 = yes }
+		set_variable = dpw_issuing
+		create_diplomatic_play = {
+			target_country = scope:dpw_country
+			type = dp_dpw_workers
+			war = yes
+			add_war_goal = { holder = scope:dpw_country type = humiliation primary_demand = yes target_country = c:DAY }
+
+		}
+		remove_variable = dpw_issuing
+		if = {
+			limit = { is_diplomatic_play_enemy_of = scope:dpw_country }
+			change_infamy = 10
+			dpf_pressure = yes
+		}
+	}
+}
+
+dpw_play_4 = {
+	if = {
+		limit = { dpw_confirm_4 = yes }
+		set_variable = dpw_issuing
+		create_diplomatic_play = {
+			target_country = scope:dpw_country
+			type = dp_dpw_subdue
+
+		}
+		remove_variable = dpw_issuing
+		if = {
+			limit = { is_diplomatic_play_enemy_of = scope:dpw_country }
+			change_infamy = 5
+			dpf_pressure = yes
+		}
+	}
+}
+
+dpw_war_4 = {
+	if = {
+		limit = { dpw_confirm_4 = yes }
+		set_variable = dpw_issuing
+		create_diplomatic_play = {
+			target_country = scope:dpw_country
+			type = dp_dpw_subdue
+			war = yes
+			add_war_goal = { holder = scope:dpw_country type = humiliation primary_demand = yes target_country = c:DAY }
+
+		}
+		remove_variable = dpw_issuing
+		if = {
+			limit = { is_diplomatic_play_enemy_of = scope:dpw_country }
+			change_infamy = 10
+			dpf_pressure = yes
+		}
+	}
+}

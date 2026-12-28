@@ -1,133 +1,133 @@
 ﻿gui_skin_day_hz = {
-    category = ui_skin_theme
-    bulk_selection_group = "day_hz"
-    ui_skin = "day_hz"
-    dynamic_weight = {
-        value = 0
-        if = {
-            limit = { c:DAY ?= this }
-            add = 100
-        }
-    }
+	category = ui_skin_theme
+	bulk_selection_group = "day_hz"
+	ui_skin = "day_hz"
+	dynamic_weight = {
+		value = 0
+		if = {
+			limit = { c:DAY ?= this }
+			add = 100
+		}
+	}
 }
 
 papermap_day_hz = {
-    category = papermap_theme
-    bulk_selection_group = "day_hz"
-    papermap_textures_file = "gfx/map/textures/maptextures_day_hz.settings"
-    map_object = {
-        pdxmesh = "papermap_extension_top_mesh"
-        locator = "papermap_extension_top_locator"
-    }
-    map_object = {
-        pdxmesh = "papermap_extension_bottom_mesh"
-        locator = "papermap_extension_bottom_locator"
-    }
-    dynamic_weight = {
-        value = 0
-        if = {
-            limit = { c:DAY ?= this }
-            add = 100
-        }
-    }
+	category = papermap_theme
+	bulk_selection_group = "day_hz"
+	papermap_textures_file = "gfx/map/textures/maptextures_day_hz.settings"
+	map_object = {
+		pdxmesh = "papermap_extension_top_mesh"
+		locator = "papermap_extension_top_locator"
+	}
+	map_object = {
+		pdxmesh = "papermap_extension_bottom_mesh"
+		locator = "papermap_extension_bottom_locator"
+	}
+	dynamic_weight = {
+		value = 0
+		if = {
+			limit = { c:DAY ?= this }
+			add = 100
+		}
+	}
 }
 
 day_hz_table = {
-    category = table_top_theme
-    bulk_selection_group = "day_hz"
-    map_object = {
-        pdxmesh = "day_hz_table_top_mesh"
-        locator = "papermap_table_top_locator"
-    }
-    map_object = {
-        pdxmesh = "day_hz_table_bottom_mesh"
-        locator = "papermap_table_bottom_locator"
-    }
-    dynamic_weight = {
-        value = 0
-        if = {
-            limit = { c:DAY ?= this }
-            add = 100
-        }
-    }
+	category = table_top_theme
+	bulk_selection_group = "day_hz"
+	map_object = {
+		pdxmesh = "day_hz_table_top_mesh"
+		locator = "papermap_table_top_locator"
+	}
+	map_object = {
+		pdxmesh = "day_hz_table_bottom_mesh"
+		locator = "papermap_table_bottom_locator"
+	}
+	dynamic_weight = {
+		value = 0
+		if = {
+			limit = { c:DAY ?= this }
+			add = 100
+		}
+	}
 }
 
 day_hz_abacus = {
-    category = table_asset_1_theme
-    bulk_selection_group = "day_hz"
-    map_object = {
-        pdxmesh = "day_hz_table_abacus_mesh"
-        locator = "papermap_object_1_locator"
-    }
-    dynamic_weight = {
-        value = 0
-        if = {
-            limit = { c:DAY ?= this }
-            add = 100
-        }
-    }
+	category = table_asset_1_theme
+	bulk_selection_group = "day_hz"
+	map_object = {
+		pdxmesh = "day_hz_table_abacus_mesh"
+		locator = "papermap_object_1_locator"
+	}
+	dynamic_weight = {
+		value = 0
+		if = {
+			limit = { c:DAY ?= this }
+			add = 100
+		}
+	}
 }
 
 day_hz_luopan = {
-    category = table_asset_2_theme
-    bulk_selection_group = "day_hz"
-    map_object = {
-        pdxmesh = "day_hz_table_luopan_mesh"
-        locator = "papermap_object_2_locator"
-    }
-    dynamic_weight = {
-        value = 0
-        if = {
-            limit = { c:DAY ?= this }
-            add = 100
-        }
-    }
+	category = table_asset_2_theme
+	bulk_selection_group = "day_hz"
+	map_object = {
+		pdxmesh = "day_hz_table_luopan_mesh"
+		locator = "papermap_object_2_locator"
+	}
+	dynamic_weight = {
+		value = 0
+		if = {
+			limit = { c:DAY ?= this }
+			add = 100
+		}
+	}
 }
 
 day_hz_seal = {
-    category = table_asset_3_theme
-    bulk_selection_group = "day_hz"
-    map_object = {
-        pdxmesh = "day_hz_table_seal_mesh"
-        locator = "papermap_object_3_locator"
-    }
-    dynamic_weight = {
-        value = 0
-        if = {
-            limit = { c:DAY ?= this }
-            add = 100
-        }
-    }
+	category = table_asset_3_theme
+	bulk_selection_group = "day_hz"
+	map_object = {
+		pdxmesh = "day_hz_table_seal_mesh"
+		locator = "papermap_object_3_locator"
+	}
+	dynamic_weight = {
+		value = 0
+		if = {
+			limit = { c:DAY ?= this }
+			add = 100
+		}
+	}
 }
 
 day_hz_scroll = {
-    category = table_asset_4_theme
-    bulk_selection_group = "day_hz"
-    map_object = {
-        pdxmesh = "day_hz_table_scroll_mesh"
-        locator = "papermap_object_4_locator"
-    }
-    dynamic_weight = {
-        value = 0
-        if = {
-            limit = { c:DAY ?= this }
-            add = 100
-        }
-    }
+	category = table_asset_4_theme
+	bulk_selection_group = "day_hz"
+	map_object = {
+		pdxmesh = "day_hz_table_scroll_mesh"
+		locator = "papermap_object_4_locator"
+	}
+	dynamic_weight = {
+		value = 0
+		if = {
+			limit = { c:DAY ?= this }
+			add = 100
+		}
+	}
 }
 
 day_hz_cloth = {
-    category = table_asset_cloth_theme
-    bulk_selection_group = "day_hz"
-    map_object = {
-        pdxmesh = "day_hz_table_cloth_mesh"
-        locator = "papermap_cloth_locator"
-    }
-    dynamic_weight = {
-        value = 0
-        if = {
-            limit = { c:DAY ?= this }
-            add = 100
-        }
-    }
+	category = table_asset_cloth_theme
+	bulk_selection_group = "day_hz"
+	map_object = {
+		pdxmesh = "day_hz_table_cloth_mesh"
+		locator = "papermap_cloth_locator"
+	}
+	dynamic_weight = {
+		value = 0
+		if = {
+			limit = { c:DAY ?= this }
+			add = 100
+		}
+	}
 }

@@ -1,0 +1,91 @@
+﻿dpw_select = {
+	c:DAY ?= this
+	has_journal_entry = je_dx_horizon
+	dwm_opened = yes
+	dpb_pending = no
+	is_target_in_variable_list = { name = dwm_rows target = scope:ledger_country }
+	scope:ledger_country ?= { NOT = { c:DAY ?= this } dwm_in_view = yes is_player = no }
+	NOT = { has_variable = dpw_review }
+	OR = { dpa_active_civic = yes dpa_active_crown = yes dpa_active_red = yes dpa_active_black = yes }
+}
+dpw_ties = {
+	OR = {
+		AND = { is_in_power_bloc = yes c:DAY ?= { is_in_power_bloc = yes } is_in_same_power_bloc = c:DAY }
+		any_scope_treaty = {
+			binds = c:DAY
+			any_scope_article = {
+				OR = { has_type = alliance has_type = defensive_pact has_type = guarantee_independence }
+			}
+		}
+	}
+}
+dpw_busy = {
+	OR = { is_diplomatic_play_enemy_of = c:DAY is_diplomatic_play_ally_of = c:DAY }
+}
+dpw_sovereign = {
+	dws_eligible = yes
+	dws_independent_country = yes
+	is_player = no
+	NOT = { c:DAY ?= this }
+	NOT = { any_subject_or_below = { is_player = yes } }
+}
+dpw_free = {
+	NOT = { has_variable = dpf_guarantee }
+	dpw_sovereign = yes
+	dpw_busy = no
+	dpw_ties = no
+	NOT = { has_truce_with = c:DAY }
+	NOT = { has_modifier = modifier_ryukyu_rivalry_secured_neutrality }
+}
+
+dpw_confirm_1 = {
+	c:DAY ?= this
+	has_journal_entry = je_dx_horizon
+	var:dpw_review ?= scope:dpw_country
+	dpb_pending = no
+	NOT = { has_variable = dpa_paused }
+	has_variable = dpa_project
+	var:dpa_project = 1
+	dpa_active_civic = yes
+	aggressive_diplomatic_plays_permitted = yes
+	scope:dpw_country ?= { NOT = { has_variable = dpf_member } dpw_free = yes dpc_safe_2 = yes dpc_done_2 = no }
+}
+
+dpw_confirm_2 = {
+	c:DAY ?= this
+	has_journal_entry = je_dx_horizon
+	var:dpw_review ?= scope:dpw_country
+	dpb_pending = no
+	NOT = { has_variable = dpa_paused }
+	has_variable = dpa_project
+	var:dpa_project = 2
+	dpa_active_crown = yes
+	aggressive_diplomatic_plays_permitted = yes
+	scope:dpw_country ?= { NOT = { has_variable = dpf_member } dpw_free = yes dpc_safe_5 = yes dpc_done_5 = no }
+}
+
+dpw_confirm_3 = {
+	c:DAY ?= this
+	has_journal_entry = je_dx_horizon
+	var:dpw_review ?= scope:dpw_country
+	dpb_pending = no
+	NOT = { has_variable = dpa_paused }
+	has_variable = dpa_project
+	var:dpa_project = 3
+	dpa_active_red = yes
+	aggressive_diplomatic_plays_permitted = yes
+	scope:dpw_country ?= { NOT = { has_variable = dpf_member } dpw_free = yes dpc_safe_8 = yes dpc_done_8 = no }
+}
+
+dpw_confirm_4 = {
+	c:DAY ?= this
+	has_journal_entry = je_dx_horizon
+	var:dpw_review ?= scope:dpw_country
+	dpb_pending = no
+	NOT = { has_variable = dpa_paused }
+	has_variable = dpa_project
+	var:dpa_project = 4
+	dpa_active_black = yes
+	aggressive_diplomatic_plays_permitted = yes
+	scope:dpw_country ?= { NOT = { has_variable = dpf_member } dpw_free = yes dpc_safe_11 = yes dpc_done_11 = no }
+}

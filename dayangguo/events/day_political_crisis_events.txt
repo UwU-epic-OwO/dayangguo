@@ -32,9 +32,9 @@ day_political_crisis.1 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	option = {
 		name = day_political_crisis.1.a
+		custom_tooltip = rf_overseas
 		hidden_effect = {
 			if = { limit = { NOT = { has_variable = da_settlement } } set_variable = { name = da_settlement value = 1 } }
-			da_record_laws = yes
 		}
 		default_option = yes
 		add_loyalists = {
@@ -90,9 +90,9 @@ day_political_crisis.2 = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	option = {
 		name = day_political_crisis.2.a
+		custom_tooltip = rf_overseas
 		hidden_effect = {
 			if = { limit = { NOT = { has_variable = da_settlement } } set_variable = { name = da_settlement value = 2 } }
-			da_record_laws = yes
 		}
 		default_option = yes
 		every_political_movement = {
@@ -155,10 +155,10 @@ day_political_crisis.3 = {
 	icon = "gfx/interface/icons/event_icons/event_fire.dds"
 	option = {
 		name = day_political_crisis.3.a
+		custom_tooltip = rf_rebuild
 		hidden_effect = {
 			if = { limit = { NOT = { has_variable = da_settlement } } set_variable = { name = da_settlement value = 3 } }
 			if = { limit = { NOT = { has_variable = da_won_war } } set_variable = da_won_war }
-			da_record_laws = yes
 		}
 		default_option = yes
 		every_political_movement = {
@@ -218,10 +218,10 @@ day_political_crisis.4 = {
 	icon = "gfx/interface/icons/event_icons/event_protest.dds"
 	option = {
 		name = day_political_crisis.4.a
+		custom_tooltip = rf_rebuild
 		hidden_effect = {
 			if = { limit = { NOT = { has_variable = da_settlement } } set_variable = { name = da_settlement value = 4 } }
 			if = { limit = { NOT = { has_variable = da_won_war } } set_variable = da_won_war }
-			da_record_laws = yes
 		}
 		default_option = yes
 		change_tag = DAY
@@ -269,10 +269,10 @@ day_political_crisis.5 = {
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 	option = {
 		name = day_political_crisis.5.a
+		custom_tooltip = rf_rebuild
 		hidden_effect = {
 			if = { limit = { NOT = { has_variable = da_settlement } } set_variable = { name = da_settlement value = 5 } }
 			if = { limit = { NOT = { has_variable = da_won_war } } set_variable = da_won_war }
-			da_record_laws = yes
 		}
 		default_option = yes
 		every_political_movement = {
@@ -484,8 +484,10 @@ day_political_crisis.11 = {
 				name = modifier_removed_from_power
 				days = 1825
 			}
-			party = {
-				disband_party = yes
+			# A natural uprising may already have dissolved the rural party.
+			if = {
+				limit = { has_party = yes }
+				party ?= { disband_party = yes }
 			}
 		}
 		call_election = {
@@ -494,9 +496,6 @@ day_political_crisis.11 = {
 	}
 	option = {
 		name = day_political_crisis.11.a
-		hidden_effect = {
-			if = { limit = { NOT = { has_variable = da_side } } set_variable = { name = da_side value = 1 } }
-		}
 		default_option = yes
 		set_variable = side_with_government_var
 		add_journal_entry = {
@@ -524,9 +523,9 @@ day_political_crisis.11 = {
 	}
 	option = {
 		name = day_political_crisis.11.b
+		custom_tooltip = rf_revolt
 		trigger = { exists = scope:day_civil_war_country_scope scope:day_civil_war_country_scope ?= { has_variable = day_civil_war_country_var } }
 		hidden_effect = {
-			if = { limit = { NOT = { has_variable = da_side } } set_variable = { name = da_side value = 2 } }
 			scope:day_civil_war_country_scope ?= { da_copy_book = yes }
 		}
 		hidden_effect = {
@@ -544,9 +543,6 @@ day_political_crisis.11 = {
 	}
 	option = {
 		name = day_political_crisis.11.c
-		hidden_effect = {
-			if = { limit = { NOT = { has_variable = da_side } } set_variable = { name = da_side value = 3 } }
-		}
 		trigger = {
 			ig:ig_industrialists = {
 				ig_clout >= 0.1
@@ -735,6 +731,7 @@ day_political_crisis.31 = {
 }
 
 day_political_crisis.41 = {
+	immediate = { set_variable = fa_lecture }
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
@@ -756,9 +753,7 @@ day_political_crisis.41 = {
 	}
 	option = {
 		name = day_political_crisis.41.a
-		hidden_effect = {
-			if = { limit = { NOT = { has_variable = da_press } } set_variable = { name = da_press value = 1 } }
-		}
+		ig:ig_rural_folk ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
 		default_option = yes
 		random_political_movement = {
 			limit = {
@@ -773,9 +768,7 @@ day_political_crisis.41 = {
 	}
 	option = {
 		name = day_political_crisis.41.b
-		hidden_effect = {
-			if = { limit = { NOT = { has_variable = da_press } } set_variable = { name = da_press value = 2 } }
-		}
+		ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
 		random_political_movement = {
 			limit = {
 				is_political_movement_type = movement_taoyuan
@@ -789,10 +782,7 @@ day_political_crisis.41 = {
 	}
 	option = {
 		name = day_political_crisis.41.c
-		hidden_effect = {
-			if = { limit = { NOT = { has_variable = da_press } } set_variable = { name = da_press value = 3 } }
-		}
-		custom_tooltip = intelligentsia_discovery_tt
+		custom_tooltip = rf_visit
 		hidden_effect = {
 			trigger_event = {
 				id = day_political_crisis.42
@@ -830,6 +820,11 @@ day_political_crisis.42 = {
 	icon = "gfx/interface/icons/event_icons/event_protest.dds"
 	option = {
 		name = day_political_crisis.42.a
+		custom_tooltip = rf_petition_for
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_universal_suffrage } any_interest_group = { law_stance = { law = law_type:law_universal_suffrage value > neutral } } }
+			ordered_interest_group = { limit = { law_stance = { law = law_type:law_universal_suffrage value > neutral } } order_by = ig_clout position = 0 add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+		}
 		hidden_effect = {
 			if = { limit = { NOT = { has_variable = da_petition } } set_variable = { name = da_petition value = 1 } }
 			trigger_event = { id = day_memories.1 days = 23 popup = yes }
@@ -858,6 +853,11 @@ day_political_crisis.42 = {
 	}
 	option = {
 		name = day_political_crisis.42.b
+		custom_tooltip = rf_petition_against
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_universal_suffrage } any_interest_group = { law_stance = { law = law_type:law_universal_suffrage value < neutral } } }
+			ordered_interest_group = { limit = { law_stance = { law = law_type:law_universal_suffrage value < neutral } } order_by = ig_clout position = 0 add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+		}
 		hidden_effect = {
 			if = { limit = { NOT = { has_variable = da_petition } } set_variable = { name = da_petition value = 2 } }
 			trigger_event = { id = day_memories.1 days = 23 popup = yes }
@@ -879,10 +879,12 @@ day_political_crisis.42 = {
 			if = { limit = { NOT = { has_variable = da_petition } } set_variable = { name = da_petition value = 3 } }
 			trigger_event = { id = day_memories.1 days = 23 popup = yes }
 		}
-		add_modifier = {
-			name = modifier_student_petition
-			days = 1825
+		custom_tooltip = rf_petition
+		if = {
+			limit = { OR = { is_enacting_law = law_type:law_census_voting is_enacting_law = law_type:law_universal_suffrage } }
+			add_enactment_modifier = { name = rf_bill }
 		}
+		else = { ig:ig_intelligentsia ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } }
 	}
 }
 
@@ -905,6 +907,7 @@ day_political_crisis.43 = {
 		}
 	}
 	immediate = {
+		set_variable = fa_inquiry
 		ig:ig_rural_folk = {
 			leader = {
 				save_scope_as = corrupt_leader_scope
@@ -916,11 +919,12 @@ day_political_crisis.43 = {
 	}
 	option = {
 		name = day_political_crisis.43.a
+		trigger = { scope:corrupt_leader_scope ?= { is_character_alive = yes is_in_exile_pool = no is_ruler_of_own_country = no is_heir_of_own_country = no is_interest_group_leader = yes } }
+		custom_tooltip = rf_brothers
 		hidden_effect = {
 			if = { limit = { NOT = { has_variable = da_scandal } } set_variable = { name = da_scandal value = 1 } }
 			trigger_event = { id = day_memories.3 days = 17 popup = yes }
 		}
-		default_option = yes
 		trigger_event = {
 			id = day_political_crisis.44
 			popup = yes
@@ -945,6 +949,8 @@ day_political_crisis.43 = {
 	}
 	option = {
 		name = day_political_crisis.43.b
+		trigger = { scope:corrupt_leader_scope ?= { is_character_alive = yes is_in_exile_pool = no is_ruler_of_own_country = no is_heir_of_own_country = no is_interest_group_leader = yes } }
+		custom_tooltip = rf_brothers
 		hidden_effect = {
 			if = { limit = { NOT = { has_variable = da_scandal } } set_variable = { name = da_scandal value = 2 } }
 			trigger_event = { id = day_memories.3 days = 17 popup = yes }
@@ -966,6 +972,7 @@ day_political_crisis.43 = {
 	}
 	option = {
 		name = day_political_crisis.43.c
+		default_option = yes
 		hidden_effect = {
 			if = { limit = { NOT = { has_variable = da_scandal } } set_variable = { name = da_scandal value = 3 } }
 			trigger_event = { id = day_memories.3 days = 17 popup = yes }
@@ -1006,10 +1013,6 @@ day_political_crisis.44 = {
 	}
 	option = {
 		name = day_political_crisis.44.a
-		hidden_effect = {
-			if = { limit = { NOT = { has_variable = da_brothers } } set_variable = { name = da_brothers value = 1 } }
-		}
-		default_option = yes
 		scope:char1_scope ?= {
 			if = {
 				limit = { is_character_alive = yes is_in_exile_pool = no }
@@ -1019,13 +1022,13 @@ day_political_crisis.44 = {
 	}
 	option = {
 		name = day_political_crisis.44.b
-		hidden_effect = {
-			if = { limit = { NOT = { has_variable = da_brothers } } set_variable = { name = da_brothers value = 2 } }
-		}
+		default_option = yes
+		ig:ig_rural_folk ?= { add_modifier = { name = rf_outreach months = 24 } }
 
 	}
 	option = {
 		name = day_political_crisis.44.c
+		ig:ig_rural_folk ?= { add_modifier = { name = db_rebuff months = 24 } }
 		trigger = {
 			scope:char1_scope ?= { is_character_alive = yes is_in_exile_pool = no }
 			scope:char2_scope ?= { is_character_alive = yes is_in_exile_pool = no }

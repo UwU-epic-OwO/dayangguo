@@ -1,0 +1,13 @@
+﻿dwm_kind = {
+	type = country
+	text = { trigger = { c:DAY ?= this } localization_key = dwm_kind_self }
+	text = { trigger = { has_variable = dws_in_realm } localization_key = dwm_kind_subject }
+	text = { trigger = { has_variable = dws_major has_variable = dws_native_gp } localization_key = dwm_kind_gp }
+	text = { trigger = { has_variable = dws_major dws_twenty_pop >= c:DAY.var:dws_world_pop dws_twenty_gdp >= c:DAY.var:dws_world_gdp } localization_key = dwm_kind_both }
+	text = { trigger = { has_variable = dws_major dws_twenty_pop >= c:DAY.var:dws_world_pop } localization_key = dwm_kind_size }
+	text = { trigger = { has_variable = dws_major } localization_key = dwm_kind_wealth }
+	text = { trigger = { has_variable = dws_in_bloc } localization_key = dwm_kind_peer }
+	text = { trigger = { has_variable = dws_sovereign } localization_key = dwm_kind_sovereign }
+	text = { trigger = { has_variable = dws_foreign_subject } localization_key = dwm_kind_foreign }
+	text = { localization_key = dwm_kind_other }
+}

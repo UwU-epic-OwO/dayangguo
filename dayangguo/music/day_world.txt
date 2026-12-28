@@ -23,3 +23,115 @@ mx_day_world_united = {
 	mood = no
 	can_be_interrupted = no
 }
+
+mx_day_world_edict = {
+	music = "file:/music/day_world/day_world_edict.ogg"
+	name = "mx_day_world_edict"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_warsaw = {
+	music = "file:/music/day_world/day_world_warsaw.ogg"
+	name = "mx_day_world_warsaw"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_internationale = {
+	music = "file:/music/day_world/day_world_internationale.ogg"
+	name = "mx_day_world_internationale"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_salvo = {
+	music = "file:/music/day_world/day_world_salvo.ogg"
+	name = "mx_day_world_salvo"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_requiem = {
+	music = "file:/music/day_world/day_world_requiem.ogg"
+	name = "mx_day_world_requiem"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_newworld = {
+	music = "file:/music/day_world/day_world_newworld.ogg"
+	name = "mx_day_world_newworld"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_marseillaise = {
+	music = "file:/music/day_world/day_world_marseillaise.ogg"
+	name = "mx_day_world_marseillaise"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_joy = {
+	music = "file:/music/day_world/day_world_joy.ogg"
+	name = "mx_day_world_joy"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_coalition = {
+	music = "file:/music/day_world/day_world_coalition.ogg"
+	name = "mx_day_world_coalition"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_dispatch = {
+	music = "file:/music/day_world/day_world_dispatch.ogg"
+	name = "mx_day_world_dispatch"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_oath = {
+	music = "file:/music/day_world/day_world_oath.ogg"
+	name = "mx_day_world_oath"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_diadem = {
+	music = "file:/music/day_world/day_world_diadem.ogg"
+	name = "mx_day_world_diadem"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_congress = {
+	music = "file:/music/day_world/day_world_congress.ogg"
+	name = "mx_day_world_congress"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}
+
+mx_day_world_dominion = {
+	music = "file:/music/day_world/day_world_dominion.ogg"
+	name = "mx_day_world_dominion"
+	pause_factor = 0
+	mood = no
+	can_be_interrupted = no
+}

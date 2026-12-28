@@ -1,0 +1,641 @@
+﻿dye_free_red = {
+	scope = country
+	is_valid = { c:DAY ?= this has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_red } dr_pair_red = no }
+}
+
+dye_sent_red = {
+	scope = country
+	is_valid = { c:DAY ?= this has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_red } dr_pair_red = no has_variable = dye_done_red }
+}
+
+dye_missing_tonkin = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_TONKIN = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } } } }
+}
+
+dye_open_tonkin = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_tonkin = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_tonkin = yes }
+}
+
+dye_missing_annam = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_ANNAM = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } } } }
+}
+
+dye_open_annam = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_annam = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_annam = yes }
+}
+
+dye_free_mekong = {
+	scope = country
+	is_valid = { c:DAY ?= this has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_mekong } dr_pair_mekong = no }
+}
+
+dye_sent_mekong = {
+	scope = country
+	is_valid = { c:DAY ?= this has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_mekong } dr_pair_mekong = no has_variable = dye_done_mekong }
+}
+
+dye_missing_cambodia = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_CAMBODIA = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } } } }
+}
+
+dye_open_cambodia = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_cambodia = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_cambodia = yes }
+}
+
+dye_missing_mekong = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_MEKONG = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } } } }
+}
+
+dye_open_mekong = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_mekong = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_mekong = yes }
+}
+
+dye_free_irra = {
+	scope = country
+	is_valid = { c:DAY ?= this has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_irra } dr_pair_irra = no }
+}
+
+dye_sent_irra = {
+	scope = country
+	is_valid = { c:DAY ?= this has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_irra } dr_pair_irra = no has_variable = dye_done_irra }
+}
+
+dye_missing_mandalay = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_MANDALAY = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } } } }
+}
+
+dye_open_mandalay = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_mandalay = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_mandalay = yes }
+}
+
+dye_missing_pegu = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_PEGU = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } } } }
+}
+
+dye_open_pegu = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_pegu = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_pegu = yes }
+}
+
+dye_free_siam = {
+	scope = country
+	is_valid = { c:DAY ?= this has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_siam } dr_pair_siam = no }
+}
+
+dye_sent_siam = {
+	scope = country
+	is_valid = { c:DAY ?= this has_journal_entry = je_dr_rivers NOT = { has_variable = dr_settled_siam } dr_pair_siam = no has_variable = dye_done_siam }
+}
+
+dye_missing_chiang_mai = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_CHIANG_MAI = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } } } }
+}
+
+dye_open_chiang_mai = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_chiang_mai = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_chiang_mai = yes }
+}
+
+dye_missing_bangkok = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_BANGKOK = { any_scope_state = { is_treaty_port = no NOT = { owner = { OR = { c:DAY ?= this is_subject_of = c:DAY } } } } } }
+}
+
+dye_open_bangkok = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_bangkok = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_bangkok = yes }
+}
+
+dye_peace_tonkin = {
+	scope = country
+	is_valid = { dye_deal_open = yes NOT = { has_variable = dr_settled_red } s:STATE_TONKIN = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+	effect = { dye_peace_tonkin = yes }
+}
+
+dye_peace_annam = {
+	scope = country
+	is_valid = { dye_deal_open = yes NOT = { has_variable = dr_settled_red } s:STATE_ANNAM = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+	effect = { dye_peace_annam = yes }
+}
+
+dye_peace_cambodia = {
+	scope = country
+	is_valid = { dye_deal_open = yes NOT = { has_variable = dr_settled_mekong } s:STATE_CAMBODIA = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+	effect = { dye_peace_cambodia = yes }
+}
+
+dye_peace_mekong = {
+	scope = country
+	is_valid = { dye_deal_open = yes NOT = { has_variable = dr_settled_mekong } s:STATE_MEKONG = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+	effect = { dye_peace_mekong = yes }
+}
+
+dye_peace_mandalay = {
+	scope = country
+	is_valid = { dye_deal_open = yes NOT = { has_variable = dr_settled_irra } s:STATE_MANDALAY = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+	effect = { dye_peace_mandalay = yes }
+}
+
+dye_peace_pegu = {
+	scope = country
+	is_valid = { dye_deal_open = yes NOT = { has_variable = dr_settled_irra } s:STATE_PEGU = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+	effect = { dye_peace_pegu = yes }
+}
+
+dye_peace_chiang_mai = {
+	scope = country
+	is_valid = { dye_deal_open = yes NOT = { has_variable = dr_settled_siam } s:STATE_CHIANG_MAI = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+	effect = { dye_peace_chiang_mai = yes }
+}
+
+dye_peace_bangkok = {
+	scope = country
+	is_valid = { dye_deal_open = yes NOT = { has_variable = dr_settled_siam } s:STATE_BANGKOK = { any_scope_state = { dye_deal_eligible = yes } } NOT = { has_variable = dye_window } }
+	effect = { dye_peace_bangkok = yes }
+}
+
+dye_open_kor_peace = {
+	scope = country
+	is_valid = { dye_can_kor_peace = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_kor_peace = yes }
+}
+
+dye_full_kanto = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_KANTO = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_kanto = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_KANTO = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_hokkaido = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_HOKKAIDO = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_hokkaido = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_HOKKAIDO = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_tohoku = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_TOHOKU = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_tohoku = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_TOHOKU = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_tokai = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_TOKAI = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_tokai = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_TOKAI = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_kansai = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_KANSAI = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_kansai = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_KANSAI = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_kyushu = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_KYUSHU = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_kyushu = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_KYUSHU = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_chugoku = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_CHUGOKU = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_chugoku = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_CHUGOKU = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_shikoku = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_SHIKOKU = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_shikoku = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_SHIKOKU = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_kyoto = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_KYOTO = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_kyoto = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_KYOTO = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_hokushinetsu = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_HOKUSHINETSU = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_hokushinetsu = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_HOKUSHINETSU = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_ryukyu_islands = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_RYUKYU_ISLANDS = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_ryukyu_islands = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_RYUKYU_ISLANDS = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_seoul = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_seoul = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_SEOUL = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_busan = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_BUSAN = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_busan = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_BUSAN = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_sariwon = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_SARIWON = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_sariwon = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_SARIWON = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_pyongyang = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_PYONGYANG = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_pyongyang = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_PYONGYANG = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_full_yangho = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_YANGHO = { any_scope_state = { is_treaty_port = no c:DAY ?= owner } } }
+}
+
+dye_part_yangho = {
+	scope = country
+	is_valid = { c:DAY ?= this s:STATE_YANGHO = { any_scope_state = { is_treaty_port = no owner = { day_manageable = yes } } } }
+}
+
+dye_kor_subject = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_direct = yes }
+}
+
+dye_kor_indirect = {
+	scope = country
+	is_valid = { c:DAY ?= this c:KOR ?= { is_subject_of = c:DAY } NOT = { dye_kor_direct = yes } }
+}
+
+dye_kor_local = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_own = yes NOT = { c:KOR ?= { is_subject_of = c:DAY } } }
+}
+
+dye_kor_free = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_contact = yes c:KOR ?= { is_subject = no } NOT = { dye_kor_partner = yes } }
+}
+
+dye_kor_friend = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_partner = yes }
+}
+
+dye_kor_under = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_contact = yes c:KOR ?= { is_subject = yes } }
+}
+
+dye_kor_other = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_outside = yes NOT = { dye_kor_contact = yes } }
+}
+
+dye_kor_held = {
+	scope = country
+	is_valid = { c:DAY ?= this NOR = { dye_kor_outside = yes c:KOR ?= { is_subject_of = c:DAY } dye_kor_own = yes } }
+}
+
+dye_kor_terms = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_contact = yes }
+}
+
+dye_open_kor_policy0 = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_kor_policy0 = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_kor_policy0 = yes }
+}
+
+dye_kor_policy0 = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_mode0 = yes NOT = { has_variable = dye_done_kor_policy } }
+}
+
+dye_kor_policy0_revisit = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_mode0 = yes has_variable = dye_done_kor_policy OR = { NOT = { has_variable = dye_done_kor_policy } NOT = { has_claim = s:STATE_SEOUL } c:KOR ?= { is_subject = no relations:root < 25 } } }
+}
+
+dye_open_kor_policy1 = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_kor_policy1 = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_kor_policy1 = yes }
+}
+
+dye_kor_policy1 = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_mode1 = yes NOT = { dye_kor_mode0 = yes } NOT = { has_variable = dye_done_kor_policy } }
+}
+
+dye_kor_policy1_revisit = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_mode1 = yes NOT = { dye_kor_mode0 = yes } has_variable = dye_done_kor_policy OR = { NOT = { has_variable = dye_done_kor_policy } NOT = { has_claim = s:STATE_SEOUL } } }
+}
+
+dye_kor_issued = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_outside = yes NOT = { dye_kor_partner = yes } has_variable = dye_done_kor_policy }
+}
+
+dye_kor_invite = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_contact = yes c:KOR ?= { is_subject = no } NOT = { dye_kor_partner = yes } NOT = { has_variable = dye_done_kor_allied } }
+}
+
+dye_open_kor_allied = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_kor_allied = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_kor_allied = yes }
+}
+
+dye_kor_collab = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_project = yes NOT = { has_variable = dye_done_kor_allied } }
+}
+
+dye_kor_paid = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_project = yes has_variable = dye_done_kor_allied }
+}
+
+dye_open_kor_ward = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_kor_ward = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_kor_ward = yes }
+}
+
+dye_kor_choice = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_direct = yes c:KOR ?= { NOT = { has_variable = day_integration } } NOT = { has_variable = dye_done_kor_ward } }
+}
+
+dye_kor_local_rule = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_direct = yes c:KOR ?= { NOT = { has_variable = day_integration } } has_variable = dye_done_kor_ward }
+}
+
+dye_kor_wait = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_direct = yes c:KOR ?= { has_variable = day_integration has_variable = day_preparation } }
+}
+
+dye_kor_need = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_direct = yes c:KOR ?= { has_variable = day_integration NOT = { has_variable = day_preparation } day_can_absorb = no } }
+}
+
+dye_kor_ready = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_direct = yes c:KOR ?= { has_variable = day_integration day_can_absorb = yes } }
+}
+
+dye_open_kor_works = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_kor_works = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_kor_works = yes }
+}
+
+dye_kor_local_offer = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_own = yes NOT = { c:KOR ?= { is_subject_of = c:DAY } } NOT = { has_variable = dye_done_kor_works } }
+}
+
+dye_kor_built = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_kor_own = yes NOT = { c:KOR ?= { is_subject_of = c:DAY } } has_variable = dye_done_kor_works }
+}
+
+dye_jap_subject = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_direct = yes }
+}
+
+dye_jap_indirect = {
+	scope = country
+	is_valid = { c:DAY ?= this c:JAP ?= { is_subject_of = c:DAY } NOT = { dye_jap_direct = yes } }
+}
+
+dye_jap_local = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_own = yes NOT = { c:JAP ?= { is_subject_of = c:DAY } } }
+}
+
+dye_jap_free = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_contact = yes c:JAP ?= { is_subject = no } NOT = { dye_jap_partner = yes } }
+}
+
+dye_jap_friend = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_partner = yes }
+}
+
+dye_jap_under = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_contact = yes c:JAP ?= { is_subject = yes } }
+}
+
+dye_jap_other = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_outside = yes NOT = { dye_jap_contact = yes } }
+}
+
+dye_jap_held = {
+	scope = country
+	is_valid = { c:DAY ?= this NOR = { dye_jap_outside = yes c:JAP ?= { is_subject_of = c:DAY } dye_jap_own = yes } }
+}
+
+dye_open_jap_policy0 = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_jap_policy0 = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_jap_policy0 = yes }
+}
+
+dye_jap_policy0 = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_mode0 = yes NOT = { has_variable = dye_done_jap_policy } }
+}
+
+dye_jap_policy0_revisit = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_mode0 = yes has_variable = dye_done_jap_policy OR = { NOT = { has_variable = dye_done_jap_policy } NOT = { has_claim = s:STATE_KANTO } c:JAP ?= { is_subject = no relations:root < 25 } } }
+}
+
+dye_open_jap_policy1 = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_jap_policy1 = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_jap_policy1 = yes }
+}
+
+dye_jap_policy1 = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_mode1 = yes NOT = { dye_jap_mode0 = yes } NOT = { has_variable = dye_done_jap_policy } }
+}
+
+dye_jap_policy1_revisit = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_mode1 = yes NOT = { dye_jap_mode0 = yes } has_variable = dye_done_jap_policy OR = { NOT = { has_variable = dye_done_jap_policy } NOT = { has_claim = s:STATE_KANTO } } }
+}
+
+dye_jap_issued = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_outside = yes NOT = { dye_jap_partner = yes } has_variable = dye_done_jap_policy }
+}
+
+dye_jap_invite = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_contact = yes c:JAP ?= { is_subject = no } NOT = { dye_jap_partner = yes } NOT = { has_variable = dye_done_jap_allied } }
+}
+
+dye_open_jap_allied = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_jap_allied = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_jap_allied = yes }
+}
+
+dye_jap_collab = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_project = yes NOT = { has_variable = dye_done_jap_allied } }
+}
+
+dye_jap_paid = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_project = yes has_variable = dye_done_jap_allied }
+}
+
+dye_open_jap_ward = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_jap_ward = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_jap_ward = yes }
+}
+
+dye_jap_choice = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_direct = yes c:JAP ?= { NOT = { has_variable = day_integration } } NOT = { has_variable = dye_done_jap_ward } }
+}
+
+dye_jap_local_rule = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_direct = yes c:JAP ?= { NOT = { has_variable = day_integration } } has_variable = dye_done_jap_ward }
+}
+
+dye_jap_wait = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_direct = yes c:JAP ?= { has_variable = day_integration has_variable = day_preparation } }
+}
+
+dye_jap_need = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_direct = yes c:JAP ?= { has_variable = day_integration NOT = { has_variable = day_preparation } day_can_absorb = no } }
+}
+
+dye_jap_ready = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_direct = yes c:JAP ?= { has_variable = day_integration day_can_absorb = yes } }
+}
+
+dye_open_jap_works = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_can_jap_works = yes NOT = { has_variable = dye_window } }
+	effect = { dye_open_jap_works = yes }
+}
+
+dye_jap_local_offer = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_own = yes NOT = { c:JAP ?= { is_subject_of = c:DAY } } NOT = { has_variable = dye_done_jap_works } }
+}
+
+dye_jap_built = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_jap_own = yes NOT = { c:JAP ?= { is_subject_of = c:DAY } } has_variable = dye_done_jap_works }
+}
+
+dye_peace = {
+	scope = country
+	is_valid = { c:DAY ?= this dye_peace = yes }
+}

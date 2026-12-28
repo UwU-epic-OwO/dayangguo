@@ -28,6 +28,7 @@ day_debates.1 = {
 			set_variable = { name = db_book value = 1 } set_variable = { name = db_type_wait days = 90 }
 		}
 		ig:ig_rural_folk ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_rural_folk ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
 	}
 	option = {
 		name = day_debates.1.b
@@ -37,6 +38,7 @@ day_debates.1 = {
 			set_variable = { name = db_book value = 2 } set_variable = { name = db_type_wait days = 90 }
 		}
 		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_trade_unions ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
 	}
 	option = {
 		name = day_debates.1.c
@@ -46,6 +48,7 @@ day_debates.1 = {
 			set_variable = { name = db_book value = 3 } set_variable = { name = db_type_wait days = 90 }
 		}
 		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_intelligentsia ?= { add_modifier = { name = rf_outreach months = 24 } }
 	}
 }
 
@@ -102,6 +105,7 @@ day_debates.3 = {
 			set_variable = { name = db_editor value = 1 } set_variable = { name = db_strike_wait days = 365 }
 		}
 		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_trade_unions ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
 	}
 	option = {
 		name = day_debates.3.b
@@ -111,6 +115,7 @@ day_debates.3 = {
 			set_variable = { name = db_editor value = 2 } set_variable = { name = db_strike_wait days = 365 }
 		}
 		custom_tooltip = db_mandate_tt
+		ig:ig_intelligentsia ?= { add_modifier = { name = rf_outreach months = 24 } }
 	}
 }
 
@@ -136,18 +141,20 @@ day_debates.4 = {
 		hidden_effect = {
 			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
 			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_strike value = 1 }
+			set_variable = db_strike
 		}
 		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_trade_unions ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
 	}
 	option = {
 		name = day_debates.4.b
 		hidden_effect = {
 			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
 			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_strike value = 2 }
+			set_variable = db_strike
 		}
 		ig:ig_industrialists ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
 	}
 }
 
@@ -170,9 +177,10 @@ day_debates.5 = {
 		hidden_effect = {
 			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
 			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_speaker value = 1 }
+			set_variable = db_speaker
 		}
 		create_character = { template = day_shen_yan_qiu_character_template }
+		ig:ig_trade_unions ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
 	}
 	option = {
 		name = day_debates.5.b
@@ -180,9 +188,10 @@ day_debates.5 = {
 		hidden_effect = {
 			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
 			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_speaker value = 2 }
+			set_variable = db_speaker
 		}
 		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
+		ig:ig_intelligentsia ?= { add_modifier = { name = rf_outreach months = 24 } }
 	}
 }
 
@@ -216,12 +225,7 @@ day_debates.10 = {
 	duration = 3
 	gui_window = day_act_1
 	title = day_debates.10.t
-	desc = { first_valid = {
-		triggered_desc = { trigger = { has_variable = da_route var:da_route = 1 } desc = day_debates.10.d0 }
-		triggered_desc = { trigger = { has_variable = da_route var:da_route = 2 } desc = day_debates.10.d1 }
-		triggered_desc = { trigger = { has_variable = da_route var:da_route = 3 } desc = day_debates.10.d2 }
-		triggered_desc = { desc = day_debates.10.d }
-	} }
+	desc = day_debates.10.d
 	flavor = day_debates.10.f
 	event_image = { video = "day_hz_registry" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
@@ -245,11 +249,7 @@ day_debates.11 = {
 	duration = 3
 	gui_window = day_act_3
 	title = day_debates.11.t
-	desc = { first_valid = {
-		triggered_desc = { trigger = { country_has_voting_franchise = no } desc = day_debates.11.d0 }
-		triggered_desc = { trigger = { has_law_or_variant = law_type:law_universal_suffrage } desc = day_debates.11.d1 }
-		triggered_desc = { desc = day_debates.11.d }
-	} }
+	desc = day_debates.11.d
 	flavor = day_debates.11.f
 	event_image = { video = "day_hz_assembly" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
@@ -264,7 +264,7 @@ day_debates.11 = {
 			set_variable = { name = db_gap days = 42 }
 			set_variable = { name = db_ruling value = 11 } set_variable = { name = db_return_wait days = 180 }
 		}
-		add_modifier = { name = db_roll months = 60 } ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_landowners ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_landowners ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
 	}
 	option = {
 		name = day_debates.11.b
@@ -273,7 +273,7 @@ day_debates.11 = {
 			set_variable = { name = db_gap days = 42 }
 			set_variable = { name = db_ruling value = 12 } set_variable = { name = db_return_wait days = 180 }
 		}
-		add_modifier = { name = db_reserve months = 60 } ig:ig_landowners ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_landowners ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_landowners ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
 	}
 	option = {
 		name = day_debates.11.c
@@ -282,7 +282,7 @@ day_debates.11 = {
 			set_variable = { name = db_gap days = 42 }
 			set_variable = { name = db_ruling value = 13 } set_variable = { name = db_return_wait days = 180 }
 		}
-		add_modifier = { name = db_houses months = 60 } ig:ig_rural_folk ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_rural_folk ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_rural_folk ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
 	}
 }
 
@@ -292,11 +292,7 @@ day_debates.12 = {
 	duration = 3
 	gui_window = day_act_2
 	title = day_debates.12.t
-	desc = { first_valid = {
-		triggered_desc = { trigger = { db_crown = no } desc = day_debates.12.d0 }
-		triggered_desc = { trigger = { ruler ?= { is_character_alive = yes is_in_exile_pool = no has_template = day_zhao_jing_lan_character_template } has_variable = da_had_zhao } desc = day_debates.12.d1 }
-		triggered_desc = { desc = day_debates.12.d }
-	} }
+	desc = day_debates.12.d
 	flavor = day_debates.12.f
 	event_image = { video = "day_hz_court" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
@@ -311,7 +307,7 @@ day_debates.12 = {
 			set_variable = { name = db_gap days = 42 }
 			set_variable = { name = db_ruling value = 21 } set_variable = { name = db_return_wait days = 180 }
 		}
-		add_modifier = { name = db_seal months = 60 } ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
 	}
 	option = {
 		name = day_debates.12.b
@@ -320,7 +316,7 @@ day_debates.12 = {
 			set_variable = { name = db_gap days = 42 }
 			set_variable = { name = db_ruling value = 22 } set_variable = { name = db_return_wait days = 180 }
 		}
-		add_modifier = { name = db_sign months = 60 } ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
 	}
 }
 
@@ -330,10 +326,7 @@ day_debates.13 = {
 	duration = 3
 	gui_window = day_act_2
 	title = day_debates.13.t
-	desc = { first_valid = {
-		triggered_desc = { trigger = { has_law_or_variant = law_type:law_guaranteed_liberties } desc = day_debates.13.d0 }
-		triggered_desc = { desc = day_debates.13.d }
-	} }
+	desc = day_debates.13.d
 	flavor = day_debates.13.f
 	event_image = { video = "day_hz_quay" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
@@ -348,7 +341,7 @@ day_debates.13 = {
 			set_variable = { name = db_gap days = 42 }
 			set_variable = { name = db_ruling value = 31 } set_variable = { name = db_return_wait days = 180 }
 		}
-		add_modifier = { name = db_civil months = 60 } ig:ig_rural_folk ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_rural_folk ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_rural_folk ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
 	}
 	option = {
 		name = day_debates.13.b
@@ -357,7 +350,7 @@ day_debates.13 = {
 			set_variable = { name = db_gap days = 42 }
 			set_variable = { name = db_ruling value = 32 } set_variable = { name = db_return_wait days = 180 }
 		}
-		add_modifier = { name = db_zone months = 60 } ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_rural_folk ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_rural_folk ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
 	}
 }
 
@@ -367,11 +360,7 @@ day_debates.14 = {
 	duration = 3
 	gui_window = day_act_2
 	title = day_debates.14.t
-	desc = { first_valid = {
-		triggered_desc = { trigger = { db_debt = yes } desc = day_debates.14.d0 }
-		triggered_desc = { trigger = { db_public = yes } desc = day_debates.14.d1 }
-		triggered_desc = { desc = day_debates.14.d }
-	} }
+	desc = day_debates.14.d
 	flavor = day_debates.14.f
 	event_image = { video = "day_hz_guild" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
@@ -386,7 +375,7 @@ day_debates.14 = {
 			set_variable = { name = db_gap days = 42 }
 			set_variable = { name = db_ruling value = 41 } set_variable = { name = db_return_wait days = 180 }
 		}
-		add_modifier = { name = db_labour months = 60 } ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_trade_unions ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
 	}
 	option = {
 		name = day_debates.14.b
@@ -395,7 +384,7 @@ day_debates.14 = {
 			set_variable = { name = db_gap days = 42 }
 			set_variable = { name = db_ruling value = 42 } set_variable = { name = db_return_wait days = 180 }
 		}
-		add_modifier = { name = db_shares months = 60 } ig:ig_rural_folk ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_rural_folk ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_rural_folk ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
 	}
 }
 
@@ -405,10 +394,7 @@ day_debates.15 = {
 	duration = 3
 	gui_window = day_act_2
 	title = day_debates.15.t
-	desc = { first_valid = {
-		triggered_desc = { trigger = { db_public = yes } desc = day_debates.15.d0 }
-		triggered_desc = { desc = day_debates.15.d }
-	} }
+	desc = day_debates.15.d
 	flavor = day_debates.15.f
 	event_image = { video = "day_hz_council" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
@@ -423,7 +409,7 @@ day_debates.15 = {
 			set_variable = { name = db_gap days = 42 }
 			set_variable = { name = db_ruling value = 51 } set_variable = { name = db_return_wait days = 180 }
 		}
-		add_modifier = { name = db_lease months = 60 } ig:ig_industrialists ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_industrialists ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
 	}
 	option = {
 		name = day_debates.15.b
@@ -432,7 +418,7 @@ day_debates.15 = {
 			set_variable = { name = db_gap days = 42 }
 			set_variable = { name = db_ruling value = 52 } set_variable = { name = db_return_wait days = 180 }
 		}
-		add_modifier = { name = db_fleet months = 60 } ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
 	}
 }
 
@@ -457,7 +443,7 @@ day_debates.16 = {
 			set_variable = { name = db_gap days = 42 }
 			set_variable = { name = db_ruling value = 61 } set_variable = { name = db_return_wait days = 180 }
 		}
-		add_modifier = { name = db_minutes months = 60 } ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
 	}
 	option = {
 		name = day_debates.16.b
@@ -466,7 +452,7 @@ day_debates.16 = {
 			set_variable = { name = db_gap days = 42 }
 			set_variable = { name = db_ruling value = 62 } set_variable = { name = db_return_wait days = 180 }
 		}
-		add_modifier = { name = db_seal months = 60 } ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } }
+		ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
 	}
 }
 
@@ -509,7 +495,7 @@ day_debates.20 = {
 		hidden_effect = {
 			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
 			set_variable = { name = db_gap days = 42 }
-			set_variable = db_report
+			set_variable = db_report remove_variable = db_ruling
 		}
 	}
 }

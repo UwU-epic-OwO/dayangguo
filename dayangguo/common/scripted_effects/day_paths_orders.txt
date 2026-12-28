@@ -1,0 +1,482 @@
+﻿dpb_discard_quote = {
+	if = { limit = { has_variable = dpb_quote } remove_variable = dpb_quote } if = { limit = { has_variable = dpb_parent } remove_variable = dpb_parent } if = { limit = { has_variable = dpb_domain } remove_variable = dpb_domain } if = { limit = { has_variable = dpb_size } remove_variable = dpb_size } if = { limit = { has_variable = dpb_children } remove_variable = dpb_children } if = { limit = { has_variable = dpb_states } remove_variable = dpb_states }
+	if = { limit = { has_variable_list = dpb_holdings } clear_variable_list = dpb_holdings }
+	if = { limit = { has_variable_list = dpb_dependents } clear_variable_list = dpb_dependents }
+}
+dpb_clear_batch = {
+	if = {
+		limit = { has_variable_list = dpb_targets }
+		every_in_list = { variable = dpb_targets dpb_discard_quote = yes }
+		clear_variable_list = dpb_targets
+	}
+	if = { limit = { has_variable = dpb_sealed } remove_variable = dpb_sealed }
+	set_variable = { name = dpb_total value = 0 }
+	set_variable = { name = dpb_size_n value = 0 }
+	set_variable = { name = dpb_batch_pop value = 0 }
+	set_variable = { name = dpb_batch_gdp value = 0 }
+}
+dpb_cancel_order = {
+	dpb_clear_batch = yes
+	if = { limit = { has_variable = dpw_review } remove_variable = dpw_review }
+	if = { limit = { has_variable = dpb_action } remove_variable = dpb_action } if = { limit = { has_variable = dpb_filter } remove_variable = dpb_filter } if = { limit = { has_variable = dpb_grant } remove_variable = dpb_grant } if = { limit = { has_variable = dpb_result } remove_variable = dpb_result }
+	if = { limit = { has_variable_list = dws_all }
+		every_in_list = { variable = dws_all if = { limit = { has_variable = dpb_skip } remove_variable = dpb_skip } if = { limit = { has_variable = dpb_eligible } remove_variable = dpb_eligible } if = { limit = { has_variable = dpb_missing } remove_variable = dpb_missing } }
+	}
+}
+dpb_census = {
+	set_variable = { name = dpb_pop value = 0 }
+	set_variable = { name = dpb_gdp value = 0 }
+	set_variable = { name = dpb_missing_n value = 0 }
+	if = { limit = { has_variable = dpb_hegemony } remove_variable = dpb_hegemony } if = { limit = { has_variable = dpb_final } remove_variable = dpb_final }
+	every_in_list = {
+		variable = dws_all
+		if = { limit = { has_variable = dpb_eligible } remove_variable = dpb_eligible } if = { limit = { has_variable = dpb_missing } remove_variable = dpb_missing }
+		save_temporary_scope_as = dpb_state
+		if = { limit = { dpb_met = yes }
+			c:DAY = { change_variable = { name = dpb_pop add = scope:dpb_state.var:dws_own_pop } change_variable = { name = dpb_gdp add = scope:dpb_state.var:dws_own_gdp } }
+		}
+		else_if = { limit = { has_variable = dws_major }
+			set_variable = dpb_missing
+			c:DAY = { change_variable = { name = dpb_missing_n add = 1 } }
+		}
+	}
+	set_variable = { name = dpb_pp value = dpb_pop_pct } set_variable = { name = dpb_gp value = dpb_gdp_pct }
+	if = { limit = { var:dpb_pp >= 85 var:dpb_gp >= 85 var:dpb_missing_n = 0 dpb_met = yes } set_variable = dpb_final }
+	if = { limit = { var:dpa_project = 4 var:dws_realm_gp >= 65 var:dws_realm_pp >= 60
+			army_power_projection > 0 NOT = { any_country = { army_power_projection > c:DAY.dpb_force } }
+		} set_variable = dpb_hegemony }
+	if = { limit = { dpb_mode = yes }
+		every_in_list = { variable = dws_all
+			set_variable = { name = dpb_cost value = dpb_price }
+			if = { limit = { dpb_allowed = yes } set_variable = dpb_eligible }
+		}
+	}
+}
+dpb_mark = {
+	if = { limit = { has_variable = dpb_eligible NOT = { has_variable = dpb_skip } }
+		dpb_discard_quote = yes
+		set_variable = { name = dpb_states value = dpb_states } set_variable = { name = dpb_children value = dpb_children }
+		save_temporary_scope_as = dpb_owner
+		every_scope_state = {
+			save_temporary_scope_as = dpb_land
+			scope:dpb_owner = { add_to_variable_list = { name = dpb_holdings target = scope:dpb_land } }
+		}
+		every_subject_or_below = {
+			save_temporary_scope_as = dpb_child
+			scope:dpb_owner = { add_to_variable_list = { name = dpb_dependents target = scope:dpb_child } }
+		}
+		set_variable = { name = dpb_quote value = var:dpb_cost } set_variable = { name = dpb_domain value = var:dws_tree_pop } set_variable = { name = dpb_size value = var:dws_own_pop }
+		if = { limit = { is_subject = yes } set_variable = { name = dpb_parent value = overlord } }
+		save_temporary_scope_as = dpb_line
+		c:DAY = {
+			add_to_variable_list = { name = dpb_targets target = scope:dpb_line }
+			change_variable = { name = dpb_total add = scope:dpb_line.var:dpb_quote }
+			change_variable = { name = dpb_batch_pop add = scope:dpb_line.var:dws_own_pop }
+			change_variable = { name = dpb_batch_gdp add = scope:dpb_line.var:dws_own_gdp }
+			change_variable = { name = dpb_size_n add = 1 }
+		}
+	}
+}
+
+
+dpb_deliver = {
+	save_temporary_scope_as = dpb_line
+	c:DAY = { set_variable = { name = dpb_debit value = scope:dpb_line.var:dpb_quote } }
+	if = {
+		limit = { dpb_match = yes }
+		if = { limit = { c:DAY = { has_variable = dpb_action var:dpb_action = 1 } } dpc_apply_1 = yes }
+		else_if = { limit = { c:DAY = { has_variable = dpb_action var:dpb_action = 2 } } dpc_apply_2 = yes }
+		else_if = { limit = { c:DAY = { has_variable = dpb_action var:dpb_action = 3 } } dpc_apply_3 = yes }
+		else_if = { limit = { c:DAY = { has_variable = dpb_action var:dpb_action = 4 } } dpc_apply_4 = yes }
+		else_if = { limit = { c:DAY = { has_variable = dpb_action var:dpb_action = 5 } } dpc_apply_5 = yes }
+		else_if = { limit = { c:DAY = { has_variable = dpb_action var:dpb_action = 6 } } dpc_apply_6 = yes }
+		else_if = { limit = { c:DAY = { has_variable = dpb_action var:dpb_action = 7 } } dpc_apply_7 = yes }
+		else_if = { limit = { c:DAY = { has_variable = dpb_action var:dpb_action = 8 } } dpc_apply_8 = yes }
+		else_if = { limit = { c:DAY = { has_variable = dpb_action var:dpb_action = 9 } } dpc_apply_9 = yes }
+		else_if = { limit = { c:DAY = { has_variable = dpb_action var:dpb_action = 10 } } dpc_apply_10 = yes }
+		else_if = { limit = { c:DAY = { has_variable = dpb_action var:dpb_action = 11 } } dpc_apply_11 = yes }
+		else_if = { limit = { c:DAY = { has_variable = dpb_action var:dpb_action = 12 } } dpc_apply_12 = yes }
+		c:DAY = {
+			if = {
+				limit = { OR = {
+						scope:dpb_line ?= { dpb_done = yes }
+						AND = {
+							OR = { var:dpb_action = 3 var:dpb_action = 6 var:dpb_action = 12 }
+							NOT = { exists = scope:dpb_line }
+						}
+					} }
+				add_treasury = { value = var:dpb_debit multiply = -1 }
+				change_variable = { name = dpb_paid add = var:dpb_debit } change_variable = { name = dpb_succeeded add = 1 }
+				if = { limit = { NOR = { var:dpb_action = 3 var:dpb_action = 6 var:dpb_action = 12 } }
+					scope:dpb_line ?= { add_treasury = c:DAY.var:dpb_debit }
+				}
+			}
+		}
+	}
+	c:DAY = { remove_variable = dpb_debit }
+}
+dpb_submit = {
+	set_variable = { name = dpb_seen value = 0 }
+	set_variable = { name = dpb_succeeded value = 0 }
+	set_variable = { name = dpb_paid value = 0 }
+	set_variable = { name = dpb_requested value = var:dpb_size_n }
+	dws_refresh = yes
+	dpb_census = yes
+	every_in_list = {
+		variable = dpb_targets
+		limit = { dpb_unchanged = yes }
+		c:DAY = { change_variable = { name = dpb_seen add = 1 } }
+	}
+	if = {
+		limit = { var:dpb_seen = var:dpb_size_n var:dpb_seen > 0 gold_reserves >= var:dpb_total in_default = no }
+		ordered_in_list = { variable = dpb_targets order_by = dpb_leaves_first dpb_deliver = yes }
+	}
+	remove_variable = dpb_seen
+	dpb_clear_batch = yes
+	if = { limit = { has_variable = dpb_filter } remove_variable = dpb_filter }
+	set_variable = dpb_result
+	dwm_scan = yes
+	# Only a completed settlement can open the project. A universal result
+	# goes straight to its finale. A guarantee alone creates no shared crown.
+	if = {
+		limit = {
+			var:dpb_succeeded > 0
+			dpb_mode = yes
+			NOR = { has_variable = dpf_arming has_variable = dpf_at_war }
+			OR = { NOT = { has_variable = dpf_route } var:dpf_route ?= var:dpa_project }
+			OR = { NOT = { var:dpa_project = 2 } var:dpb_action = 5 }
+			any_in_list = { variable = dws_all dpb_met = no }
+		}
+		dpf_news_open = yes
+	}
+}
+
+
+dpb_do_name_civic = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no dpa_active_civic = yes has_variable = dpb_final dpb_met = yes NOT = { has_variable = dpa_title } }
+		dwm_scan = yes
+		if = { limit = { dpa_active_civic = yes has_variable = dpb_final dpb_met = yes NOT = { has_variable = dpa_title } } set_variable = { name = dpa_title value = 1 } }
+	}
+}
+
+dpb_do_name_red = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no dpa_active_red = yes has_variable = dpb_final dpb_met = yes NOT = { has_variable = dpa_title } }
+		dwm_scan = yes
+		if = { limit = { dpa_active_red = yes has_variable = dpb_final dpb_met = yes NOT = { has_variable = dpa_title } } set_variable = { name = dpa_title value = 3 } }
+	}
+}
+
+dpb_do_restore = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no has_variable = dpa_title }
+		remove_variable = dpa_title
+	}
+}
+
+dpb_do_select_1 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no dpa_active_civic = yes NOT = { AND = { has_variable = dpb_action var:dpb_action = 1 } } }
+		dpb_cancel_order = yes
+		set_variable = { name = dpb_action value = 1 }
+		set_variable = { name = dpb_filter value = 0 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_scan = yes
+	}
+}
+
+dpb_do_select_2 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no dpa_active_civic = yes NOT = { AND = { has_variable = dpb_action var:dpb_action = 2 } } }
+		dpb_cancel_order = yes
+		set_variable = { name = dpb_action value = 2 }
+		set_variable = { name = dpb_filter value = 0 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_scan = yes
+	}
+}
+
+dpb_do_select_3 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no dpa_active_civic = yes NOT = { AND = { has_variable = dpb_action var:dpb_action = 3 } } }
+		dpb_cancel_order = yes
+		set_variable = { name = dpb_action value = 3 }
+		set_variable = { name = dpb_filter value = 0 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_scan = yes
+	}
+}
+
+dpb_do_select_4 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no dpa_active_crown = yes NOT = { AND = { has_variable = dpb_action var:dpb_action = 4 } } }
+		dpb_cancel_order = yes
+		set_variable = { name = dpb_action value = 4 }
+		set_variable = { name = dpb_filter value = 0 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_scan = yes
+	}
+}
+
+dpb_do_select_5 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no dpa_active_crown = yes NOT = { AND = { has_variable = dpb_action var:dpb_action = 5 } } }
+		dpb_cancel_order = yes
+		set_variable = { name = dpb_action value = 5 }
+		set_variable = { name = dpb_filter value = 0 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_scan = yes
+	}
+}
+
+dpb_do_select_6 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no dpa_active_crown = yes NOT = { AND = { has_variable = dpb_action var:dpb_action = 6 } } }
+		dpb_cancel_order = yes
+		set_variable = { name = dpb_action value = 6 }
+		set_variable = { name = dpb_filter value = 0 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_scan = yes
+	}
+}
+
+dpb_do_select_7 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no dpa_active_red = yes NOT = { AND = { has_variable = dpb_action var:dpb_action = 7 } } }
+		dpb_cancel_order = yes
+		set_variable = { name = dpb_action value = 7 }
+		set_variable = { name = dpb_filter value = 0 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_scan = yes
+	}
+}
+
+dpb_do_select_8 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no dpa_active_red = yes NOT = { AND = { has_variable = dpb_action var:dpb_action = 8 } } }
+		dpb_cancel_order = yes
+		set_variable = { name = dpb_action value = 8 }
+		set_variable = { name = dpb_filter value = 0 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_scan = yes
+	}
+}
+
+dpb_do_select_9 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no dpa_active_red = yes NOT = { AND = { has_variable = dpb_action var:dpb_action = 9 } } }
+		dpb_cancel_order = yes
+		set_variable = { name = dpb_action value = 9 }
+		set_variable = { name = dpb_filter value = 0 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_scan = yes
+	}
+}
+
+dpb_do_select_10 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no dpa_active_black = yes NOT = { AND = { has_variable = dpb_action var:dpb_action = 10 } } }
+		dpb_cancel_order = yes
+		set_variable = { name = dpb_action value = 10 }
+		set_variable = { name = dpb_filter value = 0 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_scan = yes
+	}
+}
+
+dpb_do_select_11 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no dpa_active_black = yes NOT = { AND = { has_variable = dpb_action var:dpb_action = 11 } } }
+		dpb_cancel_order = yes
+		set_variable = { name = dpb_action value = 11 }
+		set_variable = { name = dpb_filter value = 0 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_scan = yes
+	}
+}
+
+dpb_do_select_12 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no dpa_active_black = yes NOT = { AND = { has_variable = dpb_action var:dpb_action = 12 } } }
+		dpb_cancel_order = yes
+		set_variable = { name = dpb_action value = 12 }
+		set_variable = { name = dpb_filter value = 0 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_scan = yes
+	}
+}
+
+dpb_do_filter_1 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes  }
+		set_variable = { name = dpb_filter value = 1 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_list = yes
+	}
+}
+
+dpb_do_filter_2 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes  }
+		set_variable = { name = dpb_filter value = 2 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_list = yes
+	}
+}
+
+dpb_do_filter_3 = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = yes }
+		set_variable = { name = dpb_filter value = 3 }
+		set_variable = { name = dwm_view value = 3 }
+		set_variable = { name = dwm_page value = 1 }
+		dwm_list = yes
+	}
+}
+
+dpb_do_grant = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = no var:dpb_action < 9 NOT = { has_variable = dpb_grant } }
+		set_variable = dpb_grant
+		dwm_scan = yes
+	}
+}
+
+dpb_do_regular = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = no has_variable = dpb_grant }
+		remove_variable = dpb_grant
+		dwm_scan = yes
+	}
+}
+
+dpb_do_maintain = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpa_active_red = yes dpb_pending = no NOT = { has_variable = dpc_maintain } }
+		dpc_maintain_on = yes
+	}
+}
+
+dpb_do_stop = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpa_active_red = yes dpb_pending = no has_variable = dpc_maintain }
+		dpc_maintain_off = yes
+	}
+}
+
+dpb_do_protect = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no is_target_in_variable_list = { name = dwm_rows target = scope:ledger_country } scope:ledger_country ?= { dwm_in_view = yes } scope:ledger_country ?= { dpc_can_protect_crown = yes } }
+		scope:ledger_country = { dpc_protect_crown = yes }
+	}
+}
+
+dpb_do_revoke = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_pending = no is_target_in_variable_list = { name = dwm_rows target = scope:ledger_country } scope:ledger_country ?= { dwm_in_view = yes } scope:ledger_country ?= { dpc_can_revoke = yes } }
+		scope:ledger_country = { dpc_revoke = yes }
+		dwm_scan = yes
+	}
+}
+
+dpb_do_skip = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = no is_target_in_variable_list = { name = dwm_rows target = scope:ledger_country } scope:ledger_country ?= { dwm_in_view = yes } scope:ledger_country ?= { NOT = { c:DAY ?= this } NOT = { has_variable = dpb_skip } } }
+		scope:ledger_country = { set_variable = dpb_skip }
+		dwm_list = yes
+	}
+}
+
+dpb_do_include = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = no is_target_in_variable_list = { name = dwm_rows target = scope:ledger_country } scope:ledger_country ?= { dwm_in_view = yes } scope:ledger_country ?= { NOT = { c:DAY ?= this } has_variable = dpb_skip } }
+		scope:ledger_country = { remove_variable = dpb_skip }
+		dwm_list = yes
+	}
+}
+
+dpb_do_all = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = no any_in_list = { variable = dws_all has_variable = dpb_eligible NOT = { has_variable = dpb_skip } } }
+		dpb_clear_batch = yes
+		if = { limit = { has_variable = dpb_result } remove_variable = dpb_result }
+		dws_refresh = yes
+		dpb_census = yes
+		every_in_list = { variable = dws_all dpb_mark = yes }
+		if = { limit = { dpb_pending = yes } set_variable = { name = dpb_filter value = 3 }
+			set_variable = { name = dwm_view value = 3 }
+			set_variable = { name = dwm_page value = 1 }
+		}
+		dwm_list = yes
+	}
+}
+
+dpb_do_page = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = no any_in_list = { variable = dwm_rows has_variable = dpb_eligible NOT = { has_variable = dpb_skip } } }
+		dpb_clear_batch = yes
+		if = { limit = { has_variable = dpb_result } remove_variable = dpb_result }
+		dws_refresh = yes
+		dpb_census = yes
+		every_in_list = { variable = dwm_rows dpb_mark = yes }
+		if = { limit = { dpb_pending = yes } set_variable = { name = dpb_filter value = 3 }
+			set_variable = { name = dwm_view value = 3 }
+			set_variable = { name = dwm_page value = 1 }
+		}
+		dwm_list = yes
+	}
+}
+
+dpb_do_one = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = no is_target_in_variable_list = { name = dwm_rows target = scope:ledger_country } scope:ledger_country ?= { dwm_in_view = yes } scope:ledger_country ?= { has_variable = dpb_eligible NOT = { has_variable = dpb_skip } } }
+		dpb_clear_batch = yes
+		if = { limit = { has_variable = dpb_result } remove_variable = dpb_result }
+		dws_refresh = yes
+		dpb_census = yes
+		scope:ledger_country ?= { dpb_mark = yes }
+		if = { limit = { dpb_pending = yes } set_variable = { name = dpb_filter value = 3 }
+			set_variable = { name = dwm_view value = 3 }
+			set_variable = { name = dwm_page value = 1 }
+		}
+		dwm_list = yes
+	}
+}
+
+dpb_do_seal = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = yes NOT = { has_variable = dpb_sealed } gold_reserves >= var:dpb_total in_default = no }
+		set_variable = dpb_sealed
+	}
+}
+
+dpb_do_confirm = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = yes has_variable = dpb_sealed gold_reserves >= var:dpb_total in_default = no }
+		dpb_submit = yes
+	}
+}
+
+dpb_do_cancel = {
+	if = {
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = yes  }
+		dpb_clear_batch = yes
+		if = { limit = { has_variable = dpb_filter } remove_variable = dpb_filter }
+		dwm_list = yes
+	}
+}

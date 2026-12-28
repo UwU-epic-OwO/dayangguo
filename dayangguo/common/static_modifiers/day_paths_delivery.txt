@@ -1,0 +1,14 @@
+﻿dpc_grant = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	country_construction_add = 10
+}
+
+dpc_workshops = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
+	building_group_bg_manufacturing_throughput_add = 0.05
+}
+
+dpc_devolution = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_bureaucracy_add = 100
+}

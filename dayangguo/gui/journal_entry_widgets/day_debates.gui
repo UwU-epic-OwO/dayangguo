@@ -65,4 +65,187 @@
 			text = "db_now"
 		}
 	}
+	# BEGIN DOMESTIC
+	ignoreinvisible = yes
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "fa_bill"
+		tooltip = "fa_bill_tip"
+		visible = "[GetScriptedGui('fa_show_bill').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		enabled = "[GetScriptedGui('fa_bill').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_bill').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "fa_manual"
+		tooltip = "fa_control"
+		visible = "[GetScriptedGui('fa_show_manual').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		enabled = "[GetScriptedGui('fa_manual').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_manual').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "fa_auto"
+		tooltip = "fa_control"
+		visible = "[GetScriptedGui('fa_show_auto').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		enabled = "[GetScriptedGui('fa_auto').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_auto').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "fa_open"
+		tooltip = "fa_open_tip"
+		visible = "[GetScriptedGui('fa_show_open').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		enabled = "[GetScriptedGui('fa_open').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_debates.12.t"
+		tooltip = "fa_case_tip"
+		visible = "[GetScriptedGui('fa_show_case_12').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		enabled = "[GetScriptedGui('fa_case_12').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_case_12').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_debates.14.t"
+		tooltip = "fa_case_tip"
+		visible = "[GetScriptedGui('fa_show_case_14').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		enabled = "[GetScriptedGui('fa_case_14').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_case_14').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_debates.15.t"
+		tooltip = "fa_case_tip"
+		visible = "[GetScriptedGui('fa_show_case_15').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		enabled = "[GetScriptedGui('fa_case_15').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_case_15').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_debates.13.t"
+		tooltip = "fa_case_tip"
+		visible = "[GetScriptedGui('fa_show_case_13').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		enabled = "[GetScriptedGui('fa_case_13').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_case_13').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_debates.11.t"
+		tooltip = "fa_case_tip"
+		visible = "[GetScriptedGui('fa_show_case_11').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		enabled = "[GetScriptedGui('fa_case_11').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_case_11').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_debates.16.t"
+		tooltip = "fa_case_tip"
+		visible = "[GetScriptedGui('fa_show_case_16').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		enabled = "[GetScriptedGui('fa_case_16').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_case_16').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "fa_reply"
+		tooltip = "fa_reply_tip"
+		visible = "[GetScriptedGui('fa_show_reply').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		enabled = "[GetScriptedGui('fa_reply').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_reply').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_debates.1.t"
+		tooltip = "fa_press_tip"
+		visible = "[And(GetVariableSystem.HasValue('db_volume', 'papers'), GetScriptedGui('fa_show_press_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+		enabled = "[GetScriptedGui('fa_press_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_press_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_debates.2.t"
+		tooltip = "fa_press_tip"
+		visible = "[And(GetVariableSystem.HasValue('db_volume', 'papers'), GetScriptedGui('fa_show_press_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+		enabled = "[GetScriptedGui('fa_press_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_press_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_debates.3.t"
+		tooltip = "fa_press_tip"
+		visible = "[And(GetVariableSystem.HasValue('db_volume', 'papers'), GetScriptedGui('fa_show_press_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+		enabled = "[GetScriptedGui('fa_press_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_press_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_debates.4.t"
+		tooltip = "fa_press_tip"
+		visible = "[And(GetVariableSystem.HasValue('db_volume', 'papers'), GetScriptedGui('fa_show_press_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+		enabled = "[GetScriptedGui('fa_press_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_press_4').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_debates.5.t"
+		tooltip = "fa_press_tip"
+		visible = "[And(GetVariableSystem.HasValue('db_volume', 'papers'), GetScriptedGui('fa_show_press_5').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+		enabled = "[GetScriptedGui('fa_press_5').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_press_5').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_debates.9.t"
+		tooltip = "fa_press_tip"
+		visible = "[And(GetVariableSystem.HasValue('db_volume', 'papers'), GetScriptedGui('fa_show_press_9').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+		enabled = "[GetScriptedGui('fa_press_9').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_press_9').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_jiangnan.1.t"
+		tooltip = "fa_press_tip"
+		visible = "[And(GetVariableSystem.HasValue('db_volume', 'papers'), GetScriptedGui('fa_show_home_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+		enabled = "[GetScriptedGui('fa_home_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_home_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_jiangnan.2.t"
+		tooltip = "fa_press_tip"
+		visible = "[And(GetVariableSystem.HasValue('db_volume', 'papers'), GetScriptedGui('fa_show_home_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+		enabled = "[GetScriptedGui('fa_home_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_home_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	button = {
+		using = default_button
+		size = { 490 34 }
+		text = "day_jiangnan.3.t"
+		tooltip = "fa_press_tip"
+		visible = "[And(GetVariableSystem.HasValue('db_volume', 'papers'), GetScriptedGui('fa_show_home_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+		enabled = "[GetScriptedGui('fa_home_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_home_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	# END DOMESTIC
 }

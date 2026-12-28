@@ -1,0 +1,30 @@
+﻿dc_charge_31 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_influence_mult = 0.10
+	country_bureaucracy_mult = -0.05
+}
+
+dc_charge_33 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_legitimacy_base_add = 5
+	country_authority_mult = -0.07
+}
+
+dc_charge_35 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_influence_mult = 0.09
+	building_port_throughput_add = -0.05
+}
+
+dc_charge_37 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_authority_mult = 0.08
+	country_legitimacy_base_add = -10
+	country_influence_mult = -0.15
+}
+
+dc_charge_39 = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_influence_mult = 0.06
+	country_bureaucracy_mult = -0.04
+}

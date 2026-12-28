@@ -1,0 +1,309 @@
+﻿namespace = day_paths_politics
+
+day_paths_politics.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 7
+	gui_window = day_act_2
+	title = dpa_civic_title
+	desc = dpa_office
+	flavor = dpa_switch
+	event_image = { video = "day_hz_treaty" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { dpa_present = yes has_variable = dpa_window var:dpa_window = 1 }
+	option = {
+		name = dpa_accept
+		trigger = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 1 dpa_can_start_civic = yes }
+
+		if = {
+			limit = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 1 dpa_can_start_civic = yes }
+			hidden_effect = { dpa_adopt_civic = yes }
+		}
+	}
+	option = { name = dpa_cancel default_option = yes }
+	after = { if = { limit = { has_variable = dpa_window var:dpa_window = 1 } remove_variable = dpa_window } }
+}
+
+day_paths_politics.2 = {
+	type = country_event
+	placement = root.capital
+	duration = 7
+	gui_window = day_act_2
+	title = dpa_crown_title
+	desc = dpa_office
+	flavor = dpa_switch
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { dpa_present = yes has_variable = dpa_window var:dpa_window = 2 }
+	option = {
+		name = dpa_accept
+		trigger = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 2 dpa_can_start_crown = yes }
+
+		if = {
+			limit = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 2 dpa_can_start_crown = yes }
+			hidden_effect = { dpa_adopt_crown = yes }
+		}
+	}
+	option = { name = dpa_cancel default_option = yes }
+	after = { if = { limit = { has_variable = dpa_window var:dpa_window = 2 } remove_variable = dpa_window } }
+}
+
+day_paths_politics.3 = {
+	type = country_event
+	placement = root.capital
+	duration = 7
+	gui_window = day_act_2
+	title = dpa_red_title
+	desc = dpa_office
+	flavor = dpa_switch
+	event_image = { video = "day_hz_guild" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { dpa_present = yes has_variable = dpa_window var:dpa_window = 3 }
+	option = {
+		name = dpa_accept
+		trigger = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 3 dpa_can_start_red = yes }
+
+		if = {
+			limit = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 3 dpa_can_start_red = yes }
+			hidden_effect = { dpa_adopt_red = yes }
+		}
+	}
+	option = { name = dpa_cancel default_option = yes }
+	after = { if = { limit = { has_variable = dpa_window var:dpa_window = 3 } remove_variable = dpa_window } }
+}
+
+day_paths_politics.4 = {
+	type = country_event
+	placement = root.capital
+	duration = 7
+	gui_window = day_act_2
+	title = dpa_black_title
+	desc = dpa_office
+	flavor = dpa_switch
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { dpa_present = yes has_variable = dpa_window var:dpa_window = 4 }
+	option = {
+		name = dpa_accept
+		trigger = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 4 dpa_can_start_black = yes }
+
+		if = {
+			limit = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 4 dpa_can_start_black = yes }
+			hidden_effect = { dpa_adopt_black = yes }
+		}
+	}
+	option = { name = dpa_cancel default_option = yes }
+	after = { if = { limit = { has_variable = dpa_window var:dpa_window = 4 } remove_variable = dpa_window } }
+}
+
+day_paths_politics.5 = {
+	type = country_event
+	placement = root.capital
+	duration = 7
+	gui_window = day_act_2
+	title = dpa_quit_title
+	desc = dpa_office
+	flavor = dpa_quit_body
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { dpa_present = yes has_variable = dpa_window var:dpa_window = 5 }
+	option = {
+		name = dpa_quit
+		trigger = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 5 has_variable = dpa_project }
+
+		if = {
+			limit = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 5 has_variable = dpa_project }
+			hidden_effect = { dpa_exit = yes }
+		}
+	}
+	option = { name = dpa_cancel default_option = yes }
+	after = { if = { limit = { has_variable = dpa_window var:dpa_window = 5 } remove_variable = dpa_window } }
+}
+
+day_paths_politics.6 = {
+	type = country_event
+	placement = root.capital
+	duration = 7
+	gui_window = day_act_2
+	title = dpa_union_title
+	desc = dpa_union_desc
+	flavor = dpa_union_body
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { dpa_union_confirm = yes }
+	option = {
+		name = dpa_union_ratify
+		trigger = { is_player = yes dpa_union_confirm = yes }
+		hidden_effect = { dpa_union_convert = yes }
+	}
+	option = { name = dpa_cancel default_option = yes }
+	after = { if = { limit = { has_variable = dpa_window var:dpa_window = 6 } remove_variable = dpa_window } }
+}
+
+day_paths_politics.11 = {
+	type = country_event
+	placement = root.capital
+	duration = 7
+	gui_window = day_act_3
+	title = dpa_reform_civic_title
+	desc = dpa_reform_civic_desc
+	flavor = dpa_reform_civic_body
+	event_image = { video = "day_hz_treaty" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { dpa_present = yes has_variable = dpa_window var:dpa_window = 11 }
+	option = {
+		name = dpa_pass_civic
+		trigger = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 11 dpa_can_enact_civic = yes }
+		custom_tooltip = dpa_enact_price
+		if = {
+			limit = { dpa_has_union = yes }
+			custom_tooltip = dpa_risk
+			every_subject_or_below = {
+				limit = { dpa_our_union = yes }
+				save_temporary_scope_as = dpa_ward
+				custom_tooltip = dpa_ward
+			}
+		}
+		if = {
+			limit = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 11 dpa_can_enact_civic = yes }
+			dpa_enact_civic = yes
+		}
+	}
+	option = {
+		name = dpa_pass_federal
+		trigger = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 11 dpa_can_enact_federal = yes }
+		custom_tooltip = dpa_enact_price
+		if = {
+			limit = { dpa_has_union = yes }
+			custom_tooltip = dpa_risk
+			every_subject_or_below = {
+				limit = { dpa_our_union = yes }
+				save_temporary_scope_as = dpa_ward
+				custom_tooltip = dpa_ward
+			}
+		}
+		if = {
+			limit = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 11 dpa_can_enact_federal = yes }
+			dpa_enact_federal = yes
+		}
+	}
+	option = { name = dpa_cancel default_option = yes }
+	after = { if = { limit = { has_variable = dpa_window var:dpa_window = 11 } remove_variable = dpa_window } }
+}
+
+day_paths_politics.12 = {
+	type = country_event
+	placement = root.capital
+	duration = 7
+	gui_window = day_act_3
+	title = dpa_reform_crown_title
+	desc = dpa_reform_crown_desc
+	flavor = dpa_reform_crown_body
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { dpa_present = yes has_variable = dpa_window var:dpa_window = 12 }
+	option = {
+		name = dpa_pass_crown
+		trigger = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 12 dpa_can_enact_crown = yes }
+		custom_tooltip = dpa_enact_price
+		if = {
+			limit = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 12 dpa_can_enact_crown = yes }
+			dpa_enact_crown = yes
+		}
+	}
+	option = {
+		name = dpa_pass_social
+		trigger = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 12 dpa_can_enact_social = yes }
+		custom_tooltip = dpa_enact_price
+		if = {
+			limit = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 12 dpa_can_enact_social = yes }
+			dpa_enact_social = yes
+		}
+	}
+	option = { name = dpa_cancel default_option = yes }
+	after = { if = { limit = { has_variable = dpa_window var:dpa_window = 12 } remove_variable = dpa_window } }
+}
+
+day_paths_politics.13 = {
+	type = country_event
+	placement = root.capital
+	duration = 7
+	gui_window = day_act_3
+	title = dpa_reform_red_title
+	desc = dpa_reform_red_desc
+	flavor = dpa_reform_red_body
+	event_image = { video = "day_hz_guild" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { dpa_present = yes has_variable = dpa_window var:dpa_window = 13 }
+	option = {
+		name = dpa_pass_red
+		trigger = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 13 dpa_can_enact_red = yes }
+		custom_tooltip = dpa_enact_price
+		if = {
+			limit = { dpa_has_union = yes }
+			custom_tooltip = dpa_risk
+			every_subject_or_below = {
+				limit = { dpa_our_union = yes }
+				save_temporary_scope_as = dpa_ward
+				custom_tooltip = dpa_ward
+			}
+		}
+		if = {
+			limit = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 13 dpa_can_enact_red = yes }
+			dpa_enact_red = yes
+		}
+	}
+	option = {
+		name = dpa_pass_labour
+		trigger = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 13 dpa_can_enact_labour = yes }
+		custom_tooltip = dpa_enact_price
+		if = {
+			limit = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 13 dpa_can_enact_labour = yes }
+			dpa_enact_labour = yes
+		}
+	}
+	option = {
+		name = dpa_pass_charter
+		trigger = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 13 dpa_can_enact_charter = yes }
+		custom_tooltip = dpa_enact_price
+		if = {
+			limit = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 13 dpa_can_enact_charter = yes }
+			dpa_enact_charter = yes
+		}
+	}
+	option = { name = dpa_cancel default_option = yes }
+	after = { if = { limit = { has_variable = dpa_window var:dpa_window = 13 } remove_variable = dpa_window } }
+}
+
+day_paths_politics.14 = {
+	type = country_event
+	placement = root.capital
+	duration = 7
+	gui_window = day_act_3
+	title = dpa_reform_black_title
+	desc = dpa_reform_black_desc
+	flavor = dpa_reform_black_body
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { dpa_present = yes has_variable = dpa_window var:dpa_window = 14 }
+	option = {
+		name = dpa_pass_black
+		trigger = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 14 dpa_can_enact_black = yes }
+		custom_tooltip = dpa_enact_price
+		if = {
+			limit = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 14 dpa_can_enact_black = yes }
+			dpa_enact_black = yes
+		}
+	}
+	option = {
+		name = dpa_pass_military
+		trigger = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 14 dpa_can_enact_military = yes }
+		custom_tooltip = dpa_enact_price
+		if = {
+			limit = { is_player = yes dpa_present = yes has_variable = dpa_window var:dpa_window = 14 dpa_can_enact_military = yes }
+			dpa_enact_military = yes
+		}
+	}
+	option = { name = dpa_cancel default_option = yes }
+	after = { if = { limit = { has_variable = dpa_window var:dpa_window = 14 } remove_variable = dpa_window } }
+}

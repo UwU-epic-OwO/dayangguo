@@ -1,0 +1,12 @@
+﻿dwm_order = {
+	value = var:dws_own_gdp
+	if = {
+		limit = { c:DAY = { var:dwm_view <= 2 } }
+		value = var:dws_tree_gdp
+		if = { limit = { c:DAY = { has_variable = dwm_people } } value = var:dws_tree_pop }
+	}
+	else_if = { limit = { c:DAY = { has_variable = dwm_people } } value = var:dws_own_pop }
+}
+dwm_page_count = { value = var:dwm_count divide = 8 ceiling = yes min = 1 }
+dwm_upper = { value = var:dwm_page multiply = 8 }
+dwm_lower = { value = dwm_upper subtract = 8 }

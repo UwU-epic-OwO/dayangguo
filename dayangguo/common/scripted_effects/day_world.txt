@@ -32,3 +32,141 @@ dw_issue_3 = {
 		}
 	}
 }
+
+# DAY scope. The caller confirms the milestone. Acknowledgements have no effects.
+
+dpf_news_open = {
+	if = {
+		limit = { c:DAY ?= this dw_route_1 = yes NOT = { has_global_variable = dw_sent_open_1 } NOT = { has_global_variable = dw_sent_win_1 } }
+		set_global_variable = { name = dw_sent_open_1 value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = day_world.10 popup = yes }
+		}
+	}
+	else_if = {
+		limit = { c:DAY ?= this dw_route_2 = yes NOT = { has_global_variable = dw_sent_open_2 } NOT = { has_global_variable = dw_sent_win_2 } any_subject_or_below = { dpc_union = yes } }
+		set_global_variable = { name = dw_sent_open_2 value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = day_world.15 popup = yes }
+		}
+	}
+	else_if = {
+		limit = { c:DAY ?= this dw_route_3 = yes NOT = { has_global_variable = dw_sent_open_3 } NOT = { has_global_variable = dw_sent_win_3 } }
+		set_global_variable = { name = dw_sent_open_3 value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = day_world.17 popup = yes }
+		}
+	}
+	else_if = {
+		limit = { c:DAY ?= this dw_route_4 = yes NOT = { has_global_variable = dw_sent_open_4 } NOT = { has_global_variable = dw_sent_win_4 } }
+		set_global_variable = { name = dw_sent_open_4 value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = day_world.18 popup = yes }
+		}
+	}
+}
+
+dpf_news_win = {
+	if = {
+		limit = { c:DAY ?= this dw_route_1 = yes NOT = { has_global_variable = dw_sent_win_1 } }
+		set_global_variable = { name = dw_sent_win_1 value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = day_world.12 popup = yes }
+		}
+	}
+	else_if = {
+		limit = { c:DAY ?= this dw_route_2 = yes NOT = { has_global_variable = dw_sent_win_2 } }
+		set_global_variable = { name = dw_sent_win_2 value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			if = { limit = { c:DAY ?= { day_id_song = yes } } trigger_event = { id = day_world.21 popup = yes } }
+			else = { trigger_event = { id = day_world.16 popup = yes } }
+		}
+	}
+	else_if = {
+		limit = { c:DAY ?= this dw_route_3 = yes NOT = { has_global_variable = dw_sent_win_3 } }
+		set_global_variable = { name = dw_sent_win_3 value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = day_world.7 popup = yes }
+		}
+	}
+	else_if = {
+		limit = { c:DAY ?= this dw_route_4 = yes NOT = { has_global_variable = dw_sent_win_4 } }
+		set_global_variable = { name = dw_sent_win_4 value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = day_world.9 popup = yes }
+		}
+	}
+}
+
+dpf_news_alliance = {
+	if = {
+		limit = { c:DAY ?= this NOT = { has_global_variable = dw_sent_alliance } }
+		set_global_variable = { name = dw_sent_alliance value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = day_world.13 popup = yes }
+		}
+	}
+}
+
+dpf_news_attack = {
+	if = {
+		limit = { c:DAY ?= this NOT = { has_global_variable = dw_sent_world_war } }
+		if = { limit = { dw_route_1 = yes } set_global_variable = { name = dw_sent_open_1 value = yes } }
+		if = { limit = { dw_route_2 = yes } set_global_variable = { name = dw_sent_open_2 value = yes } }
+		if = { limit = { dw_route_3 = yes } set_global_variable = { name = dw_sent_open_3 value = yes } }
+		if = { limit = { dw_route_4 = yes } set_global_variable = { name = dw_sent_open_4 value = yes } }
+		set_global_variable = { name = dw_sent_world_war value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			if = { limit = { NOT = { c:DAY ?= this } } trigger_event = { id = day_world.14 popup = yes } }
+			else_if = { limit = { dw_route_1 = yes } trigger_event = { id = day_world.11 popup = yes } }
+			else_if = {
+				limit = { dw_route_2 = yes }
+				if = { limit = { c:DAY ?= { day_id_song = yes } } trigger_event = { id = day_world.4 popup = yes } }
+				else = { trigger_event = { id = day_world.5 popup = yes } }
+			}
+			else_if = { limit = { dw_route_3 = yes } trigger_event = { id = day_world.6 popup = yes } }
+			else_if = { limit = { dw_route_4 = yes } trigger_event = { id = day_world.8 popup = yes } }
+			else = { trigger_event = { id = day_world.19 popup = yes } }
+		}
+	}
+}
+
+dpf_news_defend = {
+	if = {
+		limit = { c:DAY ?= this NOT = { has_global_variable = dw_sent_world_war } }
+		if = { limit = { dw_route_1 = yes } set_global_variable = { name = dw_sent_open_1 value = yes } }
+		if = { limit = { dw_route_2 = yes } set_global_variable = { name = dw_sent_open_2 value = yes } }
+		if = { limit = { dw_route_3 = yes } set_global_variable = { name = dw_sent_open_3 value = yes } }
+		if = { limit = { dw_route_4 = yes } set_global_variable = { name = dw_sent_open_4 value = yes } }
+		set_global_variable = { name = dw_sent_world_war value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = day_world.20 popup = yes }
+		}
+	}
+}
+
+dpf_news_neutral = {
+	if = {
+		limit = { c:DAY ?= this NOT = { has_global_variable = dw_sent_world_war } }
+		if = { limit = { dw_route_1 = yes } set_global_variable = { name = dw_sent_open_1 value = yes } }
+		if = { limit = { dw_route_2 = yes } set_global_variable = { name = dw_sent_open_2 value = yes } }
+		if = { limit = { dw_route_3 = yes } set_global_variable = { name = dw_sent_open_3 value = yes } }
+		if = { limit = { dw_route_4 = yes } set_global_variable = { name = dw_sent_open_4 value = yes } }
+		set_global_variable = { name = dw_sent_world_war value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = day_world.19 popup = yes }
+		}
+	}
+}

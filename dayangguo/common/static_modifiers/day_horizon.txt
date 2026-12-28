@@ -110,7 +110,7 @@ dx_solidarity = {
 
 dx_command = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
-	state_construction_mult = 0.08
+	country_authority_mult = 0.08
 	country_legitimacy_base_add = -12
 	country_influence_mult = -0.08
 }

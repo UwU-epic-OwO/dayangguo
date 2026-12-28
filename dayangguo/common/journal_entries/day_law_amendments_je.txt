@@ -8,7 +8,7 @@
 	activation_description = {
 		always = yes
 	}
-	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_constitution.dds"
 
 	scripted_button = je_amendment_yuejiajun_button
 	scripted_button = je_amendment_liangshuifa_button

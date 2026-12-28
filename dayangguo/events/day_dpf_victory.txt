@@ -1,0 +1,51 @@
+﻿namespace = day_dpf_victory
+day_dpf_victory.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 7
+	gui_window = day_act_2
+	title = dpv_title
+	desc = { first_valid = {
+			triggered_desc = { trigger = { exists = scope:dpv_lord } desc = dpv_subject }
+			triggered_desc = { desc = dpv_state }
+		} }
+	flavor = { first_valid = {
+			triggered_desc = { trigger = { scope:dpv_country ?= { c:DAY ?= this } } desc = dpv_home }
+			triggered_desc = { trigger = { scope:dpv_country ?= { OR = { is_player = yes dpc_no_human_dependants = no } } } desc = dpv_human }
+			triggered_desc = { trigger = { scope:dpv_country ?= { dpv_safe = no } } desc = dpv_pause }
+			triggered_desc = { trigger = { scope:dpv_country ?= { dpv_admin = yes is_subject_type = subject_type_personal_union } } desc = dpv_split }
+			triggered_desc = { trigger = { scope:dpv_country ?= { dpv_admin = yes dpv_special = yes } } desc = dpv_convert }
+			triggered_desc = { trigger = { scope:dpv_country ?= { dpv_admin = yes } } desc = dpv_shogun }
+			triggered_desc = { trigger = { scope:dpv_country ?= { c:DAY ?= { dpa_active_red = yes } any_subject_or_below = { is_subject_type = subject_type_personal_union } } } desc = dpv_junior }
+			triggered_desc = { trigger = { scope:dpv_country ?= { dpv_labour = yes } } desc = dpv_sign }
+			triggered_desc = { trigger = { scope:dpv_country ?= { is_subject = yes NOT = { is_subject_of = c:DAY } c:DAY ?= { dpa_active_red = yes } } } desc = dpv_partner }
+			triggered_desc = { trigger = { scope:dpv_country ?= { is_subject = yes NOT = { is_subject_of = c:DAY } } } desc = dpv_foreign }
+			triggered_desc = { trigger = { scope:dpv_country ?= { has_law = law_type:law_bakufu c:DAY ?= { dpa_active_crown = yes } } } desc = dpv_arbitrate }
+			triggered_desc = { desc = dpv_regular }
+		} }
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { dpv_review = yes }
+	option = {
+		name = dpv_amend
+		trigger = { is_player = yes dpv_change_ready = yes }
+		hidden_effect = { if = { limit = { is_player = yes } dpv_recharter = yes } }
+	}
+	option = {
+		name = dpv_ratify
+		trigger = { is_player = yes dpv_sign_ready = yes }
+		hidden_effect = { if = { limit = { is_player = yes } dpv_ratify = yes } }
+	}
+	option = { name = dpv_cancel default_option = yes }
+	after = {
+		if = {
+			limit = { has_variable = dpa_window var:dpa_window = 16 }
+			if = { limit = { has_variable = dpa_window } remove_variable = dpa_window }
+			if = { limit = { has_variable = dpv_path } remove_variable = dpv_path }
+			if = { limit = { has_variable = dpv_country } remove_variable = dpv_country }
+			if = { limit = { has_variable = dpv_price } remove_variable = dpv_price }
+			if = { limit = { has_variable = dpv_change } remove_variable = dpv_change }
+			if = { limit = { has_variable = dpv_sign } remove_variable = dpv_sign }
+		}
+	}
+}

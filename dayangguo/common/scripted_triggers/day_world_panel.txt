@@ -1,0 +1,35 @@
+﻿dwm_in_view = {
+	has_variable = dws_own_pop
+	dws_eligible = yes
+	OR = {
+		c:DAY = { NOT = { has_variable = dpb_filter } }
+		c:DAY = { var:dpb_filter ?= 0 }
+		AND = { c:DAY = { var:dpb_filter ?= 1 } has_variable = dpb_eligible NOT = { has_variable = dpb_skip } }
+		AND = { c:DAY = { var:dpb_filter ?= 2 } has_variable = dpb_missing }
+		AND = { c:DAY = { var:dpb_filter ?= 4 dpb_active = yes } dpb_met = no }
+		AND = { c:DAY = { var:dpb_filter ?= 3 } has_variable = dpb_quote }
+	}
+	OR = {
+		AND = { c:DAY = { var:dwm_view = 0 } has_variable = dws_outside }
+AND = { c:DAY = { var:dwm_view = 1 } has_variable = dws_major }
+AND = { c:DAY = { var:dwm_view = 2 } has_variable = dws_sovereign }
+AND = { c:DAY = { var:dwm_view = 3 } always = yes }
+AND = { c:DAY = { var:dwm_view = 4 } has_variable = dws_in_bloc }
+AND = { c:DAY = { var:dwm_view = 5 } has_variable = dws_in_realm }
+AND = { c:DAY = { var:dwm_view = 6 } has_variable = dwm_pin }
+	}
+}
+dwm_opened = {
+	has_variable = dwm_visible
+	has_variable = dws_ready
+	has_variable = dws_world_pp
+	has_variable = dws_world_gp
+	has_variable = dws_home_pp
+	has_variable = dws_home_gp
+	has_variable = dws_realm_pp
+	has_variable = dws_realm_gp
+	has_variable = dws_bloc_pp
+	has_variable = dws_bloc_gp
+	has_variable = dws_union_pp
+	has_variable = dws_union_gp
+}

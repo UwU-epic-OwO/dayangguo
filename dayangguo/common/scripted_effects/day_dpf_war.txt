@@ -1,0 +1,404 @@
+﻿
+dpf_muster = {
+	if = { limit = { dpf_proposal_1 = yes }
+		set_variable = { name = dpf_route value = 1 }
+	}
+	else_if = { limit = { dpf_proposal_2 = yes }
+		set_variable = { name = dpf_route value = 2 }
+	}
+	else_if = { limit = { dpf_proposal_3 = yes }
+		set_variable = { name = dpf_route value = 3 }
+	}
+	else_if = { limit = { dpf_proposal_4 = yes }
+		set_variable = { name = dpf_route value = 4 }
+	}
+	if = { limit = { has_variable_list = dpf_foes } clear_variable_list = dpf_foes }
+	if = { limit = { has_variable_list = dpf_friends } clear_variable_list = dpf_friends }
+	every_country = {
+		limit = { has_variable = dpf_enemy dpf_war_target = yes }
+		save_temporary_scope_as = dpf_pick
+		c:DAY = { add_to_variable_list = { name = dpf_foes target = scope:dpf_pick } }
+		if = { limit = { has_variable = dpf_planned } remove_variable = dpf_planned }
+		if = { limit = { dpf_claimable = yes } set_variable = dpf_planned }
+	}
+	every_country = {
+		limit = { dpf_war_friend = yes }
+		save_temporary_scope_as = dpf_pick
+		c:DAY = { add_to_variable_list = { name = dpf_friends target = scope:dpf_pick } }
+	}
+}
+dpf_release_muster = {
+	if = {
+		limit = { has_variable_list = dpf_foes }
+		every_in_list = {
+			variable = dpf_foes
+			if = { limit = { has_variable = dpf_planned } remove_variable = dpf_planned }
+			if = { limit = { has_variable = dpf_bound } remove_variable = dpf_bound }
+			if = { limit = { has_variable = dpf_humiliation } remove_variable = dpf_humiliation }
+		}
+		clear_variable_list = dpf_foes
+	}
+	if = { limit = { has_variable_list = dpf_friends } clear_variable_list = dpf_friends }
+	if = { limit = { has_variable = dpf_play } remove_variable = dpf_play }
+	if = { limit = { has_variable = dpf_route } remove_variable = dpf_route }
+	if = { limit = { has_variable = dpf_at_war } remove_variable = dpf_at_war }
+}
+
+dpf_attack = {
+	if = {
+		limit = { dpf_attack_ready = yes }
+		dpf_muster = yes
+		set_variable = { name = dpf_arming value = 1 }
+		var:dpf_leader = { save_scope_as = dpf_chief }
+		set_variable = { name = dpf_issuing value = scope:dpf_chief }
+		if = { limit = { var:dpf_route = 1 scope:dpf_chief = { has_variable = dpf_planned } }
+			create_diplomatic_play = {
+				target_country = scope:dpf_chief
+				type = dp_dpf_federate
+				war = yes
+				add_war_goal = { holder = scope:dpf_chief type = humiliation primary_demand = yes target_country = c:DAY }
+			}
+		}
+		else_if = { limit = { var:dpf_route = 2 scope:dpf_chief = { has_variable = dpf_planned } }
+			create_diplomatic_play = {
+				target_country = scope:dpf_chief
+				type = dp_dpf_crown
+				war = yes
+				add_war_goal = { holder = scope:dpf_chief type = humiliation primary_demand = yes target_country = c:DAY }
+			}
+		}
+		else_if = { limit = { var:dpf_route = 3 scope:dpf_chief = { has_variable = dpf_planned } }
+			create_diplomatic_play = {
+				target_country = scope:dpf_chief
+				type = dp_dpf_workers
+				war = yes
+				add_war_goal = { holder = scope:dpf_chief type = humiliation primary_demand = yes target_country = c:DAY }
+			}
+		}
+		else_if = { limit = { var:dpf_route = 4 scope:dpf_chief = { has_variable = dpf_planned } }
+			create_diplomatic_play = {
+				target_country = scope:dpf_chief
+				type = dp_dpf_subdue
+				war = yes
+				add_war_goal = { holder = scope:dpf_chief type = humiliation primary_demand = yes target_country = c:DAY }
+			}
+		}
+		else = {
+			create_diplomatic_play = {
+				target_country = scope:dpf_chief
+				type = dp_humiliation
+				war = yes
+				add_war_goal = { holder = scope:dpf_chief type = humiliation primary_demand = yes target_country = c:DAY }
+			}
+		}
+		if = { limit = { has_variable = dpf_issuing } remove_variable = dpf_issuing }
+		if = { limit = { has_variable = dpf_arming } remove_variable = dpf_arming }
+		if = { limit = { NOT = { has_variable = dpf_at_war } } dpf_release_muster = yes }
+	}
+}
+
+dpf_defend = {
+	if = {
+		limit = { dpf_defend_ready = yes }
+		dpf_muster = yes
+		set_variable = { name = dpf_arming value = 2 }
+		var:dpf_leader = { save_scope_as = dpf_chief }
+		set_variable = { name = dpf_issuing value = scope:dpf_chief }
+		var:dpf_leader = {
+			create_diplomatic_play = { target_country = c:DAY type = dp_humiliation war = yes }
+		}
+		if = { limit = { has_variable = dpf_issuing } remove_variable = dpf_issuing }
+		if = { limit = { has_variable = dpf_arming } remove_variable = dpf_arming }
+		if = { limit = { NOT = { has_variable = dpf_at_war } } dpf_release_muster = yes }
+	}
+}
+
+dpf_assign_attack = {
+	if = {
+		limit = {
+			target ?= { c:DAY.var:dpf_leader ?= this NOT = { c:DAY ?= this } }
+			initiator ?= { c:DAY ?= this }
+			c:DAY ?= { has_variable = dpf_arming var:dpf_arming = 1 NOT = { has_variable = dpf_play } }
+		}
+		save_scope_as = dpf_match
+		c:DAY = {
+			set_variable = { name = dpf_play value = scope:dpf_match }
+			set_variable = { name = dpf_requested value = 0 } set_variable = { name = dpf_delivered value = 0 } set_variable = { name = dpf_failed value = 0 } set_variable = { name = dpf_unenforced value = 0 }
+			every_country = {
+				limit = { has_variable = dpf_receipt }
+				if = { limit = { has_variable = dpf_receipt } remove_variable = dpf_receipt }
+				if = { limit = { has_variable = dpf_original } remove_variable = dpf_original }
+				if = { limit = { has_variable = dpf_bound } remove_variable = dpf_bound }
+				if = { limit = { has_variable = dpf_humiliation } remove_variable = dpf_humiliation }
+				if = { limit = { has_variable = dpf_recovery } remove_variable = dpf_recovery }
+			}
+			every_in_list = {
+				variable = dpf_foes
+				set_variable = { name = dpf_bound value = scope:dpf_match }
+				set_variable = { name = dpf_original value = c:DAY.var:dpf_route }
+				set_variable = { name = dpf_receipt value = 5 }
+				if = {
+					limit = { c:DAY.var:dpf_leader ?= this NOT = { has_variable = dpf_planned } }
+					set_variable = dpf_humiliation
+				}
+				if = {
+					limit = { has_variable = dpf_planned }
+					set_variable = { name = dpf_receipt value = 1 }
+					c:DAY = { change_variable = { name = dpf_requested add = 1 } }
+				}
+				save_scope_as = dpf_country
+				if = {
+					limit = {
+						NOT = { c:DAY.var:dpf_leader ?= this }
+						NOT = { scope:dpf_match = { any_scope_play_involved = { scope:dpf_country ?= this } } }
+					}
+					scope:dpf_match = { add_target_backers = { scope:dpf_country } }
+				}
+			}
+			if = {
+				limit = { has_variable_list = dpf_friends }
+				every_in_list = {
+					variable = dpf_friends
+					save_scope_as = dpf_country
+					if = {
+						limit = { NOT = { scope:dpf_match = { any_scope_play_involved = { scope:dpf_country ?= this } } } }
+						scope:dpf_match = { add_initiator_backers = { scope:dpf_country } }
+					}
+				}
+			}
+			every_in_list = {
+				variable = dpf_foes
+				limit = { has_variable = dpf_planned NOT = { c:DAY.var:dpf_leader ?= this } }
+				save_scope_as = dpf_country
+				c:DAY = { set_variable = { name = dpf_issuing value = scope:dpf_country } }
+				if = { limit = { var:dpf_original = 1 }
+					scope:dpf_match = {
+						add_war_goal = { holder = c:DAY type = dpf_federate primary_demand = yes target_country = scope:dpf_country }
+					}
+				}
+				else_if = { limit = { var:dpf_original = 2 }
+					scope:dpf_match = {
+						add_war_goal = { holder = c:DAY type = dpf_crown primary_demand = yes target_country = scope:dpf_country }
+					}
+				}
+				else_if = { limit = { var:dpf_original = 3 }
+					scope:dpf_match = {
+						add_war_goal = { holder = c:DAY type = dpf_workers primary_demand = yes target_country = scope:dpf_country }
+					}
+				}
+				else_if = { limit = { var:dpf_original = 4 }
+					scope:dpf_match = {
+						add_war_goal = { holder = c:DAY type = dpf_subdue primary_demand = yes target_country = scope:dpf_country }
+					}
+				}
+			}
+			set_variable = { name = dpf_issuing value = var:dpf_leader }
+		}
+	}
+}
+
+dpf_assign_defend = {
+	if = {
+		limit = {
+			initiator ?= { c:DAY.var:dpf_leader ?= this NOT = { c:DAY ?= this } }
+			target ?= { c:DAY ?= this }
+			c:DAY ?= { has_variable = dpf_arming var:dpf_arming = 2 NOT = { has_variable = dpf_play } }
+		}
+		save_scope_as = dpf_match
+		c:DAY = {
+			set_variable = { name = dpf_play value = scope:dpf_match }
+			set_variable = { name = dpf_requested value = 0 } set_variable = { name = dpf_delivered value = 0 } set_variable = { name = dpf_failed value = 0 } set_variable = { name = dpf_unenforced value = 0 }
+			every_country = {
+				limit = { has_variable = dpf_receipt }
+				if = { limit = { has_variable = dpf_receipt } remove_variable = dpf_receipt }
+				if = { limit = { has_variable = dpf_original } remove_variable = dpf_original }
+				if = { limit = { has_variable = dpf_bound } remove_variable = dpf_bound }
+				if = { limit = { has_variable = dpf_humiliation } remove_variable = dpf_humiliation }
+				if = { limit = { has_variable = dpf_recovery } remove_variable = dpf_recovery }
+			}
+			every_in_list = {
+				variable = dpf_foes
+				set_variable = { name = dpf_bound value = scope:dpf_match }
+				set_variable = { name = dpf_original value = c:DAY.var:dpf_route }
+				set_variable = { name = dpf_receipt value = 5 }
+
+				if = {
+					limit = { has_variable = dpf_planned }
+					set_variable = { name = dpf_receipt value = 1 }
+					c:DAY = { change_variable = { name = dpf_requested add = 1 } }
+				}
+				save_scope_as = dpf_country
+				if = {
+					limit = {
+						NOT = { c:DAY.var:dpf_leader ?= this }
+						NOT = { scope:dpf_match = { any_scope_play_involved = { scope:dpf_country ?= this } } }
+					}
+					scope:dpf_match = { add_initiator_backers = { scope:dpf_country } }
+				}
+			}
+			if = {
+				limit = { has_variable_list = dpf_friends }
+				every_in_list = {
+					variable = dpf_friends
+					save_scope_as = dpf_country
+					if = {
+						limit = { NOT = { scope:dpf_match = { any_scope_play_involved = { scope:dpf_country ?= this } } } }
+						scope:dpf_match = { add_target_backers = { scope:dpf_country } }
+					}
+				}
+			}
+			every_in_list = {
+				variable = dpf_foes
+				limit = { has_variable = dpf_planned  }
+				save_scope_as = dpf_country
+				c:DAY = { set_variable = { name = dpf_issuing value = scope:dpf_country } }
+				if = { limit = { var:dpf_original = 1 }
+					scope:dpf_match = {
+						add_war_goal = { holder = c:DAY type = dpf_federate primary_demand = yes target_country = scope:dpf_country }
+					}
+				}
+				else_if = { limit = { var:dpf_original = 2 }
+					scope:dpf_match = {
+						add_war_goal = { holder = c:DAY type = dpf_crown primary_demand = yes target_country = scope:dpf_country }
+					}
+				}
+				else_if = { limit = { var:dpf_original = 3 }
+					scope:dpf_match = {
+						add_war_goal = { holder = c:DAY type = dpf_workers primary_demand = yes target_country = scope:dpf_country }
+					}
+				}
+				else_if = { limit = { var:dpf_original = 4 }
+					scope:dpf_match = {
+						add_war_goal = { holder = c:DAY type = dpf_subdue primary_demand = yes target_country = scope:dpf_country }
+					}
+				}
+			}
+			set_variable = { name = dpf_issuing value = var:dpf_leader }
+		}
+	}
+}
+
+dpf_mark_started = {
+	if = {
+		limit = {
+			c:DAY.var:dpf_play ?= this
+			c:DAY ?= { has_variable = dpf_arming NOT = { has_variable = dpf_at_war } }
+		}
+		c:DAY = {
+			set_variable = dpf_at_war
+			dpb_cancel_order = yes
+			if = { limit = { var:dpf_arming = 1 } dpf_news_attack = yes }
+			else = { dpf_news_defend = yes }
+			dpf_on_start = yes
+		}
+	}
+}
+
+# Receipt 1 pending, 2 delivered, 3 enforced but blocked, 4 not enforced,
+# 5 no project demand. Results survive cleanup until the next world war.
+dpf_recount = {
+	set_variable = { name = dpf_delivered value = 0 }
+	set_variable = { name = dpf_failed value = 0 }
+	set_variable = { name = dpf_unenforced value = 0 }
+	every_country = {
+		limit = { has_variable = dpf_receipt }
+		if = {
+			limit = { var:dpf_receipt = 2 }
+			c:DAY = { change_variable = { name = dpf_delivered add = 1 } }
+		}
+		else_if = {
+			limit = { var:dpf_receipt = 3 }
+			c:DAY = { change_variable = { name = dpf_failed add = 1 } }
+		}
+	}
+	# Subjects can change sides while on_enforced is still running. Count
+	# after the current receipt is final, even if war_end has already fired.
+	if = {
+		limit = { NOT = { has_variable = dpf_at_war } }
+		set_variable = { name = dpf_unenforced value = var:dpf_requested }
+		change_variable = { name = dpf_unenforced subtract = var:dpf_delivered }
+		change_variable = { name = dpf_unenforced subtract = var:dpf_failed }
+	}
+}
+dpf_close_war = {
+	if = {
+		limit = { c:DAY ?= this has_variable = dpf_at_war }
+		if = {
+			limit = { has_variable_list = dpf_foes }
+			every_in_list = {
+				variable = dpf_foes
+				limit = { has_variable = dpf_receipt var:dpf_receipt = 1 }
+				set_variable = { name = dpf_receipt value = 4 }
+			}
+		}
+		dpf_release_muster = yes
+		dpf_recount = yes
+		dpf_after_war = yes
+	}
+}
+dpf_watch_war = {
+	if = {
+		limit = { c:DAY ?= this has_variable = dpf_at_war dpf_live = no }
+		dpf_close_war = yes
+	}
+}
+dpf_settle = {
+	if = {
+		limit = { dpf_settle_ready = yes }
+		var:dpf_play ?= { resolve_play_for = c:DAY }
+		dpf_watch_war = yes
+		dpf_recount = yes
+	}
+}
+dpf_end = {
+	if = {
+		limit = { dpf_end_ready = yes }
+		var:dpf_play ?= { end_play = yes }
+		dpf_watch_war = yes
+	}
+}
+dpf_recover = {
+	if = {
+		limit = { dpf_recover_ready = yes }
+		scope:ledger_country = {
+			if = { limit = { var:dpf_original = 1 }
+
+				dpc_apply_2 = yes
+				if = {
+					limit = { dpc_done_2 = yes }
+					set_variable = { name = dpf_receipt value = 2 }
+					if = { limit = { has_variable = dpf_recovery } remove_variable = dpf_recovery }
+				}
+			}
+			else_if = { limit = { var:dpf_original = 2 }
+
+				dpc_apply_5 = yes
+				if = {
+					limit = { dpc_done_5 = yes }
+					set_variable = { name = dpf_receipt value = 2 }
+					if = { limit = { has_variable = dpf_recovery } remove_variable = dpf_recovery }
+				}
+			}
+			else_if = { limit = { var:dpf_original = 3 }
+
+				dpc_apply_8 = yes
+				if = {
+					limit = { dpc_done_8 = yes }
+					set_variable = { name = dpf_receipt value = 2 }
+					if = { limit = { has_variable = dpf_recovery } remove_variable = dpf_recovery }
+				}
+			}
+			else_if = { limit = { var:dpf_original = 4 }
+
+				dpc_apply_11 = yes
+				if = {
+					limit = { dpc_done_11 = yes }
+					set_variable = { name = dpf_receipt value = 2 }
+					if = { limit = { has_variable = dpf_recovery } remove_variable = dpf_recovery }
+				}
+			}
+		}
+		dpf_recount = yes
+		dpf_review = yes
+	}
+}

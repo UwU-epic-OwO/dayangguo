@@ -1,0 +1,157 @@
+﻿namespace = day_paths_conflict
+day_paths_conflict.10 = {
+	type = country_event
+	placement = root.capital
+	duration = 5
+	title = dpw_no_result
+	desc = dpw_failure
+	flavor = dpw_explain
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this is_player = yes }
+	option = { name = dpw_note default_option = yes }
+}
+
+day_paths_conflict.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 5
+	gui_window = day_act_3
+	title = dpw_federate_title
+	desc = { first_valid = {
+			triggered_desc = { trigger = { dpw_confirm_1 = yes } desc = dpw_federate_desc }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_sovereign = no } } desc = dpw_ineligible }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_truce_with = c:DAY } } desc = dpw_truce }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_ties = yes } } desc = dpw_ties }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_busy = yes } } desc = dpw_play_busy }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_modifier = modifier_ryukyu_rivalry_secured_neutrality } } desc = dpw_neutral }
+
+			triggered_desc = { desc = dpw_blocked }
+		} }
+	flavor = dpw_federate_body
+	event_image = { video = "day_hz_council" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this exists = scope:dpw_country has_variable = dpw_review }
+	option = {
+		name = dpw_play
+		trigger = { is_player = yes dpw_confirm_1 = yes }
+		custom_tooltip = dpw_play_tip
+		hidden_effect = { if = { limit = { is_player = yes } dpw_play_1 = yes } }
+	}
+	option = {
+		name = dpw_war
+		trigger = { is_player = yes dpw_confirm_1 = yes }
+		custom_tooltip = dpw_war_tip
+		hidden_effect = { if = { limit = { is_player = yes } dpw_war_1 = yes } }
+	}
+	option = { name = dpw_stop default_option = yes }
+	after = { if = { limit = { has_variable = dpw_review } remove_variable = dpw_review } }
+}
+
+day_paths_conflict.2 = {
+	type = country_event
+	placement = root.capital
+	duration = 5
+	gui_window = day_act_3
+	title = dpw_crown_title
+	desc = { first_valid = {
+			triggered_desc = { trigger = { dpw_confirm_2 = yes } desc = dpw_crown_desc }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_sovereign = no } } desc = dpw_ineligible }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_truce_with = c:DAY } } desc = dpw_truce }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_ties = yes } } desc = dpw_ties }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_busy = yes } } desc = dpw_play_busy }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_modifier = modifier_ryukyu_rivalry_secured_neutrality } } desc = dpw_neutral }
+			triggered_desc = { trigger = { OR = { dpc_throne = no scope:dpw_country ?= { has_law = law_type:law_bakufu } } } desc = dpw_wrong_throne }
+			triggered_desc = { desc = dpw_blocked }
+		} }
+	flavor = dpw_crown_body
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this exists = scope:dpw_country has_variable = dpw_review }
+	option = {
+		name = dpw_play
+		trigger = { is_player = yes dpw_confirm_2 = yes }
+		custom_tooltip = dpw_play_tip
+		hidden_effect = { if = { limit = { is_player = yes } dpw_play_2 = yes } }
+	}
+	option = {
+		name = dpw_war
+		trigger = { is_player = yes dpw_confirm_2 = yes }
+		custom_tooltip = dpw_war_tip
+		hidden_effect = { if = { limit = { is_player = yes } dpw_war_2 = yes } }
+	}
+	option = { name = dpw_stop default_option = yes }
+	after = { if = { limit = { has_variable = dpw_review } remove_variable = dpw_review } }
+}
+
+day_paths_conflict.3 = {
+	type = country_event
+	placement = root.capital
+	duration = 5
+	gui_window = day_act_3
+	title = dpw_workers_title
+	desc = { first_valid = {
+			triggered_desc = { trigger = { dpw_confirm_3 = yes } desc = dpw_workers_desc }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_sovereign = no } } desc = dpw_ineligible }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_truce_with = c:DAY } } desc = dpw_truce }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_ties = yes } } desc = dpw_ties }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_busy = yes } } desc = dpw_play_busy }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_modifier = modifier_ryukyu_rivalry_secured_neutrality } } desc = dpw_neutral }
+			triggered_desc = { trigger = { scope:dpw_country ?= { any_subject_or_below = { is_subject_type = subject_type_personal_union } } } desc = dpw_union_law }
+			triggered_desc = { desc = dpw_blocked }
+		} }
+	flavor = dpw_workers_body
+	event_image = { video = "day_hz_guild" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this exists = scope:dpw_country has_variable = dpw_review }
+	option = {
+		name = dpw_play
+		trigger = { is_player = yes dpw_confirm_3 = yes }
+		custom_tooltip = dpw_play_tip
+		hidden_effect = { if = { limit = { is_player = yes } dpw_play_3 = yes } }
+	}
+	option = {
+		name = dpw_war
+		trigger = { is_player = yes dpw_confirm_3 = yes }
+		custom_tooltip = dpw_war_tip
+		hidden_effect = { if = { limit = { is_player = yes } dpw_war_3 = yes } }
+	}
+	option = { name = dpw_stop default_option = yes }
+	after = { if = { limit = { has_variable = dpw_review } remove_variable = dpw_review } }
+}
+
+day_paths_conflict.4 = {
+	type = country_event
+	placement = root.capital
+	duration = 5
+	gui_window = day_act_3
+	title = dpw_subdue_title
+	desc = { first_valid = {
+			triggered_desc = { trigger = { dpw_confirm_4 = yes } desc = dpw_subdue_desc }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_sovereign = no } } desc = dpw_ineligible }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_truce_with = c:DAY } } desc = dpw_truce }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_ties = yes } } desc = dpw_ties }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_busy = yes } } desc = dpw_play_busy }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_modifier = modifier_ryukyu_rivalry_secured_neutrality } } desc = dpw_neutral }
+
+			triggered_desc = { desc = dpw_blocked }
+		} }
+	flavor = dpw_subdue_body
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this exists = scope:dpw_country has_variable = dpw_review }
+	option = {
+		name = dpw_play
+		trigger = { is_player = yes dpw_confirm_4 = yes }
+		custom_tooltip = dpw_play_tip
+		hidden_effect = { if = { limit = { is_player = yes } dpw_play_4 = yes } }
+	}
+	option = {
+		name = dpw_war
+		trigger = { is_player = yes dpw_confirm_4 = yes }
+		custom_tooltip = dpw_war_tip
+		hidden_effect = { if = { limit = { is_player = yes } dpw_war_4 = yes } }
+	}
+	option = { name = dpw_stop default_option = yes }
+	after = { if = { limit = { has_variable = dpw_review } remove_variable = dpw_review } }
+}

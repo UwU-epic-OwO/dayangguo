@@ -279,4 +279,18 @@
 		priority = 8811
 		trigger = { scope:actor ?= { c:DAY ?= this day_id_fallback = yes day_id_mainland = yes } }
 	}
+	dynamic_country_name = {
+		name = day_world_republic
+		adjective = day_world_republic_adj
+		is_main_tag_only = yes
+		priority = 10002
+		trigger = { scope:actor ?= { c:DAY ?= this dpa_name_civic = yes } }
+	}
+	dynamic_country_name = {
+		name = day_world_syndicates
+		adjective = day_world_syndicates_adj
+		is_main_tag_only = yes
+		priority = 10001
+		trigger = { scope:actor ?= { c:DAY ?= this dpa_name_red = yes } }
+	}
 }

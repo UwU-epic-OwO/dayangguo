@@ -4,7 +4,6 @@
 	NOT = { has_variable = character_counts_as_dead }
 }
 dx_liang_speaking = {
-	has_variable = dx_e23 var:dx_e23 = 2
 	any_scope_character = {
 		has_template = day_liang_zhen_duo_character_template
 		dx_present = yes
@@ -13,7 +12,6 @@ dx_liang_speaking = {
 	}
 }
 dx_shen_speaking = {
-	has_variable = db_speaker var:db_speaker = 1
 	any_scope_character = {
 		has_template = day_shen_yan_qiu_character_template
 		dx_present = yes
@@ -77,7 +75,6 @@ dx_right_news = {
 	}
 }
 dx_liang_ready = {
-	has_variable = dx_e22 var:dx_e22 = 2
 	game_date < 1930.1.1
 	has_technology_researched = mass_propaganda
 	any_political_movement = { is_political_movement_type = movement_fascist }
@@ -87,7 +84,6 @@ dx_liang_ready = {
 dx_forum = {
 	OR = {
 		has_variable = db_report
-		has_variable = day_chinese_century_done_var
 		AND = { game_date >= 1910.1.1 country_rank >= rank_value:great_power }
 		game_date >= 1920.1.1
 	}

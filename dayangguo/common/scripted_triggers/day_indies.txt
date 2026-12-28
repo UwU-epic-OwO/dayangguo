@@ -1,0 +1,34 @@
+﻿day_indies_success = {
+	OR = {
+		has_variable = day_indies_victory
+		c:DEI ?= { is_subject_of = c:DAY is_player = no }
+		AND = { has_variable = day_indies_annexed NOT = { exists = c:DEI } }
+	}
+}
+day_indies_island = {
+	OR = { state_region = s:STATE_WEST_BORNEO state_region = s:STATE_EAST_BORNEO state_region = s:STATE_NORTH_BORNEO state_region = s:STATE_CELEBES state_region = s:STATE_MOLUCCAS state_region = s:STATE_SUNDA_ISLANDS state_region = s:STATE_WEST_JAVA state_region = s:STATE_CENTRAL_JAVA state_region = s:STATE_EAST_JAVA state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH }
+	is_treaty_port = no
+}
+day_indies_local = {
+	is_player = no
+	NOR = { c:DAY ?= this c:LAN ?= this c:POR ?= this c:GBR ?= this }
+	NOT = { any_subject_or_below = { is_player = yes } }
+	NOT = { overlord ?= { is_player = yes NOT = { c:DAY ?= this } } }
+	OR = {
+		c:DEI ?= this
+		AND = { exists = c:DEI is_subject_of = c:DEI }
+		day_manageable = yes
+		AND = {
+			is_subject = no
+			country_rank < rank_value:major_power
+			NOT = { country_rank = rank_value:unrecognized_major_power }
+			capital ?= { OR = { state_region = s:STATE_WEST_BORNEO state_region = s:STATE_EAST_BORNEO state_region = s:STATE_NORTH_BORNEO state_region = s:STATE_CELEBES state_region = s:STATE_MOLUCCAS state_region = s:STATE_SUNDA_ISLANDS state_region = s:STATE_WEST_JAVA state_region = s:STATE_CENTRAL_JAVA state_region = s:STATE_EAST_JAVA state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } }
+		}
+	}
+}
+day_indies_home = {
+	day_indies_island = yes
+	c:DAY ?= owner
+	is_capital = no
+	NOT = { c:DAY ?= { has_variable = british_sumatra_deal_var } OR = { state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } }
+}

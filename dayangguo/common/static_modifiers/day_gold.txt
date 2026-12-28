@@ -1,0 +1,5 @@
+﻿dj_mails = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	state_trade_capacity_mult = 0.08
+	country_bureaucracy_mult = -0.03
+}

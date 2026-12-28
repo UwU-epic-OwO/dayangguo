@@ -3,7 +3,7 @@
 	activation_description = {
 		always = yes
 	}
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_survey.dds"
 
 	scripted_button = je_day_integrate_australia
 
@@ -51,7 +51,7 @@ je_populate_frontiers = {
 	activation_description = {
 		always = yes
 	}
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/day_journal/day_je_harvest.dds"
 
 	scripted_button = je_day_integrate_manchuria
 	scripted_button = je_day_integrate_mongolia

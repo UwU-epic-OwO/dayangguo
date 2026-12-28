@@ -1,0 +1,184 @@
+﻿dc_end = {
+	if = { limit = { has_variable = dc_plan } remove_variable = dc_plan }
+	if = { limit = { has_modifier = dc_charge_31 } remove_modifier = dc_charge_31 }
+	if = { limit = { has_modifier = dc_charge_33 } remove_modifier = dc_charge_33 }
+	if = { limit = { has_modifier = dc_charge_35 } remove_modifier = dc_charge_35 }
+	if = { limit = { has_modifier = dc_charge_37 } remove_modifier = dc_charge_37 }
+	if = { limit = { has_modifier = dc_charge_39 } remove_modifier = dc_charge_39 }
+}
+
+dc_review = {
+	if = { limit = { has_variable = dc_plan OR = { dc_power = no NOR = { AND = { has_variable = dc_plan var:dc_plan = 31 dx_civic = yes } AND = { has_variable = dc_plan var:dc_plan = 33 db_crown = yes } AND = { has_variable = dc_plan var:dc_plan = 35 dx_red = yes } AND = { has_variable = dc_plan var:dc_plan = 37 dx_black = yes } AND = { has_variable = dc_plan var:dc_plan = 39 dc_other = yes } } } } dc_end = yes }
+	if = { limit = { has_variable = dc_pick OR = { has_variable = dx_e40 NOR = { AND = { has_variable = dc_pick var:dc_pick = 31 dx_live_31 = yes } AND = { has_variable = dc_pick var:dc_pick = 33 dx_live_33 = yes } AND = { has_variable = dc_pick var:dc_pick = 35 dx_live_35 = yes } AND = { has_variable = dc_pick var:dc_pick = 37 dx_live_37 = yes } } } } remove_variable = dc_pick }
+}
+
+dc_run_31 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes dx_civic = yes NOT = { has_variable = dc_plan } dc_free = yes }
+		set_variable = { name = dc_window days = 30 }
+		trigger_event = { id = day_congress.31 popup = yes }
+	}
+}
+
+dc_run_stop_31 = {
+	if = { limit = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 31 dc_free = yes }
+		dc_end = yes
+	}
+}
+
+dc_run_file_31 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_mixed = yes NOT = { has_variable = dx_e40 } NOT = { has_variable = dc_plan } game_date >= 1912.1.1 dx_live_31 = yes dc_free = yes }
+		set_variable = { name = dc_pick value = 31 }
+	}
+}
+
+dc_run_33 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes db_crown = yes NOT = { has_variable = dc_plan } dc_free = yes }
+		set_variable = { name = dc_window days = 30 }
+		trigger_event = { id = day_congress.33 popup = yes }
+	}
+}
+
+dc_run_stop_33 = {
+	if = { limit = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 33 dc_free = yes }
+		dc_end = yes
+	}
+}
+
+dc_run_file_33 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_mixed = yes NOT = { has_variable = dx_e40 } NOT = { has_variable = dc_plan } game_date >= 1912.1.1 dx_live_33 = yes dc_free = yes }
+		set_variable = { name = dc_pick value = 33 }
+	}
+}
+
+dc_run_35 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes dx_red = yes NOT = { has_variable = dc_plan } dc_free = yes }
+		set_variable = { name = dc_window days = 30 }
+		trigger_event = { id = day_congress.35 popup = yes }
+	}
+}
+
+dc_run_stop_35 = {
+	if = { limit = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 35 dc_free = yes }
+		dc_end = yes
+	}
+}
+
+dc_run_file_35 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_mixed = yes NOT = { has_variable = dx_e40 } NOT = { has_variable = dc_plan } game_date >= 1912.1.1 dx_live_35 = yes dc_free = yes }
+		set_variable = { name = dc_pick value = 35 }
+	}
+}
+
+dc_run_37 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes dx_black = yes NOT = { has_variable = dc_plan } dc_free = yes }
+		set_variable = { name = dc_window days = 30 }
+		trigger_event = { id = day_congress.37 popup = yes }
+	}
+}
+
+dc_run_stop_37 = {
+	if = { limit = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 37 dc_free = yes }
+		dc_end = yes
+	}
+}
+
+dc_run_file_37 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_mixed = yes NOT = { has_variable = dx_e40 } NOT = { has_variable = dc_plan } game_date >= 1912.1.1 dx_live_37 = yes dc_free = yes }
+		set_variable = { name = dc_pick value = 37 }
+	}
+}
+
+dc_run_39 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes dc_other = yes NOT = { has_variable = dc_plan } dc_free = yes }
+		set_variable = { name = dc_window days = 30 }
+		trigger_event = { id = day_congress.39 popup = yes }
+	}
+}
+
+dc_run_stop_39 = {
+	if = { limit = { c:DAY ?= this has_variable = dc_plan var:dc_plan = 39 dc_free = yes }
+		dc_end = yes
+	}
+}
+
+dc_run_pause = {
+	if = { limit = { c:DAY ?= this dc_available = yes NOT = { has_variable = dc_manual } }
+		set_variable = dc_manual
+	}
+}
+
+dc_run_resume = {
+	if = { limit = { c:DAY ?= this dc_available = yes has_variable = dc_manual }
+		remove_variable = dc_manual
+	}
+}
+
+dc_run_step_1 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan NOT = { var:dc_plan = 39 } NOT = { has_variable = dx_e1 }  dc_free = yes }
+		set_variable = { name = dx_busy days = 125 }
+		trigger_event = { id = day_horizon.1 popup = yes }
+	}
+}
+
+dc_run_step_30 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 31 NOT = { has_variable = dx_e30 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 31 dc_power = yes } } dx_civic = yes dc_free = yes }
+		set_variable = { name = dx_busy days = 125 }
+		trigger_event = { id = day_horizon.30 popup = yes }
+	}
+}
+
+dc_run_step_31 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 31 NOT = { has_variable = dx_e31 } has_variable = dx_e30 dx_civic = yes dc_free = yes }
+		set_variable = { name = dx_busy days = 125 }
+		trigger_event = { id = day_horizon.31 popup = yes }
+	}
+}
+
+dc_run_step_32 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 33 NOT = { has_variable = dx_e32 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 33 dc_power = yes } } db_crown = yes dc_free = yes }
+		set_variable = { name = dx_busy days = 125 }
+		trigger_event = { id = day_horizon.32 popup = yes }
+	}
+}
+
+dc_run_step_33 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 33 NOT = { has_variable = dx_e33 } has_variable = dx_e32 db_crown = yes dc_free = yes }
+		set_variable = { name = dx_busy days = 125 }
+		trigger_event = { id = day_horizon.33 popup = yes }
+	}
+}
+
+dc_run_step_34 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 35 NOT = { has_variable = dx_e34 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 35 dc_power = yes } } dx_red = yes dc_free = yes }
+		set_variable = { name = dx_busy days = 125 }
+		trigger_event = { id = day_horizon.34 popup = yes }
+	}
+}
+
+dc_run_step_35 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 35 NOT = { has_variable = dx_e35 } has_variable = dx_e34 dx_red = yes dc_free = yes }
+		set_variable = { name = dx_busy days = 125 }
+		trigger_event = { id = day_horizon.35 popup = yes }
+	}
+}
+
+dc_run_step_36 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 37 NOT = { has_variable = dx_e36 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 37 dc_power = yes } } dx_black = yes dc_free = yes }
+		set_variable = { name = dx_busy days = 125 }
+		trigger_event = { id = day_horizon.36 popup = yes }
+	}
+}
+
+dc_run_step_37 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan var:dc_plan = 37 NOT = { has_variable = dx_e37 } has_variable = dx_e36 dx_black = yes dc_free = yes }
+		set_variable = { name = dx_busy days = 125 }
+		trigger_event = { id = day_horizon.37 popup = yes }
+	}
+}
+
+dc_run_step_40 = {
+	if = { limit = { c:DAY ?= this dc_available = yes dc_power = yes has_variable = dc_plan NOT = { var:dc_plan = 39 } NOT = { has_variable = dx_e40 } OR = { game_date >= 1912.1.1 AND = { has_variable = dc_plan dc_power = yes } } dc_dispatch_ready = yes  dc_free = yes }
+		set_variable = { name = dx_busy days = 125 }
+		trigger_event = { id = day_horizon.40 popup = yes }
+	}
+}

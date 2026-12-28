@@ -451,6 +451,20 @@ day_give_kanak_last = {
 		owner = { day_manageable = yes any_scope_state = { count = 1 } }
 	} } }
 }
+day_give_kenya = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_give_kenya_ready = yes } }
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_handover = { REGION = STATE_KENYA CHECK = day_give_kenya_ready } } } }
+}
+day_give_kenya_last = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { s:STATE_KENYA = { any_scope_state = {
+		day_handover_land = { TO = scope:ward }
+		owner = { day_manageable = yes any_scope_state = { count = 1 } }
+	} } }
+}
 day_give_kurnool = {
 	scope = country
 	saved_scopes = { ward }
@@ -1007,6 +1021,34 @@ day_give_west_micronesia_last = {
 	scope = country
 	saved_scopes = { ward }
 	is_valid = { s:STATE_WEST_MICRONESIA = { any_scope_state = {
+		day_handover_land = { TO = scope:ward }
+		owner = { day_manageable = yes any_scope_state = { count = 1 } }
+	} } }
+}
+day_give_zambezia = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_give_zambezia_ready = yes } }
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_handover = { REGION = STATE_ZAMBEZIA CHECK = day_give_zambezia_ready } } } }
+}
+day_give_zambezia_last = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { s:STATE_ZAMBEZIA = { any_scope_state = {
+		day_handover_land = { TO = scope:ward }
+		owner = { day_manageable = yes any_scope_state = { count = 1 } }
+	} } }
+}
+day_give_zanzibar = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_give_zanzibar_ready = yes } }
+	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_handover = { REGION = STATE_ZANZIBAR CHECK = day_give_zanzibar_ready } } } }
+}
+day_give_zanzibar_last = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { s:STATE_ZANZIBAR = { any_scope_state = {
 		day_handover_land = { TO = scope:ward }
 		owner = { day_manageable = yes any_scope_state = { count = 1 } }
 	} } }

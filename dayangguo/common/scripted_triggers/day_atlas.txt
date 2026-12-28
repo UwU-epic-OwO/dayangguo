@@ -14,7 +14,7 @@ day_area_pacific = {
 }
 day_has_pacific = { any_subject_or_below = { day_manageable = yes day_area_pacific = yes } }
 day_area_ocean = {
-	OR = { c:XJB ?= this c:MAD ?= this AND = { day_atlas_pinned = no capital ?= { OR = { state_region = s:STATE_SINAI state_region = s:STATE_NORTH_MADAGASCAR state_region = s:STATE_SOUTH_MADAGASCAR state_region = s:STATE_INDIAN_OCEAN_TERRITORY state_region = s:STATE_ZANZIBAR } } } }
+	OR = { c:XJB ?= this c:MAD ?= this AND = { day_atlas_pinned = no capital ?= { OR = { state_region = s:STATE_SINAI state_region = s:STATE_NORTH_MADAGASCAR state_region = s:STATE_SOUTH_MADAGASCAR state_region = s:STATE_INDIAN_OCEAN_TERRITORY state_region = s:STATE_ZANZIBAR state_region = s:STATE_KENYA state_region = s:STATE_ZAMBEZIA } } } }
 }
 day_has_ocean = { any_subject_or_below = { day_manageable = yes day_area_ocean = yes } }
 day_area_india = {

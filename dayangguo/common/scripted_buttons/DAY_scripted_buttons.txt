@@ -440,7 +440,12 @@ je_contact_the_british_button = {
 		}
 	}
 	possible = {
-		c:GBR = {
+		c:DEI ?= { is_direct_subject_of = c:NET is_player = no }
+		c:NET ?= { is_player = no }
+		is_at_war = no
+		is_diplomatic_play_committed_participant = no
+		c:GBR ?= {
+			is_player = no
 			relations:ROOT >= 50
 		}
 	}
@@ -473,6 +478,7 @@ je_use_force_button = {
 	}
 	effect = {
 		set_variable = made_a_choice_var
+		set_variable = { name = day_indies_demand days = 1 }
 		create_diplomatic_play = {
 			target_country = c:DEI
 			escalation = 80
@@ -524,6 +530,11 @@ je_threaten_using_navy_button = {
 		}
 	}
 	possible = {
+		is_subject = no
+		is_at_war = no
+		is_diplomatic_play_committed_participant = no
+		c:DEI ?= { is_direct_subject_of = c:NET is_player = no is_at_war = no is_diplomatic_play_committed_participant = no NOT = { any_subject_or_below = { is_player = yes } } }
+		c:NET ?= { is_player = no is_at_war = no is_diplomatic_play_committed_participant = no }
 		exists = c:DEI
 		exists = c:NET
 		OR = {
@@ -545,15 +556,13 @@ je_threaten_using_navy_button = {
 		}
 	}
 	effect = {
-		set_variable = made_a_choice_var
 		transfer_subject = c:DEI
-		add_treasury = -100000
-		c:NET = {
-			add_treasury = 100000
-		}
-		change_relations = {
-			country = c:NET
-			value = -20
+		if = {
+			limit = { c:DEI ?= { day_manageable = yes } }
+			set_variable = made_a_choice_var
+			add_treasury = -100000
+			c:NET = { add_treasury = 100000 }
+			change_relations = { country = c:NET value = -20 }
 		}
 	}
 	ai_chance = {
@@ -589,7 +598,6 @@ je_grant_rural_folk_privilege_button = {
 		}
 	}
 	effect = {
-		set_variable = da_representatives
 		active_law:lawgroup_distribution_of_power = {
 			add_amendment = {
 				type = amendment_rural_folk_representative
