@@ -10,16 +10,15 @@ day_agenda.1 = {
 	flavor = fa_terms
 	event_image = { video = "day_hz_registry" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
-	trigger = { c:DAY ?= this enacting_any_law = yes exists = scope:fa_bill currently_enacting_law ?= scope:fa_bill }
+	trigger = { c:DAY ?= this has_journal_entry = je_day_law_amendments enacting_any_law = yes exists = currently_enacting_law enactment_phase < 2 NOT = { has_modifier = fa_cost } exists = scope:fa_bill currently_enacting_law ?= scope:fa_bill has_variable = fa_window OR = { AND = { var:fa_window = 1 enactment_phase < 1 } AND = { var:fa_window = 2 enactment_phase = 1 } } }
 	option = {
 		name = fa_confirm
-		trigger = { c:DAY ?= this enacting_any_law = yes exists = scope:fa_bill currently_enacting_law ?= scope:fa_bill }
+		trigger = { c:DAY ?= this has_journal_entry = je_day_law_amendments enacting_any_law = yes exists = currently_enacting_law enactment_phase < 2 NOT = { has_modifier = fa_cost } exists = scope:fa_bill currently_enacting_law ?= scope:fa_bill has_variable = fa_window OR = { AND = { var:fa_window = 1 enactment_phase < 1 } AND = { var:fa_window = 2 enactment_phase = 1 } } }
 		custom_tooltip = fa_price
 		if = {
-			limit = { c:DAY ?= this enacting_any_law = yes exists = scope:fa_bill currently_enacting_law ?= scope:fa_bill }
-			activate_law = currently_enacting_law.type
+			limit = { c:DAY ?= this has_journal_entry = je_day_law_amendments enacting_any_law = yes exists = currently_enacting_law enactment_phase < 2 NOT = { has_modifier = fa_cost } exists = scope:fa_bill currently_enacting_law ?= scope:fa_bill has_variable = fa_window OR = { AND = { var:fa_window = 1 enactment_phase < 1 } AND = { var:fa_window = 2 enactment_phase = 1 } } }
 			hidden_effect = {
-				if = { limit = { has_modifier = fa_cost } remove_modifier = fa_cost }
+				add_enactment_phase = 1
 				add_modifier = { name = fa_cost months = 12 }
 			}
 		}

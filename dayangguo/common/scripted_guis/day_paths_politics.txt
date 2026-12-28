@@ -129,24 +129,24 @@ dpa_union_offer = {
 
 dpa_reform_civic = {
 	scope = country
-	is_valid = { dpa_open_slot = yes  }
+	is_valid = { dpa_open_slot = yes OR = { dpa_can_enact_civic = yes dpa_can_enact_federal = yes } }
 	effect = { dpa_run_reform_civic = yes }
 }
 
 dpa_reform_crown = {
 	scope = country
-	is_valid = { dpa_open_slot = yes  }
+	is_valid = { dpa_open_slot = yes OR = { dpa_can_enact_crown = yes dpa_can_enact_social = yes } }
 	effect = { dpa_run_reform_crown = yes }
 }
 
 dpa_reform_red = {
 	scope = country
-	is_valid = { dpa_open_slot = yes  }
+	is_valid = { dpa_open_slot = yes OR = { dpa_can_enact_red = yes dpa_can_enact_labour = yes dpa_can_enact_charter = yes } }
 	effect = { dpa_run_reform_red = yes }
 }
 
 dpa_reform_black = {
 	scope = country
-	is_valid = { dpa_open_slot = yes  }
+	is_valid = { dpa_open_slot = yes OR = { dpa_can_enact_black = yes dpa_can_enact_military = yes } }
 	effect = { dpa_run_reform_black = yes }
 }

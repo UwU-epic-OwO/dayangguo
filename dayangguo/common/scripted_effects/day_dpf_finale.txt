@@ -92,7 +92,7 @@ dpf_review = {
 		}
 		if = { limit = { has_variable = dpf_stage var:dpf_n < 2 } dpf_disband = yes }
 		if = {
-			limit = { var:dpf_n >= 2 NOT = { has_variable = dpf_stage } dpf_alarm = yes }
+			limit = { has_variable = dpf_n var:dpf_n >= 2 NOT = { has_variable = dpf_stage } dpf_alarm = yes }
 			set_variable = { name = dpf_stage value = 1 } set_variable = { name = dpf_days value = 180 } set_variable = { name = dpf_crisis_route value = var:dpa_project }
 			dpf_clock_start = yes
 			if = { limit = { is_player = yes } trigger_event = { id = day_finale.2 popup = yes } }
@@ -126,7 +126,7 @@ dpf_list = {
 					AND = { c:DAY = { var:dpf_view = 2 } has_variable = dpf_enemy }
 					AND = { c:DAY = { var:dpf_view = 3 } dpf_war_friend = yes }
 					AND = { c:DAY = { var:dpf_view = 4 } has_variable = dpf_receipt }
-					AND = { c:DAY = { var:dpf_view = 5 dpb_active = yes } dpb_met = no }
+					AND = { c:DAY = { var:dpf_view = 5 dpb_active = yes } dpv_gap = yes }
 				}
 			}
 			save_temporary_scope_as = dpf_line

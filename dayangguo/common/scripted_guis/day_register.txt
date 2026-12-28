@@ -10,7 +10,7 @@ day_status_je_huayizhibian_integrate_1 = {
 
 day_status_je_huayizhibian_integrate_2 = {
 	scope = country
-	is_valid = { hidden_trigger = { country_average_culture_pop_acceptance = { culture = cu:australian value >= 50 } } }
+	is_valid = { hidden_trigger = { day_xizhou_integrated = yes } }
 }
 
 day_status_je_huayizhibian_integrate_3 = {
@@ -51,6 +51,21 @@ day_status_je_day_law_amendments_4 = {
 day_status_je_day_law_amendments_5 = {
 	scope = country
 	is_valid = { hidden_trigger = { active_law:lawgroup_governance_principles ?= { has_amendment = amendment_type:amendment_zhengtong } } }
+}
+
+day_status_je_day_law_amendments_6 = {
+	scope = country
+	is_valid = { hidden_trigger = { active_law:lawgroup_governance_principles ?= { has_amendment = amendment_type:amendment_new_dynasty } } }
+}
+
+day_status_je_day_law_amendments_7 = {
+	scope = country
+	is_valid = { hidden_trigger = { active_law:lawgroup_citizenship ?= { has_amendment = amendment_type:amendment_wuzugonghe_1 } } }
+}
+
+day_status_je_day_law_amendments_8 = {
+	scope = country
+	is_valid = { hidden_trigger = { active_law:lawgroup_citizenship ?= { has_amendment = amendment_type:amendment_wuzugonghe_2 } } }
 }
 
 day_status_je_day_monuments_0 = {

@@ -10,7 +10,7 @@
  je_influence_east_india_complete_tt: "击败[concept_country]#bold 东印度#!、吞并该国或取得宗主权。若该国已不存在，也可直接控制[GetStateRegion('STATE_WEST_JAVA').GetName]、[GetStateRegion('STATE_CENTRAL_JAVA').GetName]、[GetStateRegion('STATE_WEST_BORNEO').GetName]与[GetStateRegion('STATE_EAST_BORNEO').GetName]。"
 
  # ---- 华夷之辩：诸族整合 ----
- je_huayizhibian_integrate_complete_tt: "使槐岛土著、澳洲人、原住民与毛利四族的平均[concept_acceptance]#bold 文化接纳度#!均达 50，或通过[concept_law]#bold 多元文化法#!"
+ je_huayizhibian_integrate_complete_tt: "西洲人加入汉洲文化圈且平均[concept_acceptance]达到 75，槐岛人、周饶人和毛利人各达到 50。也可通过[concept_law]#bold 多元文化法#!结案。"
  je_huayizhibian_integrate_fail_tt: "爆发[concept_civil_war]#bold 分离主义内战#!，且内战进度达 75%"
 
  # ---- 政治危机：妥协 ----

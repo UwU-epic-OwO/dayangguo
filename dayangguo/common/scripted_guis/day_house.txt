@@ -1,0 +1,39 @@
+﻿day_house_file = {
+	scope = country
+	saved_scopes = { house_key }
+	is_valid = { c:DAY ?= this has_variable = day_am_pending_zhengtong NOT = { has_variable = day_house } }
+	effect = {
+		if = {
+			limit = { c:DAY ?= this has_variable = day_am_pending_zhengtong NOT = { has_variable = day_house } scope:house_key > 0 exists = ruler }
+			set_variable = { name = day_house_candidate value = ruler days = 2 }
+			set_variable = { name = day_house_key value = scope:house_key days = 2 }
+		}
+	}
+}
+
+day_house_missing = {
+	scope = country
+	is_valid = { day_house_waiting = yes NOT = { has_variable = day_house_foreign } }
+}
+day_house_foreign_names = {
+	scope = country
+	is_valid = { day_house_waiting = yes has_variable = day_house_foreign }
+}
+day_house_record = {
+	scope = country
+	saved_scopes = { house_key }
+	is_valid = { day_house_waiting = yes }
+	effect = {
+		if = {
+			limit = { day_house_waiting = yes }
+			if = {
+				limit = { scope:house_key > 0 }
+				set_variable = { name = day_house value = scope:house_key }
+				remove_variable = day_house_unfiled
+				if = { limit = { has_variable = day_house_foreign } remove_variable = day_house_foreign }
+				day_house_sync = yes
+			}
+			else = { set_variable = { name = day_house_foreign days = 30 } }
+		}
+	}
+}

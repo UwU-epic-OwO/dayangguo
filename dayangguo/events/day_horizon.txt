@@ -548,7 +548,7 @@ day_horizon.30 = {
 	event_image = { video = "day_hz_council" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this NOT = { has_variable = dx_e30 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 31 dc_power = yes } } dx_civic = yes }
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e30 } has_variable = dx_e1 game_date >= 1900.1.1 dx_forum = yes dx_civic = yes }
 	cooldown = { days = never_fire_again_modifier_time }
 	option = {
 		name = day_horizon.30.a
@@ -636,7 +636,7 @@ day_horizon.32 = {
 	event_image = { video = "day_hz_court" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this NOT = { has_variable = dx_e32 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 33 dc_power = yes } } db_crown = yes }
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e32 } has_variable = dx_e1 game_date >= 1900.1.1 dx_forum = yes db_crown = yes }
 	cooldown = { days = never_fire_again_modifier_time }
 	option = {
 		name = day_horizon.32.a
@@ -729,7 +729,7 @@ day_horizon.34 = {
 	event_image = { video = "day_hz_quay" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this NOT = { has_variable = dx_e34 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 35 dc_power = yes } } dx_red = yes }
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e34 } has_variable = dx_e1 game_date >= 1900.1.1 dx_forum = yes dx_red = yes }
 	cooldown = { days = never_fire_again_modifier_time }
 	option = {
 		name = day_horizon.34.a
@@ -822,7 +822,7 @@ day_horizon.36 = {
 	event_image = { video = "day_hz_council" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this NOT = { has_variable = dx_e36 } has_variable = dx_e1 OR = { AND = { game_date >= 1900.1.1 dx_forum = yes } AND = { has_variable = dc_plan var:dc_plan = 37 dc_power = yes } } dx_black = yes }
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e36 } has_variable = dx_e1 game_date >= 1900.1.1 dx_forum = yes dx_black = yes }
 	cooldown = { days = never_fire_again_modifier_time }
 	option = {
 		name = day_horizon.36.a
@@ -880,7 +880,6 @@ day_horizon.37 = {
 		if = { limit = { has_modifier = dx_siege } remove_modifier = dx_siege }
 		add_modifier = { name = dx_break months = 24 }
 		ig:ig_petty_bourgeoisie ?= { add_modifier = { name = db_rebuff months = 24 } }
-		if = { limit = { has_variable = dc_plan var:dc_plan = 37 } dc_end = yes }
 		custom_tooltip = rf_compete
 	}
 	option = {
@@ -905,21 +904,21 @@ day_horizon.40 = {
 	gui_window = day_act_2
 	title = day_horizon.40.t
 	desc = { first_valid = {
-		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 37 AND = { NOT = { has_variable = dx_dispatch } OR = { AND = { has_variable = dc_plan var:dc_plan = 37 dc_power = yes } AND = { NOT = { has_variable = dc_plan } has_variable = dc_pick var:dc_pick = 37 } AND = { NOR = { has_variable = dc_plan has_variable = dc_pick } dc_mixed = no } } dx_live_37 = yes } } has_variable = dx_e37 var:dx_e37 = 2 } desc = day_horizon.40.d0 }
-		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 37 AND = { NOT = { has_variable = dx_dispatch } OR = { AND = { has_variable = dc_plan var:dc_plan = 37 dc_power = yes } AND = { NOT = { has_variable = dc_plan } has_variable = dc_pick var:dc_pick = 37 } AND = { NOR = { has_variable = dc_plan has_variable = dc_pick } dc_mixed = no } } dx_live_37 = yes } } has_variable = dx_e37 var:dx_e37 = 1 } desc = day_horizon.40.d1 }
-		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 35 AND = { NOT = { has_variable = dx_dispatch } OR = { AND = { has_variable = dc_plan var:dc_plan = 35 dc_power = yes } AND = { NOT = { has_variable = dc_plan } has_variable = dc_pick var:dc_pick = 35 } AND = { NOR = { has_variable = dc_plan has_variable = dc_pick } dc_mixed = no } } dx_live_35 = yes } } has_variable = dx_e35 var:dx_e35 = 2 } desc = day_horizon.40.d2 }
-		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 35 AND = { NOT = { has_variable = dx_dispatch } OR = { AND = { has_variable = dc_plan var:dc_plan = 35 dc_power = yes } AND = { NOT = { has_variable = dc_plan } has_variable = dc_pick var:dc_pick = 35 } AND = { NOR = { has_variable = dc_plan has_variable = dc_pick } dc_mixed = no } } dx_live_35 = yes } } has_variable = dx_e35 var:dx_e35 = 1 } desc = day_horizon.40.d3 }
-		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 33 AND = { NOT = { has_variable = dx_dispatch } OR = { AND = { has_variable = dc_plan var:dc_plan = 33 dc_power = yes } AND = { NOT = { has_variable = dc_plan } has_variable = dc_pick var:dc_pick = 33 } AND = { NOR = { has_variable = dc_plan has_variable = dc_pick } dc_mixed = no } } dx_live_33 = yes } } has_variable = dx_e33 var:dx_e33 = 1 } desc = day_horizon.40.d4 }
-		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 33 AND = { NOT = { has_variable = dx_dispatch } OR = { AND = { has_variable = dc_plan var:dc_plan = 33 dc_power = yes } AND = { NOT = { has_variable = dc_plan } has_variable = dc_pick var:dc_pick = 33 } AND = { NOR = { has_variable = dc_plan has_variable = dc_pick } dc_mixed = no } } dx_live_33 = yes } } has_variable = dx_e33 var:dx_e33 = 2 } desc = day_horizon.40.d5 }
-		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 31 AND = { NOT = { has_variable = dx_dispatch } OR = { AND = { has_variable = dc_plan var:dc_plan = 31 dc_power = yes } AND = { NOT = { has_variable = dc_plan } has_variable = dc_pick var:dc_pick = 31 } AND = { NOR = { has_variable = dc_plan has_variable = dc_pick } dc_mixed = no } } dx_live_31 = yes } } has_variable = dx_e31 var:dx_e31 = 1 } desc = day_horizon.40.d6 }
-		triggered_desc = { trigger = { OR = { has_variable = dx_dispatch var:dx_dispatch = 31 AND = { NOT = { has_variable = dx_dispatch } OR = { AND = { has_variable = dc_plan var:dc_plan = 31 dc_power = yes } AND = { NOT = { has_variable = dc_plan } has_variable = dc_pick var:dc_pick = 31 } AND = { NOR = { has_variable = dc_plan has_variable = dc_pick } dc_mixed = no } } dx_live_31 = yes } } has_variable = dx_e31 var:dx_e31 = 2 } desc = day_horizon.40.d7 }
+		triggered_desc = { trigger = { var:dx_dispatch ?= 37 has_variable = dx_e37 var:dx_e37 = 2 } desc = day_horizon.40.d0 }
+		triggered_desc = { trigger = { var:dx_dispatch ?= 37 has_variable = dx_e37 var:dx_e37 = 1 } desc = day_horizon.40.d1 }
+		triggered_desc = { trigger = { var:dx_dispatch ?= 35 has_variable = dx_e35 var:dx_e35 = 2 } desc = day_horizon.40.d2 }
+		triggered_desc = { trigger = { var:dx_dispatch ?= 35 has_variable = dx_e35 var:dx_e35 = 1 } desc = day_horizon.40.d3 }
+		triggered_desc = { trigger = { var:dx_dispatch ?= 33 has_variable = dx_e33 var:dx_e33 = 1 } desc = day_horizon.40.d4 }
+		triggered_desc = { trigger = { var:dx_dispatch ?= 33 has_variable = dx_e33 var:dx_e33 = 2 } desc = day_horizon.40.d5 }
+		triggered_desc = { trigger = { var:dx_dispatch ?= 31 has_variable = dx_e31 var:dx_e31 = 1 } desc = day_horizon.40.d6 }
+		triggered_desc = { trigger = { var:dx_dispatch ?= 31 has_variable = dx_e31 var:dx_e31 = 2 } desc = day_horizon.40.d7 }
 		triggered_desc = { desc = day_horizon.40.d }
 	} }
 	flavor = day_horizon.40.f
 	event_image = { video = "day_hz_registry" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this NOT = { has_variable = dx_e40 } OR = { game_date >= 1912.1.1 AND = { has_variable = dc_plan dc_power = yes } } dc_dispatch_ready = yes  }
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e40 } game_date >= 1912.1.1 OR = { dx_live_37 = yes dx_live_35 = yes dx_live_33 = yes dx_live_31 = yes } }
 	cooldown = { days = never_fire_again_modifier_time }
 	immediate = { dx_record_dispatch = yes }
 	option = {
@@ -1007,7 +1006,7 @@ day_horizon.50 = {
 	event_image = { video = "day_hz_press" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this NOT = { has_variable = dx_e50 } OR = { has_variable = dx_e1 has_variable = dc_manual } game_date >= 1935.9.1 }
+	trigger = { c:DAY ?= this NOT = { has_variable = dx_e50 } game_date >= 1935.9.1 }
 	cooldown = { days = never_fire_again_modifier_time }
 	option = {
 		name = day_horizon.50.a

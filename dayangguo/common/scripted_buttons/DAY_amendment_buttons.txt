@@ -1,65 +1,70 @@
 ﻿je_amendment_yuejiajun_button = {
 	name = je_amendment_yuejiajun_button
 	desc = je_amendment_yuejiajun_button_desc
-	visible = { active_law:lawgroup_army_model ?= { NOT = { has_amendment = amendment_type:amendment_yuejiajun } } }
-	possible = {
-		OR = {
-			has_law_or_variant = law_type:law_professional_army
-			has_law_or_variant = law_type:law_mass_conscription
-		}
+	visible = {
+		active_law:lawgroup_army_model ?= { NOR = { has_amendment = amendment_type:amendment_yuejiajun } }
+		NOT = { has_variable = day_am_pending_yuejiajun }
 	}
+	possible = { OR = { has_law = law_type:law_professional_army has_law = law_type:law_mass_conscription } }
 	selected = { }
 	effect = {
 		if = {
 			limit = { has_variable = yuejiajun_var }
+			if = { limit = { has_variable = day_am_hold_army_model } remove_variable = day_am_hold_army_model }
 			active_law:lawgroup_army_model = { inherit_yuejiajun_effect = yes }
 		}
 		else = { trigger_event = { id = day_law_amendments.1 popup = yes } }
 	}
-	ai_chance = { value = 1 }
+	ai_chance = {
+		value = 0
+		if = { limit = { NOR = { has_variable = yuejiajun_var has_variable = day_am_hold_army_model } } add = 1 }
+	}
 }
 
 je_amendment_liangshuifa_button = {
 	name = je_amendment_liangshuifa_button
 	desc = je_amendment_liangshuifa_button_desc
-	visible = { active_law:lawgroup_taxation ?= { NOT = { has_amendment = amendment_type:amendment_liangshuifa } } }
-	possible = {
-		OR = {
-			has_law_or_variant = law_type:law_proportional_taxation
-			has_law_or_variant = law_type:law_graduated_taxation
-		}
+	visible = {
+		active_law:lawgroup_taxation ?= { NOR = { has_amendment = amendment_type:amendment_liangshuifa } }
+		NOT = { has_variable = day_am_pending_liangshuifa }
 	}
+	possible = { OR = { has_law = law_type:law_proportional_taxation has_law = law_type:law_graduated_taxation } }
 	selected = { }
 	effect = {
 		if = {
 			limit = { has_variable = liangshuifa_var }
+			if = { limit = { has_variable = day_am_hold_taxation } remove_variable = day_am_hold_taxation }
 			active_law:lawgroup_taxation = { inherit_liangshuifa_effect = yes }
 		}
 		else = { trigger_event = { id = day_law_amendments.2 popup = yes } }
 	}
-	ai_chance = { value = 1 }
+	ai_chance = {
+		value = 0
+		if = { limit = { NOR = { has_variable = liangshuifa_var has_variable = day_am_hold_taxation } } add = 1 }
+	}
 }
 
 je_amendment_nanyangshuishi_button = {
 	name = je_amendment_nanyangshuishi_button
 	desc = je_amendment_nanyangshuishi_button_desc
-	visible = { active_law:lawgroup_navy_model ?= { NOT = { has_amendment = amendment_type:amendment_nanyangshuishi } } }
-	possible = {
-		OR = {
-			has_law_or_variant = law_type:law_jeune_ecole
-			has_law_or_variant = law_type:law_professional_navy
-			has_law_or_variant = law_type:law_diplomatic_navy
-		}
+	visible = {
+		active_law:lawgroup_navy_model ?= { NOR = { has_amendment = amendment_type:amendment_nanyangshuishi } }
+		NOT = { has_variable = day_am_pending_nanyangshuishi }
 	}
+	possible = { OR = { has_law = law_type:law_jeune_ecole has_law = law_type:law_professional_navy has_law = law_type:law_diplomatic_navy } }
 	selected = { }
 	effect = {
 		if = {
 			limit = { has_variable = nanyangshuishi_var }
+			if = { limit = { has_variable = day_am_hold_navy_model } remove_variable = day_am_hold_navy_model }
 			active_law:lawgroup_navy_model = { inherit_nanyangshuishi_effect = yes }
 		}
 		else = { trigger_event = { id = day_law_amendments.3 popup = yes } }
 	}
-	ai_chance = { value = 1 }
+	ai_chance = {
+		value = 0
+		if = { limit = { NOR = { has_variable = nanyangshuishi_var has_variable = day_am_hold_navy_model } } add = 1 }
+	}
 }
 
 je_amendment_juntianzhi_button = {
@@ -67,7 +72,9 @@ je_amendment_juntianzhi_button = {
 	desc = je_amendment_juntianzhi_button_desc
 	visible = { active_law:lawgroup_land_reform ?= { NOT = { has_amendment = amendment_type:amendment_juntianzhi } } }
 	possible = {
+		NOT = { has_variable = day_jt_pending }
 		OR = {
+			has_law = law_type:law_peasant_proprietorship
 			has_law = law_type:law_homesteading
 			has_law_or_variant = law_type:law_serfdom
 			has_law_or_variant = law_type:law_tenant_farmers
@@ -77,11 +84,8 @@ je_amendment_juntianzhi_button = {
 	}
 	selected = { }
 	effect = {
-		if = {
-			limit = { has_variable = juntianzhi_var }
-			active_law:lawgroup_land_reform = { inherit_juntianzhi_effect = yes }
-		}
-		else = { trigger_event = { id = day_law_amendments.5 popup = yes } }
+		set_variable = { name = day_jt_pending days = 8 }
+		trigger_event = { id = day_law_amendments.5 popup = yes }
 	}
 	ai_chance = { value = 1 }
 }
@@ -89,47 +93,79 @@ je_amendment_juntianzhi_button = {
 je_amendment_margaret_button = {
 	name = je_amendment_margaret_button
 	desc = je_amendment_margaret_button_desc
-	visible = { active_law:lawgroup_rights_of_women ?= { NOT = { has_amendment = amendment_type:amendment_fast_pop_change } } }
-	possible = {
-		OR = {
-			has_law_or_variant = law_type:law_womens_suffrage
-			has_law_or_variant = law_type:law_women_in_the_workplace
-		}
+	visible = {
+		active_law:lawgroup_rights_of_women ?= { NOR = { has_amendment = amendment_type:amendment_fast_pop_change } }
+		NOT = { has_variable = day_am_pending_fast_pop_change }
 	}
+	possible = { OR = { has_law = law_type:law_womens_suffrage has_law = law_type:law_women_in_the_workplace } }
 	selected = { }
 	effect = {
 		if = {
 			limit = { has_variable = fast_pop_change_var }
+			if = { limit = { has_variable = day_am_hold_rights_of_women } remove_variable = day_am_hold_rights_of_women }
 			active_law:lawgroup_rights_of_women = { inherit_fast_pop_change_effect = yes }
 		}
 		else = { trigger_event = { id = day_law_amendments.6 popup = yes } }
 	}
-	ai_chance = { value = 1 }
+	ai_chance = {
+		value = 0
+		if = { limit = { NOR = { has_variable = fast_pop_change_var has_variable = day_am_hold_rights_of_women } } add = 1 }
+	}
 }
 
 je_amendment_zhengtong_button = {
 	name = je_amendment_zhengtong_button
 	desc = je_amendment_zhengtong_button_desc
 	visible = {
-		NOT = { has_variable = zhengtong_var }
-		NOT = { has_variable = new_dynasty_var }
+		active_law:lawgroup_governance_principles ?= { NOR = { has_amendment = amendment_type:amendment_zhengtong has_amendment = amendment_type:amendment_new_dynasty } }
+		NOT = { OR = { OR = { has_variable = zhengtong_var var:da_throne ?= 1 } OR = { has_variable = new_dynasty_var var:da_throne ?= 2 } } }
+		NOT = { has_variable = day_am_pending_zhengtong }
 	}
-	possible = {
-		OR = {
-			has_law_or_variant = law_type:law_monarchy
-			has_law_or_variant = law_type:law_social_monarchy
-		}
-	}
-	selected = {
-	}
+	possible = { OR = { has_law = law_type:law_monarchy has_law = law_type:law_social_monarchy } }
+	selected = { }
 	effect = {
-		trigger_event = {
-			id = day_law_amendments.4
-			popup = yes
-		}
+		trigger_event = { id = day_law_amendments.4 popup = yes }
 	}
-	ai_chance = {
-		value = 1
-	}
+	ai_chance = { value = 1 }
 }
 
+
+je_amendment_crown_restore_button = {
+	name = je_amendment_crown_restore_button
+	desc = je_amendment_crown_restore_button_desc
+	visible = {
+		OR = { OR = { has_variable = zhengtong_var var:da_throne ?= 1 } OR = { has_variable = new_dynasty_var var:da_throne ?= 2 } }
+		NOT = { AND = { OR = { has_variable = zhengtong_var var:da_throne ?= 1 } OR = { has_variable = new_dynasty_var var:da_throne ?= 2 } } }
+		active_law:lawgroup_governance_principles ?= { NOR = { has_amendment = amendment_type:amendment_zhengtong has_amendment = amendment_type:amendment_new_dynasty } }
+	}
+	possible = { OR = { has_law = law_type:law_monarchy has_law = law_type:law_social_monarchy } }
+	selected = { }
+	effect = {
+		if = { limit = { has_variable = day_am_hold_governance_principles } remove_variable = day_am_hold_governance_principles }
+		active_law:lawgroup_governance_principles = {
+			inherit_zhengtong_effect = yes
+			inherit_new_dynasty_effect = yes
+		}
+	}
+	ai_chance = { value = 0 }
+}
+
+je_amendment_citizenship_button = {
+	name = je_amendment_citizenship_button
+	desc = je_amendment_citizenship_button_desc
+	visible = {
+		OR = { has_variable = wuzugonghe1_var has_variable = wuzugonghe2_var }
+		NOT = { AND = { has_variable = wuzugonghe1_var has_variable = wuzugonghe2_var } }
+		active_law:lawgroup_citizenship ?= { NOR = { has_amendment = amendment_type:amendment_wuzugonghe_1 has_amendment = amendment_type:amendment_wuzugonghe_2 } }
+	}
+	possible = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } }
+	selected = { }
+	effect = {
+		if = { limit = { has_variable = day_am_hold_citizenship } remove_variable = day_am_hold_citizenship }
+		active_law:lawgroup_citizenship = {
+			inherit_wuzugonghe1_effect = yes
+			inherit_wuzugonghe2_effect = yes
+		}
+	}
+	ai_chance = { value = 0 }
+}

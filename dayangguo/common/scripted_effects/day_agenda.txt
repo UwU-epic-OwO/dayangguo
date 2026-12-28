@@ -1,8 +1,9 @@
 ﻿fa_call_bill = {
 	if = {
-		limit = { c:DAY ?= this OR = { has_journal_entry = je_day_political_crisis has_journal_entry = je_db_debates } enacting_any_law = yes exists = currently_enacting_law NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } }
+		limit = { c:DAY ?= this has_journal_entry = je_day_law_amendments enacting_any_law = yes exists = currently_enacting_law enactment_phase < 2 NOT = { has_modifier = fa_cost } NOT = { has_variable = fa_window } }
 		currently_enacting_law = { save_scope_as = fa_bill }
-		set_variable = { name = fa_window days = 10 }
+		if = { limit = { enactment_phase < 1 } set_variable = { name = fa_window value = 1 days = 10 } }
+		else = { set_variable = { name = fa_window value = 2 days = 10 } }
 		trigger_event = { id = day_agenda.1 popup = yes }
 	}
 }
@@ -37,7 +38,7 @@ fa_call_auto = {
 
 fa_call_open = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates NOR = { has_variable = db_docket has_variable = db_ruling has_variable = db_report } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates NOR = { has_variable = db_docket has_variable = db_ruling has_variable = db_report } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
 		db_dispatch = yes
 		set_variable = { name = fa_writ days = 7 }
 		trigger_event = { id = day_debates.10 popup = yes }
@@ -46,7 +47,7 @@ fa_call_open = {
 
 fa_call_case_12 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } db_crown = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } db_crown = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
 		db_dispatch = yes
 		set_variable = { name = fa_writ days = 7 }
 		trigger_event = { id = day_debates.12 popup = yes }
@@ -55,7 +56,7 @@ fa_call_case_12 = {
 
 fa_call_case_14 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } db_public = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } db_public = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
 		db_dispatch = yes
 		set_variable = { name = fa_writ days = 7 }
 		trigger_event = { id = day_debates.14 popup = yes }
@@ -64,7 +65,7 @@ fa_call_case_14 = {
 
 fa_call_case_15 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } has_law_or_variant = law_type:law_laissez_faire NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } has_law_or_variant = law_type:law_laissez_faire NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
 		db_dispatch = yes
 		set_variable = { name = fa_writ days = 7 }
 		trigger_event = { id = day_debates.15 popup = yes }
@@ -73,7 +74,7 @@ fa_call_case_15 = {
 
 fa_call_case_13 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } OR = { has_law_or_variant = law_type:law_autocracy ig:ig_armed_forces ?= { is_in_government = yes } } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } OR = { has_law_or_variant = law_type:law_autocracy ig:ig_armed_forces ?= { is_in_government = yes } } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
 		db_dispatch = yes
 		set_variable = { name = fa_writ days = 7 }
 		trigger_event = { id = day_debates.13 popup = yes }
@@ -82,7 +83,7 @@ fa_call_case_13 = {
 
 fa_call_case_11 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } country_has_voting_franchise = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } country_has_voting_franchise = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
 		db_dispatch = yes
 		set_variable = { name = fa_writ days = 7 }
 		trigger_event = { id = day_debates.11 popup = yes }
@@ -91,7 +92,7 @@ fa_call_case_11 = {
 
 fa_call_case_16 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } always = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } always = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
 		db_dispatch = yes
 		set_variable = { name = fa_writ days = 7 }
 		trigger_event = { id = day_debates.16 popup = yes }
@@ -100,7 +101,7 @@ fa_call_case_16 = {
 
 fa_call_reply = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_ruling NOT = { has_variable = db_report } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_ruling NOT = { has_variable = db_report } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
 		db_dispatch = yes
 		trigger_event = { id = day_debates.20 popup = yes }
 	}
@@ -108,7 +109,7 @@ fa_call_reply = {
 
 fa_call_press_1 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_global_variable = marx_happened NOT = { has_variable = db_book } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_global_variable = marx_happened NOT = { has_variable = db_book } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
 		db_dispatch = yes
 		if = { limit = { db_print_trace = no any_country = { db_print_trace = yes } } set_variable = db_abroad } trigger_event = { id = day_debates.1 popup = yes }
 	}
@@ -116,7 +117,7 @@ fa_call_press_1 = {
 
 fa_call_press_2 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_book NOT = { has_variable = db_edition } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_book NOT = { has_variable = db_edition } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
 		db_dispatch = yes
 		trigger_event = { id = day_debates.2 popup = yes }
 	}
@@ -124,7 +125,7 @@ fa_call_press_2 = {
 
 fa_call_press_3 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates game_date >= 1863.1.1 NOT = { has_variable = db_editor } OR = { has_variable = db_edition has_technology_researched = socialism } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates game_date >= 1863.1.1 NOT = { has_variable = db_editor } OR = { has_variable = db_edition has_technology_researched = socialism } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
 		db_dispatch = yes
 		trigger_event = { id = day_debates.3 popup = yes }
 	}
@@ -132,7 +133,7 @@ fa_call_press_3 = {
 
 fa_call_press_4 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_editor NOT = { has_variable = db_strike } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_editor NOT = { has_variable = db_strike } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
 		db_dispatch = yes
 		trigger_event = { id = day_debates.4 popup = yes }
 	}
@@ -140,7 +141,7 @@ fa_call_press_4 = {
 
 fa_call_press_5 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates db_rostrum = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates db_rostrum = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
 		db_dispatch = yes
 		trigger_event = { id = day_debates.5 popup = yes }
 	}
@@ -148,7 +149,7 @@ fa_call_press_5 = {
 
 fa_call_press_9 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates db_victories = yes db_two_shores = no NOR = { has_variable = db_refuge has_variable = db_ruling has_variable = db_report } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates db_victories = yes db_two_shores = no NOR = { has_variable = db_refuge has_variable = db_ruling has_variable = db_report } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
 		db_dispatch = yes
 		trigger_event = { id = day_debates.9 popup = yes }
 	}
@@ -156,7 +157,7 @@ fa_call_press_9 = {
 
 fa_call_home_1 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates dj_case_1 = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates dj_case_1 = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
 		db_dispatch = yes
 		trigger_event = { id = day_jiangnan.1 popup = yes }
 	}
@@ -164,7 +165,7 @@ fa_call_home_1 = {
 
 fa_call_home_2 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates dj_case_2 = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates dj_case_2 = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
 		db_dispatch = yes
 		trigger_event = { id = day_jiangnan.2 popup = yes }
 	}
@@ -172,7 +173,7 @@ fa_call_home_2 = {
 
 fa_call_home_3 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_db_debates dj_case_3 = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
+		limit = { c:DAY ?= this has_journal_entry = je_db_debates dj_case_3 = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
 		db_dispatch = yes
 		ordered_subject_or_below = { limit = { dj_locked = yes } order_by = total_population position = 0 save_scope_as = dj_ward } trigger_event = { id = day_jiangnan.3 popup = yes }
 	}

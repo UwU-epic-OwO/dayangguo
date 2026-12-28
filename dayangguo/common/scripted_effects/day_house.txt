@@ -1,0 +1,352 @@
+﻿# The founding decision is permanent. Republican officeholders have no dynastic surname.
+day_house_inherit = {
+	if = { limit = { owner ?= { var:day_house ?= 1 } } set_last_name = HX001 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1 } } set_variable = { name = dynasty_var value = flag:house_day_1 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 2 } } set_last_name = HX002 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_2 } } set_variable = { name = dynasty_var value = flag:house_day_2 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 3 } } set_last_name = HX003 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_3 } } set_variable = { name = dynasty_var value = flag:house_day_3 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 4 } } set_last_name = HX004 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_4 } } set_variable = { name = dynasty_var value = flag:house_day_4 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 5 } } set_last_name = HX005 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_5 } } set_variable = { name = dynasty_var value = flag:house_day_5 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 6 } } set_last_name = HX006 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_6 } } set_variable = { name = dynasty_var value = flag:house_day_6 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 7 } } set_last_name = HX007 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_7 } } set_variable = { name = dynasty_var value = flag:house_day_7 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 8 } } set_last_name = HX008 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_8 } } set_variable = { name = dynasty_var value = flag:house_day_8 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 9 } } set_last_name = HX009 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_9 } } set_variable = { name = dynasty_var value = flag:house_day_9 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 10 } } set_last_name = HX010 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_10 } } set_variable = { name = dynasty_var value = flag:house_day_10 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 11 } } set_last_name = HX011 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_11 } } set_variable = { name = dynasty_var value = flag:house_day_11 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 12 } } set_last_name = HX012 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_12 } } set_variable = { name = dynasty_var value = flag:house_day_12 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 13 } } set_last_name = HX013 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_13 } } set_variable = { name = dynasty_var value = flag:house_day_13 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 14 } } set_last_name = HX014 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_14 } } set_variable = { name = dynasty_var value = flag:house_day_14 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 15 } } set_last_name = HX015 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_15 } } set_variable = { name = dynasty_var value = flag:house_day_15 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 16 } } set_last_name = HX016 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_16 } } set_variable = { name = dynasty_var value = flag:house_day_16 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 17 } } set_last_name = HX017 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_17 } } set_variable = { name = dynasty_var value = flag:house_day_17 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 18 } } set_last_name = HX018 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_18 } } set_variable = { name = dynasty_var value = flag:house_day_18 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 19 } } set_last_name = HX019 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_19 } } set_variable = { name = dynasty_var value = flag:house_day_19 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 20 } } set_last_name = HX020 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_20 } } set_variable = { name = dynasty_var value = flag:house_day_20 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 21 } } set_last_name = HX021 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_21 } } set_variable = { name = dynasty_var value = flag:house_day_21 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 22 } } set_last_name = HX022 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_22 } } set_variable = { name = dynasty_var value = flag:house_day_22 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 23 } } set_last_name = HX023 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_23 } } set_variable = { name = dynasty_var value = flag:house_day_23 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 24 } } set_last_name = HX024 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_24 } } set_variable = { name = dynasty_var value = flag:house_day_24 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 25 } } set_last_name = HX025 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_25 } } set_variable = { name = dynasty_var value = flag:house_day_25 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 26 } } set_last_name = HX026 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_26 } } set_variable = { name = dynasty_var value = flag:house_day_26 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 27 } } set_last_name = HX027 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_27 } } set_variable = { name = dynasty_var value = flag:house_day_27 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 28 } } set_last_name = HX028 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_28 } } set_variable = { name = dynasty_var value = flag:house_day_28 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 29 } } set_last_name = HX029 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_29 } } set_variable = { name = dynasty_var value = flag:house_day_29 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 30 } } set_last_name = HX030 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_30 } } set_variable = { name = dynasty_var value = flag:house_day_30 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 31 } } set_last_name = HX031 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_31 } } set_variable = { name = dynasty_var value = flag:house_day_31 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 32 } } set_last_name = HX032 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_32 } } set_variable = { name = dynasty_var value = flag:house_day_32 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 33 } } set_last_name = HX033 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_33 } } set_variable = { name = dynasty_var value = flag:house_day_33 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 34 } } set_last_name = HX034 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_34 } } set_variable = { name = dynasty_var value = flag:house_day_34 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 35 } } set_last_name = HX035 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_35 } } set_variable = { name = dynasty_var value = flag:house_day_35 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 36 } } set_last_name = HX036 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_36 } } set_variable = { name = dynasty_var value = flag:house_day_36 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 37 } } set_last_name = HX037 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_37 } } set_variable = { name = dynasty_var value = flag:house_day_37 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 38 } } set_last_name = HX038 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_38 } } set_variable = { name = dynasty_var value = flag:house_day_38 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 39 } } set_last_name = HX039 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_39 } } set_variable = { name = dynasty_var value = flag:house_day_39 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 40 } } set_last_name = HX040 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_40 } } set_variable = { name = dynasty_var value = flag:house_day_40 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 41 } } set_last_name = HX041 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_41 } } set_variable = { name = dynasty_var value = flag:house_day_41 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 42 } } set_last_name = HX042 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_42 } } set_variable = { name = dynasty_var value = flag:house_day_42 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 43 } } set_last_name = HX043 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_43 } } set_variable = { name = dynasty_var value = flag:house_day_43 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 44 } } set_last_name = HX044 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_44 } } set_variable = { name = dynasty_var value = flag:house_day_44 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 45 } } set_last_name = HX045 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_45 } } set_variable = { name = dynasty_var value = flag:house_day_45 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 46 } } set_last_name = HX046 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_46 } } set_variable = { name = dynasty_var value = flag:house_day_46 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 47 } } set_last_name = HX047 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_47 } } set_variable = { name = dynasty_var value = flag:house_day_47 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 48 } } set_last_name = HX048 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_48 } } set_variable = { name = dynasty_var value = flag:house_day_48 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 49 } } set_last_name = HX049 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_49 } } set_variable = { name = dynasty_var value = flag:house_day_49 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 50 } } set_last_name = HX050 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_50 } } set_variable = { name = dynasty_var value = flag:house_day_50 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 51 } } set_last_name = HX051 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_51 } } set_variable = { name = dynasty_var value = flag:house_day_51 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 52 } } set_last_name = HX052 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_52 } } set_variable = { name = dynasty_var value = flag:house_day_52 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 53 } } set_last_name = HX053 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_53 } } set_variable = { name = dynasty_var value = flag:house_day_53 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 54 } } set_last_name = HX054 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_54 } } set_variable = { name = dynasty_var value = flag:house_day_54 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 55 } } set_last_name = HX055 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_55 } } set_variable = { name = dynasty_var value = flag:house_day_55 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 56 } } set_last_name = HX056 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_56 } } set_variable = { name = dynasty_var value = flag:house_day_56 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 57 } } set_last_name = HX057 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_57 } } set_variable = { name = dynasty_var value = flag:house_day_57 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 58 } } set_last_name = HX058 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_58 } } set_variable = { name = dynasty_var value = flag:house_day_58 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 59 } } set_last_name = HX059 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_59 } } set_variable = { name = dynasty_var value = flag:house_day_59 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 60 } } set_last_name = HX060 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_60 } } set_variable = { name = dynasty_var value = flag:house_day_60 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 61 } } set_last_name = HX061 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_61 } } set_variable = { name = dynasty_var value = flag:house_day_61 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 62 } } set_last_name = HX062 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_62 } } set_variable = { name = dynasty_var value = flag:house_day_62 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 63 } } set_last_name = HX063 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_63 } } set_variable = { name = dynasty_var value = flag:house_day_63 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 64 } } set_last_name = HX064 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_64 } } set_variable = { name = dynasty_var value = flag:house_day_64 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 65 } } set_last_name = HX065 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_65 } } set_variable = { name = dynasty_var value = flag:house_day_65 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 66 } } set_last_name = HX066 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_66 } } set_variable = { name = dynasty_var value = flag:house_day_66 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 67 } } set_last_name = HX067 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_67 } } set_variable = { name = dynasty_var value = flag:house_day_67 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 68 } } set_last_name = HX068 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_68 } } set_variable = { name = dynasty_var value = flag:house_day_68 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 69 } } set_last_name = HX069 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_69 } } set_variable = { name = dynasty_var value = flag:house_day_69 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 70 } } set_last_name = HX070 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_70 } } set_variable = { name = dynasty_var value = flag:house_day_70 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 71 } } set_last_name = HX071 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_71 } } set_variable = { name = dynasty_var value = flag:house_day_71 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 72 } } set_last_name = HX072 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_72 } } set_variable = { name = dynasty_var value = flag:house_day_72 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 73 } } set_last_name = HX073 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_73 } } set_variable = { name = dynasty_var value = flag:house_day_73 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 74 } } set_last_name = HX074 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_74 } } set_variable = { name = dynasty_var value = flag:house_day_74 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 75 } } set_last_name = HX075 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_75 } } set_variable = { name = dynasty_var value = flag:house_day_75 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 76 } } set_last_name = HX076 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_76 } } set_variable = { name = dynasty_var value = flag:house_day_76 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 77 } } set_last_name = HX077 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_77 } } set_variable = { name = dynasty_var value = flag:house_day_77 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 78 } } set_last_name = HX078 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_78 } } set_variable = { name = dynasty_var value = flag:house_day_78 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 79 } } set_last_name = HX079 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_79 } } set_variable = { name = dynasty_var value = flag:house_day_79 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 80 } } set_last_name = HX080 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_80 } } set_variable = { name = dynasty_var value = flag:house_day_80 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 81 } } set_last_name = HX081 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_81 } } set_variable = { name = dynasty_var value = flag:house_day_81 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 82 } } set_last_name = HX082 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_82 } } set_variable = { name = dynasty_var value = flag:house_day_82 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 83 } } set_last_name = HX083 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_83 } } set_variable = { name = dynasty_var value = flag:house_day_83 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 84 } } set_last_name = HX084 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_84 } } set_variable = { name = dynasty_var value = flag:house_day_84 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 85 } } set_last_name = HX085 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_85 } } set_variable = { name = dynasty_var value = flag:house_day_85 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 86 } } set_last_name = HX086 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_86 } } set_variable = { name = dynasty_var value = flag:house_day_86 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 87 } } set_last_name = HX087 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_87 } } set_variable = { name = dynasty_var value = flag:house_day_87 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 88 } } set_last_name = HX088 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_88 } } set_variable = { name = dynasty_var value = flag:house_day_88 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 89 } } set_last_name = HX089 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_89 } } set_variable = { name = dynasty_var value = flag:house_day_89 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 90 } } set_last_name = HX090 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_90 } } set_variable = { name = dynasty_var value = flag:house_day_90 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 91 } } set_last_name = HX091 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_91 } } set_variable = { name = dynasty_var value = flag:house_day_91 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 92 } } set_last_name = HX092 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_92 } } set_variable = { name = dynasty_var value = flag:house_day_92 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 93 } } set_last_name = HX093 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_93 } } set_variable = { name = dynasty_var value = flag:house_day_93 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 94 } } set_last_name = HX094 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_94 } } set_variable = { name = dynasty_var value = flag:house_day_94 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 95 } } set_last_name = HX095 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_95 } } set_variable = { name = dynasty_var value = flag:house_day_95 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 96 } } set_last_name = HX096 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_96 } } set_variable = { name = dynasty_var value = flag:house_day_96 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 97 } } set_last_name = HX097 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_97 } } set_variable = { name = dynasty_var value = flag:house_day_97 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 98 } } set_last_name = HX098 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_98 } } set_variable = { name = dynasty_var value = flag:house_day_98 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 99 } } set_last_name = HX099 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_99 } } set_variable = { name = dynasty_var value = flag:house_day_99 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 100 } } set_last_name = HX100 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_100 } } set_variable = { name = dynasty_var value = flag:house_day_100 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 101 } } set_last_name = HX101 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_101 } } set_variable = { name = dynasty_var value = flag:house_day_101 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 102 } } set_last_name = HX102 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_102 } } set_variable = { name = dynasty_var value = flag:house_day_102 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 103 } } set_last_name = HX103 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_103 } } set_variable = { name = dynasty_var value = flag:house_day_103 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 104 } } set_last_name = HX104 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_104 } } set_variable = { name = dynasty_var value = flag:house_day_104 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 105 } } set_last_name = HX105 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_105 } } set_variable = { name = dynasty_var value = flag:house_day_105 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 106 } } set_last_name = HX106 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_106 } } set_variable = { name = dynasty_var value = flag:house_day_106 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 107 } } set_last_name = HX107 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_107 } } set_variable = { name = dynasty_var value = flag:house_day_107 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 108 } } set_last_name = HX108 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_108 } } set_variable = { name = dynasty_var value = flag:house_day_108 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 109 } } set_last_name = HX109 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_109 } } set_variable = { name = dynasty_var value = flag:house_day_109 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 110 } } set_last_name = HX110 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_110 } } set_variable = { name = dynasty_var value = flag:house_day_110 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 111 } } set_last_name = HX111 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_111 } } set_variable = { name = dynasty_var value = flag:house_day_111 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 112 } } set_last_name = HX112 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_112 } } set_variable = { name = dynasty_var value = flag:house_day_112 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 113 } } set_last_name = HX113 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_113 } } set_variable = { name = dynasty_var value = flag:house_day_113 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 114 } } set_last_name = HX114 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_114 } } set_variable = { name = dynasty_var value = flag:house_day_114 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 115 } } set_last_name = HX115 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_115 } } set_variable = { name = dynasty_var value = flag:house_day_115 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 116 } } set_last_name = HX116 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_116 } } set_variable = { name = dynasty_var value = flag:house_day_116 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 117 } } set_last_name = HX117 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_117 } } set_variable = { name = dynasty_var value = flag:house_day_117 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 118 } } set_last_name = HX118 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_118 } } set_variable = { name = dynasty_var value = flag:house_day_118 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 119 } } set_last_name = HX119 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_119 } } set_variable = { name = dynasty_var value = flag:house_day_119 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 120 } } set_last_name = HX120 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_120 } } set_variable = { name = dynasty_var value = flag:house_day_120 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 121 } } set_last_name = HX121 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_121 } } set_variable = { name = dynasty_var value = flag:house_day_121 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 122 } } set_last_name = HX122 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_122 } } set_variable = { name = dynasty_var value = flag:house_day_122 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 123 } } set_last_name = HX123 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_123 } } set_variable = { name = dynasty_var value = flag:house_day_123 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 124 } } set_last_name = HX124 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_124 } } set_variable = { name = dynasty_var value = flag:house_day_124 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 125 } } set_last_name = HX125 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_125 } } set_variable = { name = dynasty_var value = flag:house_day_125 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 126 } } set_last_name = HX126 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_126 } } set_variable = { name = dynasty_var value = flag:house_day_126 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 127 } } set_last_name = HX127 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_127 } } set_variable = { name = dynasty_var value = flag:house_day_127 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 128 } } set_last_name = HX128 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_128 } } set_variable = { name = dynasty_var value = flag:house_day_128 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 129 } } set_last_name = HX129 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_129 } } set_variable = { name = dynasty_var value = flag:house_day_129 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 130 } } set_last_name = HX130 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_130 } } set_variable = { name = dynasty_var value = flag:house_day_130 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 131 } } set_last_name = HX131 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_131 } } set_variable = { name = dynasty_var value = flag:house_day_131 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 132 } } set_last_name = HX132 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_132 } } set_variable = { name = dynasty_var value = flag:house_day_132 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 133 } } set_last_name = HX133 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_133 } } set_variable = { name = dynasty_var value = flag:house_day_133 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 134 } } set_last_name = HX134 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_134 } } set_variable = { name = dynasty_var value = flag:house_day_134 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 135 } } set_last_name = HX135 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_135 } } set_variable = { name = dynasty_var value = flag:house_day_135 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 136 } } set_last_name = HX136 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_136 } } set_variable = { name = dynasty_var value = flag:house_day_136 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 137 } } set_last_name = HX137 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_137 } } set_variable = { name = dynasty_var value = flag:house_day_137 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 138 } } set_last_name = HX138 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_138 } } set_variable = { name = dynasty_var value = flag:house_day_138 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 139 } } set_last_name = HX139 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_139 } } set_variable = { name = dynasty_var value = flag:house_day_139 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 140 } } set_last_name = HX140 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_140 } } set_variable = { name = dynasty_var value = flag:house_day_140 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 141 } } set_last_name = HX141 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_141 } } set_variable = { name = dynasty_var value = flag:house_day_141 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 142 } } set_last_name = HX142 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_142 } } set_variable = { name = dynasty_var value = flag:house_day_142 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 143 } } set_last_name = HX143 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_143 } } set_variable = { name = dynasty_var value = flag:house_day_143 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 144 } } set_last_name = HX144 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_144 } } set_variable = { name = dynasty_var value = flag:house_day_144 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 145 } } set_last_name = HX145 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_145 } } set_variable = { name = dynasty_var value = flag:house_day_145 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 146 } } set_last_name = HX146 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_146 } } set_variable = { name = dynasty_var value = flag:house_day_146 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 147 } } set_last_name = HX147 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_147 } } set_variable = { name = dynasty_var value = flag:house_day_147 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 148 } } set_last_name = HX148 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_148 } } set_variable = { name = dynasty_var value = flag:house_day_148 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 149 } } set_last_name = HX149 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_149 } } set_variable = { name = dynasty_var value = flag:house_day_149 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 150 } } set_last_name = HX150 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_150 } } set_variable = { name = dynasty_var value = flag:house_day_150 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 151 } } set_last_name = HX151 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_151 } } set_variable = { name = dynasty_var value = flag:house_day_151 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 152 } } set_last_name = HX152 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_152 } } set_variable = { name = dynasty_var value = flag:house_day_152 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 153 } } set_last_name = HX153 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_153 } } set_variable = { name = dynasty_var value = flag:house_day_153 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 154 } } set_last_name = HX154 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_154 } } set_variable = { name = dynasty_var value = flag:house_day_154 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 155 } } set_last_name = HX155 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_155 } } set_variable = { name = dynasty_var value = flag:house_day_155 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 156 } } set_last_name = HX156 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_156 } } set_variable = { name = dynasty_var value = flag:house_day_156 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 157 } } set_last_name = HX157 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_157 } } set_variable = { name = dynasty_var value = flag:house_day_157 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 158 } } set_last_name = HX158 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_158 } } set_variable = { name = dynasty_var value = flag:house_day_158 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 159 } } set_last_name = HX159 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_159 } } set_variable = { name = dynasty_var value = flag:house_day_159 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 160 } } set_last_name = HX160 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_160 } } set_variable = { name = dynasty_var value = flag:house_day_160 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 161 } } set_last_name = HX161 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_161 } } set_variable = { name = dynasty_var value = flag:house_day_161 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 162 } } set_last_name = HX162 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_162 } } set_variable = { name = dynasty_var value = flag:house_day_162 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 163 } } set_last_name = HX163 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_163 } } set_variable = { name = dynasty_var value = flag:house_day_163 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 164 } } set_last_name = HX164 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_164 } } set_variable = { name = dynasty_var value = flag:house_day_164 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 165 } } set_last_name = HX165 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_165 } } set_variable = { name = dynasty_var value = flag:house_day_165 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 166 } } set_last_name = HX166 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_166 } } set_variable = { name = dynasty_var value = flag:house_day_166 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 167 } } set_last_name = HX167 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_167 } } set_variable = { name = dynasty_var value = flag:house_day_167 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 168 } } set_last_name = HX168 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_168 } } set_variable = { name = dynasty_var value = flag:house_day_168 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 169 } } set_last_name = HX169 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_169 } } set_variable = { name = dynasty_var value = flag:house_day_169 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 170 } } set_last_name = HX170 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_170 } } set_variable = { name = dynasty_var value = flag:house_day_170 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 171 } } set_last_name = HX171 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_171 } } set_variable = { name = dynasty_var value = flag:house_day_171 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 172 } } set_last_name = HX172 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_172 } } set_variable = { name = dynasty_var value = flag:house_day_172 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 173 } } set_last_name = HX173 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_173 } } set_variable = { name = dynasty_var value = flag:house_day_173 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 174 } } set_last_name = HX174 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_174 } } set_variable = { name = dynasty_var value = flag:house_day_174 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 175 } } set_last_name = HX175 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_175 } } set_variable = { name = dynasty_var value = flag:house_day_175 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 176 } } set_last_name = HX176 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_176 } } set_variable = { name = dynasty_var value = flag:house_day_176 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 177 } } set_last_name = HX177 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_177 } } set_variable = { name = dynasty_var value = flag:house_day_177 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 178 } } set_last_name = HX178 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_178 } } set_variable = { name = dynasty_var value = flag:house_day_178 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 179 } } set_last_name = HX179 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_179 } } set_variable = { name = dynasty_var value = flag:house_day_179 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 180 } } set_last_name = HX180 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_180 } } set_variable = { name = dynasty_var value = flag:house_day_180 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 181 } } set_last_name = HX181 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_181 } } set_variable = { name = dynasty_var value = flag:house_day_181 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 182 } } set_last_name = HX182 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_182 } } set_variable = { name = dynasty_var value = flag:house_day_182 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 183 } } set_last_name = HX183 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_183 } } set_variable = { name = dynasty_var value = flag:house_day_183 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 184 } } set_last_name = HX184 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_184 } } set_variable = { name = dynasty_var value = flag:house_day_184 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 185 } } set_last_name = HX185 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_185 } } set_variable = { name = dynasty_var value = flag:house_day_185 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1001 } } set_last_name = XZS001 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1001 } } set_variable = { name = dynasty_var value = flag:house_day_1001 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1002 } } set_last_name = XZS002 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1002 } } set_variable = { name = dynasty_var value = flag:house_day_1002 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1003 } } set_last_name = XZS003 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1003 } } set_variable = { name = dynasty_var value = flag:house_day_1003 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1004 } } set_last_name = XZS004 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1004 } } set_variable = { name = dynasty_var value = flag:house_day_1004 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1005 } } set_last_name = XZS005 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1005 } } set_variable = { name = dynasty_var value = flag:house_day_1005 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1006 } } set_last_name = XZS006 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1006 } } set_variable = { name = dynasty_var value = flag:house_day_1006 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1007 } } set_last_name = XZS007 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1007 } } set_variable = { name = dynasty_var value = flag:house_day_1007 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1008 } } set_last_name = XZS008 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1008 } } set_variable = { name = dynasty_var value = flag:house_day_1008 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1009 } } set_last_name = XZS009 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1009 } } set_variable = { name = dynasty_var value = flag:house_day_1009 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1010 } } set_last_name = XZS010 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1010 } } set_variable = { name = dynasty_var value = flag:house_day_1010 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1011 } } set_last_name = XZS011 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1011 } } set_variable = { name = dynasty_var value = flag:house_day_1011 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1012 } } set_last_name = XZS012 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1012 } } set_variable = { name = dynasty_var value = flag:house_day_1012 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1013 } } set_last_name = XZS013 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1013 } } set_variable = { name = dynasty_var value = flag:house_day_1013 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1014 } } set_last_name = XZS014 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1014 } } set_variable = { name = dynasty_var value = flag:house_day_1014 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1015 } } set_last_name = XZS015 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1015 } } set_variable = { name = dynasty_var value = flag:house_day_1015 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1016 } } set_last_name = XZS016 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1016 } } set_variable = { name = dynasty_var value = flag:house_day_1016 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1017 } } set_last_name = XZS017 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1017 } } set_variable = { name = dynasty_var value = flag:house_day_1017 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1018 } } set_last_name = XZS018 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1018 } } set_variable = { name = dynasty_var value = flag:house_day_1018 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1019 } } set_last_name = XZS019 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1019 } } set_variable = { name = dynasty_var value = flag:house_day_1019 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1020 } } set_last_name = XZS020 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1020 } } set_variable = { name = dynasty_var value = flag:house_day_1020 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1021 } } set_last_name = XZS021 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1021 } } set_variable = { name = dynasty_var value = flag:house_day_1021 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1022 } } set_last_name = XZS022 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1022 } } set_variable = { name = dynasty_var value = flag:house_day_1022 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1023 } } set_last_name = XZS023 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1023 } } set_variable = { name = dynasty_var value = flag:house_day_1023 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1024 } } set_last_name = XZS024 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1024 } } set_variable = { name = dynasty_var value = flag:house_day_1024 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1025 } } set_last_name = XZS025 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1025 } } set_variable = { name = dynasty_var value = flag:house_day_1025 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1026 } } set_last_name = XZS026 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1026 } } set_variable = { name = dynasty_var value = flag:house_day_1026 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1027 } } set_last_name = XZS027 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1027 } } set_variable = { name = dynasty_var value = flag:house_day_1027 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1028 } } set_last_name = XZS028 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1028 } } set_variable = { name = dynasty_var value = flag:house_day_1028 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1029 } } set_last_name = XZS029 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1029 } } set_variable = { name = dynasty_var value = flag:house_day_1029 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1030 } } set_last_name = XZS030 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1030 } } set_variable = { name = dynasty_var value = flag:house_day_1030 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1031 } } set_last_name = XZS031 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1031 } } set_variable = { name = dynasty_var value = flag:house_day_1031 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1032 } } set_last_name = XZS032 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1032 } } set_variable = { name = dynasty_var value = flag:house_day_1032 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1033 } } set_last_name = XZS033 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1033 } } set_variable = { name = dynasty_var value = flag:house_day_1033 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1034 } } set_last_name = XZS034 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1034 } } set_variable = { name = dynasty_var value = flag:house_day_1034 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1035 } } set_last_name = XZS035 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1035 } } set_variable = { name = dynasty_var value = flag:house_day_1035 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1036 } } set_last_name = XZS036 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1036 } } set_variable = { name = dynasty_var value = flag:house_day_1036 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1037 } } set_last_name = XZS037 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1037 } } set_variable = { name = dynasty_var value = flag:house_day_1037 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1038 } } set_last_name = XZS038 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1038 } } set_variable = { name = dynasty_var value = flag:house_day_1038 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1039 } } set_last_name = XZS039 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1039 } } set_variable = { name = dynasty_var value = flag:house_day_1039 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1040 } } set_last_name = XZS040 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1040 } } set_variable = { name = dynasty_var value = flag:house_day_1040 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1041 } } set_last_name = XZS041 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1041 } } set_variable = { name = dynasty_var value = flag:house_day_1041 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1042 } } set_last_name = XZS042 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1042 } } set_variable = { name = dynasty_var value = flag:house_day_1042 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1043 } } set_last_name = XZS043 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1043 } } set_variable = { name = dynasty_var value = flag:house_day_1043 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1044 } } set_last_name = XZS044 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1044 } } set_variable = { name = dynasty_var value = flag:house_day_1044 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1045 } } set_last_name = XZS045 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1045 } } set_variable = { name = dynasty_var value = flag:house_day_1045 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1046 } } set_last_name = XZS046 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1046 } } set_variable = { name = dynasty_var value = flag:house_day_1046 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1047 } } set_last_name = XZS047 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1047 } } set_variable = { name = dynasty_var value = flag:house_day_1047 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1048 } } set_last_name = XZS048 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1048 } } set_variable = { name = dynasty_var value = flag:house_day_1048 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1049 } } set_last_name = XZS049 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1049 } } set_variable = { name = dynasty_var value = flag:house_day_1049 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1050 } } set_last_name = XZS050 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1050 } } set_variable = { name = dynasty_var value = flag:house_day_1050 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1051 } } set_last_name = XZS051 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1051 } } set_variable = { name = dynasty_var value = flag:house_day_1051 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1052 } } set_last_name = XZS052 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1052 } } set_variable = { name = dynasty_var value = flag:house_day_1052 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1053 } } set_last_name = XZS053 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1053 } } set_variable = { name = dynasty_var value = flag:house_day_1053 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1054 } } set_last_name = XZS054 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1054 } } set_variable = { name = dynasty_var value = flag:house_day_1054 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1055 } } set_last_name = XZS055 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1055 } } set_variable = { name = dynasty_var value = flag:house_day_1055 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1056 } } set_last_name = XZS056 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1056 } } set_variable = { name = dynasty_var value = flag:house_day_1056 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1057 } } set_last_name = XZS057 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1057 } } set_variable = { name = dynasty_var value = flag:house_day_1057 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1058 } } set_last_name = XZS058 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1058 } } set_variable = { name = dynasty_var value = flag:house_day_1058 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1059 } } set_last_name = XZS059 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1059 } } set_variable = { name = dynasty_var value = flag:house_day_1059 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1060 } } set_last_name = XZS060 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1060 } } set_variable = { name = dynasty_var value = flag:house_day_1060 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1061 } } set_last_name = XZS061 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1061 } } set_variable = { name = dynasty_var value = flag:house_day_1061 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1062 } } set_last_name = XZS062 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1062 } } set_variable = { name = dynasty_var value = flag:house_day_1062 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1063 } } set_last_name = XZS063 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1063 } } set_variable = { name = dynasty_var value = flag:house_day_1063 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1064 } } set_last_name = XZS064 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1064 } } set_variable = { name = dynasty_var value = flag:house_day_1064 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1065 } } set_last_name = XZS065 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1065 } } set_variable = { name = dynasty_var value = flag:house_day_1065 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1066 } } set_last_name = XZS066 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1066 } } set_variable = { name = dynasty_var value = flag:house_day_1066 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1067 } } set_last_name = XZS067 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1067 } } set_variable = { name = dynasty_var value = flag:house_day_1067 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1068 } } set_last_name = XZS068 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1068 } } set_variable = { name = dynasty_var value = flag:house_day_1068 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1069 } } set_last_name = XZS069 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1069 } } set_variable = { name = dynasty_var value = flag:house_day_1069 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1070 } } set_last_name = XZS070 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1070 } } set_variable = { name = dynasty_var value = flag:house_day_1070 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1071 } } set_last_name = XZS071 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1071 } } set_variable = { name = dynasty_var value = flag:house_day_1071 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1072 } } set_last_name = XZS072 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1072 } } set_variable = { name = dynasty_var value = flag:house_day_1072 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1073 } } set_last_name = XZS073 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1073 } } set_variable = { name = dynasty_var value = flag:house_day_1073 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1074 } } set_last_name = XZS074 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1074 } } set_variable = { name = dynasty_var value = flag:house_day_1074 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1075 } } set_last_name = XZS075 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1075 } } set_variable = { name = dynasty_var value = flag:house_day_1075 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1076 } } set_last_name = XZS076 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1076 } } set_variable = { name = dynasty_var value = flag:house_day_1076 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1077 } } set_last_name = XZS077 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1077 } } set_variable = { name = dynasty_var value = flag:house_day_1077 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1078 } } set_last_name = XZS078 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1078 } } set_variable = { name = dynasty_var value = flag:house_day_1078 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1079 } } set_last_name = XZS079 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1079 } } set_variable = { name = dynasty_var value = flag:house_day_1079 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1080 } } set_last_name = XZS080 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1080 } } set_variable = { name = dynasty_var value = flag:house_day_1080 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1081 } } set_last_name = XZS081 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1081 } } set_variable = { name = dynasty_var value = flag:house_day_1081 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1082 } } set_last_name = XZS082 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1082 } } set_variable = { name = dynasty_var value = flag:house_day_1082 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1083 } } set_last_name = XZS083 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1083 } } set_variable = { name = dynasty_var value = flag:house_day_1083 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1084 } } set_last_name = XZS084 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1084 } } set_variable = { name = dynasty_var value = flag:house_day_1084 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1085 } } set_last_name = XZS085 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1085 } } set_variable = { name = dynasty_var value = flag:house_day_1085 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1086 } } set_last_name = XZS086 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1086 } } set_variable = { name = dynasty_var value = flag:house_day_1086 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1087 } } set_last_name = XZS087 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1087 } } set_variable = { name = dynasty_var value = flag:house_day_1087 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1088 } } set_last_name = XZS088 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1088 } } set_variable = { name = dynasty_var value = flag:house_day_1088 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1089 } } set_last_name = XZS089 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1089 } } set_variable = { name = dynasty_var value = flag:house_day_1089 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1090 } } set_last_name = XZS090 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1090 } } set_variable = { name = dynasty_var value = flag:house_day_1090 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1091 } } set_last_name = XZS091 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1091 } } set_variable = { name = dynasty_var value = flag:house_day_1091 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1092 } } set_last_name = XZS092 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1092 } } set_variable = { name = dynasty_var value = flag:house_day_1092 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1093 } } set_last_name = XZS093 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1093 } } set_variable = { name = dynasty_var value = flag:house_day_1093 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 1094 } } set_last_name = XZS094 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_1094 } } set_variable = { name = dynasty_var value = flag:house_day_1094 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 2001 } } set_last_name = HM0566 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_2001 } } set_variable = { name = dynasty_var value = flag:house_day_2001 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 2002 } } set_last_name = HM1478 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_2002 } } set_variable = { name = dynasty_var value = flag:house_day_2002 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 2003 } } set_last_name = db_Shen if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_2003 } } set_variable = { name = dynasty_var value = flag:house_day_2003 } } }
+	else_if = { limit = { owner ?= { var:day_house ?= 2004 } } set_last_name = dx_Liang if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_2004 } } set_variable = { name = dynasty_var value = flag:house_day_2004 } } }
+}
+day_house_identify = {
+	if = { limit = { ruler ?= { has_template = day_zhao_jing_lan_character_template } } set_variable = { name = day_house value = 177 } }
+	else_if = { limit = { ruler ?= { has_template = day_chu_tian_ge_character_template } } set_variable = { name = day_house value = 16 } }
+	else_if = { limit = { ruler ?= { has_template = day_chu_tian_xiao_character_template } } set_variable = { name = day_house value = 16 } }
+	else_if = { limit = { ruler ?= { has_template = day_chen_shou_cheng_character_template } } set_variable = { name = day_house value = 15 } }
+	else_if = { limit = { ruler ?= { has_template = day_zheng_wen_han_character_template } } set_variable = { name = day_house value = 178 } }
+	else_if = { limit = { ruler ?= { has_template = day_hong_wan_yang_character_template } } set_variable = { name = day_house value = 2001 } }
+	else_if = { limit = { ruler ?= { has_template = day_lu_huai_shang_character_template } } set_variable = { name = day_house value = 87 } }
+	else_if = { limit = { ruler ?= { has_template = day_wang_shou_tian_character_template } } set_variable = { name = day_house value = 142 } }
+	else_if = { limit = { ruler ?= { has_template = day_tie_zhen_wei_character_template } } set_variable = { name = day_house value = 2002 } }
+	else_if = { limit = { ruler ?= { has_template = day_su_zi_you_character_template } } set_variable = { name = day_house value = 131 } }
+	else_if = { limit = { ruler ?= { has_template = day_shen_yan_qiu_character_template } } set_variable = { name = day_house value = 2003 } }
+	else_if = { limit = { ruler ?= { has_template = day_liang_zhen_duo_character_template } } set_variable = { name = day_house value = 2004 } }
+}
+day_house_sync = {
+	if = {
+		limit = {
+			c:DAY ?= this
+			OR = { has_law = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+			OR = { has_variable = zhengtong_var has_variable = new_dynasty_var var:da_throne ?= 1 var:da_throne ?= 2 }
+			has_gov_regency = no
+			NOT = { is_subject_type = subject_type_personal_union }
+		}
+		if = {
+			limit = { OR = { has_variable = zhengtong_var var:da_throne ?= 1 } NOT = { var:day_house ?= 177 } }
+			set_variable = { name = day_house value = 177 }
+		}
+		else_if = {
+			limit = { OR = { has_variable = new_dynasty_var var:da_throne ?= 2 } NOT = { has_variable = day_house } NOT = { has_variable = day_house_unfiled } }
+			set_variable = day_house_unfiled
+		}
+		if = {
+			limit = { has_variable = day_house }
+			ruler ?= {
+				if = {
+					limit = { NOT = { var:day_house_mark ?= owner.var:day_house } }
+					day_house_inherit = yes
+					set_variable = { name = day_house_mark value = owner.var:day_house }
+				}
+			}
+			heir ?= {
+				if = {
+					limit = { NOT = { var:day_house_mark ?= owner.var:day_house } }
+					day_house_inherit = yes
+					set_variable = { name = day_house_mark value = owner.var:day_house }
+				}
+			}
+		}
+	}
+}
+day_dynasty_song = {
+	hidden_effect = {
+		set_variable = { name = day_house value = 177 }
+		day_house_sync = yes
+	}
+}
+day_dynasty_found = {
+	hidden_effect = {
+		day_house_identify = yes
+		if = {
+			limit = { NOT = { has_variable = day_house } var:day_house_candidate ?= ruler has_variable = day_house_key }
+			set_variable = { name = day_house value = var:day_house_key }
+		}
+		day_house_sync = yes
+	}
+}

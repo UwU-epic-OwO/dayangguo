@@ -6,15 +6,6 @@
 	button = {
 		using = default_button
 		size = { 490 34 }
-		text = "fa_bill"
-		tooltip = "fa_bill_tip"
-		visible = "[GetScriptedGui('fa_show_bill').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-		enabled = "[GetScriptedGui('fa_bill').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-		onclick = "[GetScriptedGui('fa_bill').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-	}
-	button = {
-		using = default_button
-		size = { 490 34 }
 		text = "fa_lecture"
 		tooltip = "fa_lecture_tip"
 		visible = "[GetScriptedGui('fa_show_lecture').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"

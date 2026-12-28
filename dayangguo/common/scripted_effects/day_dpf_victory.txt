@@ -69,8 +69,11 @@ dpf_remedy = {
 		set_variable = { name = dpv_path value = var:dpa_project days = 9 }
 		set_variable = { name = dpv_country value = scope:dpv_country days = 9 }
 		set_variable = { name = dpv_price value = scope:dpv_country.dpv_cost days = 9 }
-		if = { limit = { scope:dpv_country ?= { dpv_admin = yes } } set_variable = { name = dpv_change days = 9 } }
-		if = { limit = { scope:dpv_country ?= { dpv_labour = yes } } set_variable = { name = dpv_sign days = 9 } }
+		if = {
+			limit = { scope:dpv_country ?= { dpv_admin = yes } }
+			set_variable = { name = dpv_change value = scope:dpv_country.dpv_action days = 9 }
+		}
+		else = { set_variable = { name = dpv_sign days = 9 } }
 		trigger_event = { id = day_dpf_victory.1 popup = yes }
 	}
 }
@@ -79,7 +82,7 @@ dpv_recharter = {
 		limit = { dpv_change_ready = yes }
 		scope:dpv_country = {
 			if = {
-				limit = { dpv_special = yes }
+				limit = { dpv_special = yes c:DAY ?= { NOT = { var:dpv_change = 1 } } }
 				if = {
 					limit = { OR = { is_country_type = company is_country_type = colonial } }
 					set_country_type = unrecognized

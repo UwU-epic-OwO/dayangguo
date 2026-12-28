@@ -1,0 +1,32 @@
+﻿# Explicit repeal has its own country hook. Ordinary law replacement must not
+# change the player's renewal preference. Equal Fields has its own petition.
+on_amendment_repealed = { on_actions = { day_am_repeal } }
+day_am_repeal = {
+	trigger = { c:DAY ?= this exists = scope:amendment }
+	effect = {
+		if = {
+			limit = { OR = { scope:amendment.type ?= amendment_type:amendment_yuejiajun } }
+			set_variable = day_am_hold_army_model
+		}
+		if = {
+			limit = { OR = { scope:amendment.type ?= amendment_type:amendment_liangshuifa } }
+			set_variable = day_am_hold_taxation
+		}
+		if = {
+			limit = { OR = { scope:amendment.type ?= amendment_type:amendment_nanyangshuishi } }
+			set_variable = day_am_hold_navy_model
+		}
+		if = {
+			limit = { OR = { scope:amendment.type ?= amendment_type:amendment_zhengtong scope:amendment.type ?= amendment_type:amendment_new_dynasty } }
+			set_variable = day_am_hold_governance_principles
+		}
+		if = {
+			limit = { OR = { scope:amendment.type ?= amendment_type:amendment_fast_pop_change } }
+			set_variable = day_am_hold_rights_of_women
+		}
+		if = {
+			limit = { OR = { scope:amendment.type ?= amendment_type:amendment_wuzugonghe_1 scope:amendment.type ?= amendment_type:amendment_wuzugonghe_2 } }
+			set_variable = day_am_hold_citizenship
+		}
+	}
+}

@@ -4,7 +4,7 @@
  je_day_reclaim_china_desc: "自崖山之后，神州陆沉已五百六十余载。今汉洲已据周饶而望中原，欲光复故疆者，非独求其地，乃求其名、求其统、求其可以告于先人者。"
  je_day_reclaim_china_reason: "汉洲既在周饶大陆立国五百余载，所蓄之财货、所练之甲兵、所育之人才，皆为此一朝所用。所谓收复山河，不在一战之胜败，而在一州一府之归籍——凡中国本土二十七州尽入版图，则自崖山以来未有之大业可成。此间，水师入珠江、新军溯长江西进、大将北渡黄河，每一处城头换旗，皆有其人其事可记。\n\n#italic 版图只计中原与江南本体；漠北、满洲、西域、藏地另作区处，不入此数。#!"
 
- je_day_reclaim_china_possible_tt: "须使[concept_state]#bold 中国本土#!二十七州尽入汉洲版籍——自开局即列于案上，随时可见进度"
+ je_day_reclaim_china_possible_tt: "在《天下棋局》中选择先北上或两路并进。若先南下，办结《南洋砥柱》后也可北上。"
  je_day_reclaim_china_complete_tt: "中国本土（[GetGeographicRegion('geographic_region_day_zhongguo').GetName]）二十七[concept_state]#bold 州#!尽入汉洲版籍\n\n#italic 须在和谈中正式取得；仅军事占领不计。#!"
 
  # ---- 收复山河终局 ----

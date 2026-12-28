@@ -57,10 +57,7 @@
 						culture = cu:huaidaotuzhu
 						value >= 50
 					}
-					country_average_culture_pop_acceptance = {
-						culture = cu:australian
-						value >= 50
-					}
+					day_xizhou_integrated = yes
 					country_average_culture_pop_acceptance = {
 						culture = cu:aborigine
 						value >= 50
@@ -79,6 +76,7 @@
 			show_as_tooltip = {
 				custom_tooltip = if_all_cultures_integrated_tt
 				custom_tooltip = if_multiculturalism_enacted_tt
+				custom_tooltip = day_am_hua_both_tt
 			}
 			hidden_effect = {
 				if = {
@@ -88,10 +86,7 @@
 								culture = cu:huaidaotuzhu
 								value >= 50
 							}
-							country_average_culture_pop_acceptance = {
-								culture = cu:australian
-								value >= 50
-							}
+							day_xizhou_integrated = yes
 							country_average_culture_pop_acceptance = {
 								culture = cu:aborigine
 								value >= 50
@@ -102,10 +97,11 @@
 							}
 						}
 					}
-					trigger_event = {
-						id = huayizhibian.2
-						popup = yes
+					if = {
+						limit = { has_law_or_variant = law_type:law_multicultural }
+						trigger_event = { id = huayizhibian.5 popup = yes }
 					}
+					else = { trigger_event = { id = huayizhibian.2 popup = yes } }
 				}
 				else_if = {
 					limit = {
@@ -175,23 +171,14 @@
 
 		}
 		event_outcome_effect_desc = {
-			header = huayizhibian.4.a
+			header = huayizhibian.3.c
 			effect = {
-				add_radicals = {
-					value = 0.1
-				}
+				add_primary_culture = cu:huaidaotuzhu
+				add_primary_culture = cu:australian
+				add_primary_culture = cu:aborigine
+				add_primary_culture = cu:maori
+				add_loyalists = { value = 0.2 }
 			}
-
-		}
-		event_outcome_effect_desc = {
-			header = huayizhibian.4.b
-			effect = {
-				add_modifier = {
-					name = modifier_huayizhibian_assimilation
-					days = never_fire_again_modifier_time
-				}
-			}
-
 		}
 	}
 	outcome = {
@@ -209,6 +196,25 @@
 			trigger_event = {
 				id = huayizhibian.4
 				popup = yes
+			}
+
+		}
+		event_outcome_effect_desc = {
+			header = huayizhibian.4.a
+			effect = {
+				add_radicals = {
+					value = 0.5
+				}
+			}
+
+		}
+		event_outcome_effect_desc = {
+			header = huayizhibian.4.b
+			effect = {
+				add_modifier = {
+					name = modifier_huayizhibian_assimilation
+					days = never_fire_again_modifier_time
+				}
 			}
 
 		}

@@ -8,6 +8,8 @@
  SINGULAR_DEMONYM_australian: "Xizhouan"
  PLURAL_DEMONYM_aborigine: "Indigenous Zhourao"
  SINGULAR_DEMONYM_aborigine: "Indigenous Zhourao"
+ PLURAL_DEMONYM_FEMALE_australian: "Xizhouans"
+ SINGULAR_DEMONYM_FEMALE_australian: "Xizhouan"
  HUB_NAME_STATE_KAMCHATKA_mine: "Manily"
  HUB_NAME_STATE_ORYOL_mine: "Tula"
  HUB_NAME_STATE_ORYOL_wood: "Kaluga"

@@ -5,10 +5,10 @@
  # ============================================================
 
  # ---- 南洋与归舟（F 组）----
- je_nanyang_pillar_possible_tt: "须令[concept_journal_entry]经略东印度与收复吕宋两块拼图皆归汉洲——任一块落定，此局即启"
+ je_nanyang_pillar_possible_tt: "在《天下棋局》中选择先南下或两路并进。若先北上，办结《收复山河》后也可南下。"
  je_nanyang_pillar_complete_tt: "[GetGeographicRegion('geographic_region_indonesia').GetName]（东印度）与[GetStateRegion('STATE_LUZON').GetName]（吕宋）皆入汉洲[concept_state]#bold 势力范围#!"
 
- je_return_home_possible_tt: "已在大陆取得立足之地——攻取广州（#v 登临广州#!），或完成#v 舆图重光#!、#v $shoufushanhe.9.t$#!任一"
+ je_return_home_possible_tt: "在北伐中取得广州与韶州，或迎来广州易帜。先收复江宁、北京或统一中原也可开启。"
  je_return_home_complete_tt: "已定[concept_state]#bold 江南#!或#bold 燕云#!之一，可招徕移民充实本土"
 
  # ---- 收复山河（C 组）----
@@ -17,9 +17,17 @@
 
 
  # ---- 立宪议程（B 组）----
- je_day_law_amendments_possible_tt: "已通过下列任一领域的#bold [concept_law]#!：军役、税制、海防、国体或女权"
+ je_day_law_amendments_possible_tt: "汉洲常设律例馆，办理立法与修正案。"
 
  # ---- 重大抉择（D 组）----
  day_dingding_decision_shown_tt: "已触发#bold $shoufushanhe.9.t$#!事件"
  day_former_dynasty_decision_shown_tt: "已完成[concept_journal_entry]#bold 舆图告成#!，[GetGeographicRegion('geographic_region_china').GetName]全境归汉"
  day_lanfang_fate_decision_shown_tt: "已完成[concept_journal_entry]#v 经略东印度#!，且[concept_country]#bold 兰芳#!仍为汉洲[concept_subject]#bold 附庸#!"
+ day_preview_debates_tt: "议定《天下棋局》的方略，或办结《收复山河》《南洋砥柱》任一项。若马克思已登上历史舞台，或已至1863年，公议也会召开。"
+ day_preview_power_tt: "国力排名世界第一，或身为列强且国内生产总值世界第一。1900年起，国力排名世界前三也可提前开议。"
+ day_preview_late_tt: "1888年起，《百年公议》已召开或已有决议，或《收复山河》《南洋砥柱》任一项已办结。1903年起不再要求上述经历。"
+ day_preview_china_tt: "办结《收复山河》，议定清室去留。"
+ day_preview_rivers_tt: "办结《收复山河》或《南洋砥柱》，在中南半岛有可经略的藩属或安南设藩辖地，或已选定勘路水系。满足其一即可。"
+ day_preview_east_tt: "跻身列强，具备《三江分水》的开启条件，收朝鲜或日本为属国，或直接据有京畿或关东全境（通商口岸除外）。满足其一即可。"
+ day_preview_monsoon_tt: "跻身列强，办结《南洋砥柱》，在印度或印度洋有可经略的藩属或设藩辖地，或由汉洲及可经略的藩属在肯尼亚、桑给巴尔、赞比西亚任一地拥有非通商口岸领土。满足其一即可。"
+ day_preview_gold_tt: "跻身列强，在太平洋海岸设有利益，或研究螺旋桨蒸汽护卫舰。汉洲或可经略的藩属在夏威夷、阿拉斯加、不列颠哥伦比亚、华盛顿、俄勒冈、加利福尼亚或下加利福尼亚拥有非通商口岸的沿海领土，也可开启。"

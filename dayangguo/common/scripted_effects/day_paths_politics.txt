@@ -177,11 +177,9 @@ dpa_enact_civic = {
 		if = { limit = { NOT = { OR = { has_law_or_variant = law_type:law_census_voting has_law_or_variant = law_type:law_universal_suffrage has_law_or_variant = law_type:law_landed_voting has_law_or_variant = law_type:law_wealth_voting } } } activate_law = law_type:law_census_voting }
 		if = { limit = { has_law_or_variant = law_type:law_outlawed_dissent } activate_law = law_type:law_right_of_assembly }
 		hidden_effect = {
-			if = { limit = { has_modifier = fa_cost } remove_modifier = fa_cost }
-			add_modifier = { name = fa_cost months = 12 }
+			add_modifier = { name = dpa_constitution_cost months = 24 }
 			remove_variable = dpa_changing
 			dpa_review = yes
-			dc_review = yes
 			dpa_update = yes
 		}
 	}
@@ -215,11 +213,9 @@ dpa_enact_federal = {
 		if = { limit = { NOT = { has_law_or_variant = law_type:law_slavery_banned } } activate_law = law_type:law_slavery_banned }
 		if = { limit = { NOT = { has_law_or_variant = law_type:law_multicultural } } activate_law = law_type:law_multicultural }
 		hidden_effect = {
-			if = { limit = { has_modifier = fa_cost } remove_modifier = fa_cost }
-			add_modifier = { name = fa_cost months = 12 }
+			add_modifier = { name = dpa_constitution_cost months = 24 }
 			remove_variable = dpa_changing
 			dpa_review = yes
-			dc_review = yes
 			dpa_update = yes
 		}
 	}
@@ -246,11 +242,9 @@ dpa_enact_crown = {
 		}
 		if = { limit = { NOT = { has_law = law_type:law_monarchy } } activate_law = law_type:law_monarchy }
 		hidden_effect = {
-			if = { limit = { has_modifier = fa_cost } remove_modifier = fa_cost }
-			add_modifier = { name = fa_cost months = 12 }
+			add_modifier = { name = dpa_constitution_cost months = 24 }
 			remove_variable = dpa_changing
 			dpa_review = yes
-			dc_review = yes
 			dpa_update = yes
 		}
 	}
@@ -277,11 +271,9 @@ dpa_enact_social = {
 		}
 		if = { limit = { NOT = { has_law_or_variant = law_type:law_social_monarchy } } activate_law = law_type:law_social_monarchy }
 		hidden_effect = {
-			if = { limit = { has_modifier = fa_cost } remove_modifier = fa_cost }
-			add_modifier = { name = fa_cost months = 12 }
+			add_modifier = { name = dpa_constitution_cost months = 24 }
 			remove_variable = dpa_changing
 			dpa_review = yes
-			dc_review = yes
 			dpa_update = yes
 		}
 	}
@@ -303,11 +295,9 @@ dpa_enact_black = {
 		if = { limit = { NOT = { OR = { has_law_or_variant = law_type:law_ethnostate has_law_or_variant = law_type:law_national_supremacy } } } activate_law = law_type:law_national_supremacy }
 		if = { limit = { NOT = { has_law_or_variant = law_type:law_secret_police } } activate_law = law_type:law_secret_police }
 		hidden_effect = {
-			if = { limit = { has_modifier = fa_cost } remove_modifier = fa_cost }
-			add_modifier = { name = fa_cost months = 12 }
+			add_modifier = { name = dpa_constitution_cost months = 24 }
 			remove_variable = dpa_changing
 			dpa_review = yes
-			dc_review = yes
 			dpa_update = yes
 		}
 	}
@@ -329,11 +319,9 @@ dpa_enact_military = {
 		if = { limit = { NOT = { OR = { has_law_or_variant = law_type:law_ethnostate has_law_or_variant = law_type:law_national_supremacy } } } activate_law = law_type:law_national_supremacy }
 		if = { limit = { NOT = { has_law_or_variant = law_type:law_militarized_police } } activate_law = law_type:law_militarized_police }
 		hidden_effect = {
-			if = { limit = { has_modifier = fa_cost } remove_modifier = fa_cost }
-			add_modifier = { name = fa_cost months = 12 }
+			add_modifier = { name = dpa_constitution_cost months = 24 }
 			remove_variable = dpa_changing
 			dpa_review = yes
-			dc_review = yes
 			dpa_update = yes
 		}
 	}
@@ -365,11 +353,9 @@ dpa_enact_red = {
 		if = { limit = { OR = { has_law = law_type:law_latifundias has_law = law_type:law_expanded_latifundias } } activate_law = law_type:law_tenant_farmers }
 		if = { limit = { NOT = { has_law_or_variant = law_type:law_council_republic } } activate_law = law_type:law_council_republic }
 		hidden_effect = {
-			if = { limit = { has_modifier = fa_cost } remove_modifier = fa_cost }
-			add_modifier = { name = fa_cost months = 12 }
+			add_modifier = { name = dpa_constitution_cost months = 24 }
 			remove_variable = dpa_changing
 			dpa_review = yes
-			dc_review = yes
 			dpa_update = yes
 		}
 	}
@@ -384,11 +370,9 @@ dpa_enact_labour = {
 		}
 		dpc_labor_reform = yes
 		hidden_effect = {
-			if = { limit = { has_modifier = fa_cost } remove_modifier = fa_cost }
-			add_modifier = { name = fa_cost months = 12 }
+			add_modifier = { name = dpa_constitution_cost months = 24 }
 			remove_variable = dpa_changing
 			dpa_review = yes
-			dc_review = yes
 			dpa_update = yes
 		}
 	}
@@ -407,11 +391,9 @@ dpa_enact_charter = {
 		if = { limit = { NOT = { OR = { has_law_or_variant = law_type:law_right_to_associate has_law_or_variant = law_type:law_factory_councils } } } activate_law = law_type:law_right_to_associate }
 		hidden_effect = { set_variable = dpa_labour_charter }
 		hidden_effect = {
-			if = { limit = { has_modifier = fa_cost } remove_modifier = fa_cost }
-			add_modifier = { name = fa_cost months = 12 }
+			add_modifier = { name = dpa_constitution_cost months = 24 }
 			remove_variable = dpa_changing
 			dpa_review = yes
-			dc_review = yes
 			dpa_update = yes
 		}
 	}
@@ -419,7 +401,7 @@ dpa_enact_charter = {
 
 dpa_run_reform_civic = {
 	if = {
-		limit = { dpa_open_slot = yes  }
+		limit = { dpa_open_slot = yes OR = { dpa_can_enact_civic = yes dpa_can_enact_federal = yes } }
 		set_variable = { name = dpa_window value = 11 days = 30 }
 		trigger_event = { id = day_paths_politics.11 popup = yes }
 	}
@@ -427,7 +409,7 @@ dpa_run_reform_civic = {
 
 dpa_run_reform_crown = {
 	if = {
-		limit = { dpa_open_slot = yes  }
+		limit = { dpa_open_slot = yes OR = { dpa_can_enact_crown = yes dpa_can_enact_social = yes } }
 		set_variable = { name = dpa_window value = 12 days = 30 }
 		trigger_event = { id = day_paths_politics.12 popup = yes }
 	}
@@ -435,7 +417,7 @@ dpa_run_reform_crown = {
 
 dpa_run_reform_red = {
 	if = {
-		limit = { dpa_open_slot = yes  }
+		limit = { dpa_open_slot = yes OR = { dpa_can_enact_red = yes dpa_can_enact_labour = yes dpa_can_enact_charter = yes } }
 		set_variable = { name = dpa_window value = 13 days = 30 }
 		trigger_event = { id = day_paths_politics.13 popup = yes }
 	}
@@ -443,7 +425,7 @@ dpa_run_reform_red = {
 
 dpa_run_reform_black = {
 	if = {
-		limit = { dpa_open_slot = yes  }
+		limit = { dpa_open_slot = yes OR = { dpa_can_enact_black = yes dpa_can_enact_military = yes } }
 		set_variable = { name = dpa_window value = 14 days = 30 }
 		trigger_event = { id = day_paths_politics.14 popup = yes }
 	}

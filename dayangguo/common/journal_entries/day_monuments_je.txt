@@ -16,37 +16,19 @@ je_day_monuments = {
 	}
 	icon = "gfx/interface/icons/day_journal/day_je_stele.dds"
 
-	# 手里有任何一处碑位州就激活
+	# Old saves with a forced start return to the potential list until the first site.
+	is_shown_when_inactive = { c:DAY ?= this NOT = { has_variable = day_monuments_done_var } }
+	can_deactivate = yes
 	possible = {
 		custom_tooltip = {
 			text = je_day_monuments_possible_tt
 			day_monument_site_owned_count >= 1
 		}
-		hidden_trigger = {
-			NOT = {
-				has_variable = day_monuments_done_var
-			}
-		}
 	}
 
-	# 十碑全立
-
-
-
-
-	# 完成预览：同收复山河，用 desc 展开文字说明
-
-
-
-
+	# The engine adds the initial current_value to this delta on each activation.
 	current_value = day_monument_built_count
-
-	# goal_add_value 不支持 subtract（原版无此用例、实测不生效）。
-	# 本 JE 激活时碑数恒为 0（possible 只要求拥有碑位州，尚未建碑），
-	# 所以直接写 10 即可，分母天然正确。
-	goal_add_value = {
-		value = 10
-	}
+	goal_add_value = { value = day_monument_remaining }
 	progressbar = yes
 
 	# 南北各五碑全部落成时补一段收束叙事（见 scripted_effects/day_monument_pulse.txt）
@@ -68,7 +50,6 @@ je_day_monuments = {
 				text = je_day_monuments_complete_tt
 				day_monument_built_count >= 10
 			}
-
 
 		}
 		effect = {

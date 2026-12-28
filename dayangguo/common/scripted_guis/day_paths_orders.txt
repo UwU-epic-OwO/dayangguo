@@ -61,10 +61,10 @@ dpb_restore = {
 	effect = { dpb_do_restore = yes }
 }
 
-dpb_totals = {
+dpb_only_gaps = {
 	scope = country
 
-	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes has_variable = dpb_gp has_variable = dpb_pp has_variable = dpb_missing_n }
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes var:dpb_filter ?= 4 }
 
 }
 
@@ -250,24 +250,45 @@ dpb_chosen_12 = {
 
 }
 
+dpb_filter_active_1 = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes var:dpb_filter ?= 1 }
+
+}
+
 dpb_filter_1 = {
 	scope = country
 
-	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes  }
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = no NOT = { var:dpb_filter ?= 1 } }
 	effect = { dpb_do_filter_1 = yes }
+}
+
+dpb_filter_active_2 = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes var:dpb_filter ?= 2 }
+
 }
 
 dpb_filter_2 = {
 	scope = country
 
-	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes  }
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = no NOT = { var:dpb_filter ?= 2 } }
 	effect = { dpb_do_filter_2 = yes }
+}
+
+dpb_filter_active_3 = {
+	scope = country
+
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes var:dpb_filter ?= 3 }
+
 }
 
 dpb_filter_3 = {
 	scope = country
 
-	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = yes }
+	is_valid = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = yes NOT = { var:dpb_filter ?= 3 } }
 	effect = { dpb_do_filter_3 = yes }
 }
 

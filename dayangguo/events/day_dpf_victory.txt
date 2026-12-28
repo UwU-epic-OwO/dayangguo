@@ -10,22 +10,18 @@ day_dpf_victory.1 = {
 			triggered_desc = { desc = dpv_state }
 		} }
 	flavor = { first_valid = {
-			triggered_desc = { trigger = { scope:dpv_country ?= { c:DAY ?= this } } desc = dpv_home }
-			triggered_desc = { trigger = { scope:dpv_country ?= { OR = { is_player = yes dpc_no_human_dependants = no } } } desc = dpv_human }
-			triggered_desc = { trigger = { scope:dpv_country ?= { dpv_safe = no } } desc = dpv_pause }
-			triggered_desc = { trigger = { scope:dpv_country ?= { dpv_admin = yes is_subject_type = subject_type_personal_union } } desc = dpv_split }
-			triggered_desc = { trigger = { scope:dpv_country ?= { dpv_admin = yes dpv_special = yes } } desc = dpv_convert }
-			triggered_desc = { trigger = { scope:dpv_country ?= { dpv_admin = yes } } desc = dpv_shogun }
-			triggered_desc = { trigger = { scope:dpv_country ?= { c:DAY ?= { dpa_active_red = yes } any_subject_or_below = { is_subject_type = subject_type_personal_union } } } desc = dpv_junior }
-			triggered_desc = { trigger = { scope:dpv_country ?= { dpv_labour = yes } } desc = dpv_sign }
-			triggered_desc = { trigger = { scope:dpv_country ?= { is_subject = yes NOT = { is_subject_of = c:DAY } c:DAY ?= { dpa_active_red = yes } } } desc = dpv_partner }
-			triggered_desc = { trigger = { scope:dpv_country ?= { is_subject = yes NOT = { is_subject_of = c:DAY } } } desc = dpv_foreign }
-			triggered_desc = { trigger = { scope:dpv_country ?= { has_law = law_type:law_bakufu c:DAY ?= { dpa_active_crown = yes } } } desc = dpv_arbitrate }
-			triggered_desc = { desc = dpv_regular }
+			triggered_desc = { trigger = { var:dpv_change ?= 1 dpv_change_ready = yes } desc = dpv_split }
+			triggered_desc = { trigger = { var:dpv_change ?= 2 dpv_change_ready = yes } desc = dpv_convert }
+			triggered_desc = { trigger = { var:dpv_change ?= 3 dpv_change_ready = yes } desc = dpv_charter }
+			triggered_desc = { trigger = { var:dpv_change ?= 4 dpv_change_ready = yes } desc = dpv_shogun }
+			triggered_desc = { trigger = { var:dpv_change ?= 5 dpv_change_ready = yes } desc = dpv_convert_shogun }
+			triggered_desc = { trigger = { var:dpv_change ?= 6 dpv_change_ready = yes } desc = dpv_charter_shogun }
+			triggered_desc = { trigger = { dpv_sign_ready = yes } desc = dpv_sign }
+			triggered_desc = { desc = dpv_expired }
 		} }
 	event_image = { video = "day_hz_registry" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
-	trigger = { dpv_review = yes }
+	trigger = { is_player = yes OR = { dpv_change_ready = yes dpv_sign_ready = yes } }
 	option = {
 		name = dpv_amend
 		trigger = { is_player = yes dpv_change_ready = yes }

@@ -38,6 +38,8 @@ dpa_open_slot = { dpa_present = yes NOT = { has_variable = dpa_window } }
 dpa_free_laws = {
 	dpa_present = yes
 	enacting_any_law = no
+	government_legitimacy >= 60
+	NOT = { has_modifier = dpa_constitution_cost }
 	NOT = { is_subject_type = subject_type_personal_union }
 	NOT = { is_subject_type = subject_type_crown_land }
 	NOT = { is_subject_type = subject_type_chartered_company }

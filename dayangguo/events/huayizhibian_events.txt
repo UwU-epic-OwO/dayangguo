@@ -74,49 +74,36 @@ huayizhibian.2 = {
 	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
 
 	trigger = {
+		c:DAY ?= this
+		NOR = { has_variable = wuzugonghe1_var has_variable = wuzugonghe2_var has_variable = day_am_hua_multi }
 	}
-
 	cooldown = { days = never_fire_again_modifier_time }
-
-	cancellation_trigger = {
-
-	}
-
-	immediate = {
-		active_law:lawgroup_citizenship = {
-			save_scope_as = current_citizenship_law_scope
-		}
-	}
 
 	option = {
 		name = huayizhibian.2.a
 		default_option = yes
-		scope:current_citizenship_law_scope = {
-			add_amendment = {
-				type = amendment_wuzugonghe_1
-				sponsor = PREV.ig:ig_intelligentsia
-				cooldown = 1200 # months
-			}
+		hidden_effect = {
+			set_variable = wuzugonghe1_var
+			if = { limit = { has_variable = day_am_hold_citizenship } remove_variable = day_am_hold_citizenship }
 		}
-		set_variable = {
-			name = wuzugonghe1_var
-			value = yes
+		if = {
+			limit = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } }
+			active_law:lawgroup_citizenship = { inherit_wuzugonghe1_effect = yes }
 		}
+		else = { custom_tooltip = day_am_hua_wait_a }
 	}
 
 	option = {
 		name = huayizhibian.2.b
-		scope:current_citizenship_law_scope = {
-			add_amendment = {
-				type = amendment_wuzugonghe_2
-				sponsor = PREV.ig:ig_intelligentsia
-				cooldown = 1200 # months
-			}
+		hidden_effect = {
+			set_variable = wuzugonghe2_var
+			if = { limit = { has_variable = day_am_hold_citizenship } remove_variable = day_am_hold_citizenship }
 		}
-		set_variable = {
-			name = wuzugonghe2_var
-			value = yes
+		if = {
+			limit = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } }
+			active_law:lawgroup_citizenship = { inherit_wuzugonghe2_effect = yes }
 		}
+		else = { custom_tooltip = day_am_hua_wait_b }
 	}
 }
 
@@ -139,6 +126,8 @@ huayizhibian.3 = {
 	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
 
 	trigger = {
+		c:DAY ?= this
+		NOR = { has_variable = wuzugonghe1_var has_variable = wuzugonghe2_var has_variable = day_am_hua_multi }
 	}
 
 	cooldown = { days = never_fire_again_modifier_time }
@@ -148,6 +137,7 @@ huayizhibian.3 = {
 	}
 
 	immediate = {
+		set_variable = day_am_hua_multi
 		add_primary_culture = cu:huaidaotuzhu
 		add_primary_culture = cu:australian
 		add_primary_culture = cu:aborigine
@@ -159,13 +149,17 @@ huayizhibian.3 = {
 
 	option = {
 		name = huayizhibian.3.a
-		default_option = yes
 		activate_law = law_type:law_graduated_taxation
 	}
 
 	option = {
 		name = huayizhibian.3.b
 		activate_law = law_type:law_protected_speech
+	}
+
+	option = {
+		name = huayizhibian.3.c
+		default_option = yes
 	}
 }
 
@@ -213,5 +207,32 @@ huayizhibian.4 = {
 			name = modifier_huayizhibian_assimilation
 			days = never_fire_again_modifier_time
 		}
+	}
+}
+
+# The two JE criteria can be fulfilled on the very same tick. Offer both settlements.
+huayizhibian.5 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	title = huayizhibian.5.t
+	desc = huayizhibian.5.d
+	flavor = huayizhibian.5.f
+	event_image = { video = "day_hz_assembly" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	trigger = {
+		c:DAY ?= this
+		NOR = { has_variable = wuzugonghe1_var has_variable = wuzugonghe2_var has_variable = day_am_hua_multi }
+	}
+	cooldown = { days = never_fire_again_modifier_time }
+	option = {
+		name = huayizhibian.5.a
+		default_option = yes
+		trigger_event = { id = huayizhibian.2 popup = yes }
+	}
+	option = {
+		name = huayizhibian.5.b
+		trigger_event = { id = huayizhibian.3 popup = yes }
 	}
 }

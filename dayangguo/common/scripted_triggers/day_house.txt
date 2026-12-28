@@ -1,0 +1,10 @@
+﻿day_house_waiting = {
+		c:DAY ?= this
+		OR = { has_law = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+		OR = { has_variable = new_dynasty_var var:da_throne ?= 2 }
+		has_variable = day_house_unfiled
+		NOT = { has_variable = day_house }
+		NOT = { is_subject_type = subject_type_personal_union }
+		has_gov_regency = no
+		exists = ruler
+}

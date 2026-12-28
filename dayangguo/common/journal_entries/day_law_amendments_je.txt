@@ -4,6 +4,16 @@
 		name = "widget_day_register_je_day_law_amendments"
 		container = "custom_widget_container_1"
 	}
+	widget = {
+		gui = "gui/journal_entry_widgets/day_bill.gui"
+		name = "widget_day_bill"
+		container = "custom_widget_container_2"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/day_house.gui"
+		name = "widget_day_house"
+		container = "custom_widget_container_3"
+	}
 	group = je_group_day_court
 	activation_description = {
 		always = yes
@@ -11,16 +21,19 @@
 	icon = "gfx/interface/icons/day_journal/day_je_constitution.dds"
 
 	scripted_button = je_amendment_yuejiajun_button
-	scripted_button = je_amendment_liangshuifa_button
 	scripted_button = je_amendment_nanyangshuishi_button
-	scripted_button = je_amendment_zhengtong_button
+	scripted_button = je_amendment_liangshuifa_button
+	scripted_button = je_amendment_juntianzhi_button
 	scripted_button = je_amendment_margaret_button
+	scripted_button = je_amendment_zhengtong_button
+	scripted_button = je_amendment_crown_restore_button
+	scripted_button = je_amendment_citizenship_button
 
 	is_shown_when_inactive = {
 		c:DAY ?= this
 	}
 
 	possible = { c:DAY ?= this }
-	scripted_button = je_amendment_juntianzhi_button
+	should_be_pinned_by_default_uninvolved_or_context = yes
 	weight = 9000
 }

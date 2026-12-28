@@ -416,6 +416,102 @@ flowcontainer = {
             }
         }
     }
+    flowcontainer = {
+        spacing = 5
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_day_law_amendments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_law_amendments_6').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_law_amendments_6"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_day_law_amendments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_law_amendments_7').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_law_amendments_7"
+                alwaystransparent = yes
+            }
+        }
+        widget = {
+            size = { 160 32 }
+            tooltip = "day_status_je_day_law_amendments_tt"
+            background = { using = dark_area }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                texture = "gfx/interface/icons/generic_icons/checkbox_simple.dds"
+                alwaystransparent = yes
+            }
+            icon = {
+                parentanchor = vcenter
+                position = { 9 0 }
+                size = { 20 20 }
+                visible = "[GetScriptedGui('day_status_je_day_law_amendments_8').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+                texture = "gfx/interface/icons/generic_icons/checkbox_greencheck.dds"
+                alwaystransparent = yes
+            }
+            textbox = {
+                parentanchor = vcenter
+                position = { 35 0 }
+                autoresize = yes
+                max_width = 118
+                fontsize = 15
+                fontsize_min = 12
+                align = left|nobaseline
+                text = "day_status_je_day_law_amendments_8"
+                alwaystransparent = yes
+            }
+        }
+    }
 }
 
 flowcontainer = {

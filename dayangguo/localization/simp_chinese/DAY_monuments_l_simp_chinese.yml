@@ -8,7 +8,7 @@
 
  je_day_monuments_reason: "汉洲立国于周饶已五百余载，国中所祭者，唯开国诸公；而宋室南渡、靖康北狩以来之忠魂，则散在故土，无人主祀。国会文化教育委员会与历史档案局联名呈请：凡光复之地，皆宜就地兴工，为殉国者立祠、为守节者树碑。所议十处碑位，各随其人其地而定——\n\n  · 崖山英烈祠 · [GetStateRegion('STATE_GUANGDONG').GetName]\n  · 朱子祠 · [GetStateRegion('STATE_FUJIAN').GetName]\n  · 稼轩祠 · [GetStateRegion('STATE_JIANGXI').GetName]\n  · 文山祠 · [GetStateRegion('STATE_JIANGXI').GetName]\n  · 陆公祠 · [GetStateRegion('STATE_ZHEJIANG').GetName]\n  · 岳王庙 · [GetStateRegion('STATE_HENAN').GetName]\n  · 蕲王祠 · [GetStateRegion('STATE_XIAN').GetName]\n  · 宗公祠 · [GetStateRegion('STATE_ZHEJIANG').GetName]\n  · 燕云归汉纪念碑 · [GetStateRegion('STATE_BEIJING').GetName]\n  · 汴梁故都遗址 · [GetStateRegion('STATE_HENAN').GetName]\n\n碑非可虚立，亦非可遥祭。一处之地未归，则一处之碑不兴——故十碑之成，不在决战之胜负，而在一州一府之渐复。江西、浙江、河南三州各承载两碑，其余诸州各一碑，皆须将此地正式纳入版籍，方可动工。"
 
- je_day_monuments_possible_tt: "中国本土已有任一碑位[concept_state]#bold 州#!归入汉洲版籍"
+ je_day_monuments_possible_tt: "汉洲在广东、福建、江西、浙江、河南、西安或北京任一州拥有领土，即可逐地立碑。"
  je_day_monuments_complete_tt: "十座碑祠俱已落成"
 
  day_monument_site_reclaimed_tt: "此地已归汉洲版籍，可于此兴工立碑"

@@ -1,1 +1,13 @@
-﻿dpv_cost = { value = dws_sum_gdp multiply = 0.02 min = 10000 ceiling = yes }
+﻿
+dpv_cost = { value = dws_sum_gdp multiply = 0.02 min = 10000 ceiling = yes }
+dpv_action = {
+	value = 0
+	if = { limit = { c:DAY ?= { dpa_active_red = yes } is_subject_type = subject_type_personal_union } value = 1 }
+	else_if = {
+		limit = { dpv_special = yes }
+		if = { limit = { is_subject = yes } value = 2 }
+		else = { value = 3 }
+		if = { limit = { c:DAY ?= { dpa_active_crown = yes } has_law = law_type:law_bakufu } add = 3 }
+	}
+	else_if = { limit = { c:DAY ?= { dpa_active_crown = yes } has_law = law_type:law_bakufu } value = 4 }
+}

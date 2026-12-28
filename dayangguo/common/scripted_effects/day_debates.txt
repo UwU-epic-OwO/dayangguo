@@ -17,7 +17,7 @@
 		set_variable = { name = db_press_wait days = 45 }
 	}
 	if = {
-		limit = { is_at_war = no NOR = { has_variable = fa_manual has_variable = db_busy has_variable = db_gap has_variable = dx_busy has_variable = dx_spacing has_variable = dc_window has_variable = dj_window } }
+		limit = { is_at_war = no NOR = { has_variable = fa_manual has_variable = db_busy has_variable = db_gap has_variable = dx_busy has_variable = dx_spacing has_variable = dj_window } }
 		if = {
 			limit = { has_variable = db_ruling NOT = { has_variable = db_report } NOT = { has_variable = db_return_wait } }
 			db_dispatch = yes

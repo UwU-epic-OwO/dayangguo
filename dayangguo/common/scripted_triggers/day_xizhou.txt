@@ -1,0 +1,5 @@
+﻿# Country scope. Religion still contributes to the population-weighted mean.
+day_xizhou_integrated = {
+	cu:australian = { has_discrimination_trait = tradition_zhourao }
+	country_average_culture_pop_acceptance = { culture = cu:australian value >= 75 }
+}

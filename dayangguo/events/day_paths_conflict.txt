@@ -21,6 +21,10 @@ day_paths_conflict.1 = {
 	desc = { first_valid = {
 			triggered_desc = { trigger = { dpw_confirm_1 = yes } desc = dpw_federate_desc }
 			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_sovereign = no } } desc = dpw_ineligible }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_variable = dpf_member } } desc = dpw_coalition }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_variable = dpf_guarantee } } desc = dpw_guaranteed }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpc_done_2 = yes } } desc = dpw_done }
+			triggered_desc = { trigger = { aggressive_diplomatic_plays_permitted = no } desc = dpw_no_offence }
 			triggered_desc = { trigger = { scope:dpw_country ?= { has_truce_with = c:DAY } } desc = dpw_truce }
 			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_ties = yes } } desc = dpw_ties }
 			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_busy = yes } } desc = dpw_play_busy }
@@ -57,6 +61,10 @@ day_paths_conflict.2 = {
 	desc = { first_valid = {
 			triggered_desc = { trigger = { dpw_confirm_2 = yes } desc = dpw_crown_desc }
 			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_sovereign = no } } desc = dpw_ineligible }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_variable = dpf_member } } desc = dpw_coalition }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_variable = dpf_guarantee } } desc = dpw_guaranteed }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpc_done_5 = yes } } desc = dpw_done }
+			triggered_desc = { trigger = { aggressive_diplomatic_plays_permitted = no } desc = dpw_no_offence }
 			triggered_desc = { trigger = { scope:dpw_country ?= { has_truce_with = c:DAY } } desc = dpw_truce }
 			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_ties = yes } } desc = dpw_ties }
 			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_busy = yes } } desc = dpw_play_busy }
@@ -93,6 +101,10 @@ day_paths_conflict.3 = {
 	desc = { first_valid = {
 			triggered_desc = { trigger = { dpw_confirm_3 = yes } desc = dpw_workers_desc }
 			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_sovereign = no } } desc = dpw_ineligible }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_variable = dpf_member } } desc = dpw_coalition }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_variable = dpf_guarantee } } desc = dpw_guaranteed }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpc_done_8 = yes } } desc = dpw_done }
+			triggered_desc = { trigger = { aggressive_diplomatic_plays_permitted = no } desc = dpw_no_offence }
 			triggered_desc = { trigger = { scope:dpw_country ?= { has_truce_with = c:DAY } } desc = dpw_truce }
 			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_ties = yes } } desc = dpw_ties }
 			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_busy = yes } } desc = dpw_play_busy }
@@ -129,6 +141,10 @@ day_paths_conflict.4 = {
 	desc = { first_valid = {
 			triggered_desc = { trigger = { dpw_confirm_4 = yes } desc = dpw_subdue_desc }
 			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_sovereign = no } } desc = dpw_ineligible }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_variable = dpf_member } } desc = dpw_coalition }
+			triggered_desc = { trigger = { scope:dpw_country ?= { has_variable = dpf_guarantee } } desc = dpw_guaranteed }
+			triggered_desc = { trigger = { scope:dpw_country ?= { dpc_done_11 = yes } } desc = dpw_done }
+			triggered_desc = { trigger = { aggressive_diplomatic_plays_permitted = no } desc = dpw_no_offence }
 			triggered_desc = { trigger = { scope:dpw_country ?= { has_truce_with = c:DAY } } desc = dpw_truce }
 			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_ties = yes } } desc = dpw_ties }
 			triggered_desc = { trigger = { scope:dpw_country ?= { dpw_busy = yes } } desc = dpw_play_busy }

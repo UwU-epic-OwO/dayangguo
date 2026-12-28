@@ -498,6 +498,7 @@ day_political_crisis.11 = {
 		name = day_political_crisis.11.a
 		default_option = yes
 		set_variable = side_with_government_var
+		day_jt_war_repeal = yes
 		add_journal_entry = {
 			type = je_day_civil_war
 		}
@@ -506,7 +507,7 @@ day_political_crisis.11 = {
 		active_law:lawgroup_distribution_of_power = {
 			every_scope_amendment = {
 				limit = {
-					this = amendment_type:amendment_rural_folk_representative
+					type ?= amendment_type:amendment_rural_folk_representative
 				}
 				remove_amendment = yes
 			}
@@ -549,6 +550,7 @@ day_political_crisis.11 = {
 			}
 		}
 		set_variable = side_with_capitalist_var
+		day_jt_war_repeal = yes
 		add_journal_entry = {
 			type = je_day_civil_war
 		}
@@ -558,7 +560,7 @@ day_political_crisis.11 = {
 		active_law:lawgroup_distribution_of_power = {
 			every_scope_amendment = {
 				limit = {
-					this = amendment_type:amendment_rural_folk_representative
+					type ?= amendment_type:amendment_rural_folk_representative
 				}
 				remove_amendment = yes
 			}

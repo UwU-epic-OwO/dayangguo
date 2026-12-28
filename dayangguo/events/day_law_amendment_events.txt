@@ -12,43 +12,40 @@ day_law_amendments.1 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	trigger = {
-		exists = c:DAY
-		this = c:DAY
-		active_law:lawgroup_army_model ?= { NOT = { has_amendment = amendment_type:amendment_yuejiajun } }
-		OR = {
-			has_law_or_variant = law_type:law_professional_army
-			has_law_or_variant = law_type:law_mass_conscription
-		}
+		day_am_offer_yuejiajun = yes
+		NOT = { has_variable = day_am_pending_yuejiajun }
 	}
-	immediate = {
-		active_law:lawgroup_army_model = {
-			save_scope_as = current_army_model_law_scope
-		}
-	}
+	immediate = { set_variable = { name = day_am_pending_yuejiajun days = 8 } }
 	option = {
 		name = day_law_amendments.1.a
 		default_option = yes
-		scope:current_army_model_law_scope = {
-			add_amendment = {
-				type = amendment_yuejiajun
-				sponsor = PREV.ig:ig_armed_forces
-				cooldown = 1200				# months
+		if = {
+			limit = { has_variable = day_am_pending_yuejiajun day_am_offer_yuejiajun = yes }
+			if = { limit = { has_variable = day_am_hold_army_model } remove_variable = day_am_hold_army_model }
+			active_law:lawgroup_army_model = {
+				add_amendment = {
+					type = amendment_yuejiajun
+					sponsor = PREV.ig:ig_armed_forces
+					cooldown = 1200				# months
+				}
 			}
-		}
-		set_variable = {
-			name = yuejiajun_var
-			value = yes
 		}
 	}
 	option = {
 		name = day_law_amendments.1.b
-		ig:ig_armed_forces = {
-			add_modifier = {
-				name = rejected_yuejiajun
-				days = 1825
-				is_decaying = yes
+		if = {
+			limit = { has_variable = day_am_pending_yuejiajun day_am_offer_yuejiajun = yes }
+			ig:ig_armed_forces = {
+				add_modifier = {
+					name = rejected_yuejiajun
+					days = 1825
+					is_decaying = yes
+				}
 			}
 		}
+	}
+	after = {
+		if = { limit = { has_variable = day_am_pending_yuejiajun } remove_variable = day_am_pending_yuejiajun }
 	}
 }
 
@@ -65,71 +62,68 @@ day_law_amendments.2 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	trigger = {
-		exists = c:DAY
-		this = c:DAY
-		active_law:lawgroup_taxation ?= { NOT = { has_amendment = amendment_type:amendment_liangshuifa } }
-		OR = {
-			has_law_or_variant = law_type:law_graduated_taxation
-			has_law_or_variant = law_type:law_proportional_taxation
-		}
+		day_am_offer_liangshuifa = yes
+		NOT = { has_variable = day_am_pending_liangshuifa }
 	}
-	immediate = {
-		active_law:lawgroup_taxation = {
-			save_scope_as = current_taxation_law_scope
-		}
-	}
+	immediate = { set_variable = { name = day_am_pending_liangshuifa days = 8 } }
 	option = {
 		name = day_law_amendments.2.a
 		default_option = yes
-		scope:current_taxation_law_scope = {
-			add_amendment = {
-				type = amendment_liangshuifa
-				sponsor = PREV.ig:ig_petty_bourgeoisie
-				cooldown = 1200				# months
+		if = {
+			limit = { has_variable = day_am_pending_liangshuifa day_am_offer_liangshuifa = yes }
+			if = { limit = { has_variable = day_am_hold_taxation } remove_variable = day_am_hold_taxation }
+			active_law:lawgroup_taxation = {
+				add_amendment = {
+					type = amendment_liangshuifa
+					sponsor = PREV.ig:ig_petty_bourgeoisie
+					cooldown = 1200				# months
+				}
 			}
-		}
-		set_variable = {
-			name = liangshuifa_var
-			value = yes
-		}
-		ig:ig_industrialists = {
-			add_modifier = {
-				name = dislike_liangshuifa
-				days = 1825
-				is_decaying = yes
+			ig:ig_industrialists = {
+				add_modifier = {
+					name = dislike_liangshuifa
+					days = 1825
+					is_decaying = yes
+				}
 			}
-		}
-		ig:ig_petty_bourgeoisie = {
-			add_modifier = {
-				name = like_liangshuifa
-				days = 1825
-				is_decaying = yes
+			ig:ig_petty_bourgeoisie = {
+				add_modifier = {
+					name = like_liangshuifa
+					days = 1825
+					is_decaying = yes
+				}
 			}
-		}
-		ig:ig_trade_unions = {
-			add_modifier = {
-				name = like_liangshuifa
-				days = 1825
-				is_decaying = yes
+			ig:ig_trade_unions = {
+				add_modifier = {
+					name = like_liangshuifa
+					days = 1825
+					is_decaying = yes
+				}
 			}
 		}
 	}
 	option = {
 		name = day_law_amendments.2.b
-		ig:ig_petty_bourgeoisie = {
-			add_modifier = {
-				name = rejected_liangshuifa
-				days = 1825
-				is_decaying = yes
+		if = {
+			limit = { has_variable = day_am_pending_liangshuifa day_am_offer_liangshuifa = yes }
+			ig:ig_petty_bourgeoisie = {
+				add_modifier = {
+					name = rejected_liangshuifa
+					days = 1825
+					is_decaying = yes
+				}
+			}
+			ig:ig_trade_unions = {
+				add_modifier = {
+					name = rejected_liangshuifa
+					days = 1825
+					is_decaying = yes
+				}
 			}
 		}
-		ig:ig_trade_unions = {
-			add_modifier = {
-				name = rejected_liangshuifa
-				days = 1825
-				is_decaying = yes
-			}
-		}
+	}
+	after = {
+		if = { limit = { has_variable = day_am_pending_liangshuifa } remove_variable = day_am_pending_liangshuifa }
 	}
 }
 
@@ -146,44 +140,40 @@ day_law_amendments.3 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	trigger = {
-		exists = c:DAY
-		this = c:DAY
-		active_law:lawgroup_navy_model ?= { NOT = { has_amendment = amendment_type:amendment_nanyangshuishi } }
-		OR = {
-			has_law_or_variant = law_type:law_jeune_ecole
-			has_law_or_variant = law_type:law_professional_navy
-			has_law_or_variant = law_type:law_diplomatic_navy
-		}
+		day_am_offer_nanyangshuishi = yes
+		NOT = { has_variable = day_am_pending_nanyangshuishi }
 	}
-	immediate = {
-		active_law:lawgroup_navy_model = {
-			save_scope_as = current_navy_model_law_scope
-		}
-	}
+	immediate = { set_variable = { name = day_am_pending_nanyangshuishi days = 8 } }
 	option = {
 		name = day_law_amendments.3.a
 		default_option = yes
-		scope:current_navy_model_law_scope = {
-			add_amendment = {
-				type = amendment_nanyangshuishi
-				sponsor = PREV.ig:ig_armed_forces
-				cooldown = 1200				# months
+		if = {
+			limit = { has_variable = day_am_pending_nanyangshuishi day_am_offer_nanyangshuishi = yes }
+			if = { limit = { has_variable = day_am_hold_navy_model } remove_variable = day_am_hold_navy_model }
+			active_law:lawgroup_navy_model = {
+				add_amendment = {
+					type = amendment_nanyangshuishi
+					sponsor = PREV.ig:ig_armed_forces
+					cooldown = 1200				# months
+				}
 			}
-		}
-		set_variable = {
-			name = nanyangshuishi_var
-			value = yes
 		}
 	}
 	option = {
 		name = day_law_amendments.3.b
-		ig:ig_armed_forces = {
-			add_modifier = {
-				name = rejected_nanyangshuishi
-				days = 1825
-				is_decaying = yes
+		if = {
+			limit = { has_variable = day_am_pending_nanyangshuishi day_am_offer_nanyangshuishi = yes }
+			ig:ig_armed_forces = {
+				add_modifier = {
+					name = rejected_nanyangshuishi
+					days = 1825
+					is_decaying = yes
+				}
 			}
 		}
+	}
+	after = {
+		if = { limit = { has_variable = day_am_pending_nanyangshuishi } remove_variable = day_am_pending_nanyangshuishi }
 	}
 }
 
@@ -191,7 +181,7 @@ day_law_amendments.4 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
-	gui_window = day_act_2
+	gui_window = day_act_dynasty
 	title = day_law_amendments.4.t
 	desc = {
 		first_valid = {
@@ -213,89 +203,91 @@ day_law_amendments.4 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
 	trigger = {
-		exists = c:DAY
-		this = c:DAY
-		OR = {
-			has_law_or_variant = law_type:law_monarchy
-			has_law_or_variant = law_type:law_social_monarchy
-		}
+		day_am_offer_zhengtong = yes
+		NOT = { has_variable = day_am_pending_zhengtong }
 	}
-	cooldown = {
-		days = never_fire_again_modifier_time
-	}
-	immediate = {
-		active_law:lawgroup_governance_principles = {
-			save_scope_as = current_governance_principles_law_scope
-		}
-	}
+	immediate = { set_variable = { name = day_am_pending_zhengtong days = 8 } }
 	option = {
 		name = day_law_amendments.4.a
-		hidden_effect = {
-			if = { limit = { NOT = { has_variable = da_throne } } set_variable = { name = da_throne value = 1 } }
-		}
 		default_option = yes
-		scope:current_governance_principles_law_scope = {
-			add_amendment = {
-				type = amendment_zhengtong
-				sponsor = PREV.ig:ig_petty_bourgeoisie
-				cooldown = 1200				# months
-			}
-		}
-		ig:ig_landowners = {
-			remove_ideology = ideology_republican_paternalistic
-			add_ideology = ideology_scholar_paternalistic
-		}
-		set_variable = {
-			name = zhengtong_var
-			value = yes
-		}
-		add_modifier = {
-			name = modifier_return_of_the_song
-			days = 1825
-			is_decaying = yes
-		}
 		if = {
-			limit = { any_scope_character = { has_template = day_zhao_jing_lan_character_template } }
-			random_scope_character = {
-				limit = { has_template = day_zhao_jing_lan_character_template }
-				set_character_as_ruler = yes
-				set_as_interest_group_leader = yes
+			limit = { has_variable = day_am_pending_zhengtong day_am_offer_zhengtong = yes }
+			if = { limit = { has_variable = day_am_hold_governance_principles } remove_variable = day_am_hold_governance_principles }
+			hidden_effect = {
+				if = { limit = { NOT = { has_variable = da_throne } } set_variable = { name = da_throne value = 1 } }
 			}
-		}
-		else = {
-			create_character = {
-				template = day_zhao_jing_lan_character_template
+			active_law:lawgroup_governance_principles = {
+				add_amendment = {
+					type = amendment_zhengtong
+					sponsor = PREV.ig:ig_petty_bourgeoisie
+					cooldown = 1200				# months
+				}
 			}
-		}
-		heir ?= {
-			disinherit_character = yes
+			ig:ig_landowners = {
+				remove_ideology = ideology_republican_paternalistic
+				add_ideology = ideology_scholar_paternalistic
+			}
+			set_variable = {
+				name = zhengtong_var
+				value = yes
+			}
+			add_modifier = {
+				name = modifier_return_of_the_song
+				days = 1825
+				is_decaying = yes
+			}
+			if = {
+				limit = { any_scope_character = { is_character_alive = yes is_in_exile_pool = no has_template = day_zhao_jing_lan_character_template } }
+				random_scope_character = {
+					limit = { is_character_alive = yes is_in_exile_pool = no has_template = day_zhao_jing_lan_character_template }
+					set_character_as_ruler = yes
+					set_as_interest_group_leader = yes
+				}
+			}
+			else = {
+				create_character = {
+					template = day_zhao_jing_lan_character_template
+				}
+			}
+			heir ?= {
+				disinherit_character = yes
+			}
+			day_dynasty_song = yes
 		}
 	}
 	option = {
 		name = day_law_amendments.4.b
-		hidden_effect = {
-			if = { limit = { NOT = { has_variable = da_throne } } set_variable = { name = da_throne value = 2 } }
-		}
-		scope:current_governance_principles_law_scope = {
-			add_amendment = {
-				type = amendment_new_dynasty
-				sponsor = PREV.ig:ig_petty_bourgeoisie
-				cooldown = 1200				# months
+		if = {
+			limit = { has_variable = day_am_pending_zhengtong day_am_offer_zhengtong = yes }
+			if = { limit = { has_variable = day_am_hold_governance_principles } remove_variable = day_am_hold_governance_principles }
+			hidden_effect = {
+				if = { limit = { NOT = { has_variable = da_throne } } set_variable = { name = da_throne value = 2 } }
 			}
+			active_law:lawgroup_governance_principles = {
+				add_amendment = {
+					type = amendment_new_dynasty
+					sponsor = PREV.ig:ig_petty_bourgeoisie
+					cooldown = 1200				# months
+				}
+			}
+			ig:ig_landowners = {
+				remove_ideology = ideology_republican_paternalistic
+				add_ideology = ideology_scholar_paternalistic
+			}
+			set_variable = {
+				name = new_dynasty_var
+				value = yes
+			}
+			add_modifier = {
+				name = modifier_a_new_dynasty
+				days = 1825
+				is_decaying = yes
+			}
+			day_dynasty_found = yes
 		}
-		ig:ig_landowners = {
-			remove_ideology = ideology_republican_paternalistic
-			add_ideology = ideology_scholar_paternalistic
-		}
-		set_variable = {
-			name = new_dynasty_var
-			value = yes
-		}
-		add_modifier = {
-			name = modifier_a_new_dynasty
-			days = 1825
-			is_decaying = yes
-		}
+	}
+	after = {
+		if = { limit = { has_variable = day_am_pending_zhengtong } remove_variable = day_am_pending_zhengtong }
 	}
 }
 
@@ -315,8 +307,10 @@ day_law_amendments.5 = {
 	trigger = {
 		exists = c:DAY
 		this = c:DAY
+		has_variable = day_jt_pending
 		active_law:lawgroup_land_reform ?= { NOT = { has_amendment = amendment_type:amendment_juntianzhi } }
 		OR = {
+			has_law = law_type:law_peasant_proprietorship
 			has_law = law_type:law_homesteading
 			has_law_or_variant = law_type:law_serfdom
 			has_law_or_variant = law_type:law_tenant_farmers
@@ -324,43 +318,51 @@ day_law_amendments.5 = {
 			has_law_or_variant = law_type:law_collectivized_agriculture
 		}
 	}
-	immediate = {
-		active_law:lawgroup_land_reform = {
-			save_scope_as = current_land_reform_law_scope
-		}
-	}
 	option = {
 		name = day_law_amendments.5.a
-		hidden_effect = {
-			if = { limit = { NOT = { has_variable = da_land } } set_variable = { name = da_land value = 1 } }
-		}
 		default_option = yes
-		scope:current_land_reform_law_scope = {
-			owner = { set_variable = juntianzhi_var }
-			add_amendment = {
-				type = amendment_juntianzhi
-				sponsor = PREV.ig:ig_rural_folk
-				cooldown = 120				# months
+		if = {
+			limit = {
+				has_variable = day_jt_pending
+				active_law:lawgroup_land_reform ?= { NOT = { has_amendment = amendment_type:amendment_juntianzhi } }
+			}
+			hidden_effect = {
+				set_variable = juntianzhi_var
+				if = { limit = { NOT = { has_variable = da_land } } set_variable = { name = da_land value = 1 } }
+			}
+			active_law:lawgroup_land_reform = {
+				add_amendment = {
+					type = amendment_juntianzhi
+					sponsor = PREV.ig:ig_rural_folk
+					cooldown = 120
+				}
 			}
 		}
 	}
 	option = {
 		name = day_law_amendments.5.b
-		hidden_effect = {
-			if = { limit = { NOT = { has_variable = da_land } } set_variable = { name = da_land value = 2 } }
-		}
-		remove_variable = juntianzhi_var
-		ig:ig_rural_folk = {
-			add_modifier = {
-				name = abolished_juntianzhi
-				days = 1825
-				is_decaying = yes
+		if = {
+			limit = {
+				has_variable = day_jt_pending
+				has_variable = juntianzhi_var
+				active_law:lawgroup_land_reform ?= { NOT = { has_amendment = amendment_type:amendment_juntianzhi } }
 			}
+			hidden_effect = {
+				if = { limit = { NOT = { has_variable = da_land } } set_variable = { name = da_land value = 2 } }
+				remove_variable = juntianzhi_var
+			}
+			ig:ig_rural_folk = {
+				add_modifier = {
+					name = abolished_juntianzhi
+					days = 1825
+					is_decaying = yes
+				}
+			}
+			add_radicals = { pop_type = peasants value = 0.25 }
 		}
-		add_radicals = {
-			pop_type = peasants
-			value = 0.25
-		}
+	}
+	after = {
+		if = { limit = { has_variable = day_jt_pending } remove_variable = day_jt_pending }
 	}
 }
 
@@ -377,32 +379,29 @@ day_law_amendments.6 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_protest.dds"
 	trigger = {
-		exists = c:DAY
-		this = c:DAY
-		active_law:lawgroup_rights_of_women ?= { NOT = { has_amendment = amendment_type:amendment_fast_pop_change } }
-		OR = {
-			has_law_or_variant = law_type:law_women_in_the_workplace
-			has_law_or_variant = law_type:law_womens_suffrage
-		}
+		day_am_offer_fast_pop_change = yes
+		NOT = { has_variable = day_am_pending_fast_pop_change }
 	}
-	immediate = {
-		active_law:lawgroup_rights_of_women = {
-			save_scope_as = current_rights_of_women_law_scope
-		}
-	}
+	immediate = { set_variable = { name = day_am_pending_fast_pop_change days = 8 } }
 	option = {
 		name = day_law_amendments.6.a
-		scope:current_rights_of_women_law_scope = {
-			owner = { set_variable = fast_pop_change_var }
-			add_amendment = {
-				type = amendment_fast_pop_change
-				sponsor = PREV.ig:ig_trade_unions
-				cooldown = 0				# months
+		if = {
+			limit = { has_variable = day_am_pending_fast_pop_change day_am_offer_fast_pop_change = yes }
+			if = { limit = { has_variable = day_am_hold_rights_of_women } remove_variable = day_am_hold_rights_of_women }
+			active_law:lawgroup_rights_of_women = {
+				add_amendment = {
+					type = amendment_fast_pop_change
+					sponsor = PREV.ig:ig_trade_unions
+					cooldown = 0				# months
+				}
 			}
 		}
 	}
 	option = {
 		name = day_law_amendments.6.b
 		default_option = yes
+	}
+	after = {
+		if = { limit = { has_variable = day_am_pending_fast_pop_change } remove_variable = day_am_pending_fast_pop_change }
 	}
 }

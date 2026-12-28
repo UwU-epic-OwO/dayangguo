@@ -321,7 +321,7 @@ dpb_do_select_12 = {
 
 dpb_do_filter_1 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes  }
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = no NOT = { var:dpb_filter ?= 1 } }
 		set_variable = { name = dpb_filter value = 1 }
 		set_variable = { name = dwm_view value = 3 }
 		set_variable = { name = dwm_page value = 1 }
@@ -331,7 +331,7 @@ dpb_do_filter_1 = {
 
 dpb_do_filter_2 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes  }
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = no NOT = { var:dpb_filter ?= 2 } }
 		set_variable = { name = dpb_filter value = 2 }
 		set_variable = { name = dwm_view value = 3 }
 		set_variable = { name = dwm_page value = 1 }
@@ -341,7 +341,7 @@ dpb_do_filter_2 = {
 
 dpb_do_filter_3 = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = yes }
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes dpb_active = yes dpb_mode = yes dpb_pending = yes NOT = { var:dpb_filter ?= 3 } }
 		set_variable = { name = dpb_filter value = 3 }
 		set_variable = { name = dwm_view value = 3 }
 		set_variable = { name = dwm_page value = 1 }

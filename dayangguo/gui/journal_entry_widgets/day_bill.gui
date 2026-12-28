@@ -1,0 +1,101 @@
+﻿widget = {
+	name = "widget_day_bill"
+	size = { 490 52 }
+	tooltip = "fa_bill_tip"
+	background = { using = dark_area }
+	textbox = {
+		position = { 12 5 }
+		autoresize = yes
+		max_width = 264
+		fontsize = 17
+		fontsize_min = 12
+		align = left|nobaseline
+		text = "fa_idle"
+		visible = "[Not(GetPlayer.IsEnactingLaw)]"
+		alwaystransparent = yes
+	}
+	textbox = {
+		position = { 12 27 }
+		autoresize = yes
+		max_width = 264
+		fontsize = 14
+		fontsize_min = 12
+		align = left|nobaseline
+		text = "fa_wait"
+		visible = "[GetPlayer.HasTimedModifier('fa_cost')]"
+		alwaystransparent = yes
+	}
+	textbox = {
+		position = { 12 27 }
+		autoresize = yes
+		max_width = 264
+		fontsize = 14
+		fontsize_min = 12
+		align = left|nobaseline
+		text = "fa_start"
+		visible = "[And(Not(GetPlayer.IsEnactingLaw), Not(GetPlayer.HasTimedModifier('fa_cost')))]"
+		alwaystransparent = yes
+	}
+	widget = {
+		visible = "[GetPlayer.IsEnactingLaw]"
+		size = { 282 52 }
+		alwaystransparent = yes
+		textbox = {
+			position = { 12 5 }
+			autoresize = yes
+			max_width = 264
+			fontsize = 17
+			fontsize_min = 12
+			align = left|nobaseline
+			text = "[GetPlayer.GetLawBeingEnacted.GetName]"
+			alwaystransparent = yes
+		}
+		widget = {
+			visible = "[Not(GetPlayer.HasTimedModifier('fa_cost'))]"
+			size = { 282 52 }
+			textbox = {
+				position = { 12 27 }
+				autoresize = yes
+				max_width = 264
+				fontsize = 14
+				fontsize_min = 12
+				align = left|nobaseline
+				text = "fa_first"
+				visible = "[LessThan_int32(GetPlayer.GetLawBeingEnacted.GetEnactmentPhase, '(int32)1')]"
+				alwaystransparent = yes
+			}
+			textbox = {
+				position = { 12 27 }
+				autoresize = yes
+				max_width = 264
+				fontsize = 14
+				fontsize_min = 12
+				align = left|nobaseline
+				text = "fa_second"
+				visible = "[EqualTo_int32(GetPlayer.GetLawBeingEnacted.GetEnactmentPhase, '(int32)1')]"
+				alwaystransparent = yes
+			}
+			textbox = {
+				position = { 12 27 }
+				autoresize = yes
+				max_width = 264
+				fontsize = 14
+				fontsize_min = 12
+				align = left|nobaseline
+				text = "fa_final"
+				visible = "[GreaterThan_int32(GetPlayer.GetLawBeingEnacted.GetEnactmentPhase, '(int32)1')]"
+				alwaystransparent = yes
+			}
+		}
+	}
+	button = {
+		using = default_button
+		position = { 286 8 }
+		size = { 196 36 }
+		text = "fa_bill"
+		tooltip = "fa_bill_tip"
+		visible = "[GetScriptedGui('fa_show_bill').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		enabled = "[GetScriptedGui('fa_bill').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[GetScriptedGui('fa_bill').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+}

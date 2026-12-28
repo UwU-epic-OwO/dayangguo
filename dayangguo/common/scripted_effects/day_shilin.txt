@@ -1,0 +1,46 @@
+﻿day_shilin_update = {
+	if = {
+		limit = { c:DAY ?= this }
+		if = {
+			limit = { OR = { has_law = law_type:law_monarchy has_law = law_type:law_social_monarchy } }
+			if = {
+				limit = { NOT = { var:day_shilin ?= 3 } }
+				ig:ig_landowners = { set_interest_group_name = ig_day_great_houses }
+				ig:ig_intelligentsia = { set_interest_group_name = ig_day_statecraft }
+				ig:ig_devout = { set_interest_group_name = ig_day_orthodoxy }
+				set_variable = { name = day_shilin value = 3 }
+			}
+		}
+		else_if = {
+			limit = {
+				OR = { has_law = law_type:law_presidential_republic has_law = law_type:law_parliamentary_republic }
+				OR = { has_law = law_type:law_landed_voting has_law = law_type:law_wealth_voting has_law = law_type:law_oligarchy }
+			}
+			if = {
+				limit = { NOT = { var:day_shilin ?= 1 } }
+				ig:ig_landowners = { set_interest_group_name = ig_day_landowners }
+				ig:ig_intelligentsia = { set_interest_group_name = ig_day_intelligentsia }
+				ig:ig_devout = { set_interest_group_name = ig_day_devout }
+				set_variable = { name = day_shilin value = 1 }
+			}
+		}
+		else = {
+			if = {
+				limit = { NOT = { var:day_shilin ?= 2 } }
+				ig:ig_landowners = { set_interest_group_name = ig_day_local_gentry }
+				ig:ig_devout = { set_interest_group_name = ig_day_confucian_society }
+				set_variable = { name = day_shilin value = 2 }
+				set_variable = day_shilin_scholars_due
+			}
+			if = {
+				limit = { has_variable = ig_nomenklatura_active }
+				set_variable = day_shilin_scholars_due
+			}
+			else_if = {
+				limit = { has_variable = day_shilin_scholars_due }
+				ig:ig_intelligentsia = { set_interest_group_name = ig_day_public_scholars }
+				remove_variable = day_shilin_scholars_due
+			}
+		}
+	}
+}

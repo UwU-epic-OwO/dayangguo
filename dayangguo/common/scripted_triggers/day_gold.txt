@@ -4,7 +4,7 @@ dj_legacy = { has_variable = dj_done NOR = { has_variable = dj_home_done has_var
 
 dj_remaining = { dj_legacy = no OR = { NOT = { has_variable = dj_home_done } NOT = { has_variable = dj_ward_done } NOT = { has_variable = dj_away_done } } }
 
-dj_free = { has_journal_entry = je_day_gold dj_remaining = yes dye_peace = yes NOR = { has_variable = dj_window has_variable = db_busy has_variable = dx_busy has_variable = dc_window has_variable = fa_window } }
+dj_free = { has_journal_entry = je_day_gold dj_remaining = yes dye_peace = yes NOR = { has_variable = dj_window has_variable = db_busy has_variable = dx_busy has_variable = fa_window } }
 
 dj_same_authority = { exists = scope:dj_authority scope:dj_host ?= { OR = { AND = { is_subject = no this = scope:dj_authority } AND = { is_subject = yes is_direct_subject_of = scope:dj_authority } } } }
 

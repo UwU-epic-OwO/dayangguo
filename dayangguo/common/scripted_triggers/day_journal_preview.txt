@@ -1,0 +1,34 @@
+﻿# The journal list uses the same historical milestones as the two dispatchers.
+day_preview_debates = {
+	custom_tooltip = {
+		text = day_preview_debates_tt
+		OR = {
+			has_variable = da_route
+			has_variable = china_first_var
+			has_variable = nanyang_first_var
+			has_global_variable = marx_happened
+			game_date >= 1863.1.1
+			has_variable = china_unified_var
+			has_variable = day_nanyang_pillar_done_var
+		}
+	}
+}
+
+day_preview_horizon = {
+	game_date < 1936.1.1
+	hidden_trigger = { NOT = { has_variable = dx_e50 } }
+	OR = {
+		custom_tooltip = { text = day_preview_power_tt dc_power = yes }
+		custom_tooltip = {
+			text = day_preview_late_tt
+			game_date >= 1888.1.1
+			OR = {
+				has_variable = db_report
+				has_journal_entry = je_db_debates
+				has_variable = china_unified_var
+				has_variable = day_nanyang_pillar_done_var
+				game_date >= 1903.1.1
+			}
+		}
+	}
+}

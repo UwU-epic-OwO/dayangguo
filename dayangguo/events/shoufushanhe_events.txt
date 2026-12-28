@@ -287,7 +287,6 @@ shoufushanhe.5 = {
 			value = 5000
 		}
 		set_variable = ready_to_conquer_south_china_var
-		if = { limit = { NOT = { has_journal_entry = je_return_home } } add_journal_entry = { type = je_return_home } }
 	}
 	option = {
 		name = shoufushanhe.5.a
@@ -396,7 +395,6 @@ shoufushanhe.7 = {
 			value = 5000
 		}
 		set_variable = ready_to_conquer_south_china_var
-		if = { limit = { NOT = { has_journal_entry = je_return_home } } add_journal_entry = { type = je_return_home } }
 	}
 	option = {
 		name = shoufushanhe.7.a

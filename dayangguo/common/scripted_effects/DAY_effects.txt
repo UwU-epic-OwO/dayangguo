@@ -123,18 +123,16 @@ inherit_wuzugonghe1_effect = {
 	if = {
 		limit = {
 			owner = {
+				c:DAY ?= this
 				has_variable = wuzugonghe1_var
+				NOT = { has_variable = wuzugonghe2_var }
+				NOT = { has_variable = day_am_hold_citizenship }
 			}
-			OR = {
-				this.type ?= law_type:law_cultural_exclusion
-				this.type ?= law_type:law_multicultural
-			}
+			NOT = { has_amendment = amendment_type:amendment_wuzugonghe_1 }
+			NOT = { has_amendment = amendment_type:amendment_wuzugonghe_2 }
+			OR = { this.type ?= law_type:law_cultural_exclusion this.type ?= law_type:law_multicultural }
 		}
-		add_amendment = {
-			type = amendment_wuzugonghe_1
-			sponsor = owner.ig:ig_intelligentsia
-			cooldown = 1200
-		}
+		add_amendment = { type = amendment_wuzugonghe_1 sponsor = owner.ig:ig_intelligentsia cooldown = 1200 }
 	}
 }
 
@@ -142,79 +140,61 @@ inherit_wuzugonghe2_effect = {
 	if = {
 		limit = {
 			owner = {
+				c:DAY ?= this
 				has_variable = wuzugonghe2_var
+				NOT = { has_variable = wuzugonghe1_var }
+				NOT = { has_variable = day_am_hold_citizenship }
 			}
-			OR = {
-				this.type ?= law_type:law_cultural_exclusion
-				this.type ?= law_type:law_multicultural
-			}
+			NOT = { has_amendment = amendment_type:amendment_wuzugonghe_1 }
+			NOT = { has_amendment = amendment_type:amendment_wuzugonghe_2 }
+			OR = { this.type ?= law_type:law_cultural_exclusion this.type ?= law_type:law_multicultural }
 		}
-		add_amendment = {
-			type = amendment_wuzugonghe_2
-			sponsor = owner.ig:ig_intelligentsia
-			cooldown = 1200
-		}
+		add_amendment = { type = amendment_wuzugonghe_2 sponsor = owner.ig:ig_intelligentsia cooldown = 1200 }
 	}
 }
 
 inherit_yuejiajun_effect = {
 	if = {
 		limit = {
-			NOT = { has_amendment = amendment_type:amendment_yuejiajun }
 			owner = {
+				c:DAY ?= this
 				has_variable = yuejiajun_var
+				NOT = { has_variable = day_am_hold_army_model }
 			}
-			OR = {
-				this.type ?= law_type:law_mass_conscription
-				this.type ?= law_type:law_professional_army
-			}
+			NOT = { has_amendment = amendment_type:amendment_yuejiajun }
+			OR = { this.type ?= law_type:law_professional_army this.type ?= law_type:law_mass_conscription }
 		}
-		add_amendment = {
-			type = amendment_yuejiajun
-			sponsor = owner.ig:ig_armed_forces
-			cooldown = 1200
-		}
+		add_amendment = { type = amendment_yuejiajun sponsor = owner.ig:ig_armed_forces cooldown = 1200 }
 	}
 }
 
 inherit_liangshuifa_effect = {
 	if = {
 		limit = {
-			NOT = { has_amendment = amendment_type:amendment_liangshuifa }
 			owner = {
+				c:DAY ?= this
 				has_variable = liangshuifa_var
+				NOT = { has_variable = day_am_hold_taxation }
 			}
-			OR = {
-				this.type ?= law_type:law_proportional_taxation
-				this.type ?= law_type:law_graduated_taxation
-			}
+			NOT = { has_amendment = amendment_type:amendment_liangshuifa }
+			OR = { this.type ?= law_type:law_proportional_taxation this.type ?= law_type:law_graduated_taxation }
 		}
-		add_amendment = {
-			type = amendment_liangshuifa
-			sponsor = owner.ig:ig_petty_bourgeoisie
-			cooldown = 1200
-		}
+		add_amendment = { type = amendment_liangshuifa sponsor = owner.ig:ig_petty_bourgeoisie cooldown = 1200 }
 	}
 }
 
 inherit_nanyangshuishi_effect = {
 	if = {
 		limit = {
-			NOT = { has_amendment = amendment_type:amendment_nanyangshuishi }
 			owner = {
+				c:DAY ?= this
 				has_variable = nanyangshuishi_var
+				NOT = { has_variable = day_am_hold_navy_model }
 			}
-			OR = {
-				this.type ?= law_type:law_jeune_ecole
-				this.type ?= law_type:law_professional_navy
-				this.type ?= law_type:law_diplomatic_navy
-			}
+			NOT = { has_amendment = amendment_type:amendment_nanyangshuishi }
+			OR = { this.type ?= law_type:law_jeune_ecole this.type ?= law_type:law_professional_navy this.type ?= law_type:law_diplomatic_navy }
 		}
-		add_amendment = {
-			type = amendment_nanyangshuishi
-			sponsor = owner.ig:ig_armed_forces
-			cooldown = 1200
-		}
+		add_amendment = { type = amendment_nanyangshuishi sponsor = owner.ig:ig_armed_forces cooldown = 1200 }
 	}
 }
 
@@ -222,18 +202,16 @@ inherit_zhengtong_effect = {
 	if = {
 		limit = {
 			owner = {
-				has_variable = zhengtong_var
+				c:DAY ?= this
+				OR = { has_variable = zhengtong_var var:da_throne ?= 1 }
+				NOT = { OR = { has_variable = new_dynasty_var var:da_throne ?= 2 } }
+				NOT = { has_variable = day_am_hold_governance_principles }
 			}
-			OR = {
-				this.type ?= law_type:law_monarchy
-				this.type ?= law_type:law_social_monarchy
-			}
+			NOT = { has_amendment = amendment_type:amendment_zhengtong }
+			NOT = { has_amendment = amendment_type:amendment_new_dynasty }
+			OR = { this.type ?= law_type:law_monarchy this.type ?= law_type:law_social_monarchy }
 		}
-		add_amendment = {
-			type = amendment_zhengtong
-			sponsor = owner.ig:ig_petty_bourgeoisie
-			cooldown = 1200
-		}
+		add_amendment = { type = amendment_zhengtong sponsor = owner.ig:ig_petty_bourgeoisie cooldown = 1200 }
 	}
 }
 
@@ -241,47 +219,92 @@ inherit_new_dynasty_effect = {
 	if = {
 		limit = {
 			owner = {
-				has_variable = new_dynasty_var
+				c:DAY ?= this
+				OR = { has_variable = new_dynasty_var var:da_throne ?= 2 }
+				NOT = { OR = { has_variable = zhengtong_var var:da_throne ?= 1 } }
+				NOT = { has_variable = day_am_hold_governance_principles }
 			}
-			OR = {
-				this.type ?= law_type:law_monarchy
-				this.type ?= law_type:law_social_monarchy
-			}
+			NOT = { has_amendment = amendment_type:amendment_zhengtong }
+			NOT = { has_amendment = amendment_type:amendment_new_dynasty }
+			OR = { this.type ?= law_type:law_monarchy this.type ?= law_type:law_social_monarchy }
 		}
-		add_amendment = {
-			type = amendment_new_dynasty
-			sponsor = owner.ig:ig_petty_bourgeoisie
-			cooldown = 1200
-		}
+		add_amendment = { type = amendment_new_dynasty sponsor = owner.ig:ig_petty_bourgeoisie cooldown = 1200 }
 	}
+}
+
+# Country scope. Law replacement and deactivation can both report the same loss.
+day_jt_ask = {
+	if = {
+		limit = {
+			c:DAY ?= this
+			has_variable = juntianzhi_var
+			NOT = { has_variable = day_jt_pending }
+		}
+		set_variable = { name = day_jt_pending days = 8 }
+		trigger_event = { id = day_law_amendments.5 days = 1 popup = yes }
+	}
+}
+
+# Law scope. Remove only Equal Fields, including when the land law did not change.
+day_jt_remove = {
+	every_scope_amendment = {
+		limit = { type ?= amendment_type:amendment_juntianzhi }
+		remove_amendment = yes
+	}
+}
+
+# Loyalist and industrial governments abandon the settlement as part of the war.
+# Clear entitlement BEFORE removing it so on_deactivate cannot call the petition.
+day_jt_war_repeal = {
+	if = { limit = { has_variable = juntianzhi_var } remove_variable = juntianzhi_var }
+	if = { limit = { has_variable = day_jt_pending } remove_variable = day_jt_pending }
+	active_law:lawgroup_land_reform ?= { day_jt_remove = yes }
 }
 
 inherit_juntianzhi_effect = {
 	if = {
-		limit = {
-			owner = { c:DAY ?= this has_variable = juntianzhi_var }
-			NOT = { has_amendment = amendment_type:amendment_juntianzhi }
-			OR = {
-				this.type ?= law_type:law_homesteading
-				this.type ?= law_type:law_serfdom
-				this.type ?= law_type:law_tenant_farmers
-				this.type ?= law_type:law_commercialized_agriculture
-				this.type ?= law_type:law_collectivized_agriculture
+		limit = { owner = { c:DAY ?= this has_variable = juntianzhi_var } }
+		if = {
+			limit = {
+				OR = {
+					this.type ?= law_type:law_homesteading
+					this.type ?= law_type:law_collectivized_agriculture
+				}
+			}
+			owner = { if = { limit = { has_variable = day_jt_pending } remove_variable = day_jt_pending } }
+			if = {
+				limit = { NOT = { has_amendment = amendment_type:amendment_juntianzhi } }
+				add_amendment = { type = amendment_juntianzhi sponsor = owner.ig:ig_rural_folk cooldown = 120 }
 			}
 		}
-		add_amendment = { type = amendment_juntianzhi sponsor = owner.ig:ig_rural_folk cooldown = 120 }
+		else_if = {
+			limit = {
+				OR = {
+					this.type ?= law_type:law_peasant_proprietorship
+					this.type ?= law_type:law_serfdom
+					this.type ?= law_type:law_manorialism
+					this.type ?= law_type:law_tenant_farmers
+					this.type ?= law_type:law_latifundias
+					this.type ?= law_type:law_expanded_latifundias
+					this.type ?= law_type:law_commercialized_agriculture
+				}
+			}
+			day_jt_remove = yes
+			owner = { day_jt_ask = yes }
+		}
 	}
 }
 
 inherit_fast_pop_change_effect = {
 	if = {
 		limit = {
-			owner = { c:DAY ?= this has_variable = fast_pop_change_var }
-			NOT = { has_amendment = amendment_type:amendment_fast_pop_change }
-			OR = {
-				this.type ?= law_type:law_womens_suffrage
-				this.type ?= law_type:law_women_in_the_workplace
+			owner = {
+				c:DAY ?= this
+				has_variable = fast_pop_change_var
+				NOT = { has_variable = day_am_hold_rights_of_women }
 			}
+			NOT = { has_amendment = amendment_type:amendment_fast_pop_change }
+			OR = { this.type ?= law_type:law_womens_suffrage this.type ?= law_type:law_women_in_the_workplace }
 		}
 		add_amendment = { type = amendment_fast_pop_change sponsor = owner.ig:ig_trade_unions cooldown = 0 }
 	}

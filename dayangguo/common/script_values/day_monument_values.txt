@@ -49,6 +49,12 @@ day_monument_built_count = {
 	}
 }
 
+# Evaluated on activation only, including reactivation and saves with existing monuments.
+day_monument_remaining = {
+	value = 10
+	subtract = day_monument_built_count
+}
+
 # 南渡篇五碑：崖山、朱子、稼轩、文山、陆公
 day_monument_south_built_count = {
 	value = 0

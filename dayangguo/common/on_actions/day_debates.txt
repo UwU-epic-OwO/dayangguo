@@ -3,17 +3,6 @@ db_watch = {
 	effect = {
 		c:DAY ?= {
 			if = {
-				limit = {
-					NOT = { has_journal_entry = je_db_debates }
-					OR = {
-						has_variable = da_route has_variable = china_first_var has_variable = nanyang_first_var
-						has_global_variable = marx_happened game_date >= 1863.1.1
-						has_variable = china_unified_var has_variable = day_nanyang_pillar_done_var
-					}
-				}
-				add_journal_entry = { type = je_db_debates target = root }
-			}
-			if = {
 				limit = { has_journal_entry = je_db_debates }
 				db_tick = yes
 			}

@@ -5,11 +5,3 @@
 		AND = { game_date >= 1900.1.1 global_country_ranking <= 3 }
 	}
 }
-dc_other = { NOR = { dx_civic = yes dx_red = yes dx_black = yes db_crown = yes } }
-dc_available = { has_journal_entry = je_dx_horizon game_date < 1935.9.1 NOT = { has_variable = dx_e50 } }
-dc_free = { NOR = { has_variable = dc_window has_variable = dx_busy has_variable = db_busy } }
-
-
-dc_mixed = { OR = { AND = { dx_civic = yes db_crown = yes } AND = { dx_civic = yes dx_red = yes } AND = { dx_civic = yes dx_black = yes } AND = { db_crown = yes dx_red = yes } AND = { db_crown = yes dx_black = yes } AND = { dx_red = yes dx_black = yes } } }
-
-dc_dispatch_ready = { OR = { AND = { OR = { AND = { has_variable = dc_plan var:dc_plan = 31 dc_power = yes } AND = { NOT = { has_variable = dc_plan } has_variable = dc_pick var:dc_pick = 31 } AND = { NOR = { has_variable = dc_plan has_variable = dc_pick } dc_mixed = no } } dx_live_31 = yes } AND = { OR = { AND = { has_variable = dc_plan var:dc_plan = 33 dc_power = yes } AND = { NOT = { has_variable = dc_plan } has_variable = dc_pick var:dc_pick = 33 } AND = { NOR = { has_variable = dc_plan has_variable = dc_pick } dc_mixed = no } } dx_live_33 = yes } AND = { OR = { AND = { has_variable = dc_plan var:dc_plan = 35 dc_power = yes } AND = { NOT = { has_variable = dc_plan } has_variable = dc_pick var:dc_pick = 35 } AND = { NOR = { has_variable = dc_plan has_variable = dc_pick } dc_mixed = no } } dx_live_35 = yes } AND = { OR = { AND = { has_variable = dc_plan var:dc_plan = 37 dc_power = yes } AND = { NOT = { has_variable = dc_plan } has_variable = dc_pick var:dc_pick = 37 } AND = { NOR = { has_variable = dc_plan has_variable = dc_pick } dc_mixed = no } } dx_live_37 = yes } } }

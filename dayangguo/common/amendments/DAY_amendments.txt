@@ -1,4 +1,5 @@
-﻿amendment_wuzugonghe_1 = {
+﻿# Story clauses are granted by explicit decisions. Do not offer them as generic IG bargaining chips.
+amendment_wuzugonghe_1 = {
 	parent = law_cultural_exclusion
 	allowed_laws = {
 		law_cultural_exclusion
@@ -10,9 +11,7 @@
 	possible = {
 		country_has_primary_culture = cu:hua
 	}
-	would_sponsor = {
-		is_interest_group_type = ig_intelligentsia
-	}
+	would_sponsor = { always = no }
 	ai_will_revoke = {
 		always = no
 	}
@@ -33,9 +32,7 @@ amendment_wuzugonghe_2 = {
 	possible = {
 		country_has_primary_culture = cu:hua
 	}
-	would_sponsor = {
-		is_interest_group_type = ig_intelligentsia
-	}
+	would_sponsor = { always = no }
 	ai_will_revoke = {
 		always = no
 	}
@@ -45,6 +42,7 @@ amendment_wuzugonghe_2 = {
 }
 
 amendment_yuejiajun = {
+	on_activate = { set_variable = yuejiajun_var }
 	parent = law_professional_army
 	allowed_laws = {
 		law_professional_army
@@ -62,9 +60,7 @@ amendment_yuejiajun = {
 	possible = {
 		country_has_primary_culture = cu:hua
 	}
-	would_sponsor = {
-		is_interest_group_type = ig_armed_forces
-	}
+	would_sponsor = { always = no }
 	ai_will_revoke = {
 		always = no
 	}
@@ -74,6 +70,7 @@ amendment_yuejiajun = {
 }
 
 amendment_liangshuifa = {
+	on_activate = { set_variable = liangshuifa_var }
 	parent = law_proportional_taxation
 	allowed_laws = {
 		law_proportional_taxation
@@ -105,9 +102,7 @@ amendment_liangshuifa = {
 	possible = {
 		country_has_primary_culture = cu:hua
 	}
-	would_sponsor = {
-		is_interest_group_type = ig_petty_bourgeoisie
-	}
+	would_sponsor = { always = no }
 	ai_will_revoke = {
 		always = no
 	}
@@ -117,6 +112,7 @@ amendment_liangshuifa = {
 }
 
 amendment_nanyangshuishi = {
+	on_activate = { set_variable = nanyangshuishi_var }
 	parent = law_professional_navy
 	allowed_laws = {
 		law_jeune_ecole
@@ -138,9 +134,7 @@ amendment_nanyangshuishi = {
 	possible = {
 		country_has_primary_culture = cu:hua
 	}
-	would_sponsor = {
-		is_interest_group_type = ig_armed_forces
-	}
+	would_sponsor = { always = no }
 	ai_will_revoke = {
 		always = no
 	}
@@ -165,9 +159,7 @@ amendment_zhengtong = {
 	possible = {
 		country_has_primary_culture = cu:hua
 	}
-	would_sponsor = {
-		is_interest_group_type = ig_petty_bourgeoisie
-	}
+	would_sponsor = { always = no }
 	ai_will_revoke = {
 		always = no
 	}
@@ -189,9 +181,7 @@ amendment_new_dynasty = {
 	possible = {
 		country_has_primary_culture = cu:hua
 	}
-	would_sponsor = {
-		is_interest_group_type = ig_petty_bourgeoisie
-	}
+	would_sponsor = { always = no }
 	ai_will_revoke = {
 		always = no
 	}
@@ -204,6 +194,7 @@ amendment_juntianzhi = {
 	on_activate = { set_variable = juntianzhi_var }
 	parent = law_collectivized_agriculture
 	allowed_laws = {
+		law_peasant_proprietorship
 		law_homesteading
 		law_serfdom
 		law_tenant_farmers
@@ -226,39 +217,19 @@ amendment_juntianzhi = {
 	possible = {
 		country_has_primary_culture = cu:hua
 	}
-	would_sponsor = {
-		is_interest_group_type = ig_rural_folk
-	}
+	would_sponsor = { always = no }
 	ai_will_revoke = {
 		always = no
 	}
 	can_repeal = {
 		legitimacy >= 40
 	}
-	on_deactivate = {
-		set_variable = juntianzhi_var
-		if = {
-			limit = {
-				OR = {
-					has_variable = side_with_government_var
-					has_variable = side_with_capitalist_var
-				}
-			}
-		}
-		else = {
-			trigger_event = {
-				id = day_law_amendments.5
-				days = 1
-				popup = yes
-			}
-		}
-	}
+	on_deactivate = { day_jt_ask = yes }
 }
 
 amendment_fast_pop_change = {
 	on_activate = { set_variable = fast_pop_change_var }
-	on_deactivate = { set_variable = fast_pop_change_var }
-	parent = law_no_womens_rights
+	parent = law_women_in_the_workplace
 	allowed_laws = {
 		law_womens_suffrage
 		law_women_in_the_workplace
@@ -270,11 +241,9 @@ amendment_fast_pop_change = {
 	possible = {
 		country_has_primary_culture = cu:hua
 	}
-	would_sponsor = {
-		is_interest_group_type = ig_trade_unions
-	}
+	would_sponsor = { always = no }
 	ai_will_revoke = {
-		always = yes
+		always = no
 	}
 	can_repeal = {
 		always = yes
@@ -295,9 +264,7 @@ amendment_rural_folk_representative = {
 	possible = {
 		country_has_primary_culture = cu:hua
 	}
-	would_sponsor = {
-		is_interest_group_type = ig_rural_folk
-	}
+	would_sponsor = { always = no }
 	ai_will_revoke = {
 		always = yes
 	}

@@ -83,8 +83,7 @@
 		add_journal_entry = { type = je_day_political_crisis }
 		# 立宪议程：开局即挂，法律条件由 possible 控制
 		# je_day_law_amendments 由引擎按 possible 自动挂载（带 is_shown_when_inactive），此处重复 add 会报 already has
-		# 勒石以铭：开局即挂，拥有碑位州后 possible 成立
-		add_journal_entry = { type = je_day_monuments }
+		# 勒石以铭由首个碑位州自动激活，开局只预览。
 
 		add_company = company_type:company_jianshe
 		company:company_jianshe = {

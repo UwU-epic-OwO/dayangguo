@@ -1,0 +1,30 @@
+﻿# The law callback runs in law scope. Reconcile once a month for existing saves and delayed successions.
+on_law_activated = { on_actions = { day_shilin_law } }
+day_shilin_law = {
+	effect = {
+		owner ?= {
+			if = {
+				limit = { c:DAY ?= this }
+				day_shilin_update = yes
+				day_house_sync = yes
+			}
+		}
+	}
+}
+on_new_ruler = { on_actions = { day_house_accession } }
+on_ruler_selected = { on_actions = { day_house_accession } }
+on_character_creation = { on_actions = { day_house_created } }
+day_house_created = {
+	effect = {
+		if = {
+			limit = { owner ?= { c:DAY ?= this } is_heir_of_own_country = yes }
+			owner = { day_house_sync = yes }
+		}
+	}
+}
+on_heir_born = { on_actions = { day_house_accession } }
+day_house_accession = { effect = { owner ?= { if = { limit = { c:DAY ?= this } day_house_sync = yes } } } }
+on_monthly_pulse = { on_actions = { day_shilin_month } }
+day_shilin_month = {
+	effect = { c:DAY ?= { day_shilin_update = yes day_house_sync = yes } }
+}

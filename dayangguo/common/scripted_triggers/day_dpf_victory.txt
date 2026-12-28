@@ -47,17 +47,28 @@ dpf_treaty_ready = {
 	has_variable = dpb_final
 	any_country = { dws_eligible = yes dpb_met = no }
 }
+# A qualifying junior can still block its senior's labour reform. Only
+# expose this exception when the player has authority to end that union.
+dpv_gap = {
+	OR = {
+		dpb_met = no
+		AND = {
+			is_subject_type = subject_type_personal_union
+			c:DAY ?= { dpa_active_red = yes }
+			overlord ?= { dpc_met_3 = no }
+			dpv_admin = yes
+		}
+	}
+}
 dpf_remedy_ready = {
 	dpf_remnants_ready = yes
-	scope:ledger_country ?= {
-		dpv_listed = yes
-		OR = {
-			dpb_met = no
-			AND = {
-				c:DAY ?= { dpa_active_red = yes }
-				is_subject_type = subject_type_personal_union
-				overlord ?= { dpc_met_3 = no }
-			}
+	scope:ledger_country ?= { dpv_listed = yes dpv_gap = yes }
+	OR = {
+		scope:ledger_country ?= { dpv_admin = yes }
+		AND = {
+			scope:ledger_country ?= { dpv_labour = yes }
+			in_default = no
+			gold_reserves >= scope:ledger_country.dpv_cost
 		}
 	}
 }
@@ -113,15 +124,14 @@ dpv_special = {
 	}
 }
 dpv_admin = {
+	dpv_action > 0
 	dpv_safe = yes
 	dpv_mandate = yes
-	OR = {
-		dpv_special = yes
-		AND = { c:DAY ?= { dpa_active_crown = yes } has_law = law_type:law_bakufu }
-		AND = { c:DAY ?= { dpa_active_red = yes } is_subject_type = subject_type_personal_union }
-	}
 }
 dpv_labour = {
+	dpv_action = 0
+	c:DAY ?= { dpa_active_red = yes }
+	is_subject = yes
 	dpv_safe = yes
 	dpv_partner = yes
 	dpc_reformable = yes
@@ -130,12 +140,14 @@ dpv_labour = {
 dpv_review = {
 	dpb_active = yes
 	dpb_pending = no
+	NOT = { has_variable = dpw_review }
 	has_variable = dpa_window
 	var:dpa_window = 16
 	var:dpv_path ?= var:dpa_project
 	var:dpv_country ?= scope:dpv_country
 	scope:dpv_country ?= {
 		dpv_listed = yes
+		dpv_gap = yes
 		OR = {
 			AND = { is_subject = no NOT = { exists = scope:dpv_lord } }
 			AND = { is_subject = yes exists = scope:dpv_lord overlord ?= scope:dpv_lord }
@@ -146,10 +158,12 @@ dpv_change_ready = {
 	dpv_review = yes
 	has_variable = dpv_change
 	scope:dpv_country ?= { dpv_admin = yes }
+	var:dpv_change = scope:dpv_country.dpv_action
 }
 dpv_sign_ready = {
 	dpv_review = yes
 	has_variable = dpv_sign
+	has_variable = dpv_price
 	scope:dpv_country ?= { dpv_labour = yes }
 	in_default = no
 	gold_reserves >= var:dpv_price

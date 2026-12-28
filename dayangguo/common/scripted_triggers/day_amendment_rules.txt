@@ -1,0 +1,35 @@
+﻿# Country scope. Recheck these at confirmation, after any intervening change of law.
+day_am_offer_yuejiajun = {
+	c:DAY ?= this
+	OR = { has_law = law_type:law_professional_army has_law = law_type:law_mass_conscription }
+	active_law:lawgroup_army_model ?= { NOR = { has_amendment = amendment_type:amendment_yuejiajun } }
+	NOT = { has_variable = yuejiajun_var }
+}
+
+day_am_offer_liangshuifa = {
+	c:DAY ?= this
+	OR = { has_law = law_type:law_proportional_taxation has_law = law_type:law_graduated_taxation }
+	active_law:lawgroup_taxation ?= { NOR = { has_amendment = amendment_type:amendment_liangshuifa } }
+	NOT = { has_variable = liangshuifa_var }
+}
+
+day_am_offer_nanyangshuishi = {
+	c:DAY ?= this
+	OR = { has_law = law_type:law_jeune_ecole has_law = law_type:law_professional_navy has_law = law_type:law_diplomatic_navy }
+	active_law:lawgroup_navy_model ?= { NOR = { has_amendment = amendment_type:amendment_nanyangshuishi } }
+	NOT = { has_variable = nanyangshuishi_var }
+}
+
+day_am_offer_zhengtong = {
+	c:DAY ?= this
+	OR = { has_law = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	active_law:lawgroup_governance_principles ?= { NOR = { has_amendment = amendment_type:amendment_zhengtong has_amendment = amendment_type:amendment_new_dynasty } }
+	NOT = { OR = { OR = { has_variable = zhengtong_var var:da_throne ?= 1 } OR = { has_variable = new_dynasty_var var:da_throne ?= 2 } } }
+}
+
+day_am_offer_fast_pop_change = {
+	c:DAY ?= this
+	OR = { has_law = law_type:law_womens_suffrage has_law = law_type:law_women_in_the_workplace }
+	active_law:lawgroup_rights_of_women ?= { NOR = { has_amendment = amendment_type:amendment_fast_pop_change } }
+	NOT = { has_variable = fast_pop_change_var }
+}

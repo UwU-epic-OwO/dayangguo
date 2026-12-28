@@ -19,463 +19,54 @@ REPLACE_OR_CREATE:australian = {
 		liquor
 	}
 	traditions = { }
+	# 西洲户籍按汉名登记。官员、军官沿用同一套姓氏。
+	name_format = last_first
 	male_common_first_names = {
-
-		Abraham Adolf Adriaan Alexander Andreas Andries Antonius Antoon
-		Barthout Balthazar
-		Casimir Christiaan Christoffel Constantijn Cornelis
-		Daniel Daniel_2 David Dirk Dominicus Drikus
-		Eduardus Eise Elias Ernst Erwin
-		Frans Frederik
-		Gabriel Gaspar Gerard Gerben Gijsbert Godfried Gustaaf Gualtherus
-		Hans Hendrik Hugo
-		Isaac
-		Jacob Jan Jeroen Johan Joost Jurgen_2
-		Karel Kasper
-		Laurens Lodewijk Luuk
-		Marius Matthijs Maurits Maximiliaan Merkus Moritz
-		Nikolaas
-		Paul Pauwel Pieter
-		Quinten
-		Rafael Richardus Roeland Rogier Ruben Rudolf Rutger
-		Simon Stefan Sebald
-		Thomas
-		Victor Vincent
-		Willem
-		Zacharias
-
-		Abraham
-		Adrianus
-		Andries
-		Charl
-		Christiaan
-		Cornelis
-		Danie
-		Dirkie
-		Drikus
-		Eugene_2
-		Francois_2
-		Hendrik
-		Hermanus
-		Jacobus
-		Jan
-		Johannes
-		Joachim
-		Joubert
-		Koos
-		Louis
-		Martinus
-		Paul
-		Petrus
-		Piet
-		Pieter
-		Racheltjie
-		Rudolf
-		Sarel
-		Siener
-		Simeon
-		Stephanus
-		Willem
-
-
-		Adolf
-		Adolphe
-		Adriaan
-		Albert
-		Alexander
-		Alexandre
-		Alfons
-		Alphonse
-		Andries
-		Antoine
-		Auguste
-		Bonifaas
-		Boudewijn
-		Camille
-		Charles
-		Constant
-		David
-		Diederik
-		Desire
-		Edmond
-		Emmanuel
-		Etienne
-		Eugene
-		Ferdinand
-		Filip
-		Frans
-		Francois
-		Frederik
-		Felix
-		Guillaume
-		Gustave
-		Hendrik
-		Henri
-		Herman
-		Ignaas
-		Ignace
-		Jan
-		Jean
-		Jean-Baptiste
-		Jean_Francois
-		Jean-Jacques
-		Jean-Louis
-		Jochem
-		Joseph
-		Josse
-		Jozef
-		Jules
-		Karel
-		Laurens
-		Leopold
-		Louis
-		Lucien
-		Leon
-		LE_onard
-		Manfred
-		Mathias
-		Nicolas
-		Nikolaas
-		Olivier
-		Paul
-		Philippe
-		Philippe-Joseph
-		Pierre
-		Pieter
-		Robert
-		Sylvain
-		Theodoor
-		Victor
-		Vincent
-		Werner
-		Willem
-
+		XZM001 XZM002 XZM003 XZM004 XZM005 XZM006 XZM007 XZM008 XZM009 XZM010
+		XZM011 XZM012 XZM013 XZM014 XZM015 XZM016 XZM017 XZM018 XZM019 XZM020
+		XZM021 XZM022 XZM023 XZM024 XZM025 XZM026 XZM027 XZM028 XZM029 XZM030
+		XZM031 XZM032 XZM033 XZM034 XZM035 XZM036 XZM037 XZM038 XZM039 XZM040
+		XZM041 XZM042 XZM043 XZM044 XZM045 XZM046 XZM047 XZM048 XZM049 XZM050
+		XZM051 XZM052 XZM053 XZM054 XZM055 XZM056 XZM057 XZM058 XZM059 XZM060
+		XZM061 XZM062 XZM063 XZM064 XZM065 XZM066 XZM067 XZM068 XZM069 XZM070
+		XZM071 XZM072 XZM073 XZM074 XZM075 XZM076 XZM077 XZM078 XZM079 XZM080
+		XZM081 XZM082 XZM083 XZM084 XZM085 XZM086 XZM087 XZM088 XZM089 XZM090
+		XZM091 XZM092 XZM093 XZM094 XZM095 XZM096 XZM097 XZM098 XZM099 XZM100
+		XZM101 XZM102 XZM103 XZM104 XZM105 XZM106 XZM107 XZM108 XZM109 XZM110
+		XZM111
 	}
 	female_common_first_names = {
-
-		Aletta Annewies Anna Anna_Louisa
-		Beatrix
-		Cornelie Christina Catharina Constantia
-		Diderika
-		Emma Eufemia
-		Felicia
-		Goverdine
-		Henrieette Hester
-		Ida
-		Juliana Johanna Jacoba Jannetje
-		Louise Lessina
-		Maria Martha Margaretha
-		Pauline Petronella
-		Roosje
-		Suzanna Sjoukje Sara
-		Wilhelmina
-
-	Adriana
-		Anna
-		Belinda
-		Brenda
-		Cezanne
-		Charlise
-		Cornelia
-		Danelle
-		Elizabeth
-		Elmarie
-		Elsje
-		Evelyn
-		Gezina
-		Heiletje
-		Jacoba
-		Lizelle
-		Maria
-		Norma
-		Rachel
-		Saartjie
-		Sarah
-		Sophia
-		Wilhelmina
-		Yolandi
-
-		Clementine Charlotte Christine
-		Hendrika Henrieette
-		Josepha Josephine
-		Leocadie Louise
-		Marie Mathilde
-		Nathalie
-		Stefanie
-
+		XZF001 XZF002 XZF003 XZF004 XZF005 XZF006 XZF007 XZF008 XZF009 XZF010
+		XZF011 XZF012 XZF013 XZF014 XZF015 XZF016 XZF017 XZF018 XZF019 XZF020
+		XZF021 XZF022 XZF023 XZF024 XZF025 XZF026 XZF027 XZF028 XZF029 XZF030
+		XZF031 XZF032 XZF033 XZF034 XZF035 XZF036 XZF037 XZF038 XZF039 XZF040
+		XZF041 XZF042 XZF043 XZF044 XZF045 XZF046 XZF047 XZF048 XZF049 XZF050
+		XZF051 XZF052 XZF053 XZF054 XZF055 XZF056 XZF057 XZF058 XZF059 XZF060
+		XZF061 XZF062 XZF063 XZF064 XZF065 XZF066 XZF067 XZF068 XZF069 XZF070
 	}
 	noble_last_names = {
-
-		Altes Abbing Ameshoff Arntzenius Andreae Alberdingk
-		Boddaert van_Boetzelaer Backer Baud Batenburg Buma Banga
-		Cleveringa van_Coeverden Crommelin Calkoen Cats ten_Cate Collard Croockewit
-		DO_lleman van_Doorn Diemont Donker_Curtius Dirkzwager Driessen
-		Egter van_Egmont Engelbrecht Eyck EnschedE_ Elout van_der_Elst
-		Graafland Gaymans De_Geer Gericke Gunning de_Gaay_Fortman Gockinga Greidanus Grevelink Gildemeester
-		Heldring Hacke Hasselman Heldewier Hintzen Honsewijk
-		Idenburg Immink van_Iddekinge Insinger
-		Jordaan s_Jacob
-		Keunen Kist Kolff Kymmell van_Kerkwijk Kruseman Kip
-		Lampsins van_Lynden van_Lyere van_Lennep Lycklama_A__Nijeholt Laan Lambrechtsen Lenshoek
-		Melvill_van_Carnbee Mulier Mazel Maas Montijn Mutsaerts Muys_van_Holy
-		Nijsingh Netscher Nepveu Noyon Nolthenius
-		Onderwater van_Oranje-Nassau Oudemans Oijens
-		Paehlig Pelinck Penning Palthe Perk Pichot
-		Roell de_Ranitz Rahder Receveur Rijcken Royaards
-		Schimmelpenninck_van_der_Oye van_Saksen-Weimar Smits_van_Oyen Smits_van_Eckart van_Slijpe Schimmelpenninck_van_Nijenhuis van_Scheltinga Saltet Scheidius Scheltema Scheurleer Stratenus Stroink
-		Tak_van_Poortvliet Trip van_Tets Tonckens den_Tex Telders Tellegen Tetrode Titsingh toe_Water des_Tombe
-		Verspyck van_den_Velden de_Vos_van_Steenwijk van_Valkenburg Vlielander Verhagen Verschuir Vriesendorp
-		Winckel van_Wassenaer Willinge Wagtho Wentholt Wierdsma Wttewaall
-		Ypeij
-		Zaaijer
-
-		Burger
-		Kruger
-		Pretorius
-		Retief
-		van_der_Merwe
-		Wessels
-
-		van_Asseliers
-		van_Boisschot du_Bois_de_Vroylande
-		Coomans_de_Brachene de_Croeser Coopieters_-t_Wallant
-		De_Duerwaerder
-		Goddyn
-		Van_Huele
-		de_Jaegher
-		de_Kerchove_de_Denterghem
-		De_Munck_Moerman
-		van_der_Noot Van_Naemen
-		De_Smedt
-		de_Watervliet
-		van_Zuylen_van_Nyevelt
-		Quarles_van_Ufford
-
-		Annez_de_Zillebroeck
-		Boucqueau_de_Villeraye
-		Desmanet_de_Biesme
-		Surlet_de_Chokier
-		Surmont_de_Volsberghe
-		de_Jonghe_d_Ardoye
-		de_Meer_de_Moorsel
-		de_Theux_de_Meylandt
-		Vilain_XIIII
-
+		XZS001 XZS002 XZS003 XZS004 XZS005 XZS006 XZS007 XZS008 XZS009 XZS010
+		XZS011 XZS012 XZS013 XZS014 XZS015 XZS016 XZS017 XZS018 XZS019 XZS020
+		XZS021 XZS022 XZS023 XZS024 XZS025 XZS026 XZS027 XZS028 XZS029 XZS030
+		XZS031 XZS032 XZS033 XZS034 XZS035 XZS036 XZS037 XZS038 XZS039 XZS040
+		XZS041 XZS042 XZS043 XZS044 XZS045 XZS046 XZS047 XZS048 XZS049 XZS050
+		XZS051 XZS052 XZS053 XZS054 XZS055 XZS056 XZS057 XZS058 XZS059 XZS060
+		XZS061 XZS062 XZS063 XZS064 XZS065 XZS066 XZS067 XZS068 XZS069 XZS070
+		XZS071 XZS072 XZS073 XZS074 XZS075 XZS076 XZS077 XZS078 XZS079 XZS080
+		XZS081 XZS082 XZS083 XZS084 XZS085 XZS086 XZS087 XZS088 XZS089 XZS090
+		XZS091 XZS092 XZS093 XZS094
 	}
 	common_last_names = {
-			Asser van_Assendelft
-		Batenburg Bentinck Boetge Boreel Boumeester Brandt Brouwer Buyskes Broekhof Brugmans Borgesius den_Beer_Poortugael van_Braam_Houckgeest van_Brederode van_Bronkhorst Bruggink
-		Chasse Cleerens Cochius Coehoorn Coen Coops Cort-Heyligers Crijnssen de_Casembroot de_Constant_Rebecque van_Culemborg
-		Daendels Deijkerhoff Duycker van_Dambenoy van_Diemen van_Duivenvoorde
-		Ellis Engels Engelvaart Evertzen Esser de_Eerens
-		Fabius
-		Gunning de_Grouwe van_Galen van_Geen
-		Hugenholtz de_Houtman van_Ham van_Haren van_Heemskerck van_Heutsz van_Hoensbroeck van_Huchtenbroek van_der_Hoop
-		Immink van_Ilpendam
-		Janssens Jacobs de_Jongh
-		Kater Kool Kortenaer Kruys Kohler Kuiper de_Kock van_Keppel
-		List Lucas
-		Martena Michiels de_Meester de_Moor van_Marnix
-		Nachtegaal Nahuys Nepveu van_Nieuwenaar van_Noort
-		Ongerboer
-		van_Pallandt
-		Reijersen Rijk Roell de_Rijk van_Raephorst van_Rechteren van_Renesse van_Riebeeck van_Rossum Rugge van_Roijen
-		Sabron Schenk Schouten Spiegel Staal Steltman Stokhuyzen Stuyvesant van_Spilbergen van_Swieten de_Sitter
-		Tasman Trip van_Troyen
-		Uiterwijk
-		Verspijck Van_Utenhove Vetter van_Vredenburch
-		Weitzel Wolterbeek de_Winter van_Walbeeck van_Wesembeke van_Wijngaarden van_Wingle Walravens
-
-		van_den_Bosch
-		van_der_Aa
-		van_der_Capellen
-		van_der_Does
-		van_der_Heijden
-		van_der_Werff van_der_Wijck
-
-		Bosman
-		Botha
-		Cilliers
-		Coetzee
-		Cronje
-		Duquesne
-		Erasmus
-		Joubert
-		Greeff
-		Potgieter
-		Theron
-		Uys
-		de_Beer
-		de_Wet
-		de_la_Rey
-		van_Rensburg
-		Du_Plessis
-		du_Toit
-		du_Preez
-		de_Villiers
-		de_Bruyn
-		de_Kock
-		de_Klerk
-		Malan
-		Rossouw
-		Conradie
-		Schoeman
-		Jacobszoon
-		Burgers
-		Smit
-		Struben
-		Maritz
-		Steyn
-		Sauer
-		Swart
-		Pienaar
-		van_den_Berg
-		van_der_Westhuizen
-		van_Niekerk
-		van_Wyk
-		van_Zyl
-		Viljoen
-
-		Andries
-		Barbanson
-		Barthelemy
-		Beaucarne
-		Beernaert
-		Berthels
-		Bethune
-		Beyts
-		Bischoff
-		Blomme
-		Bosmans
-		Buylaert
-		Buyse
-		Claes
-		Claus
-		Cogels
-		Cols
-		Coppens
-		Coppieters
-		Corten
-		Cruts
-		Dayeneux
-		Delberke
-		Delehaye
-		Delwarde
-		Destouvelles
-		Deswert
-		Devaux
-		Dhanis
-		Domis
-		Fransman
-		Gelders
-		Geudens
-		Goethals
-		Hennequin
-		Huysman_d_Annecroix
-		Jacobs
-		Janssens
-		Joos
-		Jottrand
-		Kockaert
-		Ledeganck
-		Lefebvre
-		Liedts
-		Marcq
-		Meeus
-		Morel
-		Moyersoen
-		Mulle
-		Nypels
-		Ooms
-		Osy
-		Peemans
-		Peeters
-		Petens
-		Rodenbach
-		Roels
-		Rosseuw
-		Rouppe
-		Rutten
-		Schollaert
-		Serruys
-		Simons
-		Speelman
-		Struye
-		Terlinden
-		Teuwens
-		Thienpont
-		Tilkens
-		Vandive
-		Verbeke
-		Vercruysse
-		Verduyn
-		Vergauwen
-		Verseyden_de_Varick
-		Verwilghen
-		Wallaert
-		Wannaar
-		Werbrouck
-		Wyvekens
-		d_Ansembourg
-		d_Arschot_Schoonhoven
-		d_Hanens
-		de_Brouckere
-		de_Celles
-		de_Coninck
-		de_Decker
-		de_Foere
-		de_Gaesebeke
-		de_Ghellink
-		de_Grez
-		de_Haerne
-		de_Jonghe
-		de_Langhe
-		de_Leeuw
-		de_Leuze
-		de_Man
-		de_Meester
-		de_Muelenaere
-		de_Merode
-		de_Pelichy
-		de_Renesse
-		de_Robiano
-		de_Rodes
-		de_Roo
-		de_Ryckere
-		de_Smet
-		de_Tiecken
-		de_Viron
-		de_Woelmont
-		du_Bois
-		van_Caloen
-		van_Casteel
-		van_Crombrugghe
-		van_Dievoet
-		van_Dorpe
-		van_Havre
-		van_Hoobrouck
-		van_Innis
-		van_Meenen
-		van_Neste
-		van_Snick
-		van_Tongerloo
-		van_Volden_de_Lombeke
-		van_Zeeland
-		van_de_Kerchove
-		van_de_Werve_de_Vorselaar
-		van_de_Weyer
-		van_den_Broucke
-		van_den_Hove
-		van_der_Belen
-		van_der_Bruggen
-		van_der_Burch
-		van_der_Eecken
-		van_der_Linden
-		van_der_Linden_d_Hooghvorst
-		van_der_Looy
-
-
-
+		XZS001 XZS002 XZS003 XZS004 XZS005 XZS006 XZS007 XZS008 XZS009 XZS010
+		XZS011 XZS012 XZS013 XZS014 XZS015 XZS016 XZS017 XZS018 XZS019 XZS020
+		XZS021 XZS022 XZS023 XZS024 XZS025 XZS026 XZS027 XZS028 XZS029 XZS030
+		XZS031 XZS032 XZS033 XZS034 XZS035 XZS036 XZS037 XZS038 XZS039 XZS040
+		XZS041 XZS042 XZS043 XZS044 XZS045 XZS046 XZS047 XZS048 XZS049 XZS050
+		XZS051 XZS052 XZS053 XZS054 XZS055 XZS056 XZS057 XZS058 XZS059 XZS060
+		XZS061 XZS062 XZS063 XZS064 XZS065 XZS066 XZS067 XZS068 XZS069 XZS070
+		XZS071 XZS072 XZS073 XZS074 XZS075 XZS076 XZS077 XZS078 XZS079 XZS080
+		XZS081 XZS082 XZS083 XZS084 XZS085 XZS086 XZS087 XZS088 XZS089 XZS090
+		XZS091 XZS092 XZS093 XZS094
 	}
 	graphics = european
 	ethnicities = {
