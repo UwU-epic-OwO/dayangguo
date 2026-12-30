@@ -1,13 +1,3 @@
 ﻿l_simp_chinese:
- # ============================================================
- # 首都奇观（会京七座官府奇观）的解锁条件
- # 开局开放四座基本职能；其余三座各走一种维度的复合条件
- #
- # 写作规范（用户多次强调）：条件文本必须
- #   - 概念词挂 [concept_xxx] 链接，悬停有二级说明
- #   - 事件/JE 名称用 #v … #! 加色标注，与正文区分
- #   - 关键数值用 #bold … #!
- # ============================================================
- day_capital_wonder_buzheng_tt: "布政总揽全局，须待版图粗定、财赋有源\n\n#italic 需实际控制至少四十五[concept_state]#bold 州#!，且已完成#v 收复山河#!或#v 经略东印度#!其一。#!"
- day_capital_wonder_anhua_tt: "编户移民之政，须先定华夷之辨、行身份之政\n\n#italic 需已完成#v 华夷之辩#!，并已研究[GetTechnology('identification_documents').GetName]技术。#!"
- day_capital_wonder_hongqiao_tt: "京师胜景非徒土木之工，须待钢构之术与都城气象\n\n#italic 需已研究[GetTechnology('steel_frame_buildings').GetName]，且会京[concept_urbanization]#bold 城市中心#!达十五级。#!"
+ day_capital_wonder_anhua_tt: "已研究[GetTechnology('identification_documents').GetName]。"
+ day_capital_wonder_hongqiao_tt: "已研究[GetTechnology('steel_frame_buildings').GetName]。"

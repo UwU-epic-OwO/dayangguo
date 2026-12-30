@@ -145,6 +145,7 @@ nanyangxinju.12 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_4
 	title = nanyangxinju.12.t
 	desc = nanyangxinju.12.d
 	flavor = nanyangxinju.12.f
@@ -248,15 +249,21 @@ nanyangxinju.12 = {
 				}
 			}
 		}
-		s:STATE_LUZON = {
-			random_scope_state = {
-				limit = {
-					owner = {
-						is_subject_of = c:DAY
+		if = {
+			limit = { c:LZH ?= { is_subject_of = c:DAY } exists = s:STATE_LUZON.region_state:LZH }
+			c:LZH = { save_scope_as = owner_of_luzon_scope }
+		}
+		else = {
+			s:STATE_LUZON = {
+				random_scope_state = {
+					limit = {
+						owner = {
+							is_subject_of = c:DAY
+						}
 					}
-				}
-				owner = {
-					save_scope_as = owner_of_luzon_scope
+					owner = {
+						save_scope_as = owner_of_luzon_scope
+					}
 				}
 			}
 		}
@@ -265,23 +272,23 @@ nanyangxinju.12 = {
 			value = 100
 		}
 		scope:owner_of_luzon_scope = {
-			remove_primary_culture = cu:spanish
-			add_primary_culture = cu:hua
+			if = { limit = { NOT = { country_has_primary_culture = cu:hua } } add_primary_culture = cu:hua }
+			if = { limit = { country_has_primary_culture = cu:spanish } remove_primary_culture = cu:spanish }
+			if = { limit = { has_modifier = modifier_hua_uprising_support } remove_modifier = modifier_hua_uprising_support }
 			if = {
-				limit = {
-					has_modifier = modifier_hua_uprising_support
+				limit = { c:LZH ?= this }
+				if = {
+					limit = { ruler ?= { has_template = day_chen_shouxin_template } }
+					trigger_event = { id = nanyangxinju.15 days = 3 }
 				}
-				remove_modifier = modifier_hua_uprising_support
+				set_variable = day_luzon_civil
+				activate_law = law_type:law_census_voting
 			}
-			copy_laws = c:DAY
+			else = { copy_laws = c:DAY }
 		}
 		every_in_list = {
 			variable = xjc_states_list
-			limit = {
-				NOT = {
-					scope:owner_of_luzon_scope ?= owner
-				}
-			}
+			limit = { NOT = { scope:owner_of_luzon_scope ?= owner } }
 			set_state_owner = scope:owner_of_luzon_scope
 		}
 	}
@@ -306,6 +313,7 @@ nanyangxinju.13 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = nanyangxinju.13.t
 	desc = nanyangxinju.13.d
 	flavor = nanyangxinju.13.f
@@ -321,20 +329,20 @@ nanyangxinju.13 = {
 		name = nanyangxinju.13.a
 		default_option = yes
 		if = {
-			limit = {
-				s:STATE_LUZON = {
-					any_scope_state = {
-						owner != c:DAY
-					}
-				}
-			}
+			limit = { c:LZH ?= { is_subject_of = c:DAY } exists = s:STATE_LUZON.region_state:LZH }
+			c:LZH = { save_scope_as = owner_of_luzon_scope }
+		}
+		else_if = {
+			limit = { NOT = { exists = s:STATE_LUZON.region_state:DAY } }
 			s:STATE_LUZON = {
 				random_scope_state = {
-					owner = {
-						save_scope_as = owner_of_luzon_scope
-					}
+					limit = { owner = { is_subject_of = c:DAY } is_treaty_port = no }
+					owner = { save_scope_as = owner_of_luzon_scope }
 				}
 			}
+		}
+		if = {
+			limit = { exists = scope:owner_of_luzon_scope }
 			scope:owner_of_luzon_scope = {
 				set_state_religion = rel:confucian
 				every_scope_pop = {
@@ -437,6 +445,7 @@ nanyangxinju.14 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_2
 	title = nanyangxinju.14.t
 	desc = nanyangxinju.14.d
 	flavor = nanyangxinju.14.f
@@ -445,75 +454,99 @@ nanyangxinju.14 = {
 	}
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
-	cooldown = {
-		days = never_fire_again_modifier_time
-	}
 	option = {
 		name = nanyangxinju.14.a
-		default_option = yes
-		create_country = {
-			origin = c:PHI
-			province = p:xD2AEEB
-			on_created = {
-				remove_primary_culture = cu:spanish
-				add_primary_culture = cu:hua
-				set_country_type = recognized
-				save_scope_as = hua_uprising_country_scope
-				c:DAY = {
-					create_diplomatic_pact = {
-						country = scope:hua_uprising_country_scope
-						type = protectorate
-					}
-				}
-				s:STATE_LUZON = {
-					set_owner_of_provinces = {
-						country = PREV
-						provinces = {
-							xD2AEEB
-							x5ED347
-							xECF5E9
-							xCDE626
-							x795BD8
-							x1C8BCF
-							xF4CD9C
-							x51BC8C
-							x33B5F8
-							x5C0D4C
-							xB08546
-							x95102A
-							x707061
-							xE173C4
-							x63FA56
-							xEB310E
+		trigger = { day_luzon_available = yes }
+		if = {
+			limit = { day_luzon_available = yes }
+			create_country = {
+				tag = LZH
+				origin = c:PHI
+				province = p:xD2AEEB
+				on_created = {
+					c:DAY = { set_variable = supported_hua_var }
+					if = { limit = { NOT = { country_has_state_religion = rel:catholic } } set_state_religion = rel:catholic }
+					activate_law = law_type:law_presidential_republic
+					activate_law = law_type:law_oligarchy
+					activate_law = law_type:law_appointed_bureaucrats
+					activate_law = law_type:law_freedom_of_conscience
+					activate_law = law_type:law_cultural_exclusion
+					activate_law = law_type:law_professional_army
+					activate_law = law_type:law_homesteading
+					activate_law = law_type:law_slavery_banned
+					save_scope_as = hua_uprising_country_scope
+					c:DAY = {
+						create_diplomatic_pact = {
+							country = scope:hua_uprising_country_scope
+							type = protectorate
 						}
 					}
-				}
-				c:PHI = {
-					every_scope_pop = {
-						limit = {
-							culture = cu:hua
+					s:STATE_LUZON = {
+						set_owner_of_provinces = {
+							country = PREV
+							provinces = {
+								xD2AEEB
+								x5ED347
+								xECF5E9
+								xCDE626
+								x795BD8
+								x1C8BCF
+								xF4CD9C
+								x51BC8C
+								x33B5F8
+								x5C0D4C
+								xB08546
+								x95102A
+								x707061
+								xE173C4
+								x63FA56
+								xEB310E
+							}
 						}
-						move_pop = scope:hua_uprising_country_scope.capital
 					}
-				}
-				add_modifier = {
-					name = modifier_hua_uprising_support
-					days = 1825
-				}
-				create_diplomatic_play = {
-					target_country = c:PHI
-					type = dp_annex_war
-					annex_as_civil_war = yes
-					escalation = 80
-					add_initiator_backers = {
-						c:DAY
+					c:PHI = {
+						every_scope_pop = {
+							limit = {
+								culture = cu:hua
+							}
+							move_pop = scope:hua_uprising_country_scope.capital
+						}
 					}
-					add_war_goal = {
-						holder = c:PHI
-						type = annex_country
-						target_country = scope:hua_uprising_country_scope
+					create_military_formation = {
+						type = army
+						hq_region = sr:region_indonesia
+						combat_unit = {
+							type = unit_type:combat_unit_type_irregular_infantry
+							state_region = s:STATE_LUZON
+							count = 5
+						}
 					}
+					create_character = { template = day_chen_shouxin_template }
+					c:DAY = { set_variable = day_luzon_muster }
 				}
+			}
+		}
+	}
+	option = { name = day_southern_stand_down default_option = yes }
+}
+
+# The transition to elections can appoint an interim ruler on the next tick.
+# Preserve Chen only for this handover, never override subsequent elections.
+nanyangxinju.15 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				c:LZH ?= this
+				has_variable = day_luzon_civil
+				day_manageable = yes
+				has_law = law_type:law_presidential_republic
+				NOT = { ruler ?= { has_template = day_chen_shouxin_template } }
+			}
+			random_scope_character = {
+				limit = { has_template = day_chen_shouxin_template is_character_alive = yes is_in_exile_pool = no }
+				set_character_as_ruler = yes
 			}
 		}
 	}
@@ -557,10 +590,18 @@ nanyangxinju.21 = {
 
 nanyangxinju.22 = {
 	type = country_event
-	placement = root.owner.capital
+	placement = root.capital
 	duration = 3
+	gui_window = day_act_2
 	title = nanyangxinju.22.t
-	desc = nanyangxinju.22.d
+	trigger = { day_port_offer = yes }
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { day_port_sunda = no } desc = day_ports_macau_d }
+			triggered_desc = { trigger = { day_port_macau = no } desc = day_ports_sunda_d }
+			desc = nanyangxinju.22.d
+		}
+	}
 	flavor = nanyangxinju.22.f
 	event_image = {
 		video = "day_hz_treaty"
@@ -573,56 +614,17 @@ nanyangxinju.22 = {
 	option = {
 		name = nanyangxinju.22.a
 		default_option = yes
+		trigger = { day_port_offer = yes }
 		if = {
-			limit = {
-				exists = c:HZN
-			}
-			s:STATE_SUNDA_ISLANDS = {
-				region_state:POR = {
-					if = {
-						limit = {
-							exists = this
-						}
-						set_state_owner = c:HZN
-					}
-				}
-			}
+			limit = { day_port_macau = yes }
+			s:STATE_GUANGDONG.region_state:POR = { set_state_owner = c:DAY }
 		}
-		else_if = {
-			limit = {
-				exists = c:XJD
-			}
-			s:STATE_SUNDA_ISLANDS = {
-				region_state:POR = {
-					if = {
-						limit = {
-							exists = this
-						}
-						set_state_owner = c:XJD
-					}
-				}
-			}
-		}
-		else = {
-			s:STATE_SUNDA_ISLANDS = {
-				region_state:POR = {
-					if = {
-						limit = {
-							exists = this
-						}
-						set_state_owner = c:DAY
-					}
-				}
-			}
-		}
-		s:STATE_GUANGDONG = {
-			region_state:POR = {
-				if = {
-					limit = {
-						exists = this
-					}
-					set_state_owner = c:DAY
-				}
+		if = {
+			limit = { day_port_sunda = yes }
+			s:STATE_SUNDA_ISLANDS.region_state:POR = {
+				if = { limit = { c:HZN ?= { day_manageable = yes } } set_state_owner = c:HZN }
+				else_if = { limit = { c:XJD ?= { day_manageable = yes } } set_state_owner = c:XJD }
+				else = { set_state_owner = c:DAY }
 			}
 		}
 		c:POR = {
@@ -636,7 +638,7 @@ nanyangxinju.22 = {
 			value = 50
 		}
 		create_treaty = {
-			name = treaty_of_macau
+			name = day_ports_treaty
 			first_country = c:DAY
 			second_country = c:POR
 			is_draft = no
@@ -664,13 +666,11 @@ nanyangxinju.22 = {
 	}
 	option = {
 		name = nanyangxinju.22.b
-		s:STATE_SUNDA_ISLANDS = {
-			add_claim = c:DAY
+		if = {
+			limit = { day_port_sunda = yes }
+			s:STATE_SUNDA_ISLANDS = { add_claim = c:DAY }
 		}
-		change_relations = {
-			country = c:POR
-			value = -30
-		}
+		if = { limit = { day_port_offer = yes } change_relations = { country = c:POR value = -30 } }
 	}
 }
 
@@ -678,6 +678,7 @@ nanyangxinju.23 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
+	gui_window = day_act_3
 	title = nanyangxinju.23.t
 	desc = nanyangxinju.23.d
 	flavor = nanyangxinju.23.f
@@ -731,6 +732,7 @@ nanyangxinju.24 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = nanyangxinju.24.t
 	desc = nanyangxinju.24.d
 	flavor = nanyangxinju.24.f
@@ -756,6 +758,7 @@ nanyangxinju.25 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_4
 	title = nanyangxinju.25.t
 	desc = nanyangxinju.25.d
 	flavor = nanyangxinju.25.f
@@ -857,7 +860,7 @@ nanyangxinju.25 = {
 			type = protectorate
 		}
 		create_treaty = {
-			name = treaty_of_lanfang
+			name = treaty_name_day_lanfang
 			first_country = c:DAY
 			second_country = c:LAN
 			is_draft = no
@@ -887,6 +890,7 @@ nanyangxinju.26 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_2
 	title = nanyangxinju.26.t
 	desc = nanyangxinju.26.d
 	flavor = nanyangxinju.26.f
@@ -895,76 +899,40 @@ nanyangxinju.26 = {
 	}
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
-	cooldown = {
-		days = never_fire_again_modifier_time
-	}
 	option = {
 		name = nanyangxinju.26.a
-		default_option = yes
-		day_sumatra_agreement_effect = yes
-		change_relations = {
-			country = c:GBR
-			value = 30
-		}
-		set_variable = { name = day_indies_demand days = 1 }
-		create_diplomatic_play = {
-			target_country = c:DEI
-			escalation = 80
-			type = dp_annex_war
-			add_initiator_backers = {
-				c:GBR
-			}
-			add_target_backers = {
-				c:NET
-			}
-			add_war_goal = {
-				holder = c:GBR
-				type = enforce_treaty_article
-				primary_demand = yes
-				target_country = c:NET
-				article = {
-					article = foreign_investment_rights
-					source_country = c:GBR
-					target_country = c:NET
-				}
-			}
-			add_war_goal = {
-				holder = c:NET
-				type = humiliation
-				primary_demand = yes
-				target_country = c:GBR
-			}
-			add_war_goal = {
-				holder = c:DEI
-				type = conquer_state
-				target_state = s:STATE_HUAIBEI.region_state:DAY
-			}
-			add_war_goal = {
-				holder = c:DEI
-				type = conquer_state
-				target_state = s:STATE_HUAIXI.region_state:DAY
-			}
-			add_war_goal = {
-				holder = c:DEI
-				type = conquer_state
-				target_state = s:STATE_HUAINAN.region_state:DAY
-			}
-			add_war_goal = {
-				holder = c:DEI
-				type = conquer_state
-				target_state = s:STATE_HUAIDONG.region_state:DAY
-			}
-		}
+		trigger = { day_indies_british = yes }
+		if = { limit = { day_indies_british = yes } day_indies_launch_allied = yes }
 	}
-	after = {
-		change_infamy = -80
+	option = { name = day_southern_stand_down default_option = yes }
+	after = { if = { limit = { has_variable = day_indies_pending } remove_variable = day_indies_pending } }
+}
+
+nanyangxinju.27 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = nanyangxinju.27.t
+	desc = nanyangxinju.27.d
+	flavor = nanyangxinju.27.f
+	event_image = { video = "day_hz_muster" }
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	option = {
+		name = nanyangxinju.27.a
+		trigger = { day_indies_unassisted = yes }
+		if = { limit = { day_indies_unassisted = yes } day_indies_launch_solo = yes }
 	}
+	option = { name = day_southern_stand_down default_option = yes }
+	after = { if = { limit = { has_variable = day_indies_pending } remove_variable = day_indies_pending } }
 }
 
 nanyangxinju.31 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = nanyangxinju.31.t
 	desc = nanyangxinju.31.d
 	flavor = nanyangxinju.31.f
@@ -982,6 +950,14 @@ nanyangxinju.31 = {
 	}
 	option = {
 		name = nanyangxinju.31.a
+		if = {
+			limit = { has_variable = day_nanyang_pillar_done_var NOT = { has_variable = nj_done } }
+			custom_tooltip = day_ui_unlock_nanjiao_tt
+		}
+		if = {
+			limit = { day_preview_horizon = yes is_player = yes }
+			custom_tooltip = day_ui_unlock_world_tt
+		}
 		default_option = yes
 		# 南洋與中原兩線互不阻塞：中原線尚未起步時，由南洋終局接上主線；
 		# 若中原線已在進行（已選路線、已備戰、或已開戰），則不重複觸發。
@@ -996,6 +972,7 @@ nanyangxinju.31 = {
 				}
 			}
 			# 同理：山河 JE 由 china_first_var 门控
+			custom_tooltip = day_ui_unlock_north_tt
 			set_variable = china_first_var
 			trigger_event = {
 				id = shoufushanhe.1

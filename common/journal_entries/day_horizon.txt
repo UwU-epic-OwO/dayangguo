@@ -1,8 +1,10 @@
 ﻿je_dx_horizon = {
+	should_be_pinned_by_default_uninvolved_or_context = yes
 	group = je_group_day_court
 	icon = "gfx/interface/icons/day_journal/day_je_atlas.dds"
 	activation_description = { always = yes }
-	is_shown_when_inactive = { c:DAY ?= this game_date < 1936.1.1 NOT = { has_variable = dx_e50 } }
+	is_shown_when_inactive = { c:DAY ?= this }
 	possible = { day_preview_horizon = yes }
+	immediate = { daw_prepare = yes }
 	widget = { gui = "gui/journal_entry_widgets/day_world_panel.gui" name = "widget_dwm_world" container = "custom_widget_container_2" }
 }

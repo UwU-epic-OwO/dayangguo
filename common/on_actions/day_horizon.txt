@@ -2,11 +2,7 @@
 dx_watch = {
 	effect = {
 		c:DAY ?= {
-			dc_retire = yes
-			if = {
-				limit = { has_journal_entry = je_dx_horizon game_date >= 1888.1.1 day_preview_horizon = yes }
-				dx_tick = yes
-			}
+			daw_tick = yes
 		}
 	}
 }

@@ -1,45 +1,12 @@
-﻿widget = {
+﻿flowcontainer = {
 	name = "widget_day_bill"
-	size = { 490 52 }
-	tooltip = "fa_bill_tip"
-	background = { using = dark_area }
-	textbox = {
-		position = { 12 5 }
-		autoresize = yes
-		max_width = 264
-		fontsize = 17
-		fontsize_min = 12
-		align = left|nobaseline
-		text = "fa_idle"
-		visible = "[Not(GetPlayer.IsEnactingLaw)]"
-		alwaystransparent = yes
-	}
-	textbox = {
-		position = { 12 27 }
-		autoresize = yes
-		max_width = 264
-		fontsize = 14
-		fontsize_min = 12
-		align = left|nobaseline
-		text = "fa_wait"
-		visible = "[GetPlayer.HasTimedModifier('fa_cost')]"
-		alwaystransparent = yes
-	}
-	textbox = {
-		position = { 12 27 }
-		autoresize = yes
-		max_width = 264
-		fontsize = 14
-		fontsize_min = 12
-		align = left|nobaseline
-		text = "fa_start"
-		visible = "[And(Not(GetPlayer.IsEnactingLaw), Not(GetPlayer.HasTimedModifier('fa_cost')))]"
-		alwaystransparent = yes
-	}
+	direction = vertical
+	ignoreinvisible = yes
+	spacing = 4
 	widget = {
-		visible = "[GetPlayer.IsEnactingLaw]"
-		size = { 282 52 }
-		alwaystransparent = yes
+		size = { 490 52 }
+		tooltip = "fa_bill_tip"
+		background = { using = dark_area }
 		textbox = {
 			position = { 12 5 }
 			autoresize = yes
@@ -47,55 +14,115 @@
 			fontsize = 17
 			fontsize_min = 12
 			align = left|nobaseline
-			text = "[GetPlayer.GetLawBeingEnacted.GetName]"
+			text = "fa_idle"
+			visible = "[Not(GetPlayer.IsEnactingLaw)]"
+			alwaystransparent = yes
+		}
+		textbox = {
+			position = { 12 27 }
+			autoresize = yes
+			max_width = 264
+			fontsize = 14
+			fontsize_min = 12
+			align = left|nobaseline
+			text = "fa_wait"
+			visible = "[GetPlayer.HasTimedModifier('fa_cost')]"
+			alwaystransparent = yes
+		}
+		textbox = {
+			position = { 12 27 }
+			autoresize = yes
+			max_width = 264
+			fontsize = 14
+			fontsize_min = 12
+			align = left|nobaseline
+			text = "fa_start"
+			visible = "[And(Not(GetPlayer.IsEnactingLaw), Not(GetPlayer.HasTimedModifier('fa_cost')))]"
 			alwaystransparent = yes
 		}
 		widget = {
-			visible = "[Not(GetPlayer.HasTimedModifier('fa_cost'))]"
+			visible = "[GetPlayer.IsEnactingLaw]"
 			size = { 282 52 }
+			alwaystransparent = yes
 			textbox = {
-				position = { 12 27 }
+				position = { 12 5 }
 				autoresize = yes
 				max_width = 264
-				fontsize = 14
+				fontsize = 17
 				fontsize_min = 12
 				align = left|nobaseline
-				text = "fa_first"
-				visible = "[LessThan_int32(GetPlayer.GetLawBeingEnacted.GetEnactmentPhase, '(int32)1')]"
+				text = "[GetPlayer.GetLawBeingEnacted.GetName]"
 				alwaystransparent = yes
 			}
-			textbox = {
-				position = { 12 27 }
-				autoresize = yes
-				max_width = 264
-				fontsize = 14
-				fontsize_min = 12
-				align = left|nobaseline
-				text = "fa_second"
-				visible = "[EqualTo_int32(GetPlayer.GetLawBeingEnacted.GetEnactmentPhase, '(int32)1')]"
-				alwaystransparent = yes
-			}
-			textbox = {
-				position = { 12 27 }
-				autoresize = yes
-				max_width = 264
-				fontsize = 14
-				fontsize_min = 12
-				align = left|nobaseline
-				text = "fa_final"
-				visible = "[GreaterThan_int32(GetPlayer.GetLawBeingEnacted.GetEnactmentPhase, '(int32)1')]"
-				alwaystransparent = yes
+			widget = {
+				visible = "[Not(GetPlayer.HasTimedModifier('fa_cost'))]"
+				size = { 282 52 }
+				textbox = {
+					position = { 12 27 }
+					autoresize = yes
+					max_width = 264
+					fontsize = 14
+					fontsize_min = 12
+					align = left|nobaseline
+					text = "fa_first"
+					visible = "[LessThan_int32(GetPlayer.GetLawBeingEnacted.GetEnactmentPhase, '(int32)1')]"
+					alwaystransparent = yes
+				}
+				textbox = {
+					position = { 12 27 }
+					autoresize = yes
+					max_width = 264
+					fontsize = 14
+					fontsize_min = 12
+					align = left|nobaseline
+					text = "fa_second"
+					visible = "[EqualTo_int32(GetPlayer.GetLawBeingEnacted.GetEnactmentPhase, '(int32)1')]"
+					alwaystransparent = yes
+				}
+				textbox = {
+					position = { 12 27 }
+					autoresize = yes
+					max_width = 264
+					fontsize = 14
+					fontsize_min = 12
+					align = left|nobaseline
+					text = "fa_final"
+					visible = "[GreaterThan_int32(GetPlayer.GetLawBeingEnacted.GetEnactmentPhase, '(int32)1')]"
+					alwaystransparent = yes
+				}
 			}
 		}
+		button = {
+			using = default_button
+			position = { 286 8 }
+			size = { 196 36 }
+			text = "fa_bill"
+			tooltip = "fa_bill_tip"
+			visible = "[GetScriptedGui('fa_show_bill').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			enabled = "[GetScriptedGui('fa_bill').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('fa_bill').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
 	}
-	button = {
-		using = default_button
-		position = { 286 8 }
-		size = { 196 36 }
-		text = "fa_bill"
-		tooltip = "fa_bill_tip"
-		visible = "[GetScriptedGui('fa_show_bill').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-		enabled = "[GetScriptedGui('fa_bill').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-		onclick = "[GetScriptedGui('fa_bill').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	flowcontainer = {
+		spacing = 4
+		visible = "[Or(GetScriptedGui('fa_show_union').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('fa_show_president').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+		button = {
+			using = default_button
+			size = { 243 36 }
+			blockoverride "primary_visible" { visible = "[GetScriptedGui('fa_show_president').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+			text = "[SelectLocalization(GetScriptedGui('fa_show_president').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'fa_union_current', 'fa_union')]"
+			tooltip = "fa_union_tip"
+			enabled = "[GetScriptedGui('fa_union').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('fa_union').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		button = {
+			using = default_button
+			size = { 243 36 }
+			blockoverride "primary_visible" { visible = "[GetScriptedGui('fa_show_union').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+			text = "[SelectLocalization(GetScriptedGui('fa_show_union').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'fa_president_current', 'fa_president')]"
+			tooltip = "fa_president_tip"
+			enabled = "[GetScriptedGui('fa_president').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('fa_president').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
 	}
 }

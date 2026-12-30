@@ -10,6 +10,7 @@
 	}
 	icon = "gfx/interface/icons/day_journal/day_je_cannon.dds"
 	scripted_button = je_support_hua_uprising_button
+	scripted_button = je_day_luzon_launch_button
 	is_shown_in_lobby = {
 		exists = c:DAY
 		this ?= c:DAY
@@ -111,7 +112,7 @@ je_influence_east_india = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
 			OR = {
-				day_indies_success = yes
+				custom_tooltip = { text = day_ui_indies_won_tt day_indies_success = yes }
 				AND = {
 					NOT = {
 						exists = c:DEI
@@ -134,18 +135,7 @@ je_influence_east_india = {
 		effect = {
 			if = {
 				limit = {
-					c:POR = {
-						exists = this
-						# any_scope_state 是 trigger 迭代器：条件直接写在里面即可。
-						# 用 filter = { } 会要求同时给 percent 或 count = all，否则
-						# PostValidate 失败（error.log 里那条 any_scope_state 警告）。
-						any_scope_state = {
-							OR = {
-								state_region = s:STATE_GUANGDONG
-								state_region = s:STATE_SUNDA_ISLANDS
-							}
-						}
-					}
+					day_port_offer = yes
 				}
 				trigger_event = {
 					id = nanyangxinju.22

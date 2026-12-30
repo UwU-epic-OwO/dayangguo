@@ -1,0 +1,605 @@
+﻿rc_stop = {
+	if = {
+		limit = { rc_can_stop = yes }
+		set_variable = { name = rc_stopping days = 7 }
+		c:CHI = {
+			every_scope_war = {
+				limit = { diplomatic_play = { rc_rebellion = yes } }
+				diplomatic_play = { end_play = yes }
+			}
+		}
+		trigger_event = { id = day_reclaim_crisis.90 days = 1 }
+	}
+}
+rc_confirm = {
+	if = {
+		limit = { rc_war = no exists = c:CHI exists = c:TPG }
+		if = {
+			limit = { c:CHI ?= { NOT = { has_truce_with = c:TPG } } }
+			c:CHI = { create_bidirectional_truce = { country = c:TPG months = 60 } }
+		}
+		set_variable = rc_intervened
+	}
+	remove_variable = rc_stopping
+}
+
+rc_absorb = {
+	if = {
+		limit = { rc_can_annex = yes }
+		ordered_state = {
+			limit = { rc_candidate = yes }
+			order_by = rc_rank
+			position = 0
+			owner = { save_scope_as = rc_choice }
+		}
+		if = {
+			limit = { scope:rc_choice ?= { rc_clique = yes } }
+			custom_tooltip = rc_choice_tt
+			annex = scope:rc_choice
+			hidden_effect = {
+				set_variable = { name = rc_wait months = 12 }
+				set_variable = rc_divided
+			}
+		}
+	}
+}
+rc_launch_chi_1 = {
+	if = {
+		limit = { rc_can_1 = yes rc_may_chi_1 = yes }
+		if = { limit = { has_truce_with = c:CHI } end_truce = c:CHI }
+		s:STATE_GUANGDONG.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_SHAOZHOU.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		set_variable = { name = rc_lead value = scope:rc_first }
+		set_variable = { name = rc_enemy value = c:CHI }
+		set_variable = { name = rc_arming value = 1 }
+		day_open_bulletin = { TITLE = day_war_north_1 }
+		create_diplomatic_play = {
+			name = day_war_north_1
+			target_country = c:CHI
+			type = dp_return_state
+			target_state = scope:rc_first
+			escalation = $PACE$
+			add_war_goal = { holder = c:CHI type = humiliation target_country = c:DAY primary_demand = yes }
+			add_war_goal = { holder = c:CHI type = revoke_all_claims target_country = c:DAY }
+		}
+		day_close_bulletin = yes
+		remove_variable = rc_arming
+		remove_variable = rc_enemy
+		remove_variable = rc_lead
+	}
+}
+rc_launch_tpg_1 = {
+	if = {
+		limit = { rc_can_1 = yes rc_may_tpg_1 = yes }
+		if = { limit = { has_truce_with = c:TPG } end_truce = c:TPG }
+		s:STATE_GUANGDONG.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_SHAOZHOU.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		set_variable = { name = rc_lead value = scope:rc_first }
+		set_variable = { name = rc_enemy value = c:TPG }
+		set_variable = { name = rc_arming value = 1 }
+		day_open_bulletin = { TITLE = day_war_north_1 }
+		create_diplomatic_play = {
+			name = day_war_north_1
+			target_country = c:TPG
+			type = dp_return_state
+			target_state = scope:rc_first
+			escalation = $PACE$
+			add_war_goal = { holder = c:TPG type = humiliation target_country = c:DAY primary_demand = yes }
+			add_war_goal = { holder = c:TPG type = revoke_all_claims target_country = c:DAY }
+		}
+		day_close_bulletin = yes
+		remove_variable = rc_arming
+		remove_variable = rc_enemy
+		remove_variable = rc_lead
+	}
+}
+rc_launch_chi_2 = {
+	if = {
+		limit = { rc_can_2 = yes rc_may_chi_2 = yes }
+		if = { limit = { has_truce_with = c:CHI } end_truce = c:CHI }
+		s:STATE_GUANGXI.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_FUJIAN.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_FORMOSA.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_ZHEJIANG.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_SOUTHERN_ANHUI.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_SUZHOU.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_NANJING.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_EASTERN_HUBEI.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_WESTERN_HUBEI.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_JIANGXI.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_CHONGQING.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_SICHUAN.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_YUNNAN.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_GUIZHOU.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_HUNAN.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		set_variable = { name = rc_lead value = scope:rc_first }
+		set_variable = { name = rc_enemy value = c:CHI }
+		set_variable = { name = rc_arming value = 2 }
+		day_open_bulletin = { TITLE = day_war_north_2 }
+		create_diplomatic_play = {
+			name = day_war_north_2
+			target_country = c:CHI
+			type = dp_return_state
+			target_state = scope:rc_first
+			escalation = 80
+			add_war_goal = { holder = c:CHI type = humiliation target_country = c:DAY primary_demand = yes }
+			add_war_goal = { holder = c:CHI type = revoke_all_claims target_country = c:DAY }
+		}
+		day_close_bulletin = yes
+		remove_variable = rc_arming
+		remove_variable = rc_enemy
+		remove_variable = rc_lead
+	}
+}
+rc_launch_tpg_2 = {
+	if = {
+		limit = { rc_can_2 = yes rc_may_tpg_2 = yes }
+		if = { limit = { has_truce_with = c:TPG } end_truce = c:TPG }
+		s:STATE_GUANGXI.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_FUJIAN.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_FORMOSA.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_ZHEJIANG.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_SOUTHERN_ANHUI.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_SUZHOU.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_NANJING.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_EASTERN_HUBEI.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_WESTERN_HUBEI.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_JIANGXI.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_CHONGQING.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_SICHUAN.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_YUNNAN.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_GUIZHOU.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_HUNAN.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		set_variable = { name = rc_lead value = scope:rc_first }
+		set_variable = { name = rc_enemy value = c:TPG }
+		set_variable = { name = rc_arming value = 2 }
+		day_open_bulletin = { TITLE = day_war_north_2 }
+		create_diplomatic_play = {
+			name = day_war_north_2
+			target_country = c:TPG
+			type = dp_return_state
+			target_state = scope:rc_first
+			escalation = 80
+			add_war_goal = { holder = c:TPG type = humiliation target_country = c:DAY primary_demand = yes }
+			add_war_goal = { holder = c:TPG type = revoke_all_claims target_country = c:DAY }
+		}
+		day_close_bulletin = yes
+		remove_variable = rc_arming
+		remove_variable = rc_enemy
+		remove_variable = rc_lead
+	}
+}
+rc_launch_chi_3 = {
+	if = {
+		limit = { rc_can_3 = yes rc_may_chi_3 = yes }
+		if = { limit = { has_truce_with = c:CHI } end_truce = c:CHI }
+		s:STATE_XIAN.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_SHANXI.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_GANSU.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_NINGXIA.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_NORTHERN_ANHUI.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_JIANGSU.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_BEIJING.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_ZHILI.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_SHANDONG.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_HENAN.region_state:CHI ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		set_variable = { name = rc_lead value = scope:rc_first }
+		set_variable = { name = rc_enemy value = c:CHI }
+		set_variable = { name = rc_arming value = 3 }
+		day_open_bulletin = { TITLE = day_war_north_3 }
+		create_diplomatic_play = {
+			name = day_war_north_3
+			target_country = c:CHI
+			type = dp_return_state
+			target_state = scope:rc_first
+			escalation = 80
+			add_war_goal = { holder = c:CHI type = humiliation target_country = c:DAY primary_demand = yes }
+			add_war_goal = { holder = c:CHI type = revoke_all_claims target_country = c:DAY }
+		}
+		day_close_bulletin = yes
+		remove_variable = rc_arming
+		remove_variable = rc_enemy
+		remove_variable = rc_lead
+	}
+}
+rc_launch_tpg_3 = {
+	if = {
+		limit = { rc_can_3 = yes rc_may_tpg_3 = yes }
+		if = { limit = { has_truce_with = c:TPG } end_truce = c:TPG }
+		s:STATE_XIAN.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_SHANXI.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_GANSU.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_NINGXIA.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_NORTHERN_ANHUI.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_JIANGSU.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_BEIJING.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_ZHILI.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_SHANDONG.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		s:STATE_HENAN.region_state:TPG ?= {
+			if = {
+				limit = { is_treaty_port = no }
+				state_region = { add_claim = c:DAY }
+				if = { limit = { NOT = { exists = scope:rc_first } } save_scope_as = rc_first }
+			}
+		}
+		set_variable = { name = rc_lead value = scope:rc_first }
+		set_variable = { name = rc_enemy value = c:TPG }
+		set_variable = { name = rc_arming value = 3 }
+		day_open_bulletin = { TITLE = day_war_north_3 }
+		create_diplomatic_play = {
+			name = day_war_north_3
+			target_country = c:TPG
+			type = dp_return_state
+			target_state = scope:rc_first
+			escalation = 80
+			add_war_goal = { holder = c:TPG type = humiliation target_country = c:DAY primary_demand = yes }
+			add_war_goal = { holder = c:TPG type = revoke_all_claims target_country = c:DAY }
+		}
+		day_close_bulletin = yes
+		remove_variable = rc_arming
+		remove_variable = rc_enemy
+		remove_variable = rc_lead
+	}
+}
+rc_launch_chi_4 = {
+	if = {
+		limit = { rc_can_4 = yes rc_may_chi_4 = yes }
+		if = { limit = { has_truce_with = c:CHI } end_truce = c:CHI }
+		set_variable = { name = rc_enemy value = c:CHI }
+		set_variable = { name = rc_arming value = 4 }
+		day_open_bulletin = { TITLE = day_war_north_4 }
+		create_diplomatic_play = {
+			name = day_war_north_4
+			target_country = c:CHI
+			type = dp_annex_war
+
+			escalation = 80
+			add_war_goal = { holder = c:CHI type = humiliation target_country = c:DAY primary_demand = yes }
+			add_war_goal = { holder = c:CHI type = revoke_all_claims target_country = c:DAY }
+		}
+		day_close_bulletin = yes
+		remove_variable = rc_arming
+		remove_variable = rc_enemy
+		remove_variable = rc_lead
+	}
+}
+rc_launch_tpg_4 = {
+	if = {
+		limit = { rc_can_4 = yes rc_may_tpg_4 = yes }
+		if = { limit = { has_truce_with = c:TPG } end_truce = c:TPG }
+		set_variable = { name = rc_enemy value = c:TPG }
+		set_variable = { name = rc_arming value = 4 }
+		day_open_bulletin = { TITLE = day_war_north_4 }
+		create_diplomatic_play = {
+			name = day_war_north_4
+			target_country = c:TPG
+			type = dp_annex_war
+
+			escalation = 80
+			add_war_goal = { holder = c:TPG type = humiliation target_country = c:DAY primary_demand = yes }
+			add_war_goal = { holder = c:TPG type = revoke_all_claims target_country = c:DAY }
+		}
+		day_close_bulletin = yes
+		remove_variable = rc_arming
+		remove_variable = rc_enemy
+		remove_variable = rc_lead
+	}
+}

@@ -3,6 +3,7 @@ leshiyiming.1 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = leshiyiming.1.t
 	desc = leshiyiming.1.d
 	flavor = leshiyiming.1.f
@@ -32,6 +33,7 @@ leshiyiming.7 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = leshiyiming.7.t
 	desc = leshiyiming.7.d
 	flavor = leshiyiming.7.f
@@ -61,6 +63,7 @@ leshiyiming.2 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = leshiyiming.2.t
 	desc = leshiyiming.2.d
 	flavor = leshiyiming.2.f
@@ -105,6 +108,7 @@ leshiyiming.3 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = leshiyiming.3.t
 	desc = leshiyiming.3.d
 	flavor = leshiyiming.3.f
@@ -149,6 +153,7 @@ leshiyiming.4 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = leshiyiming.4.t
 	desc = leshiyiming.4.d
 	flavor = leshiyiming.4.f
@@ -193,6 +198,7 @@ leshiyiming.5 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = leshiyiming.5.t
 	desc = leshiyiming.5.d
 	flavor = leshiyiming.5.f
@@ -237,6 +243,7 @@ leshiyiming.6 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = leshiyiming.6.t
 	desc = leshiyiming.6.d
 	flavor = leshiyiming.6.f
@@ -283,6 +290,7 @@ leshiyiming.8 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = leshiyiming.8.t
 	desc = leshiyiming.8.d
 	flavor = leshiyiming.8.f
@@ -329,6 +337,7 @@ leshiyiming.9 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = leshiyiming.9.t
 	desc = leshiyiming.9.d
 	flavor = leshiyiming.9.f
@@ -375,9 +384,20 @@ leshiyiming.10 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = leshiyiming.10.t
-	desc = leshiyiming.10.d
-	flavor = leshiyiming.10.f
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { OR = { has_variable = control_north_china_var has_variable = china_unified_var has_variable = control_all_of_china_var } } desc = leshiyiming.10.north_d }
+			triggered_desc = { desc = leshiyiming.10.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { OR = { has_variable = control_north_china_var has_variable = china_unified_var has_variable = control_all_of_china_var } } desc = leshiyiming.10.north_f }
+			triggered_desc = { desc = leshiyiming.10.f }
+		}
+	}
 	event_image = {
 		video = "day_hz_shrine"
 	}
@@ -396,20 +416,14 @@ leshiyiming.10 = {
 	}
 	immediate = {
 		random_scope_building = {
-			if = {
-				limit = {
-					is_building_type = zonggong_monument
-				}
-				state = {
-					save_scope_as = monument_state_scope
-				}
-			}
+			limit = { is_building_type = zonggong_monument level >= 1 }
+			state = { save_scope_as = monument_state_scope }
 		}
 	}
 	option = {
-		name = leshiyiming.10.a
+		name = leshiyiming.10.reply
 		default_option = yes
-		scope:monument_state_scope = {
+		scope:monument_state_scope ?= {
 			add_loyalists_in_state = {
 				value = 0.05
 			}
@@ -421,6 +435,7 @@ leshiyiming.11 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = leshiyiming.11.t
 	desc = leshiyiming.11.d
 	flavor = leshiyiming.11.f
@@ -467,6 +482,7 @@ leshiyiming.12 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = leshiyiming.12.t
 	desc = leshiyiming.12.d
 	flavor = leshiyiming.12.f
@@ -487,21 +503,13 @@ leshiyiming.12 = {
 		days = never_fire_again_modifier_time
 	}
 	immediate = {
-		random_scope_building = {
-			if = {
-				limit = {
-					is_building_type = bianjing_monument
-				}
-				state = {
-					save_scope_as = monument_state_scope
-				}
-			}
-		}
+		s:STATE_HENAN.region_state:DAY = { save_scope_as = monument_state_scope }
 	}
 	option = {
 		name = leshiyiming.12.a
 		default_option = yes
-		scope:monument_state_scope = {
+		hidden_effect = { day_place_seats = yes }
+		s:STATE_HENAN.region_state:DAY ?= {
 			add_loyalists_in_state = {
 				value = 0.05
 			}

@@ -3,6 +3,7 @@ day_subjects.1 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
+	gui_window = day_act_1
 	title = day_subjects.1.t
 	desc = day_subjects.1.d
 	flavor = day_subjects.1.f

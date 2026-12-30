@@ -6,6 +6,7 @@ huayizhibian.1 = {
 
 	duration = 3
 
+	gui_window = day_act_2
 	title = huayizhibian.1.t
 	desc = huayizhibian.1.d
 	flavor = huayizhibian.1.f
@@ -61,6 +62,7 @@ huayizhibian.2 = {
 
 	duration = 3
 
+	gui_window = day_act_2
 	title = huayizhibian.2.t
 	desc = huayizhibian.2.d
 	flavor = huayizhibian.2.f
@@ -113,6 +115,7 @@ huayizhibian.3 = {
 
 	duration = 3
 
+	gui_window = day_act_3
 	title = huayizhibian.3.t
 	desc = huayizhibian.3.d
 	flavor = huayizhibian.3.f
@@ -169,6 +172,7 @@ huayizhibian.4 = {
 
 	duration = 3
 
+	gui_window = day_act_2
 	title = huayizhibian.4.t
 	desc = huayizhibian.4.d
 	flavor = huayizhibian.4.f
@@ -215,6 +219,7 @@ huayizhibian.5 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
+	gui_window = day_act_2
 	title = huayizhibian.5.t
 	desc = huayizhibian.5.d
 	flavor = huayizhibian.5.f

@@ -1,4 +1,12 @@
-﻿on_diplomatic_play_started = { on_actions = { day_indies_identify } }
+﻿on_monthly_pulse = { on_actions = { day_indies_borneo_watch } }
+day_indies_borneo_watch = {
+	trigger = {
+		exists = c:SUL
+		c:DAY ?= { has_variable = completed_east_india_var has_variable = completed_luzon_var NOT = { has_variable = day_indies_borneo_checked } }
+	}
+	effect = { c:DAY = { day_indies_borneo_legacy = yes } }
+}
+on_diplomatic_play_started = { on_actions = { day_indies_identify } }
 on_diplo_play_war_start = { on_actions = { day_indies_identify } }
 on_diplo_play_start = { on_actions = { day_indies_identify } }
 on_wargoal_added = { on_actions = { day_indies_identify } }

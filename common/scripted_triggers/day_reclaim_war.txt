@@ -1,0 +1,14 @@
+﻿# Country scope. Unrelated foreign wars do not block a northern expedition.
+da_qing_free = {
+	custom_tooltip = { text = day_ui_reclaim_regular_tt rc_special = no }
+	c:DAY ?= this
+	exists = c:CHI
+	NOT = { is_subject_of = c:CHI }
+	c:CHI = {
+		NOR = {
+			is_subject_of = c:DAY
+			is_diplomatic_play_enemy_of = c:DAY
+			is_diplomatic_play_ally_of = c:DAY
+		}
+	}
+}

@@ -4,11 +4,11 @@
  # 十座碑祠各绑一州，收复即立，不再按大区解锁
  # ============================================================
  je_day_monuments: "勒石以铭"
- je_day_monuments_desc: "崖山之后五百余年，殉国者无祠可依，守节者无碑可认。今故土渐复，正宜随所在之地逐一勒石——以慰其人，以纪其事，以使后人知此土何以复归。"
+ je_day_monuments_desc: "五百余年间，周饶岁时遥祭，故乡父老亦各守其祠。今故土渐复，宜访求遗迹，就其地兴工，合两地之祀，纪今日之功。"
 
- je_day_monuments_reason: "汉洲立国于周饶已五百余载，国中所祭者，唯开国诸公；而宋室南渡、靖康北狩以来之忠魂，则散在故土，无人主祀。国会文化教育委员会与历史档案局联名呈请：凡光复之地，皆宜就地兴工，为殉国者立祠、为守节者树碑。所议十处碑位，各随其人其地而定——\n\n  · 崖山英烈祠 · [GetStateRegion('STATE_GUANGDONG').GetName]\n  · 朱子祠 · [GetStateRegion('STATE_FUJIAN').GetName]\n  · 稼轩祠 · [GetStateRegion('STATE_JIANGXI').GetName]\n  · 文山祠 · [GetStateRegion('STATE_JIANGXI').GetName]\n  · 陆公祠 · [GetStateRegion('STATE_ZHEJIANG').GetName]\n  · 岳王庙 · [GetStateRegion('STATE_HENAN').GetName]\n  · 蕲王祠 · [GetStateRegion('STATE_XIAN').GetName]\n  · 宗公祠 · [GetStateRegion('STATE_ZHEJIANG').GetName]\n  · 燕云归汉纪念碑 · [GetStateRegion('STATE_BEIJING').GetName]\n  · 汴梁故都遗址 · [GetStateRegion('STATE_HENAN').GetName]\n\n碑非可虚立，亦非可遥祭。一处之地未归，则一处之碑不兴——故十碑之成，不在决战之胜负，而在一州一府之渐复。江西、浙江、河南三州各承载两碑，其余诸州各一碑，皆须将此地正式纳入版籍，方可动工。"
+ je_day_monuments_reason: "靖康以来，谋恢复者多矣。有人以身殉国，有人以文章自见，至于临终之日，犹以中原未复为恨。崖山兵败，遗民奉其书、载其主，浮海而南。此后周饶各地岁时致祭，祝文必书故里，祭者子孙至有终身不知其乡在何处者。\n\n今日大军所至，故乡父老指其庐墓、祠址，往往与海外所传相合。请访求旧迹，随地修举。其有功于今日者，亦当勒诸金石，使后之人有所考焉。\n\n#bold 南渡篇#!\n  · $day_status_je_day_monuments_0$\n  · $day_status_je_day_monuments_1$\n  · $day_status_je_day_monuments_2$\n  · $day_status_je_day_monuments_3$\n  · $day_status_je_day_monuments_4$\n\n#bold 北顾篇#!\n  · $day_status_je_day_monuments_5$\n  · $day_status_je_day_monuments_6$\n  · $day_status_je_day_monuments_7$\n  · $day_status_je_day_monuments_8$\n  · $day_status_je_day_monuments_9$\n\n故土每复一处，即可访求旧迹，择地兴工。每篇五处俱成，另行致祭纪功。"
 
- je_day_monuments_possible_tt: "汉洲在广东、福建、江西、浙江、河南、西安或北京任一州拥有领土，即可逐地立碑。"
+ je_day_monuments_possible_tt: "在[GetPlayer.GetCustom('day_current_guangdong')]、$STATE_FUJIAN$、$STATE_JIANGXI$、$STATE_ZHEJIANG$、[GetPlayer.GetCustom('day_current_henan')]、$STATE_XIAN$或[GetPlayer.GetCustom('day_current_beijing')]任一地拥有辖土，即可访求旧迹。"
  je_day_monuments_complete_tt: "十座碑祠俱已落成"
 
  day_monument_site_reclaimed_tt: "此地已归汉洲版籍，可于此兴工立碑"
@@ -20,7 +20,7 @@
 # ── 勒石以铭：十碑俱立（JE 完成事件）────────────────────────────────────
 # JE 的奖励改由这个事件发放，日志里只说明「会触发事件」。
  day_monuments.9.t: "十碑俱立"
- day_monuments.9.d: "南北十碑次第落成。从雷州的海风到北疆的霜雪，汉家文字第一次以石头的形式，遍布这片大陆。\n\n碑上刻着的不只是功业，还有那些一路走来的名字：渡海的舟子、屯田的农夫、阵亡的兵卒、在灯下校勘经籍的书生。他们中的大多数不会被人记住，但碑会。\n\n自此以后，凡有人行经此地，抬头便知：这片山河，归谁所有。"
- day_monuments.9.f: "碑者，悲也；亦所以垂久远。"
- day_monuments.9.a: "勒石燕然，以志不朽。"
+ day_monuments.9.d: "十处碑祠俱已落成。周饶书局收齐各处所送碑文、图说，合刊为《勒石以铭》，颁诸学堂。\n\n旧日乡塾教本，叙至祥兴二年，末附一图。起自崖山，沿途风涛险阻，何处失散，何处得水，至周饶而止。五百余年间，汉洲人家的孩子，大多循着这一线学认天下的山川。\n\n新书既成，书局仍用这张图作卷首。卷末另附一图，自周饶各港分道而出。先有水师登陆之处，次有大军转战之地。再往后，测海道的、访遗书的、应募修祠的，各把自己所走的路添了一段。图上朱线纵横，直抵燕山。\n\n十处营造所送来的工匠姓名，也依次附在各图之下。翻到汴京虹桥，连那只会落桅的漕船是谁做的，都查得出来。"
+ day_monuments.9.f: "从前读到崖山，先生便将书合起，另取一册，讲汉洲开国的故事。\n\n今岁新书发到，讲完崖山，还有大半本。"
+ day_monuments.9.a: "翻过这一页。往下讲，讲我们怎样回来的。"
  je_day_monuments_reward_event_tt: "触发#v $day_monuments.9.t$#!事件，#bold 勒石以铭·文教大成#!永久修正由该事件授予。"

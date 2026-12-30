@@ -104,7 +104,7 @@
 				activate_production_methods = {
 					"pm_professional_bureaucrats"
 					"pm_religious_bureaucrats"
-					"pm_vertical_filing_cabinets"
+					"pm_horizontal_drawer_cabinets"
 				}
 			}
 		}
@@ -365,7 +365,7 @@
 				activate_production_methods = {
 					"pm_professional_bureaucrats"
 					"pm_religious_bureaucrats"
-					"pm_vertical_filing_cabinets"
+					"pm_horizontal_drawer_cabinets"
 				}
 			}
 		}
@@ -504,7 +504,7 @@
 				activate_production_methods = {
 					"pm_professional_bureaucrats"
 					"pm_religious_bureaucrats"
-					"pm_vertical_filing_cabinets"
+					"pm_horizontal_drawer_cabinets"
 				}
 			}
 		}
@@ -610,7 +610,7 @@
 				activate_production_methods = {
 					"pm_professional_bureaucrats"
 					"pm_religious_bureaucrats"
-					"pm_vertical_filing_cabinets"
+					"pm_horizontal_drawer_cabinets"
 				}
 			}
 			create_building = {
@@ -723,7 +723,7 @@
 				activate_production_methods = {
 					"pm_professional_bureaucrats"
 					"pm_religious_bureaucrats"
-					"pm_vertical_filing_cabinets"
+					"pm_horizontal_drawer_cabinets"
 				}
 			}
 		}
@@ -815,7 +815,7 @@
 				activate_production_methods = {
 					"pm_professional_bureaucrats"
 					"pm_religious_bureaucrats"
-					"pm_vertical_filing_cabinets"
+					"pm_horizontal_drawer_cabinets"
 				}
 			}
 		}
@@ -956,7 +956,7 @@
 				activate_production_methods = {
 					"pm_professional_bureaucrats"
 					"pm_religious_bureaucrats"
-					"pm_vertical_filing_cabinets"
+					"pm_horizontal_drawer_cabinets"
 				}
 			}
 		}
@@ -1094,7 +1094,7 @@
 				activate_production_methods = {
 					"pm_professional_bureaucrats"
 					"pm_religious_bureaucrats"
-					"pm_vertical_filing_cabinets"
+					"pm_horizontal_drawer_cabinets"
 				}
 			}
 		}

@@ -1,0 +1,87 @@
+﻿
+# An existing movement can switch to a secession during the ultimatum.
+# Only look up the current recipient. Never cancel the native conflict.
+daw_r_check_contact = {
+	var:daw_r_recipient ?= {
+		every_political_movement = {
+			limit = {
+				has_modifier = daw_r_solidarity
+				OR = {
+					is_secessionist = yes
+					owner ?= {
+						OR = {
+							daw_w_pending = no
+							any_civil_war = { is_civil_war_type = secession }
+						}
+					}
+				}
+			}
+			remove_modifier = daw_r_solidarity
+		}
+	}
+}
+# One existing movement at a time. An actual revolution takes precedence.
+daw_r_contact = {
+	if = {
+		limit = {
+			c:DAY ?= this var:daw_route ?= 3 var:daw_phase ?= 4
+			NOT = {
+				any_country = {
+					daw_w_pending = yes
+					any_civil_war = {
+						is_civil_war_type = revolution
+						political_movement ?= { daw_r_international = yes political_movement_support >= 0.05 political_movement_radicalism >= 1 }
+					}
+				}
+			}
+		}
+		var:daw_r_recipient ?= {
+			every_political_movement = {
+				limit = { has_modifier = daw_r_solidarity }
+				remove_modifier = daw_r_solidarity
+			}
+		}
+		ordered_country = {
+			limit = {
+				daw_w_pending = yes is_player = no num_states > 1
+				is_revolutionary = no is_secessionist = no is_immune_to_revolutions = no
+				NOR = {
+					has_variable = daw_r_contacted
+					has_law_or_variant = law_type:law_council_republic
+					any_civil_war = { is_civil_war_type = secession }
+					any_civil_war = { NOT = { political_movement ?= { daw_r_candidate = yes } } }
+				}
+				any_political_movement = { daw_r_candidate = yes }
+			}
+			order_by = {
+				value = radical_fraction
+				add = ig:ig_trade_unions.ig_clout
+				add = "pop_type_percent_country(pop_type:machinists)"
+				add = "pop_type_percent_country(pop_type:laborers)"
+				every_political_movement = {
+					limit = { daw_r_candidate = yes }
+					add = this.political_movement_radicalism
+					add = this.political_movement_support
+					if = { limit = { is_revolutionary = yes } add = 5 }
+				}
+			}
+			position = 0
+			check_range_bounds = no
+			set_variable = { name = daw_r_contacted days = 70 }
+			c:DAY = { set_variable = { name = daw_r_recipient value = prev days = 70 } }
+			ordered_political_movement = {
+				limit = { daw_r_candidate = yes }
+				order_by = {
+					value = this.political_movement_radicalism
+					add = this.political_movement_support
+					if = { limit = { is_revolutionary = yes } add = 5 }
+				}
+				position = 0
+				check_range_bounds = no
+				if = { limit = { c:DAY ?= { var:daw_days ?= 70 } } add_modifier = { name = daw_r_solidarity days = 70 } }
+				else_if = { limit = { c:DAY ?= { var:daw_days ?= 51 } } add_modifier = { name = daw_r_solidarity days = 51 } }
+				else = { add_modifier = { name = daw_r_solidarity days = 32 } }
+			}
+		}
+	}
+}

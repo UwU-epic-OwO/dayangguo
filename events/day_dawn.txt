@@ -1,0 +1,2917 @@
+﻿namespace = day_dawn
+
+day_dawn.80 = { type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this var:daw_phase ?= 3 }
+	immediate = {
+		if = { limit = { any_country = { daw_w_pending = yes } }
+			if = { limit = { var:daw_route ?= 2 } trigger_event = { id = day_dawn.21 popup = yes } }
+			else_if = { limit = { var:daw_route ?= 3 } trigger_event = { id = day_dawn.31 popup = yes } }
+			else_if = { limit = { var:daw_route ?= 4 } trigger_event = { id = day_dawn.41 popup = yes } }
+		}
+		else = { daw_unopposed = yes }
+	}
+}
+
+day_dawn.81 = { type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this var:daw_phase ?= 4 }
+	immediate = {
+		if = { limit = { var:daw_route ?= 3 has_variable = daw_r_recipient } daw_r_check_contact = yes }
+		if = {
+			limit = { var:daw_route ?= 3 OR = { var:daw_days ?= 70 var:daw_days ?= 51 var:daw_days ?= 32 } }
+			daw_r_contact = yes
+		}
+		if = {
+			limit = { var:daw_route ?= 3 var:daw_days ?= 1 }
+			if = { limit = { has_variable = daw_r_recipient } remove_variable = daw_r_recipient }
+			if = { limit = { has_variable = daw_r_letter_pending } trigger_event = { id = day_dawn.217 popup = yes } }
+			dw_issue_young = yes
+		}
+		daw_countdown = yes
+	}
+}
+
+day_dawn.82 = { type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this var:daw_phase ?= 3 }
+	immediate = {
+		daw_league = yes
+	}
+}
+
+day_dawn.83 = { type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this var:daw_phase ?= 8 }
+	immediate = {
+		daw_paper_order = yes
+		if = { limit = { has_variable = dmd_active } trigger_event = { id = day_dominion.22 popup = yes days = 28 } }
+		else = { trigger_event = { id = day_dawn.84 days = 28 } }
+	}
+}
+
+day_dawn.84 = { type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this var:daw_phase ?= 8 }
+	immediate = {
+		if = { limit = { has_variable = daw_revised var:daw_route ?= 4 } if = { limit = { has_variable = daw_union } trigger_event = { id = day_dawn.337 popup = yes } } else = { trigger_event = { id = day_dawn.327 popup = yes } } } else = { if = { limit = { has_variable = daw_revised var:daw_route ?= 3 } trigger_event = { id = day_dawn.230 popup = yes } } else = { if = { limit = { var:daw_route ?= 2 } trigger_event = { id = day_dawn.57 popup = yes } }
+				else_if = { limit = { var:daw_route ?= 3 } trigger_event = { id = day_dawn.58 popup = yes } }
+				else_if = { limit = { var:daw_route ?= 4 } trigger_event = { id = day_dawn.59 popup = yes } } } }
+	}
+}
+
+day_dawn.85 = { type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this var:daw_phase ?= 8 }
+	immediate = {
+		daw_finish = yes
+	}
+}
+
+day_dawn.86 = { type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this var:daw_phase ?= 7 }
+	immediate = {
+		if = { limit = { var:daw_route ?= 2 } trigger_event = { id = day_dawn.53 popup = yes } }
+		else_if = { limit = { var:daw_route ?= 3 } trigger_event = { id = day_dawn.54 popup = yes } }
+		else_if = { limit = { var:daw_route ?= 4 } trigger_event = { id = day_dawn.55 popup = yes } }
+	}
+}
+
+day_dawn.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_2
+	title = day_dawn.1.t
+	desc = day_dawn.1.d
+	flavor = day_dawn.1.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 1 }
+	option = {
+		name = day_dawn.1.a0
+		custom_tooltip = day_dawn.1.tip0
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 1 }
+				set_variable = { name = daw_phase value = 11 } trigger_event = { id = day_dawn.2 popup = yes days = 7 }
+			}
+		}
+	}
+	option = {
+		name = day_dawn.1.a1
+		default_option = yes
+		custom_tooltip = day_dawn.1.tip1
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 1 }
+				set_variable = { name = daw_phase value = 2 } daw_find_crown = yes add_journal_entry = { type = je_daw_choose target = c:DAY }
+			}
+		}
+	}
+}
+
+day_dawn.2 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.2.t
+	desc = day_dawn.2.d
+	flavor = day_dawn.2.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 11 }
+	option = {
+		name = day_dawn.2.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 11 }
+				trigger_event = { id = day_dawn.91 popup = yes }
+			}
+		}
+	}
+}
+
+day_dawn.3 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.3.t
+	desc = day_dawn.3.d
+	flavor = day_dawn.3.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.3.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 7 }
+				trigger_event = { id = day_dawn.86 days = 14 }
+			}
+		}
+	}
+}
+
+day_dawn.21 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_2
+	title = day_dawn.21.t
+	desc = day_dawn.21.d
+	flavor = day_dawn.21.f
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 3 var:daw_route ?= 2 }
+	option = {
+		name = day_dawn.21.a0
+		trigger = { var:daw_guest ?= { has_variable = daw_enemy daw_royal = yes } }
+		custom_tooltip = day_dawn.21.tip0
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 3 var:daw_route ?= 2 }
+				daw_invite = yes trigger_event = { id = day_dawn.22 popup = yes days = 35 }
+			}
+		}
+	}
+	option = {
+		name = day_dawn.21.a1
+		default_option = yes
+		custom_tooltip = day_dawn.21.tip1
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 3 var:daw_route ?= 2 }
+				trigger_event = { id = day_dawn.22 popup = yes days = 35 }
+			}
+		}
+	}
+}
+
+day_dawn.22 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.22.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { NOT = { any_country = { daw_w_pending = yes } } has_variable = daw_invited } desc = day_dawn.22.empty_accept }
+			triggered_desc = { trigger = { NOT = { any_country = { daw_w_pending = yes } } has_variable = daw_asked NOT = { has_variable = daw_invited } } desc = day_dawn.22.empty_refuse }
+			triggered_desc = { trigger = { NOT = { any_country = { daw_w_pending = yes } } } desc = day_dawn.22.empty_d }
+			triggered_desc = { trigger = { any_country = { count = 1 daw_w_pending = yes } has_variable = daw_invited } desc = day_dawn.22.single_accept }
+			triggered_desc = { trigger = { any_country = { count = 1 daw_w_pending = yes } has_variable = daw_asked NOT = { has_variable = daw_invited } } desc = day_dawn.22.single_refuse }
+			triggered_desc = { trigger = { any_country = { count = 1 daw_w_pending = yes } } desc = day_dawn.22.single_d }
+			triggered_desc = { trigger = { has_variable = daw_invited } desc = day_dawn.22.accept }
+			triggered_desc = { trigger = { has_variable = daw_asked NOT = { has_variable = daw_invited } } desc = day_dawn.22.refuse }
+			triggered_desc = { desc = day_dawn.22.d }
+		} }
+	flavor = { first_valid = {
+			triggered_desc = { trigger = { NOT = { any_country = { daw_w_pending = yes } } } desc = day_dawn.22.empty_f }
+			triggered_desc = { trigger = { any_country = { count = 1 daw_w_pending = yes } } desc = day_dawn.22.single_f }
+			triggered_desc = { desc = day_dawn.22.f }
+		} }
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 3 var:daw_route ?= 2 }
+	option = {
+		name = day_dawn.22.a0
+		default_option = yes
+		if = { limit = { any_country = { daw_w_pending = yes } } custom_tooltip = day_dawn.22.tip0 }
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 3 var:daw_route ?= 2 }
+				trigger_event = { id = day_dawn.82 days = 14 }
+			}
+		}
+	}
+}
+
+day_dawn.31 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_2
+	title = day_dawn.31.t
+	desc = day_dawn.31.d
+	flavor = day_dawn.31.f
+	event_image = { video = "day_hz_guild" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 3 var:daw_route ?= 3 }
+	option = {
+		name = day_dawn.31.a0
+		default_option = yes
+		custom_tooltip = day_dawn.31.tip0
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 3 var:daw_route ?= 3 }
+				set_variable = { name = daw_echo value = 1 } trigger_event = { id = day_dawn.32 popup = yes days = 35 }
+			}
+		}
+	}
+	option = {
+		name = day_dawn.31.a1
+		custom_tooltip = day_dawn.31.tip1
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 3 var:daw_route ?= 3 }
+				set_variable = { name = daw_echo value = 2 } trigger_event = { id = day_dawn.32 popup = yes days = 35 }
+			}
+		}
+	}
+}
+
+day_dawn.32 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.32.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { NOT = { any_country = { daw_w_pending = yes } } } desc = day_dawn.32.empty_d }
+			triggered_desc = { desc = day_dawn.32.d }
+		} }
+	flavor = { first_valid = {
+			triggered_desc = { trigger = { NOT = { any_country = { daw_w_pending = yes } } } desc = day_dawn.32.empty_f }
+			triggered_desc = { desc = day_dawn.32.f }
+		} }
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 3 var:daw_route ?= 3 }
+	option = {
+		name = day_dawn.32.a0
+		default_option = yes
+		if = { limit = { any_country = { daw_w_pending = yes } } custom_tooltip = day_dawn.32.tip0 }
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 3 var:daw_route ?= 3 }
+				trigger_event = { id = day_dawn.82 days = 14 }
+			}
+		}
+	}
+}
+
+day_dawn.41 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_2
+	title = day_dawn.41.t
+	desc = day_dawn.41.d
+	flavor = day_dawn.41.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 3 var:daw_route ?= 4 }
+	option = {
+		name = day_dawn.41.a0
+		default_option = yes
+		custom_tooltip = day_dawn.41.tip0
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 3 var:daw_route ?= 4 }
+				set_variable = { name = daw_echo value = 1 } trigger_event = { id = day_dawn.42 popup = yes days = 35 }
+			}
+		}
+	}
+	option = {
+		name = day_dawn.41.a1
+		custom_tooltip = day_dawn.41.tip1
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 3 var:daw_route ?= 4 }
+				set_variable = { name = daw_echo value = 2 } trigger_event = { id = day_dawn.42 popup = yes days = 35 }
+			}
+		}
+	}
+}
+
+day_dawn.42 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.42.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { NOT = { any_country = { daw_w_pending = yes } } } desc = day_dawn.42.empty_d }
+			triggered_desc = { desc = day_dawn.42.d }
+		} }
+	flavor = { first_valid = {
+			triggered_desc = { trigger = { NOT = { any_country = { daw_w_pending = yes } } } desc = day_dawn.42.empty_f }
+			triggered_desc = { desc = day_dawn.42.f }
+		} }
+	event_image = { video = "day_hz_press" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 3 var:daw_route ?= 4 }
+	option = {
+		name = day_dawn.42.a0
+		default_option = yes
+		if = { limit = { any_country = { daw_w_pending = yes } } custom_tooltip = day_dawn.42.tip0 }
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 3 var:daw_route ?= 4 }
+				trigger_event = { id = day_dawn.82 days = 14 }
+			}
+		}
+	}
+}
+
+day_dawn.51 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.51.t
+	desc = day_dawn.51.d
+	flavor = day_dawn.51.f
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.51.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 7 }
+				trigger_event = { id = day_dawn.62 popup = yes days = 14 }
+			}
+		}
+	}
+}
+
+day_dawn.53 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.53.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { has_variable = daw_peace } desc = day_dawn.53.peace }
+			triggered_desc = { desc = day_dawn.53.d }
+		} }
+	flavor = { first_valid = {
+			triggered_desc = { trigger = { has_variable = daw_invited } desc = day_dawn.53.chair }
+			triggered_desc = { desc = day_dawn.53.f }
+		} }
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 7 var:daw_route ?= 2 }
+	option = {
+		name = day_dawn.53.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 7 var:daw_route ?= 2 }
+				daw_seal = yes
+			}
+		}
+	}
+}
+
+day_dawn.54 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.54.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { has_variable = daw_peace } desc = day_dawn.54.peace }
+			triggered_desc = { desc = day_dawn.54.d }
+		} }
+	flavor = day_dawn.54.f
+	event_image = { video = "day_hz_guild" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 7 var:daw_route ?= 3 }
+	option = {
+		name = day_dawn.54.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 7 var:daw_route ?= 3 }
+				daw_seal = yes
+			}
+		}
+	}
+}
+
+day_dawn.55 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_2
+	title = day_dawn.55.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { var:daw_route ?= 4 var:daw_echo ?= 1 has_variable = daw_peace } desc = day_dawn.55.peace_reply_41_1 }
+			triggered_desc = { trigger = { var:daw_route ?= 4 var:daw_echo ?= 1 } desc = day_dawn.55.reply_41_1 }
+			triggered_desc = { trigger = { var:daw_route ?= 4 var:daw_echo ?= 2 has_variable = daw_peace } desc = day_dawn.55.peace_reply_41_2 }
+			triggered_desc = { trigger = { var:daw_route ?= 4 var:daw_echo ?= 2 } desc = day_dawn.55.reply_41_2 }
+			triggered_desc = { trigger = { has_variable = daw_peace } desc = day_dawn.55.peace }
+			triggered_desc = { desc = day_dawn.55.d }
+		} }
+	flavor = day_dawn.55.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 7 var:daw_route ?= 4 }
+	option = {
+		name = day_dawn.55.a0
+		default_option = yes
+		custom_tooltip = day_dawn.55.tip0
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 7 var:daw_route ?= 4 }
+				daw_seal = yes
+			}
+		}
+	}
+	option = {
+		name = day_dawn.55.a1
+		custom_tooltip = day_dawn.55.tip1
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 7 var:daw_route ?= 4 }
+				set_variable = daw_revised trigger_event = { id = day_dawn.335 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.57 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.57.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { has_variable = daw_peace } desc = day_dawn.57.peace }
+			triggered_desc = { desc = day_dawn.57.d }
+		} }
+	flavor = day_dawn.57.f
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 8 var:daw_route ?= 2 }
+	option = {
+		name = day_dawn.57.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 8 var:daw_route ?= 2 }
+				trigger_event = { id = day_dawn.60 popup = yes days = 35 }
+			}
+		}
+	}
+}
+
+day_dawn.58 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.58.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { has_variable = daw_peace } desc = day_dawn.58.peace }
+			triggered_desc = { desc = day_dawn.58.d }
+		} }
+	flavor = day_dawn.58.f
+	event_image = { video = "day_hz_guild" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 8 var:daw_route ?= 3 }
+	option = {
+		name = day_dawn.58.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 8 var:daw_route ?= 3 }
+				trigger_event = { id = day_dawn.60 popup = yes days = 35 }
+			}
+		}
+	}
+}
+
+day_dawn.59 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.59.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { has_variable = daw_peace } desc = day_dawn.59.peace }
+			triggered_desc = { desc = day_dawn.59.d }
+		} }
+	flavor = day_dawn.59.f
+	event_image = { video = "day_hz_passage" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 8 var:daw_route ?= 4 }
+	option = {
+		name = day_dawn.59.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 8 var:daw_route ?= 4 }
+				trigger_event = { id = day_dawn.60 popup = yes days = 35 }
+			}
+		}
+	}
+}
+
+day_dawn.60 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.60.t
+	desc = day_dawn.60.d
+	flavor = day_dawn.60.f
+	event_image = { video = "day_hz_migration" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.60.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.63 popup = yes days = 28 }
+			}
+		}
+	}
+}
+
+day_dawn.61 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.61.t
+	desc = day_dawn.61.d
+	flavor = day_dawn.61.f
+	event_image = { video = "day_hz_migration" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 10 }
+	option = {
+		name = day_dawn.61.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 10 }
+				if = { limit = { has_variable = daw_guest } remove_variable = daw_guest }
+				if = { limit = { has_variable = daw_certain } remove_variable = daw_certain }
+				if = { limit = { has_variable = daw_asked } remove_variable = daw_asked }
+				if = { limit = { has_variable = daw_invited } remove_variable = daw_invited }
+				if = { limit = { has_variable = daw_echo } remove_variable = daw_echo }
+				if = { limit = { has_variable = daw_peace } remove_variable = daw_peace }
+				if = { limit = { has_variable = daw_guest_writer } remove_variable = daw_guest_writer }
+				if = { limit = { has_variable = daw_yielded_guest } remove_variable = daw_yielded_guest }
+				if = { limit = { has_variable = daw_defeated_guest } remove_variable = daw_defeated_guest }
+				if = { limit = { has_variable = daw_sea_country } remove_variable = daw_sea_country }
+				if = { limit = { has_variable = daw_sea_ruler } remove_variable = daw_sea_ruler }
+				if = { limit = { has_variable = daw_sea_british } remove_variable = daw_sea_british }
+				if = { limit = { has_variable = daw_sea_female } remove_variable = daw_sea_female }
+				if = { limit = { has_variable = daw_sea_power } remove_variable = daw_sea_power }
+				if = { limit = { has_variable = daw_sea_done } remove_variable = daw_sea_done }
+			}
+		}
+	}
+}
+
+day_dawn.62 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.62.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { var:daw_route ?= 3 var:daw_echo ?= 1 } desc = day_dawn.62.reply_31_1 }
+			triggered_desc = { trigger = { var:daw_route ?= 3 var:daw_echo ?= 2 } desc = day_dawn.62.reply_31_2 }
+			triggered_desc = { desc = day_dawn.62.d }
+		} }
+	flavor = day_dawn.62.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.62.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 7 }
+				trigger_event = { id = day_dawn.86 days = 21 }
+			}
+		}
+	}
+}
+
+day_dawn.63 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.63.t
+	desc = { first_valid = {
+			triggered_desc = { trigger = { has_variable = daw_peace } desc = day_dawn.63.peace }
+			triggered_desc = { desc = day_dawn.63.d }
+		} }
+	flavor = { first_valid = {
+			triggered_desc = { trigger = { has_variable = daw_peace } desc = day_dawn.63.prayer }
+			triggered_desc = { desc = day_dawn.63.f }
+		} }
+	event_image = { video = "day_hz_shrine" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.63.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.85 days = 7 }
+			}
+		}
+	}
+}
+
+day_dawn.90 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.90.t
+	desc = day_dawn.90.d
+	flavor = day_dawn.90.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 1 }
+	option = {
+		name = day_dawn.90.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 1 }
+				trigger_event = { id = day_dawn.1 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.91 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.91.t
+	desc = day_dawn.91.d
+	flavor = day_dawn.91.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this var:daw_phase ?= 11 }
+	option = {
+		name = day_dawn.91.a0
+		default_option = yes
+		custom_tooltip = day_dawn.91.tip0
+		hidden_effect = {
+			if = { limit = { var:daw_phase ?= 11 }
+				if = { limit = { has_variable = daw_guest } remove_variable = daw_guest } if = { limit = { has_variable = daw_certain } remove_variable = daw_certain } if = { limit = { has_variable = daw_asked } remove_variable = daw_asked } if = { limit = { has_variable = daw_invited } remove_variable = daw_invited } if = { limit = { has_variable = daw_echo } remove_variable = daw_echo } if = { limit = { has_variable = daw_peace } remove_variable = daw_peace }
+			}
+		}
+	}
+}
+
+day_dawn.102 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.102.t
+	desc = day_dawn.102.d
+	flavor = day_dawn.102.f
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 OR = { var:daw_phase ?= 3 var:daw_phase ?= 7 } }
+	option = {
+		name = day_dawn.102.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 OR = { var:daw_phase ?= 3 var:daw_phase ?= 7 } }
+				daw_clear_roster = yes set_variable = { name = daw_phase value = 9 } trigger_event = { id = day_dawn.138 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.103 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.103.t
+	desc = day_dawn.103.d
+	flavor = day_dawn.103.f
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 3 }
+	option = {
+		name = day_dawn.103.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 3 }
+				set_variable = { name = daw_oath_writer value = ruler } daw_paper_opening = yes if = { limit = { var:daw_guest ?= { has_variable = daw_enemy daw_royal = yes exists = ruler } } trigger_event = { id = day_dawn.105 popup = yes days = 6 } } else = { ordered_country = { limit = { daw_w_pending = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_main_opponent value = scope:daw_selected } } } if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.108 popup = yes days = 7 } } else = { daw_unopposed = yes } }
+			}
+		}
+	}
+}
+
+day_dawn.105 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_2
+	title = day_dawn.105.t
+	desc = day_dawn.105.d
+	flavor = day_dawn.105.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 3 }
+	option = {
+		name = day_dawn.105.a0
+		trigger = { var:daw_guest ?= { has_variable = daw_enemy daw_royal = yes exists = ruler } }
+		custom_tooltip = day_dawn.105.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 3 }
+				if = { limit = { var:daw_guest ?= { has_variable = daw_enemy daw_royal = yes exists = ruler } } daw_invite = yes trigger_event = { id = day_dawn.106 popup = yes days = 35 } } else = { ordered_country = { limit = { daw_w_pending = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_main_opponent value = scope:daw_selected } } } if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.108 popup = yes days = 7 } } else = { daw_unopposed = yes } }
+			}
+		}
+	}
+	option = {
+		name = day_dawn.105.a1
+		default_option = yes
+		custom_tooltip = day_dawn.105.tip1
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 3 }
+				if = { limit = { var:daw_guest ?= { has_variable = daw_enemy daw_royal = yes exists = ruler } } trigger_event = { id = day_dawn.106 popup = yes days = 35 } } else = { ordered_country = { limit = { daw_w_pending = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_main_opponent value = scope:daw_selected } } } if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.108 popup = yes days = 7 } } else = { daw_unopposed = yes } }
+			}
+		}
+	}
+}
+
+day_dawn.106 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.106.t
+	desc = day_dawn.106.d
+	flavor = day_dawn.106.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 3 }
+	option = {
+		name = day_dawn.106.a0
+		default_option = yes
+		custom_tooltip = day_dawn.106.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 3 }
+				ordered_country = { limit = { daw_w_pending = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_main_opponent value = scope:daw_selected } } } if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.108 popup = yes days = 7 } } else = { daw_unopposed = yes }
+			}
+		}
+	}
+}
+
+day_dawn.107 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.107.t
+	desc = day_dawn.107.d
+	flavor = day_dawn.107.f
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.107.a0
+		default_option = yes
+		custom_tooltip = day_dawn.107.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+				if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.102 popup = yes days = 1 } } else = { if = { limit = { exists = var:daw_oath_writer NOT = { ruler ?= var:daw_oath_writer } } trigger_event = { id = day_dawn.127 popup = yes days = 1 } } else = { trigger_event = { id = day_dawn.128 popup = yes days = 1 } } }
+			}
+		}
+	}
+}
+
+day_dawn.108 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.108.t
+	desc = day_dawn.108.d
+	flavor = day_dawn.108.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 3 }
+	option = {
+		name = day_dawn.108.a0
+		default_option = yes
+		custom_tooltip = day_dawn.108.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 3 }
+				if = { limit = { any_country = { daw_w_pending = yes } } if = { limit = { dmd_multiple = yes } trigger_event = { id = day_dawn.109 popup = yes days = 1 } } else = { trigger_event = { id = day_dawn.111 popup = yes days = 1 } } } else = { daw_unopposed = yes }
+			}
+		}
+	}
+}
+
+day_dawn.109 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.109.t
+	desc = day_dawn.109.d
+	flavor = day_dawn.109.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 3 }
+	immediate = { if = { limit = { any_country = { daw_w_pending = yes db_crown = no } } ordered_country = { limit = { daw_w_pending = yes db_crown = no } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_counterparty value = scope:daw_selected } } } ordered_country = { limit = { daw_w_pending = yes NOT = { c:DAY.var:daw_counterparty ?= this } } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_main_opponent value = scope:daw_selected } } } } else = { ordered_country = { limit = { daw_w_pending = yes NOT = { c:DAY.var:daw_main_opponent ?= this } } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_counterparty value = scope:daw_selected } } } } }
+	option = {
+		name = day_dawn.109.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 3 }
+				if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.111 popup = yes days = 1 } } else = { daw_unopposed = yes }
+			}
+		}
+	}
+}
+
+day_dawn.111 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.111.t
+	desc = day_dawn.111.d
+	flavor = day_dawn.111.f
+	event_image = { video = "day_hz_muster" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 3 }
+	option = {
+		name = day_dawn.111.a0
+		default_option = yes
+		if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 3 }
+			if = { limit = { any_country = { daw_w_pending = yes } }
+				custom_tooltip = day_dawn.111.tip0
+				show_as_tooltip = { add_journal_entry = { type = je_daw_clock_crown target = c:DAY } }
+			}
+			else = { custom_tooltip = daw_no_clock_tt }
+		}
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 3 }
+				daw_league = yes
+			}
+		}
+	}
+}
+
+day_dawn.113 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.113.t
+	desc = day_dawn.113.d
+	flavor = day_dawn.113.f
+	event_image = { video = "day_hz_treaty" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.113.a0
+		default_option = yes
+		custom_tooltip = day_dawn.113.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+				if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.102 popup = yes days = 1 } } else = { if = { limit = { exists = var:daw_oath_writer NOT = { ruler ?= var:daw_oath_writer } } trigger_event = { id = day_dawn.127 popup = yes days = 1 } } else = { trigger_event = { id = day_dawn.128 popup = yes days = 1 } } }
+			}
+		}
+	}
+}
+
+day_dawn.114 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.114.t
+	desc = day_dawn.114.d
+	flavor = day_dawn.114.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 OR = { var:daw_phase ?= 5 var:daw_phase ?= 6 } }
+	option = {
+		name = day_dawn.114.a0
+		default_option = yes
+		custom_tooltip = day_dawn.114.tip0
+	}
+}
+
+day_dawn.116 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.116.t
+	desc = day_dawn.116.d
+	flavor = day_dawn.116.f
+	event_image = { video = "day_hz_muster" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 6 }
+	option = {
+		name = day_dawn.116.a0
+		default_option = yes
+	}
+}
+
+day_dawn.118 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.118.t
+	desc = day_dawn.118.d
+	flavor = day_dawn.118.f
+	event_image = { video = "day_hz_treaty" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.118.a0
+		default_option = yes
+		custom_tooltip = day_dawn.118.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+				if = { limit = { has_variable = daw_sea_country } set_variable = daw_sea_done trigger_event = { id = day_dawn.119 popup = yes days = 1 } } else = { trigger_event = { id = day_dawn.121 popup = yes days = 1 } }
+			}
+		}
+	}
+}
+
+day_dawn.119 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.119.t
+	desc = day_dawn.119.d
+	flavor = day_dawn.119.f
+	event_image = { video = "day_hz_last_watch" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.119.a0
+		default_option = yes
+		custom_tooltip = day_dawn.119.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+				trigger_event = { id = day_dawn.120 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.120 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.120.t
+	desc = day_dawn.120.d
+	flavor = day_dawn.120.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.120.a0
+		default_option = yes
+		custom_tooltip = day_dawn.120.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+				if = { limit = { var:daw_new_kingdom ?= { num_states > 0 } } trigger_event = { id = day_dawn.122 popup = yes days = 1 } } else = { if = { limit = { has_variable = daw_crown_submissions } trigger_event = { id = day_dawn.123 popup = yes days = 1 } } else = { if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.102 popup = yes days = 1 } } else = { if = { limit = { exists = var:daw_oath_writer NOT = { ruler ?= var:daw_oath_writer } } trigger_event = { id = day_dawn.127 popup = yes days = 1 } } else = { trigger_event = { id = day_dawn.128 popup = yes days = 1 } } } } }
+			}
+		}
+	}
+}
+
+day_dawn.121 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.121.t
+	desc = day_dawn.121.d
+	flavor = day_dawn.121.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.121.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+				if = { limit = { var:daw_new_kingdom ?= { num_states > 0 } } trigger_event = { id = day_dawn.122 popup = yes days = 1 } } else = { if = { limit = { has_variable = daw_crown_submissions } trigger_event = { id = day_dawn.123 popup = yes days = 1 } } else = { if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.102 popup = yes days = 1 } } else = { if = { limit = { exists = var:daw_oath_writer NOT = { ruler ?= var:daw_oath_writer } } trigger_event = { id = day_dawn.127 popup = yes days = 1 } } else = { trigger_event = { id = day_dawn.128 popup = yes days = 1 } } } } }
+			}
+		}
+	}
+}
+
+day_dawn.122 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.122.t
+	desc = day_dawn.122.d
+	flavor = day_dawn.122.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.122.a0
+		default_option = yes
+		custom_tooltip = day_dawn.122.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+				if = { limit = { has_variable = daw_crown_submissions } trigger_event = { id = day_dawn.123 popup = yes days = 1 } } else = { if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.102 popup = yes days = 1 } } else = { if = { limit = { exists = var:daw_oath_writer NOT = { ruler ?= var:daw_oath_writer } } trigger_event = { id = day_dawn.127 popup = yes days = 1 } } else = { trigger_event = { id = day_dawn.128 popup = yes days = 1 } } } }
+			}
+		}
+	}
+}
+
+day_dawn.123 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.123.t
+	desc = day_dawn.123.d
+	flavor = day_dawn.123.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.123.a0
+		default_option = yes
+		custom_tooltip = day_dawn.123.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+				if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.102 popup = yes days = 1 } } else = { if = { limit = { exists = var:daw_oath_writer NOT = { ruler ?= var:daw_oath_writer } } trigger_event = { id = day_dawn.127 popup = yes days = 1 } } else = { trigger_event = { id = day_dawn.128 popup = yes days = 1 } } }
+			}
+		}
+	}
+}
+
+day_dawn.124 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.124.t
+	desc = day_dawn.124.d
+	flavor = day_dawn.124.f
+	event_image = { video = "day_hz_council" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 10 }
+	option = {
+		name = day_dawn.124.a0
+		default_option = yes
+		custom_tooltip = day_dawn.124.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 10 }
+				if = { limit = { OR = { AND = { has_variable = daw_invited var:daw_guest ?= { num_states > 0 } } var:daw_yielded_guest ?= { num_states > 0 } var:daw_defeated_guest ?= { num_states > 0 } } } trigger_event = { id = day_dawn.125 popup = yes days = 1 } } else = { trigger_event = { id = day_dawn.126 popup = yes days = 1 } }
+			}
+		}
+	}
+}
+
+day_dawn.125 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.125.t
+	desc = day_dawn.125.d
+	flavor = day_dawn.125.f
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 10 }
+	immediate = { if = { limit = { var:daw_defeated_guest ?= { num_states > 0 } } set_variable = { name = daw_counterparty value = var:daw_defeated_guest } } else = { if = { limit = { var:daw_yielded_guest ?= { num_states > 0 } } set_variable = { name = daw_counterparty value = var:daw_yielded_guest } } else = { if = { limit = { var:daw_guest ?= { num_states > 0 } } set_variable = { name = daw_counterparty value = var:daw_guest } } } } }
+	option = {
+		name = day_dawn.125.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 10 }
+				trigger_event = { id = day_dawn.126 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.126 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.126.t
+	desc = day_dawn.126.d
+	flavor = day_dawn.126.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 10 }
+	option = {
+		name = day_dawn.126.a0
+		default_option = yes
+		custom_tooltip = day_dawn.126.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 10 }
+				if = { limit = { has_variable = daw_revised } remove_variable = daw_revised }
+				if = { limit = { has_variable = daw_guest } remove_variable = daw_guest }
+				if = { limit = { has_variable = daw_guest_writer } remove_variable = daw_guest_writer }
+				if = { limit = { has_variable = daw_oath_writer } remove_variable = daw_oath_writer }
+				if = { limit = { has_variable = daw_asked } remove_variable = daw_asked }
+				if = { limit = { has_variable = daw_invited } remove_variable = daw_invited }
+				if = { limit = { has_variable = daw_certain } remove_variable = daw_certain }
+				if = { limit = { has_variable = daw_echo } remove_variable = daw_echo }
+				if = { limit = { has_variable = daw_peace } remove_variable = daw_peace }
+				if = { limit = { has_variable = daw_yielded_guest } remove_variable = daw_yielded_guest }
+				if = { limit = { has_variable = daw_defeated_guest } remove_variable = daw_defeated_guest }
+				if = { limit = { has_variable = daw_took_field } remove_variable = daw_took_field }
+				if = { limit = { has_variable = daw_sea_country } remove_variable = daw_sea_country }
+				if = { limit = { has_variable = daw_sea_ruler } remove_variable = daw_sea_ruler }
+				if = { limit = { has_variable = daw_sea_power } remove_variable = daw_sea_power }
+				if = { limit = { has_variable = daw_sea_day } remove_variable = daw_sea_day }
+				if = { limit = { has_variable = daw_sea_british } remove_variable = daw_sea_british }
+				if = { limit = { has_variable = daw_sea_female } remove_variable = daw_sea_female }
+				if = { limit = { has_variable = daw_sea_done } remove_variable = daw_sea_done }
+				if = { limit = { has_variable = daw_crown_loss } remove_variable = daw_crown_loss }
+				if = { limit = { has_variable = daw_crown_ruler } remove_variable = daw_crown_ruler }
+				if = { limit = { has_variable = daw_other_defeat } remove_variable = daw_other_defeat }
+				if = { limit = { has_variable = daw_crown_submissions } remove_variable = daw_crown_submissions }
+				if = { limit = { has_variable = daw_new_kingdom } remove_variable = daw_new_kingdom }
+				if = { limit = { has_variable = daw_ports } remove_variable = daw_ports }
+				if = { limit = { has_variable = daw_river } remove_variable = daw_river }
+				if = { limit = { has_variable = daw_case_country } remove_variable = daw_case_country }
+				if = { limit = { has_variable = daw_proxy } remove_variable = daw_proxy }
+				if = { limit = { has_variable = daw_ballot_country } remove_variable = daw_ballot_country }
+				if = { limit = { has_variable = daw_dissent_country } remove_variable = daw_dissent_country }
+				if = { limit = { has_variable = daw_small_inland } remove_variable = daw_small_inland }
+				if = { limit = { has_variable = daw_sole_before_vote } remove_variable = daw_sole_before_vote }
+				if = { limit = { has_variable = daw_signatory } remove_variable = daw_signatory }
+				if = { limit = { has_variable = daw_dissent_letter } remove_variable = daw_dissent_letter }
+				if = { limit = { has_variable = daw_petitioner } remove_variable = daw_petitioner }
+				if = { limit = { has_variable = daw_yards_before } remove_variable = daw_yards_before }
+				if = { limit = { has_variable = daw_main_opponent } remove_variable = daw_main_opponent }
+				if = { limit = { has_variable = daw_counterparty } remove_variable = daw_counterparty }
+			}
+		}
+	}
+}
+
+day_dawn.127 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.127.t
+	desc = day_dawn.127.d
+	flavor = day_dawn.127.f
+	event_image = { video = "day_hz_shrine" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.127.a0
+		default_option = yes
+		custom_tooltip = day_dawn.127.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+				trigger_event = { id = day_dawn.128 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.128 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.128.t
+	desc = day_dawn.128.d
+	flavor = day_dawn.128.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.128.a0
+		default_option = yes
+		custom_tooltip = day_dawn.128.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+				trigger_event = { id = day_dawn.129 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.129 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_2
+	title = day_dawn.129.t
+	desc = day_dawn.129.d
+	flavor = day_dawn.129.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.129.a0
+		default_option = yes
+		custom_tooltip = day_dawn.129.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+				daw_seal = yes
+			}
+		}
+	}
+	option = {
+		name = day_dawn.129.a1
+		custom_tooltip = day_dawn.129.tip1
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 7 }
+				set_variable = daw_proxy daw_seal = yes
+			}
+		}
+	}
+}
+
+day_dawn.130 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.130.t
+	desc = day_dawn.130.d
+	flavor = day_dawn.130.f
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.130.a0
+		default_option = yes
+		custom_tooltip = day_dawn.130.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 8 }
+				daw_paper_order = yes trigger_event = { id = day_dawn.132 popup = yes days = 20 }
+			}
+		}
+	}
+}
+
+day_dawn.132 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.132.t
+	desc = day_dawn.132.d
+	flavor = day_dawn.132.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 8 }
+	immediate = { if = { limit = { has_variable = daw_invited var:daw_guest ?= c:AUS c:AUS ?= { owns_entire_state_region = STATE_AUSTRIA } c:HUN ?= { owns_entire_state_region = STATE_CENTRAL_HUNGARY } } set_variable = daw_river } else = { if = { limit = { any_scope_state = { is_coastal = yes } any_country = { NOT = { c:DAY ?= this } dws_eligible = yes any_scope_state = { is_coastal = yes } } } set_variable = daw_ports ordered_country = { limit = { NOT = { c:DAY ?= this } dws_eligible = yes any_scope_state = { is_coastal = yes } } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_case_country value = scope:daw_selected } } } } else = { ordered_country = { limit = { NOT = { c:DAY ?= this } dws_eligible = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_case_country value = scope:daw_selected } } } } } }
+	option = {
+		name = day_dawn.132.a0
+		default_option = yes
+		custom_tooltip = day_dawn.132.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.133 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.133 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.133.t
+	desc = day_dawn.133.d
+	flavor = day_dawn.133.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.133.a0
+		default_option = yes
+		custom_tooltip = day_dawn.133.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.134 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.134 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.134.t
+	desc = day_dawn.134.d
+	flavor = day_dawn.134.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.134.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.135 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.135 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.135.t
+	desc = day_dawn.135.d
+	flavor = day_dawn.135.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.135.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.136 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.136 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.136.t
+	desc = day_dawn.136.d
+	flavor = day_dawn.136.f
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.136.a0
+		default_option = yes
+		custom_tooltip = day_dawn.136.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 8 }
+				set_variable = { name = daw_phase value = 9 } daw_paper_end = yes trigger_event = { id = day_dawn.138 popup = yes days = 5 }
+			}
+		}
+	}
+}
+
+day_dawn.138 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.138.t
+	desc = day_dawn.138.d
+	flavor = day_dawn.138.f
+	event_image = { video = "day_hz_shrine" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 9 }
+	option = {
+		name = day_dawn.138.a0
+		default_option = yes
+		custom_tooltip = day_dawn.138.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 9 }
+				if = { limit = { has_variable = daw_revised } remove_variable = daw_revised }
+				if = { limit = { has_variable = daw_guest } remove_variable = daw_guest }
+				if = { limit = { has_variable = daw_guest_writer } remove_variable = daw_guest_writer }
+				if = { limit = { has_variable = daw_oath_writer } remove_variable = daw_oath_writer }
+				if = { limit = { has_variable = daw_asked } remove_variable = daw_asked }
+				if = { limit = { has_variable = daw_invited } remove_variable = daw_invited }
+				if = { limit = { has_variable = daw_certain } remove_variable = daw_certain }
+				if = { limit = { has_variable = daw_echo } remove_variable = daw_echo }
+				if = { limit = { has_variable = daw_peace } remove_variable = daw_peace }
+				if = { limit = { has_variable = daw_yielded_guest } remove_variable = daw_yielded_guest }
+				if = { limit = { has_variable = daw_defeated_guest } remove_variable = daw_defeated_guest }
+				if = { limit = { has_variable = daw_took_field } remove_variable = daw_took_field }
+				if = { limit = { has_variable = daw_sea_country } remove_variable = daw_sea_country }
+				if = { limit = { has_variable = daw_sea_ruler } remove_variable = daw_sea_ruler }
+				if = { limit = { has_variable = daw_sea_power } remove_variable = daw_sea_power }
+				if = { limit = { has_variable = daw_sea_day } remove_variable = daw_sea_day }
+				if = { limit = { has_variable = daw_sea_british } remove_variable = daw_sea_british }
+				if = { limit = { has_variable = daw_sea_female } remove_variable = daw_sea_female }
+				if = { limit = { has_variable = daw_sea_done } remove_variable = daw_sea_done }
+				if = { limit = { has_variable = daw_crown_loss } remove_variable = daw_crown_loss }
+				if = { limit = { has_variable = daw_crown_ruler } remove_variable = daw_crown_ruler }
+				if = { limit = { has_variable = daw_other_defeat } remove_variable = daw_other_defeat }
+				if = { limit = { has_variable = daw_crown_submissions } remove_variable = daw_crown_submissions }
+				if = { limit = { has_variable = daw_new_kingdom } remove_variable = daw_new_kingdom }
+				if = { limit = { has_variable = daw_ports } remove_variable = daw_ports }
+				if = { limit = { has_variable = daw_river } remove_variable = daw_river }
+				if = { limit = { has_variable = daw_case_country } remove_variable = daw_case_country }
+				if = { limit = { has_variable = daw_proxy } remove_variable = daw_proxy }
+				if = { limit = { has_variable = daw_ballot_country } remove_variable = daw_ballot_country }
+				if = { limit = { has_variable = daw_dissent_country } remove_variable = daw_dissent_country }
+				if = { limit = { has_variable = daw_small_inland } remove_variable = daw_small_inland }
+				if = { limit = { has_variable = daw_sole_before_vote } remove_variable = daw_sole_before_vote }
+				if = { limit = { has_variable = daw_signatory } remove_variable = daw_signatory }
+				if = { limit = { has_variable = daw_dissent_letter } remove_variable = daw_dissent_letter }
+				if = { limit = { has_variable = daw_petitioner } remove_variable = daw_petitioner }
+				if = { limit = { has_variable = daw_yards_before } remove_variable = daw_yards_before }
+				if = { limit = { has_variable = daw_main_opponent } remove_variable = daw_main_opponent }
+				if = { limit = { has_variable = daw_counterparty } remove_variable = daw_counterparty }
+			}
+		}
+	}
+}
+
+day_dawn.302 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.302.t
+	desc = day_dawn.302.d
+	flavor = day_dawn.302.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 3 }
+	option = {
+		name = day_dawn.302.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 3 }
+				daw_paper_opening = yes if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.304 popup = yes days = 1 } } else = { trigger_event = { id = day_dawn.305 popup = yes days = 6 } }
+			}
+		}
+	}
+}
+
+day_dawn.304 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.304.t
+	desc = day_dawn.304.d
+	flavor = day_dawn.304.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 OR = { var:daw_phase ?= 3 var:daw_phase ?= 7 } }
+	option = {
+		name = day_dawn.304.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 OR = { var:daw_phase ?= 3 var:daw_phase ?= 7 } }
+				if = { limit = { has_variable = daw_echo } remove_variable = daw_echo } daw_clear_roster = yes set_variable = { name = daw_phase value = 7 } trigger_event = { id = day_dawn.335 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.305 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.305.t
+	desc = day_dawn.305.d
+	flavor = day_dawn.305.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 3 }
+	immediate = { if = { limit = { any_country = { dws_eligible = yes NOT = { c:DAY ?= this } num_states = 1 any_scope_state = { is_coastal = yes NOT = { any_neighbouring_state = {} } } } } ordered_country = { limit = { dws_eligible = yes NOT = { c:DAY ?= this } num_states = 1 any_scope_state = { is_coastal = yes NOT = { any_neighbouring_state = {} } } } order_by = { value = total_population multiply = -1 } position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_dissent_country value = scope:daw_selected } } } } else = { if = { limit = { any_country = { dws_eligible = yes NOT = { c:DAY ?= this } NOT = { any_scope_state = { is_coastal = yes } } } } ordered_country = { limit = { dws_eligible = yes NOT = { c:DAY ?= this } NOT = { any_scope_state = { is_coastal = yes } } } order_by = { value = total_population multiply = -1 } position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_dissent_country value = scope:daw_selected } } } set_variable = daw_small_inland } else = { ordered_country = { limit = { dws_eligible = yes NOT = { c:DAY ?= this }  } order_by = { value = total_population multiply = -1 } position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_dissent_country value = scope:daw_selected } } } } } }
+	option = {
+		name = day_dawn.305.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 3 }
+				trigger_event = { id = day_dawn.306 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.306 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_2
+	title = day_dawn.306.t
+	desc = day_dawn.306.d
+	flavor = day_dawn.306.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 3 }
+	option = {
+		name = day_dawn.306.a0
+		default_option = yes
+		custom_tooltip = day_dawn.306.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 3 }
+				set_variable = { name = daw_echo value = 1 } ordered_country = { limit = { daw_w_pending = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_main_opponent value = scope:daw_selected } } } if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.304 popup = yes days = 1 } } else = { if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.307 popup = yes days = 3 } } else = { daw_unopposed = yes } }
+			}
+		}
+	}
+	option = {
+		name = day_dawn.306.a1
+		custom_tooltip = day_dawn.306.tip1
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 3 }
+				set_variable = { name = daw_echo value = 2 } ordered_country = { limit = { daw_w_pending = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_main_opponent value = scope:daw_selected } } } if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.304 popup = yes days = 1 } } else = { if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.307 popup = yes days = 3 } } else = { daw_unopposed = yes } }
+			}
+		}
+	}
+}
+
+day_dawn.307 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.307.t
+	desc = day_dawn.307.d
+	flavor = day_dawn.307.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 3 }
+	immediate = { ordered_country = { limit = { daw_w_pending = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_main_opponent value = scope:daw_selected } } } if = { limit = { var:daw_main_opponent ?= { daw_civic = yes } } set_variable = { name = daw_ballot_country value = var:daw_main_opponent } } }
+	option = {
+		name = day_dawn.307.a0
+		default_option = yes
+		custom_tooltip = day_dawn.307.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 3 }
+				if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.308 popup = yes days = 1 } } else = { daw_unopposed = yes }
+			}
+		}
+	}
+}
+
+day_dawn.308 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.308.t
+	desc = day_dawn.308.d
+	flavor = day_dawn.308.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 3 }
+	option = {
+		name = day_dawn.308.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 3 }
+				if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.310 popup = yes days = 1 } } else = { daw_unopposed = yes }
+			}
+		}
+	}
+}
+
+day_dawn.310 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.310.t
+	desc = day_dawn.310.d
+	flavor = day_dawn.310.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 3 }
+	option = {
+		name = day_dawn.310.a0
+		default_option = yes
+		if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 3 }
+			if = { limit = { any_country = { daw_w_pending = yes } }
+				custom_tooltip = day_dawn.310.tip0
+				show_as_tooltip = { add_journal_entry = { type = je_daw_clock_civic target = c:DAY } }
+			}
+			else = { custom_tooltip = daw_no_clock_tt }
+		}
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 3 }
+				if = { limit = { any_country = { daw_w_pending = yes } } set_variable = daw_dissent_letter daw_league = yes } else = { daw_unopposed = yes }
+			}
+		}
+	}
+}
+
+day_dawn.312 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.312.t
+	desc = day_dawn.312.d
+	flavor = day_dawn.312.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.312.a0
+		default_option = yes
+		custom_tooltip = day_dawn.312.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+				if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.304 popup = yes days = 1 } } else = { if = { limit = { var:daw_ballot_country ?= { num_states > 0 } } trigger_event = { id = day_dawn.322 popup = yes } } else = { if = { limit = { any_country = { is_direct_subject_of = c:DAY dws_eligible = yes } } ordered_country = { limit = { is_direct_subject_of = c:DAY dws_eligible = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_counterparty value = scope:daw_selected } } } trigger_event = { id = day_dawn.323 popup = yes } } else = { trigger_event = { id = day_dawn.324 popup = yes days = 1 } } } }
+			}
+		}
+	}
+}
+
+day_dawn.313 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.313.t
+	desc = day_dawn.313.d
+	flavor = day_dawn.313.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.313.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+				if = { limit = { var:daw_signatory ?= { num_states > 0 } } trigger_event = { id = day_dawn.318 popup = yes days = 1 } } else = { if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.304 popup = yes days = 1 } } else = { if = { limit = { var:daw_ballot_country ?= { num_states > 0 } } trigger_event = { id = day_dawn.322 popup = yes } } else = { if = { limit = { any_country = { is_direct_subject_of = c:DAY dws_eligible = yes } } ordered_country = { limit = { is_direct_subject_of = c:DAY dws_eligible = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_counterparty value = scope:daw_selected } } } trigger_event = { id = day_dawn.323 popup = yes } } else = { trigger_event = { id = day_dawn.324 popup = yes days = 1 } } } } }
+			}
+		}
+	}
+}
+
+day_dawn.343 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.343.t
+	desc = day_dawn.343.d
+	flavor = day_dawn.343.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 OR = { var:daw_phase ?= 5 var:daw_phase ?= 6 } }
+	option = {
+		name = day_dawn.343.a0
+		default_option = yes
+	}
+}
+
+day_dawn.316 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.316.t
+	desc = day_dawn.316.d
+	flavor = day_dawn.316.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 6 }
+	option = {
+		name = day_dawn.316.a0
+		default_option = yes
+	}
+}
+
+day_dawn.318 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.318.t
+	desc = day_dawn.318.d
+	flavor = day_dawn.318.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.318.a0
+		default_option = yes
+		custom_tooltip = day_dawn.318.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+				if = { limit = { has_variable = daw_peace } if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.304 popup = yes days = 1 } } else = { if = { limit = { var:daw_ballot_country ?= { num_states > 0 } } trigger_event = { id = day_dawn.322 popup = yes } } else = { if = { limit = { any_country = { is_direct_subject_of = c:DAY dws_eligible = yes } } ordered_country = { limit = { is_direct_subject_of = c:DAY dws_eligible = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_counterparty value = scope:daw_selected } } } trigger_event = { id = day_dawn.323 popup = yes } } else = { trigger_event = { id = day_dawn.324 popup = yes days = 1 } } } } } else = { trigger_event = { id = day_dawn.321 popup = yes days = 1 } }
+			}
+		}
+	}
+}
+
+day_dawn.319 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.319.t
+	desc = day_dawn.319.d
+	flavor = day_dawn.319.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 10 }
+	option = {
+		name = day_dawn.319.a0
+		default_option = yes
+		custom_tooltip = day_dawn.319.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 10 }
+				trigger_event = { id = day_dawn.320 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.320 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.320.t
+	desc = day_dawn.320.d
+	flavor = day_dawn.320.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 10 }
+	option = {
+		name = day_dawn.320.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 10 }
+				if = { limit = { has_variable = daw_revised } remove_variable = daw_revised }
+				if = { limit = { has_variable = daw_guest } remove_variable = daw_guest }
+				if = { limit = { has_variable = daw_guest_writer } remove_variable = daw_guest_writer }
+				if = { limit = { has_variable = daw_oath_writer } remove_variable = daw_oath_writer }
+				if = { limit = { has_variable = daw_asked } remove_variable = daw_asked }
+				if = { limit = { has_variable = daw_invited } remove_variable = daw_invited }
+				if = { limit = { has_variable = daw_certain } remove_variable = daw_certain }
+				if = { limit = { has_variable = daw_echo } remove_variable = daw_echo }
+				if = { limit = { has_variable = daw_peace } remove_variable = daw_peace }
+				if = { limit = { has_variable = daw_yielded_guest } remove_variable = daw_yielded_guest }
+				if = { limit = { has_variable = daw_defeated_guest } remove_variable = daw_defeated_guest }
+				if = { limit = { has_variable = daw_took_field } remove_variable = daw_took_field }
+				if = { limit = { has_variable = daw_sea_country } remove_variable = daw_sea_country }
+				if = { limit = { has_variable = daw_sea_ruler } remove_variable = daw_sea_ruler }
+				if = { limit = { has_variable = daw_sea_power } remove_variable = daw_sea_power }
+				if = { limit = { has_variable = daw_sea_day } remove_variable = daw_sea_day }
+				if = { limit = { has_variable = daw_sea_british } remove_variable = daw_sea_british }
+				if = { limit = { has_variable = daw_sea_female } remove_variable = daw_sea_female }
+				if = { limit = { has_variable = daw_sea_done } remove_variable = daw_sea_done }
+				if = { limit = { has_variable = daw_crown_loss } remove_variable = daw_crown_loss }
+				if = { limit = { has_variable = daw_crown_ruler } remove_variable = daw_crown_ruler }
+				if = { limit = { has_variable = daw_other_defeat } remove_variable = daw_other_defeat }
+				if = { limit = { has_variable = daw_crown_submissions } remove_variable = daw_crown_submissions }
+				if = { limit = { has_variable = daw_new_kingdom } remove_variable = daw_new_kingdom }
+				if = { limit = { has_variable = daw_ports } remove_variable = daw_ports }
+				if = { limit = { has_variable = daw_river } remove_variable = daw_river }
+				if = { limit = { has_variable = daw_case_country } remove_variable = daw_case_country }
+				if = { limit = { has_variable = daw_proxy } remove_variable = daw_proxy }
+				if = { limit = { has_variable = daw_ballot_country } remove_variable = daw_ballot_country }
+				if = { limit = { has_variable = daw_dissent_country } remove_variable = daw_dissent_country }
+				if = { limit = { has_variable = daw_small_inland } remove_variable = daw_small_inland }
+				if = { limit = { has_variable = daw_sole_before_vote } remove_variable = daw_sole_before_vote }
+				if = { limit = { has_variable = daw_signatory } remove_variable = daw_signatory }
+				if = { limit = { has_variable = daw_dissent_letter } remove_variable = daw_dissent_letter }
+				if = { limit = { has_variable = daw_petitioner } remove_variable = daw_petitioner }
+				if = { limit = { has_variable = daw_yards_before } remove_variable = daw_yards_before }
+				if = { limit = { has_variable = daw_main_opponent } remove_variable = daw_main_opponent }
+				if = { limit = { has_variable = daw_counterparty } remove_variable = daw_counterparty }
+			}
+		}
+	}
+}
+
+day_dawn.321 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.321.t
+	desc = day_dawn.321.d
+	flavor = day_dawn.321.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.321.a0
+		default_option = yes
+		custom_tooltip = day_dawn.321.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+				if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.304 popup = yes days = 1 } } else = { if = { limit = { var:daw_ballot_country ?= { num_states > 0 } } trigger_event = { id = day_dawn.322 popup = yes } } else = { if = { limit = { any_country = { is_direct_subject_of = c:DAY dws_eligible = yes } } ordered_country = { limit = { is_direct_subject_of = c:DAY dws_eligible = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_counterparty value = scope:daw_selected } } } trigger_event = { id = day_dawn.323 popup = yes } } else = { trigger_event = { id = day_dawn.324 popup = yes days = 1 } } } }
+			}
+		}
+	}
+}
+
+day_dawn.322 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.322.t
+	desc = day_dawn.322.d
+	flavor = day_dawn.322.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.322.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+				if = { limit = { any_country = { is_direct_subject_of = c:DAY dws_eligible = yes } } ordered_country = { limit = { is_direct_subject_of = c:DAY dws_eligible = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_counterparty value = scope:daw_selected } } } trigger_event = { id = day_dawn.323 popup = yes } } else = { trigger_event = { id = day_dawn.324 popup = yes days = 1 } }
+			}
+		}
+	}
+}
+
+day_dawn.323 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.323.t
+	desc = day_dawn.323.d
+	flavor = day_dawn.323.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.323.a0
+		default_option = yes
+		custom_tooltip = day_dawn.323.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+				trigger_event = { id = day_dawn.324 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.324 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.324.t
+	desc = day_dawn.324.d
+	flavor = day_dawn.324.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.324.a0
+		default_option = yes
+		custom_tooltip = day_dawn.324.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+				trigger_event = { id = day_dawn.325 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.325 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_2
+	title = day_dawn.325.t
+	desc = day_dawn.325.d
+	flavor = day_dawn.325.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.325.a0
+		default_option = yes
+		custom_tooltip = day_dawn.325.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+				if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.304 popup = yes days = 1 } } else = { daw_seal = yes }
+			}
+		}
+	}
+	option = {
+		name = day_dawn.325.a1
+		custom_tooltip = day_dawn.325.tip1
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+				trigger_event = { id = day_dawn.335 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.327 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.327.t
+	desc = day_dawn.327.d
+	flavor = day_dawn.327.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.327.a0
+		default_option = yes
+		custom_tooltip = day_dawn.327.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.328 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.328 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.328.t
+	desc = day_dawn.328.d
+	flavor = day_dawn.328.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.328.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.329 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.329 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.329.t
+	desc = day_dawn.329.d
+	flavor = day_dawn.329.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.329.a0
+		default_option = yes
+		custom_tooltip = day_dawn.329.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.330 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.330 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.330.t
+	desc = day_dawn.330.d
+	flavor = day_dawn.330.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.330.a0
+		default_option = yes
+		custom_tooltip = day_dawn.330.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.331 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.331 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.331.t
+	desc = day_dawn.331.d
+	flavor = day_dawn.331.f
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.331.a0
+		default_option = yes
+		custom_tooltip = day_dawn.331.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.332 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.332 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.332.t
+	desc = day_dawn.332.d
+	flavor = day_dawn.332.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.332.a0
+		default_option = yes
+		custom_tooltip = day_dawn.332.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.333 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.333 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.333.t
+	desc = day_dawn.333.d
+	flavor = day_dawn.333.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.333.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.334 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.334 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.334.t
+	desc = day_dawn.334.d
+	flavor = day_dawn.334.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.334.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+				set_variable = { name = daw_phase value = 9 } daw_paper_end = yes trigger_event = { id = day_dawn.342 popup = yes days = 5 }
+			}
+		}
+	}
+}
+
+day_dawn.335 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.335.t
+	desc = day_dawn.335.d
+	flavor = day_dawn.335.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.335.a0
+		default_option = yes
+		custom_tooltip = day_dawn.335.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 7 }
+				if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } set_variable = daw_sole_before_vote } set_variable = daw_union daw_seal = yes
+			}
+		}
+	}
+}
+
+day_dawn.337 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.337.t
+	desc = day_dawn.337.d
+	flavor = day_dawn.337.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.337.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.338 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.338 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.338.t
+	desc = day_dawn.338.d
+	flavor = day_dawn.338.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.338.a0
+		default_option = yes
+		custom_tooltip = day_dawn.338.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.339 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.339 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.339.t
+	desc = day_dawn.339.d
+	flavor = day_dawn.339.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.339.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.340 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.340 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.340.t
+	desc = day_dawn.340.d
+	flavor = day_dawn.340.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.340.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 8 }
+				set_variable = { name = daw_phase value = 9 } daw_paper_end = yes trigger_event = { id = day_dawn.342 popup = yes days = 5 }
+			}
+		}
+	}
+}
+
+day_dawn.342 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.342.t
+	desc = day_dawn.342.d
+	flavor = day_dawn.342.f
+	event_image = { video = "day_hz_shrine" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 9 }
+	option = {
+		name = day_dawn.342.a0
+		default_option = yes
+		custom_tooltip = day_dawn.342.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 4 var:daw_phase ?= 9 }
+				if = { limit = { has_variable = daw_revised } remove_variable = daw_revised }
+				if = { limit = { has_variable = daw_guest } remove_variable = daw_guest }
+				if = { limit = { has_variable = daw_guest_writer } remove_variable = daw_guest_writer }
+				if = { limit = { has_variable = daw_oath_writer } remove_variable = daw_oath_writer }
+				if = { limit = { has_variable = daw_asked } remove_variable = daw_asked }
+				if = { limit = { has_variable = daw_invited } remove_variable = daw_invited }
+				if = { limit = { has_variable = daw_certain } remove_variable = daw_certain }
+				if = { limit = { has_variable = daw_echo } remove_variable = daw_echo }
+				if = { limit = { has_variable = daw_peace } remove_variable = daw_peace }
+				if = { limit = { has_variable = daw_yielded_guest } remove_variable = daw_yielded_guest }
+				if = { limit = { has_variable = daw_defeated_guest } remove_variable = daw_defeated_guest }
+				if = { limit = { has_variable = daw_took_field } remove_variable = daw_took_field }
+				if = { limit = { has_variable = daw_sea_country } remove_variable = daw_sea_country }
+				if = { limit = { has_variable = daw_sea_ruler } remove_variable = daw_sea_ruler }
+				if = { limit = { has_variable = daw_sea_power } remove_variable = daw_sea_power }
+				if = { limit = { has_variable = daw_sea_day } remove_variable = daw_sea_day }
+				if = { limit = { has_variable = daw_sea_british } remove_variable = daw_sea_british }
+				if = { limit = { has_variable = daw_sea_female } remove_variable = daw_sea_female }
+				if = { limit = { has_variable = daw_sea_done } remove_variable = daw_sea_done }
+				if = { limit = { has_variable = daw_crown_loss } remove_variable = daw_crown_loss }
+				if = { limit = { has_variable = daw_crown_ruler } remove_variable = daw_crown_ruler }
+				if = { limit = { has_variable = daw_other_defeat } remove_variable = daw_other_defeat }
+				if = { limit = { has_variable = daw_crown_submissions } remove_variable = daw_crown_submissions }
+				if = { limit = { has_variable = daw_new_kingdom } remove_variable = daw_new_kingdom }
+				if = { limit = { has_variable = daw_ports } remove_variable = daw_ports }
+				if = { limit = { has_variable = daw_river } remove_variable = daw_river }
+				if = { limit = { has_variable = daw_case_country } remove_variable = daw_case_country }
+				if = { limit = { has_variable = daw_proxy } remove_variable = daw_proxy }
+				if = { limit = { has_variable = daw_ballot_country } remove_variable = daw_ballot_country }
+				if = { limit = { has_variable = daw_dissent_country } remove_variable = daw_dissent_country }
+				if = { limit = { has_variable = daw_small_inland } remove_variable = daw_small_inland }
+				if = { limit = { has_variable = daw_sole_before_vote } remove_variable = daw_sole_before_vote }
+				if = { limit = { has_variable = daw_signatory } remove_variable = daw_signatory }
+				if = { limit = { has_variable = daw_dissent_letter } remove_variable = daw_dissent_letter }
+				if = { limit = { has_variable = daw_petitioner } remove_variable = daw_petitioner }
+				if = { limit = { has_variable = daw_yards_before } remove_variable = daw_yards_before }
+				if = { limit = { has_variable = daw_main_opponent } remove_variable = daw_main_opponent }
+				if = { limit = { has_variable = daw_counterparty } remove_variable = daw_counterparty }
+			}
+		}
+	}
+}
+
+day_dawn.202 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.202.t
+	desc = day_dawn.202.d
+	flavor = day_dawn.202.f
+	event_image = { video = "day_hz_press" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+	option = {
+		name = day_dawn.202.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+				trigger_event = { id = day_dawn.203 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.203 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.203.t
+	desc = day_dawn.203.d
+	flavor = day_dawn.203.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+	option = {
+		name = day_dawn.203.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+				trigger_event = { id = day_dawn.204 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.204 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.204.t
+	desc = day_dawn.204.d
+	flavor = day_dawn.204.f
+	event_image = { video = "day_hz_press" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+	option = {
+		name = day_dawn.204.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+				daw_paper_opening = yes if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } daw_unopposed = yes } else = { if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.206 popup = yes days = 14 } } else = { trigger_event = { id = day_dawn.206 popup = yes days = 8 } } }
+			}
+		}
+	}
+}
+
+day_dawn.290 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+	immediate = { if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.209 popup = yes } } else = { daw_unopposed = yes } }
+}
+
+day_dawn.291 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+	immediate = { if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.211 popup = yes } } else = { daw_unopposed = yes } }
+}
+
+day_dawn.206 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.206.t
+	desc = day_dawn.206.d
+	flavor = day_dawn.206.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+	option = {
+		name = day_dawn.206.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+				if = { limit = { OR = { AND = { var:db_editor ?= 1 var:db_speaker ?= 1 } AND = { var:db_editor ?= 1 var:db_speaker ?= 2 } AND = { var:db_editor ?= 2 var:db_speaker ?= 1 } AND = { var:db_editor ?= 2 var:db_speaker ?= 2 } } } if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.207 popup = yes days = 7 } } else = { trigger_event = { id = day_dawn.207 popup = yes days = 1 } } } else = { if = { limit = { any_country = { is_subject = yes daw_o_landed = yes NOT = { c:DAY ?= this } } } trigger_event = { id = day_dawn.208 popup = yes days = 1 } } else = { if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.290 days = 21 } } else = { daw_unopposed = yes } } }
+			}
+		}
+	}
+}
+
+day_dawn.207 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.207.t
+	desc = day_dawn.207.d
+	flavor = day_dawn.207.f
+	event_image = { video = "day_hz_press" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+	option = {
+		name = day_dawn.207.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+				if = { limit = { any_country = { is_subject = yes daw_o_landed = yes NOT = { c:DAY ?= this } } } trigger_event = { id = day_dawn.208 popup = yes days = 1 } } else = { if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.290 days = 21 } } else = { daw_unopposed = yes } }
+			}
+		}
+	}
+}
+
+day_dawn.208 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.208.t
+	desc = day_dawn.208.d
+	flavor = day_dawn.208.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+	immediate = { ordered_country = { limit = { is_direct_subject_of = c:DAY daw_o_landed = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_petitioner value = scope:daw_selected } } } }
+	option = {
+		name = day_dawn.208.a0
+		default_option = yes
+		custom_tooltip = day_dawn.208.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+				if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.290 days = 21 } } else = { daw_unopposed = yes }
+			}
+		}
+	}
+}
+
+day_dawn.209 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.209.t
+	desc = day_dawn.209.d
+	flavor = day_dawn.209.f
+	event_image = { video = "day_hz_muster" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+	immediate = { ordered_country = { limit = { daw_w_pending = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_main_opponent value = scope:daw_selected } } } if = { limit = { dmd_multiple = yes } ordered_country = { limit = { daw_w_pending = yes } order_by = prestige position = 1 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_counterparty value = scope:daw_selected } } } } if = { limit = { any_country = { count >= 3 daw_w_pending = yes } } ordered_country = { limit = { daw_w_pending = yes } order_by = prestige position = 2 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_case_country value = scope:daw_selected } } } } }
+	option = {
+		name = day_dawn.209.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+				if = { limit = { any_country = { daw_w_pending = yes } } trigger_event = { id = day_dawn.291 days = 14 } } else = { daw_unopposed = yes }
+			}
+		}
+	}
+}
+
+day_dawn.211 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.211.t
+	desc = day_dawn.211.d
+	flavor = day_dawn.211.f
+	event_image = { video = "day_hz_treaty" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+	immediate = { ordered_country = { limit = { daw_w_pending = yes } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_main_opponent value = scope:daw_selected } } } if = { limit = { dmd_multiple = yes } ordered_country = { limit = { daw_w_pending = yes } order_by = prestige position = 1 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_counterparty value = scope:daw_selected } } } } if = { limit = { any_country = { count >= 3 daw_w_pending = yes } } ordered_country = { limit = { daw_w_pending = yes } order_by = prestige position = 2 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_case_country value = scope:daw_selected } } } } }
+	option = {
+		name = day_dawn.211.a0
+		default_option = yes
+		if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+			if = { limit = { any_country = { daw_w_pending = yes } }
+				custom_tooltip = day_dawn.211.tip0
+				show_as_tooltip = { add_journal_entry = { type = je_daw_clock_red target = c:DAY } }
+			}
+			else = { custom_tooltip = daw_no_clock_tt }
+		}
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 3 }
+				daw_league = yes
+			}
+		}
+	}
+}
+
+day_dawn.213 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_eve
+	title = day_dawn.213.t
+	desc = day_dawn.213.d
+	flavor = day_dawn.213.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 4 var:daw_days ?= 1 any_country = { daw_w_pending = yes } }
+	immediate = { if = { limit = { any_country = { has_variable = dw_new_council num_states > 0 } } ordered_country = { limit = { has_variable = dw_new_council num_states > 0 } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_r_first value = scope:daw_selected } } } if = { limit = { any_country = { count >= 2 has_variable = dw_new_council num_states > 0 } } ordered_country = { limit = { has_variable = dw_new_council num_states > 0 } order_by = prestige position = 1 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_r_second value = scope:daw_selected } } } } } if = { limit = { any_country = { has_variable = daw_ally NOR = { c:DAY ?= this has_variable = daw_enemy has_variable = daw_r_origin } num_states > 0 } } ordered_country = { limit = { has_variable = daw_ally NOR = { c:DAY ?= this has_variable = daw_enemy has_variable = daw_r_origin } num_states > 0 } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_r_friend value = scope:daw_selected } } } } if = { limit = { var:daw_r_first ?= { num_states > 0 } } var:daw_r_first = { if = { limit = { exists = var:daw_r_origin } c:DAY = { set_variable = { name = daw_r_from_first value = prev.var:daw_r_origin } } } } } if = { limit = { var:daw_r_second ?= { num_states > 0 } } var:daw_r_second = { if = { limit = { exists = var:daw_r_origin } c:DAY = { set_variable = { name = daw_r_from_second value = prev.var:daw_r_origin } } } } } }
+	option = {
+		name = day_dawn.213.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 4 var:daw_days ?= 1 any_country = { daw_w_pending = yes } }
+				if = { limit = { any_country = { has_variable = dw_new_council num_states > 0 } } trigger_event = { id = day_dawn.214 popup = yes } } else = { if = { limit = { any_country = { has_variable = daw_ally NOR = { c:DAY ?= this has_variable = daw_enemy has_variable = daw_r_origin } num_states > 0 } } trigger_event = { id = day_dawn.215 popup = yes } } else = { trigger_event = { id = day_dawn.216 popup = yes } } }
+			}
+		}
+	}
+}
+
+day_dawn.214 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.214.t
+	desc = day_dawn.214.d
+	flavor = day_dawn.214.f
+	event_image = { video = "day_hz_press" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 4 var:daw_days ?= 1 any_country = { daw_w_pending = yes } any_country = { has_variable = dw_new_council num_states > 0 } }
+	immediate = { set_variable = { name = daw_r_letter_pending days = 2 } }
+	option = {
+		name = day_dawn.214.a0
+		default_option = yes
+		custom_tooltip = day_dawn.214.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 4 var:daw_days ?= 1 any_country = { daw_w_pending = yes } any_country = { has_variable = dw_new_council num_states > 0 } }
+				trigger_event = { id = day_dawn.217 popup = yes }
+			}
+		}
+	}
+}
+
+day_dawn.215 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.215.t
+	desc = day_dawn.215.d
+	flavor = day_dawn.215.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 4 var:daw_days ?= 1 any_country = { daw_w_pending = yes } any_country = { has_variable = daw_ally NOR = { c:DAY ?= this has_variable = daw_enemy has_variable = daw_r_origin } num_states > 0 } }
+	immediate = { set_variable = { name = daw_r_letter_pending days = 2 } }
+	option = {
+		name = day_dawn.215.a0
+		default_option = yes
+		custom_tooltip = day_dawn.215.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 4 var:daw_days ?= 1 any_country = { daw_w_pending = yes } any_country = { has_variable = daw_ally NOR = { c:DAY ?= this has_variable = daw_enemy has_variable = daw_r_origin } num_states > 0 } }
+				trigger_event = { id = day_dawn.217 popup = yes }
+			}
+		}
+	}
+}
+
+day_dawn.216 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.216.t
+	desc = day_dawn.216.d
+	flavor = day_dawn.216.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 4 var:daw_days ?= 1 any_country = { daw_w_pending = yes } NOR = { any_country = { has_variable = dw_new_council num_states > 0 } any_country = { has_variable = daw_ally NOR = { c:DAY ?= this has_variable = daw_enemy has_variable = daw_r_origin } num_states > 0 } } }
+	immediate = { set_variable = { name = daw_r_letter_pending days = 2 } }
+	option = {
+		name = day_dawn.216.a0
+		default_option = yes
+		custom_tooltip = day_dawn.216.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 4 var:daw_days ?= 1 any_country = { daw_w_pending = yes } NOR = { any_country = { has_variable = dw_new_council num_states > 0 } any_country = { has_variable = daw_ally NOR = { c:DAY ?= this has_variable = daw_enemy has_variable = daw_r_origin } num_states > 0 } } }
+				trigger_event = { id = day_dawn.217 popup = yes }
+			}
+		}
+	}
+}
+
+day_dawn.217 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.217.t
+	desc = day_dawn.217.d
+	flavor = day_dawn.217.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 4 var:daw_days ?= 1 any_country = { daw_w_pending = yes } }
+	immediate = { if = { limit = { has_variable = daw_r_letter_pending } remove_variable = daw_r_letter_pending } }
+	option = {
+		name = day_dawn.217.a0
+		default_option = yes
+		custom_tooltip = day_dawn.217.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 4 var:daw_days ?= 1 any_country = { daw_w_pending = yes } }
+				dw_issue_young = yes
+			}
+		}
+	}
+}
+
+day_dawn.220 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.220.t
+	desc = day_dawn.220.d
+	flavor = day_dawn.220.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 6 }
+	option = {
+		name = day_dawn.220.a0
+		default_option = yes
+	}
+}
+
+day_dawn.221 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.221.t
+	desc = day_dawn.221.d
+	flavor = day_dawn.221.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.221.a0
+		default_option = yes
+		custom_tooltip = day_dawn.221.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 7 }
+				trigger_event = { id = day_dawn.226 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.223 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.223.t
+	desc = day_dawn.223.d
+	flavor = day_dawn.223.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.223.a0
+		default_option = yes
+		custom_tooltip = day_dawn.223.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 7 }
+				trigger_event = { id = day_dawn.226 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.224 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.224.t
+	desc = day_dawn.224.d
+	flavor = day_dawn.224.f
+	event_image = { video = "day_hz_council" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 10 }
+	option = {
+		name = day_dawn.224.a0
+		default_option = yes
+		custom_tooltip = day_dawn.224.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 10 }
+				trigger_event = { id = day_dawn.225 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.225 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.225.t
+	desc = day_dawn.225.d
+	flavor = day_dawn.225.f
+	event_image = { video = "day_hz_shrine" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 10 }
+	option = {
+		name = day_dawn.225.a0
+		default_option = yes
+		custom_tooltip = day_dawn.225.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 10 }
+				if = { limit = { has_variable = daw_revised } remove_variable = daw_revised }
+				if = { limit = { has_variable = daw_guest } remove_variable = daw_guest }
+				if = { limit = { has_variable = daw_guest_writer } remove_variable = daw_guest_writer }
+				if = { limit = { has_variable = daw_oath_writer } remove_variable = daw_oath_writer }
+				if = { limit = { has_variable = daw_asked } remove_variable = daw_asked }
+				if = { limit = { has_variable = daw_invited } remove_variable = daw_invited }
+				if = { limit = { has_variable = daw_certain } remove_variable = daw_certain }
+				if = { limit = { has_variable = daw_echo } remove_variable = daw_echo }
+				if = { limit = { has_variable = daw_peace } remove_variable = daw_peace }
+				if = { limit = { has_variable = daw_yielded_guest } remove_variable = daw_yielded_guest }
+				if = { limit = { has_variable = daw_defeated_guest } remove_variable = daw_defeated_guest }
+				if = { limit = { has_variable = daw_took_field } remove_variable = daw_took_field }
+				if = { limit = { has_variable = daw_sea_country } remove_variable = daw_sea_country }
+				if = { limit = { has_variable = daw_sea_ruler } remove_variable = daw_sea_ruler }
+				if = { limit = { has_variable = daw_sea_power } remove_variable = daw_sea_power }
+				if = { limit = { has_variable = daw_sea_day } remove_variable = daw_sea_day }
+				if = { limit = { has_variable = daw_sea_british } remove_variable = daw_sea_british }
+				if = { limit = { has_variable = daw_sea_female } remove_variable = daw_sea_female }
+				if = { limit = { has_variable = daw_sea_done } remove_variable = daw_sea_done }
+				if = { limit = { has_variable = daw_crown_loss } remove_variable = daw_crown_loss }
+				if = { limit = { has_variable = daw_crown_ruler } remove_variable = daw_crown_ruler }
+				if = { limit = { has_variable = daw_other_defeat } remove_variable = daw_other_defeat }
+				if = { limit = { has_variable = daw_crown_submissions } remove_variable = daw_crown_submissions }
+				if = { limit = { has_variable = daw_new_kingdom } remove_variable = daw_new_kingdom }
+				if = { limit = { has_variable = daw_ports } remove_variable = daw_ports }
+				if = { limit = { has_variable = daw_river } remove_variable = daw_river }
+				if = { limit = { has_variable = daw_case_country } remove_variable = daw_case_country }
+				if = { limit = { has_variable = daw_proxy } remove_variable = daw_proxy }
+				if = { limit = { has_variable = daw_ballot_country } remove_variable = daw_ballot_country }
+				if = { limit = { has_variable = daw_dissent_country } remove_variable = daw_dissent_country }
+				if = { limit = { has_variable = daw_small_inland } remove_variable = daw_small_inland }
+				if = { limit = { has_variable = daw_sole_before_vote } remove_variable = daw_sole_before_vote }
+				if = { limit = { has_variable = daw_signatory } remove_variable = daw_signatory }
+				if = { limit = { has_variable = daw_dissent_letter } remove_variable = daw_dissent_letter }
+				if = { limit = { has_variable = daw_petitioner } remove_variable = daw_petitioner }
+				if = { limit = { has_variable = daw_yards_before } remove_variable = daw_yards_before }
+				if = { limit = { has_variable = daw_main_opponent } remove_variable = daw_main_opponent }
+				if = { limit = { has_variable = daw_counterparty } remove_variable = daw_counterparty }
+			}
+		}
+	}
+}
+
+day_dawn.226 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.226.t
+	desc = day_dawn.226.d
+	flavor = day_dawn.226.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.226.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 7 }
+				if = { limit = { any_country = { is_subject = yes daw_o_landed = yes NOT = { c:DAY ?= this } } } trigger_event = { id = day_dawn.227 popup = yes days = 1 } } else = { trigger_event = { id = day_dawn.228 popup = yes days = 1 } }
+			}
+		}
+	}
+}
+
+day_dawn.227 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.227.t
+	desc = day_dawn.227.d
+	flavor = day_dawn.227.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.227.a0
+		default_option = yes
+		custom_tooltip = day_dawn.227.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 7 }
+				trigger_event = { id = day_dawn.228 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dawn.228 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.228.t
+	desc = day_dawn.228.d
+	flavor = day_dawn.228.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 7 }
+	option = {
+		name = day_dawn.228.a0
+		default_option = yes
+		custom_tooltip = day_dawn.228.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 7 }
+				if = { limit = { has_law = law_type:law_cooperative_ownership } set_variable = daw_yards_before } daw_seal = yes
+			}
+		}
+	}
+}
+
+day_dawn.230 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.230.t
+	desc = day_dawn.230.d
+	flavor = day_dawn.230.f
+	event_image = { video = "day_hz_guild" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 8 }
+	option = {
+		name = day_dawn.230.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 8 }
+				set_variable = { name = daw_phase value = 9 } daw_paper_end = yes trigger_event = { id = day_dawn.232 popup = yes days = 5 }
+			}
+		}
+	}
+}
+
+day_dawn.232 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dawn.232.t
+	desc = day_dawn.232.d
+	flavor = day_dawn.232.f
+	event_image = { video = "day_hz_passage" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 9 }
+	option = {
+		name = day_dawn.232.a0
+		default_option = yes
+		custom_tooltip = day_dawn.232.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = daw_revised var:daw_route ?= 3 var:daw_phase ?= 9 }
+				if = { limit = { has_variable = daw_revised } remove_variable = daw_revised }
+				if = { limit = { has_variable = daw_guest } remove_variable = daw_guest }
+				if = { limit = { has_variable = daw_guest_writer } remove_variable = daw_guest_writer }
+				if = { limit = { has_variable = daw_oath_writer } remove_variable = daw_oath_writer }
+				if = { limit = { has_variable = daw_asked } remove_variable = daw_asked }
+				if = { limit = { has_variable = daw_invited } remove_variable = daw_invited }
+				if = { limit = { has_variable = daw_certain } remove_variable = daw_certain }
+				if = { limit = { has_variable = daw_echo } remove_variable = daw_echo }
+				if = { limit = { has_variable = daw_peace } remove_variable = daw_peace }
+				if = { limit = { has_variable = daw_yielded_guest } remove_variable = daw_yielded_guest }
+				if = { limit = { has_variable = daw_defeated_guest } remove_variable = daw_defeated_guest }
+				if = { limit = { has_variable = daw_took_field } remove_variable = daw_took_field }
+				if = { limit = { has_variable = daw_sea_country } remove_variable = daw_sea_country }
+				if = { limit = { has_variable = daw_sea_ruler } remove_variable = daw_sea_ruler }
+				if = { limit = { has_variable = daw_sea_power } remove_variable = daw_sea_power }
+				if = { limit = { has_variable = daw_sea_day } remove_variable = daw_sea_day }
+				if = { limit = { has_variable = daw_sea_british } remove_variable = daw_sea_british }
+				if = { limit = { has_variable = daw_sea_female } remove_variable = daw_sea_female }
+				if = { limit = { has_variable = daw_sea_done } remove_variable = daw_sea_done }
+				if = { limit = { has_variable = daw_crown_loss } remove_variable = daw_crown_loss }
+				if = { limit = { has_variable = daw_crown_ruler } remove_variable = daw_crown_ruler }
+				if = { limit = { has_variable = daw_other_defeat } remove_variable = daw_other_defeat }
+				if = { limit = { has_variable = daw_crown_submissions } remove_variable = daw_crown_submissions }
+				if = { limit = { has_variable = daw_new_kingdom } remove_variable = daw_new_kingdom }
+				if = { limit = { has_variable = daw_ports } remove_variable = daw_ports }
+				if = { limit = { has_variable = daw_river } remove_variable = daw_river }
+				if = { limit = { has_variable = daw_case_country } remove_variable = daw_case_country }
+				if = { limit = { has_variable = daw_proxy } remove_variable = daw_proxy }
+				if = { limit = { has_variable = daw_ballot_country } remove_variable = daw_ballot_country }
+				if = { limit = { has_variable = daw_dissent_country } remove_variable = daw_dissent_country }
+				if = { limit = { has_variable = daw_small_inland } remove_variable = daw_small_inland }
+				if = { limit = { has_variable = daw_sole_before_vote } remove_variable = daw_sole_before_vote }
+				if = { limit = { has_variable = daw_signatory } remove_variable = daw_signatory }
+				if = { limit = { has_variable = daw_dissent_letter } remove_variable = daw_dissent_letter }
+				if = { limit = { has_variable = daw_petitioner } remove_variable = daw_petitioner }
+				if = { limit = { has_variable = daw_yards_before } remove_variable = daw_yards_before }
+				if = { limit = { has_variable = daw_main_opponent } remove_variable = daw_main_opponent }
+				if = { limit = { has_variable = daw_counterparty } remove_variable = daw_counterparty }
+			}
+		}
+	}
+}

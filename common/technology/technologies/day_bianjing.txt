@@ -1,0 +1,7 @@
+﻿day_bianjing_seat = {
+	era = era_1
+	texture = "gfx/interface/icons/invention_icons/central_archives.dds"
+	category = society
+	can_research = no
+	ai_weight = { value = 0 }
+}

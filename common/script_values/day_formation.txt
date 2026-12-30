@@ -28,6 +28,7 @@ day_found_xjf_count = {
 	if = { limit = { s:STATE_SOUTH_SUMATRA = { day_found_region = yes } } add = 1 }
 	if = { limit = { s:STATE_ACEH = { day_found_region = yes } } add = 1 }
 }
+day_found_hzn_need = { value = 8 if = { limit = { has_variable = british_sumatra_deal_var } value = 6 } }
 day_found_hzn_count = {
 	value = 0
 	if = { limit = { s:STATE_WEST_BORNEO = { day_found_region = yes } } add = 1 }

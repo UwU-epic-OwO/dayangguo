@@ -20,6 +20,7 @@
 	}
 	icon = "gfx/interface/icons/day_journal/day_je_constitution.dds"
 
+	scripted_button = day_ports_office_button
 	scripted_button = je_amendment_yuejiajun_button
 	scripted_button = je_amendment_nanyangshuishi_button
 	scripted_button = je_amendment_liangshuifa_button

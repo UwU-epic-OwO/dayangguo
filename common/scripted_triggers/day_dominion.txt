@@ -1,0 +1,8 @@
+﻿dmd_candidate = { daw_foreign = yes country_rank = rank_value:great_power }
+dmd_multiple = { any_country = { count >= 2 daw_w_pending = yes } }
+dmd_can_sign = { daw_ready = yes has_journal_entry = je_daw_choose daw_black = yes }
+dmd_wartime_story = {
+	has_variable = dmd_active
+	has_variable = dmd_at_front
+	OR = { var:daw_phase ?= 5 var:daw_phase ?= 6 var:daw_phase ?= 7 }
+}

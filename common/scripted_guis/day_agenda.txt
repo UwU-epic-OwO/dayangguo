@@ -5,6 +5,20 @@ fa_bill = {
 	effect = { fa_call_bill = yes }
 }
 
+fa_show_union = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_day_law_amendments has_law = law_type:law_presidential_republic } }
+fa_union = {
+	scope = country
+	is_valid = { c:DAY ?= this has_journal_entry = je_day_law_amendments has_law = law_type:law_presidential_republic enacting_any_law = no any_law = { type = law_type:law_day_commonwealth law_is_available = yes } }
+	effect = { fa_call_union = yes }
+}
+
+fa_show_president = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_day_law_amendments has_law = law_type:law_day_commonwealth } }
+fa_president = {
+	scope = country
+	is_valid = { c:DAY ?= this has_journal_entry = je_day_law_amendments has_law = law_type:law_day_commonwealth enacting_any_law = no any_law = { type = law_type:law_presidential_republic law_is_available = yes } }
+	effect = { fa_call_president = yes }
+}
+
 fa_show_lecture = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_day_political_crisis NOT = { has_variable = fa_lecture } } }
 fa_lecture = {
 	scope = country
@@ -17,137 +31,4 @@ fa_inquiry = {
 	scope = country
 	is_valid = { c:DAY ?= this has_journal_entry = je_day_political_crisis NOT = { has_variable = fa_inquiry } NOT = { has_variable = da_scandal } ig:ig_rural_folk ?= { leader ?= { has_trait = grifter is_character_alive = yes is_in_exile_pool = no } } }
 	effect = { fa_call_inquiry = yes }
-}
-
-fa_show_manual = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates NOT = { has_variable = fa_manual } } }
-fa_manual = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates NOT = { has_variable = fa_manual } always = yes }
-	effect = { fa_call_manual = yes }
-}
-
-fa_show_auto = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = fa_manual } }
-fa_auto = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = fa_manual always = yes }
-	effect = { fa_call_auto = yes }
-}
-
-fa_show_open = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates NOR = { has_variable = db_docket has_variable = db_ruling has_variable = db_report } } }
-fa_open = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates NOR = { has_variable = db_docket has_variable = db_ruling has_variable = db_report } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
-	effect = { fa_call_open = yes }
-}
-
-fa_show_case_12 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } db_crown = yes } }
-fa_case_12 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } db_crown = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
-	effect = { fa_call_case_12 = yes }
-}
-
-fa_show_case_14 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } db_public = yes } }
-fa_case_14 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } db_public = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
-	effect = { fa_call_case_14 = yes }
-}
-
-fa_show_case_15 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } has_law_or_variant = law_type:law_laissez_faire } }
-fa_case_15 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } has_law_or_variant = law_type:law_laissez_faire NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
-	effect = { fa_call_case_15 = yes }
-}
-
-fa_show_case_13 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } OR = { has_law_or_variant = law_type:law_autocracy ig:ig_armed_forces ?= { is_in_government = yes } } } }
-fa_case_13 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } OR = { has_law_or_variant = law_type:law_autocracy ig:ig_armed_forces ?= { is_in_government = yes } } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
-	effect = { fa_call_case_13 = yes }
-}
-
-fa_show_case_11 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } country_has_voting_franchise = yes } }
-fa_case_11 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } country_has_voting_franchise = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
-	effect = { fa_call_case_11 = yes }
-}
-
-fa_show_case_16 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } always = yes } }
-fa_case_16 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_docket NOR = { has_variable = db_ruling has_variable = db_report } always = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } db_victories = yes db_two_shores = yes NOR = { has_variable = db_ruling has_variable = db_report has_variable = dr_meet has_variable = dr_pending } }
-	effect = { fa_call_case_16 = yes }
-}
-
-fa_show_reply = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_ruling NOT = { has_variable = db_report } } }
-fa_reply = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_ruling NOT = { has_variable = db_report } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
-	effect = { fa_call_reply = yes }
-}
-
-fa_show_press_1 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_global_variable = marx_happened NOT = { has_variable = db_book } } }
-fa_press_1 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_global_variable = marx_happened NOT = { has_variable = db_book } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
-	effect = { fa_call_press_1 = yes }
-}
-
-fa_show_press_2 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_book NOT = { has_variable = db_edition } } }
-fa_press_2 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_book NOT = { has_variable = db_edition } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
-	effect = { fa_call_press_2 = yes }
-}
-
-fa_show_press_3 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates game_date >= 1863.1.1 NOT = { has_variable = db_editor } OR = { has_variable = db_edition has_technology_researched = socialism } } }
-fa_press_3 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates game_date >= 1863.1.1 NOT = { has_variable = db_editor } OR = { has_variable = db_edition has_technology_researched = socialism } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
-	effect = { fa_call_press_3 = yes }
-}
-
-fa_show_press_4 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_editor NOT = { has_variable = db_strike } } }
-fa_press_4 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates has_variable = db_editor NOT = { has_variable = db_strike } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
-	effect = { fa_call_press_4 = yes }
-}
-
-fa_show_press_5 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates db_rostrum = yes } }
-fa_press_5 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates db_rostrum = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
-	effect = { fa_call_press_5 = yes }
-}
-
-fa_show_press_9 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates db_victories = yes db_two_shores = no NOR = { has_variable = db_refuge has_variable = db_ruling has_variable = db_report } } }
-fa_press_9 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates db_victories = yes db_two_shores = no NOR = { has_variable = db_refuge has_variable = db_ruling has_variable = db_report } NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
-	effect = { fa_call_press_9 = yes }
-}
-
-fa_show_home_1 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates dj_case_1 = yes } }
-fa_home_1 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates dj_case_1 = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
-	effect = { fa_call_home_1 = yes }
-}
-
-fa_show_home_2 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates dj_case_2 = yes } }
-fa_home_2 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates dj_case_2 = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
-	effect = { fa_call_home_2 = yes }
-}
-
-fa_show_home_3 = { scope = country is_valid = { c:DAY ?= this has_journal_entry = je_db_debates dj_case_3 = yes } }
-fa_home_3 = {
-	scope = country
-	is_valid = { c:DAY ?= this has_journal_entry = je_db_debates dj_case_3 = yes NOR = { has_variable = db_busy has_variable = dx_busy has_variable = fa_window AND = { has_variable = dj_window NOT = { has_variable = dj_done } } } always = yes }
-	effect = { fa_call_home_3 = yes }
 }

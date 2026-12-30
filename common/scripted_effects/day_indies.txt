@@ -1,4 +1,17 @@
 ﻿day_indies_collect = {
+	set_variable = day_indies_borneo_checked
+	# Hanzhou subjects keep their separate Lanfang settlement in nanyangxinju.25.
+	if = {
+		limit = {
+			c:LAN ?= {
+				NOT = { is_subject_of = c:DAY }
+				is_player = no
+				NOT = { any_subject_or_below = { is_player = yes } }
+				NOT = { overlord ?= { is_player = yes } }
+			}
+		}
+		annex = c:LAN
+	}
 	# Absorb whole local polities in one operation. Otherwise ceding the last coastal
 	# state first can strand an HQ before the game retires the country.
 	every_country = {
@@ -8,7 +21,7 @@
 			NOT = { is_country_type = decentralized }
 			NOT = { any_subject_or_below = { always = yes } }
 			NOT = { any_scope_state = { day_indies_island = no } }
-			NOT = { c:DAY ?= { has_variable = british_sumatra_deal_var } any_scope_state = { OR = { state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } } }
+			OR = { c:DAY ?= { NOT = { has_variable = british_sumatra_deal_var } } NOT = { any_scope_state = { OR = { state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } } } }
 		}
 		c:DAY = { annex = prev }
 	}
@@ -41,6 +54,43 @@
 		else_if = {
 			limit = { NOT = { c:DAY ?= owner } }
 			set_state_owner = c:DAY
+		}
+	}
+}
+day_indies_borneo_legacy = {
+	if = {
+		limit = {
+			c:DAY ?= this
+			has_variable = completed_east_india_var
+			has_variable = completed_luzon_var
+			NOT = { has_variable = day_indies_borneo_checked }
+			is_at_war = no
+			is_diplomatic_play_committed_participant = no
+			c:SUL ?= { is_at_war = no is_diplomatic_play_committed_participant = no }
+		}
+		set_variable = day_indies_borneo_checked
+		if = {
+			limit = {
+				c:SUL ?= {
+					day_indies_local = yes
+					is_subject = no
+					NOT = { any_subject_or_below = { always = yes } }
+					any_scope_state = { state_region = s:STATE_NORTH_BORNEO is_treaty_port = no }
+					NOT = { any_scope_state = { OR = { NOT = { state_region = s:STATE_NORTH_BORNEO } is_treaty_port = yes } } }
+				}
+			}
+			if = {
+				limit = { s:STATE_NORTH_BORNEO.region_state:XJA ?= { is_treaty_port = no owner = { day_manageable = yes is_at_war = no is_diplomatic_play_committed_participant = no } } }
+				c:XJA = { annex = c:SUL }
+			}
+			else_if = {
+				limit = { s:STATE_NORTH_BORNEO.region_state:HZN ?= { is_treaty_port = no owner = { day_manageable = yes is_at_war = no is_diplomatic_play_committed_participant = no } } }
+				c:HZN = { annex = c:SUL }
+			}
+			else_if = {
+				limit = { s:STATE_NORTH_BORNEO.region_state:DAY ?= { is_treaty_port = no } }
+				annex = c:SUL
+			}
 		}
 	}
 }

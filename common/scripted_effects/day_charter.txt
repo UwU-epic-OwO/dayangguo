@@ -1,8 +1,94 @@
 ﻿dt_set_old = { if = { limit = { c:DAY ?= this always = yes } if = { limit = { has_variable = dt_template } remove_variable = dt_template } } }
 
+dt_laws_old = {
+	set_variable = day_charter
+	if = { limit = { has_variable = dt_autonomous } remove_variable = dt_autonomous }
+	if = { limit = { NOT = { has_law = law_type:law_jiangjunfu } } activate_law = law_type:law_jiangjunfu }
+	if = { limit = { NOT = { has_law = law_type:law_keju } } activate_law = law_type:law_keju }
+	if = { limit = { NOT = { has_law = law_type:law_panbo } } activate_law = law_type:law_panbo }
+	if = { limit = { NOT = { has_law = law_type:law_jiupin } } activate_law = law_type:law_jiupin }
+	if = { limit = { NOT = { has_law = law_type:law_baojia } } activate_law = law_type:law_baojia }
+	if = { limit = { NOT = { has_law = law_type:law_tusi } } activate_law = law_type:law_tusi }
+	if = { limit = { NOT = { has_law = law_type:law_jiashu } } activate_law = law_type:law_jiashu }
+	if = { limit = { NOT = { has_law = law_type:law_no_health_system } } activate_law = law_type:law_no_health_system }
+	if = { limit = { NOT = { has_law = law_type:law_censorship } } activate_law = law_type:law_censorship }
+	if = { limit = { NOT = { has_law = law_type:law_no_workers_rights } } activate_law = law_type:law_no_workers_rights }
+	if = { limit = { NOT = { has_law = law_type:law_child_labor_allowed } } activate_law = law_type:law_child_labor_allowed }
+	if = { limit = { NOT = { has_law = law_type:law_no_social_security } } activate_law = law_type:law_no_social_security }
+	if = { limit = { NOT = { has_law = law_type:law_migration_controls } } activate_law = law_type:law_migration_controls }
+	if = { limit = { NOT = { has_law = law_type:law_colonial_exploitation } } activate_law = law_type:law_colonial_exploitation }
+	if = { limit = { NOT = { has_law = law_type:law_commercialized_agriculture } } activate_law = law_type:law_commercialized_agriculture }
+	if = { limit = { NOT = { has_law = law_type:law_peasant_levies } } activate_law = law_type:law_peasant_levies }
+	if = { limit = { NOT = { has_law = law_type:law_per_capita_based_taxation } } activate_law = law_type:law_per_capita_based_taxation }
+	if = { limit = { c:DAY ?= { has_variable = british_sumatra_deal_var } NOT = { has_law = law_type:law_slavery_banned } } activate_law = law_type:law_slavery_banned }
+	if = { limit = { NOT = { c:DAY ?= { has_variable = british_sumatra_deal_var } } NOT = { has_law = law_type:law_day_zhanqi } } activate_law = law_type:law_day_zhanqi }
+}
+
+dt_review_old = {
+	if = {
+		limit = { c:DAY ?= this NOT = { has_variable = dt_pending } always = yes scope:ward ?= { dt_eligible = yes dt_changes_old = yes } }
+		set_variable = { name = dt_pending days = 12 }
+		trigger_event = { id = day_charter.1 popup = yes }
+	}
+}
+
 dt_set_civic = { if = { limit = { c:DAY ?= this has_technology_researched = democracy } set_variable = { name = dt_template value = 2 } } }
 
+dt_laws_civic = {
+	set_variable = day_charter
+	set_variable = dt_autonomous
+	if = { limit = { has_law_or_variant = law_type:law_serfdom NOT = { has_law = law_type:law_tenant_farmers } } activate_law = law_type:law_tenant_farmers }
+	if = { limit = { has_law = law_type:law_women_in_the_fields NOT = { has_law = law_type:law_women_own_property } } activate_law = law_type:law_women_own_property }
+	if = { limit = { NOT = { has_law = law_type:law_slavery_banned } } activate_law = law_type:law_slavery_banned }
+	if = { limit = { NOT = { has_law = law_type:law_right_of_assembly } } activate_law = law_type:law_right_of_assembly }
+	if = { limit = { NOT = { has_law = law_type:law_right_to_associate } } activate_law = law_type:law_right_to_associate }
+	if = { limit = { NOT = { has_law = law_type:law_appointed_bureaucrats } } activate_law = law_type:law_appointed_bureaucrats }
+	if = { limit = { NOT = { has_law = law_type:law_dedicated_police } } activate_law = law_type:law_dedicated_police }
+	if = { limit = { NOT = { has_law = law_type:law_cultural_exclusion } } activate_law = law_type:law_cultural_exclusion }
+	if = { limit = { NOT = { has_law = law_type:law_total_separation } } activate_law = law_type:law_total_separation }
+	if = { limit = { NOT = { has_law = law_type:law_public_schools } } activate_law = law_type:law_public_schools }
+	if = { limit = { NOT = { has_law = law_type:law_census_voting } } activate_law = law_type:law_census_voting }
+	if = { limit = { NOT = { has_law = law_type:law_parliamentary_republic } } activate_law = law_type:law_parliamentary_republic }
+	if = { limit = { NOT = { has_law = law_type:law_interventionism } } activate_law = law_type:law_interventionism }
+	if = { limit = { NOT = { has_law = law_type:law_regulatory_bodies } } activate_law = law_type:law_regulatory_bodies }
+}
+
+dt_review_civic = {
+	if = {
+		limit = { c:DAY ?= this NOT = { has_variable = dt_pending } has_technology_researched = democracy scope:ward ?= { dt_eligible = yes dt_changes_civic = yes } }
+		set_variable = { name = dt_pending days = 12 }
+		trigger_event = { id = day_charter.2 popup = yes }
+	}
+}
+
 dt_set_labor = { if = { limit = { c:DAY ?= this has_technology_researched = socialism } set_variable = { name = dt_template value = 3 } } }
+
+dt_laws_labor = {
+	set_variable = day_charter
+	set_variable = dt_autonomous
+	if = { limit = { has_law_or_variant = law_type:law_serfdom NOT = { has_law = law_type:law_tenant_farmers } } activate_law = law_type:law_tenant_farmers }
+	if = { limit = { has_law = law_type:law_women_in_the_fields NOT = { has_law = law_type:law_women_own_property } } activate_law = law_type:law_women_own_property }
+	if = { limit = { NOT = { has_law = law_type:law_slavery_banned } } activate_law = law_type:law_slavery_banned }
+	if = { limit = { NOT = { has_law = law_type:law_right_of_assembly } } activate_law = law_type:law_right_of_assembly }
+	if = { limit = { NOT = { has_law = law_type:law_right_to_associate } } activate_law = law_type:law_right_to_associate }
+	if = { limit = { NOT = { has_law = law_type:law_appointed_bureaucrats } } activate_law = law_type:law_appointed_bureaucrats }
+	if = { limit = { NOT = { has_law = law_type:law_dedicated_police } } activate_law = law_type:law_dedicated_police }
+	if = { limit = { NOT = { has_law = law_type:law_cultural_exclusion } } activate_law = law_type:law_cultural_exclusion }
+	if = { limit = { NOT = { has_law = law_type:law_total_separation } } activate_law = law_type:law_total_separation }
+	if = { limit = { NOT = { has_law = law_type:law_public_schools } } activate_law = law_type:law_public_schools }
+	if = { limit = { NOT = { has_law = law_type:law_council_republic } } activate_law = law_type:law_council_republic }
+	if = { limit = { NOT = { has_law = law_type:law_universal_suffrage } } activate_law = law_type:law_universal_suffrage }
+	if = { limit = { NOT = { has_law = law_type:law_cooperative_ownership } } activate_law = law_type:law_cooperative_ownership }
+	if = { limit = { NOT = { has_law = law_type:law_worker_protections } } activate_law = law_type:law_worker_protections }
+}
+
+dt_review_labor = {
+	if = {
+		limit = { c:DAY ?= this NOT = { has_variable = dt_pending } has_technology_researched = socialism scope:ward ?= { dt_eligible = yes dt_changes_labor = yes } }
+		set_variable = { name = dt_pending days = 12 }
+		trigger_event = { id = day_charter.3 popup = yes }
+	}
+}
 
 dt_start_rail = { if = { limit = { c:DAY ?= this any_subject_or_below = { day_manageable = yes NOT = { has_variable = day_rail } } } every_subject_or_below = { limit = { day_manageable = yes NOT = { has_variable = day_rail } } day_order_rail = yes set_variable = dt_bulk_rail } } }
 
@@ -11,40 +97,3 @@ dt_stop_rail = { if = { limit = { c:DAY ?= this any_subject_or_below = { day_man
 dt_start_prod = { if = { limit = { c:DAY ?= this any_subject_or_below = { day_manageable = yes NOT = { has_variable = day_prod } } } every_subject_or_below = { limit = { day_manageable = yes NOT = { has_variable = day_prod } } day_order_prod = yes set_variable = dt_bulk_prod } } }
 
 dt_stop_prod = { if = { limit = { c:DAY ?= this any_subject_or_below = { day_manageable = yes has_variable = day_prod has_variable = dt_bulk_prod } } every_subject_or_below = { limit = { day_manageable = yes has_variable = day_prod has_variable = dt_bulk_prod } day_order_prod = yes } } }
-
-dt_review = {
-	if = { limit = { c:DAY ?= this NOT = { has_variable = dt_pending } scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
-		set_variable = { name = dt_pending days = 12 }
-		if = { limit = { dt_old = yes } trigger_event = { id = day_charter.1 popup = yes } }
-		if = { limit = { dt_civic = yes } trigger_event = { id = day_charter.2 popup = yes } }
-		if = { limit = { dt_labor = yes } trigger_event = { id = day_charter.3 popup = yes } }
-	}
-}
-
-dt_apply = {
-	set_variable = day_charter
-	set_variable = dt_autonomous
-	if = { limit = { has_law_or_variant = law_type:law_serfdom } activate_law = law_type:law_tenant_farmers }
-	if = { limit = { has_law = law_type:law_women_in_the_fields } activate_law = law_type:law_women_own_property }
-	activate_law = law_type:law_slavery_banned
-	activate_law = law_type:law_right_of_assembly
-	activate_law = law_type:law_right_to_associate
-	activate_law = law_type:law_appointed_bureaucrats
-	activate_law = law_type:law_dedicated_police
-	activate_law = law_type:law_cultural_exclusion
-	activate_law = law_type:law_total_separation
-	activate_law = law_type:law_public_schools
-	if = {
-		limit = { c:DAY ?= { dt_labor = yes } }
-		activate_law = law_type:law_council_republic
-		activate_law = law_type:law_universal_suffrage
-		activate_law = law_type:law_cooperative_ownership
-		activate_law = law_type:law_worker_protections
-	}
-	else = {
-		activate_law = law_type:law_census_voting
-		activate_law = law_type:law_parliamentary_republic
-		activate_law = law_type:law_interventionism
-		activate_law = law_type:law_regulatory_bodies
-	}
-}

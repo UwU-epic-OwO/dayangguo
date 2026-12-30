@@ -1,0 +1,240 @@
+﻿# State scope. Only remove names previously supplied by these effects.
+day_place_restore = {
+	if = {
+		limit = { OR = { has_variable = day_place_region_mark has_variable = day_place_city_mark } }
+		if = {
+			limit = { has_variable = day_place_region_mark }
+			reset_state_name = yes
+			remove_variable = day_place_region_mark
+		}
+		if = {
+			limit = { has_variable = day_place_city_mark }
+			reset_hub_names = yes
+			remove_variable = day_place_city_mark
+		}
+		# The new owner may use e.g. Jakarta or Bac Ky.
+		evaluate_and_assign_state_hub_dynamic_names = yes
+	}
+}
+
+day_place_region = {
+	set_state_name = $TITLE$
+	# A name, not a state reference. Older boolean markers upgrade on refresh.
+	set_variable = { name = day_place_region_mark value = flag:$TITLE$ }
+}
+
+day_place_city = {
+	set_hub_name = { type = city name = $CITY$ }
+	if = {
+		limit = { NOT = { has_variable = day_place_city_mark } }
+		set_variable = day_place_city_mark
+	}
+}
+
+# Same shared state_region can have many separate states. Never rename the other owner.
+day_place_update = {
+	if = {
+		limit = { has_game_rule = no_dynamic_naming }
+		day_place_restore = yes
+	}
+	else_if = {
+		limit = { state_region = s:STATE_HUIJING }
+		# The static DAY map key itself is Zhili. A simple reset would leave two Zhili.
+		if = {
+			limit = {
+				is_capital = yes
+				owner = { exists = c:DAY c:DAY ?= this }
+			}
+			day_place_region = { TITLE = day_place_zhili }
+		}
+		else = { day_place_region = { TITLE = day_place_chengtian } }
+	}
+	else_if = {
+		limit = { is_treaty_port = yes }
+		day_place_restore = yes
+	}
+	else_if = {
+		limit = {
+			state_region = s:STATE_HENAN
+			owner = { exists = c:DAY c:DAY ?= this exists = p:x284C0E.state.owner p:x284C0E.state.owner ?= this }
+		}
+		# A capital move changes the map. Only the formal decision may grant the PM.
+		if = {
+			limit = { is_capital = yes }
+			day_place_region = { TITLE = day_place_zhili }
+		}
+		else_if = {
+			limit = { state_has_building_type_levels = { target = bt:bianjing_monument value >= 1 } }
+			day_place_region = { TITLE = day_place_bianjing }
+		}
+		else = { day_place_region = { TITLE = day_place_henan } }
+		if = {
+			limit = { state_has_building_type_levels = { target = bt:bianjing_monument value >= 1 } }
+			if = {
+				limit = { is_capital = yes }
+				day_place_city = { CITY = day_city_dongjing }
+			}
+			else = { day_place_city = { CITY = day_city_bianjing } }
+		}
+		else_if = {
+			limit = { has_variable = day_place_city_mark }
+			reset_hub_names = yes
+			remove_variable = day_place_city_mark
+		}
+	}
+	else_if = {
+		limit = { state_region = s:STATE_GUANGDONG owner = { exists = c:DAY c:DAY ?= this } }
+		if = {
+			limit = { owner = { exists = p:x2BDE7B.state.owner p:x2BDE7B.state.owner ?= this } }
+			day_place_region = { TITLE = day_place_guangfu }
+		}
+		else_if = {
+			limit = {
+				owner = {
+					exists = p:xDC137A.state.owner p:xDC137A.state.owner ?= this
+					exists = p:x30B0E0.state.owner p:x30B0E0.state.owner ?= this
+					exists = p:x62BF42.state.owner p:x62BF42.state.owner ?= this
+					exists = p:x156AC0.state.owner p:x156AC0.state.owner ?= this
+					exists = p:xA92B88.state.owner p:xA92B88.state.owner ?= this
+					exists = p:xCB457A.state.owner p:xCB457A.state.owner ?= this
+				}
+			}
+			day_place_region = { TITLE = split_state_qiongzhou }
+		}
+		else = { day_place_restore = yes }
+	}
+	else_if = {
+		limit = {
+			state_region = s:STATE_BEIJING
+			owner = {
+				exists = c:DAY
+				c:DAY ?= this
+				exists = p:x9BB46B.state.owner p:x9BB46B.state.owner ?= this
+			}
+		}
+		day_place_region = { TITLE = day_place_youzhou }
+		day_place_city = { CITY = day_city_yanjing }
+	}
+	else_if = {
+		limit = {
+			state_region = s:STATE_NANJING
+			owner = {
+				exists = c:DAY
+				c:DAY ?= this
+				exists = p:x8111D0.state.owner p:x8111D0.state.owner ?= this
+			}
+		}
+		day_place_region = { TITLE = day_place_jiangning }
+		day_place_city = { CITY = day_city_jiankang }
+	}
+	else_if = {
+		limit = {
+			state_region = s:STATE_SHENGJING
+			owner = {
+				exists = c:DAY
+				c:DAY ?= this
+				exists = p:xA202E9.state.owner p:xA202E9.state.owner ?= this
+			}
+		}
+		day_place_region = { TITLE = day_place_liaodong }
+		day_place_city = { CITY = day_city_shenyang }
+	}
+	else_if = {
+		limit = {
+			state_region = s:STATE_SHAOZHOU
+			owner = {
+				exists = c:DAY
+				c:DAY ?= this
+				exists = p:xA0C90D.state.owner p:xA0C90D.state.owner ?= this
+			}
+		}
+		day_place_region = { TITLE = day_place_yuedong }
+	}
+	else_if = {
+		limit = {
+			state_region = s:STATE_SOUTH_SUMATRA
+			owner = {
+				exists = c:DAY
+				OR = { c:DAY ?= this AND = { country_definition = cd:XJF is_subject_of = c:DAY } }
+				exists = p:x3099D2.state.owner p:x3099D2.state.owner ?= this
+			}
+		}
+		day_place_region = { TITLE = day_place_jiugang }
+		day_place_city = { CITY = day_city_jiugang }
+	}
+	else_if = {
+		limit = {
+			state_region = s:STATE_HAWAIIAN_ISLANDS
+			owner = {
+				exists = c:DAY
+				OR = { c:DAY ?= this AND = { country_definition = cd:XJS is_subject_of = c:DAY } }
+				exists = p:xB5403E.state.owner p:xB5403E.state.owner ?= this
+			}
+		}
+		day_place_region = { TITLE = day_place_tanxiang }
+		day_place_city = { CITY = day_city_tanxiang }
+	}
+	else_if = {
+		limit = {
+			state_region = s:STATE_WEST_BORNEO
+			owner = {
+				exists = c:DAY
+				country_definition = cd:XJA is_subject_of = c:DAY
+				exists = p:xFFE074.state.owner p:xFFE074.state.owner ?= this
+			}
+		}
+		day_place_region = { TITLE = day_place_lanfang }
+	}
+	else_if = {
+		limit = {
+			state_region = s:STATE_WEST_JAVA
+			owner = {
+				exists = c:DAY
+				OR = { c:DAY ?= this is_subject_of = c:DAY }
+				exists = p:x5CC6B6.state.owner p:x5CC6B6.state.owner ?= this
+			}
+		}
+		day_place_region = { TITLE = day_place_java }
+		day_place_city = { CITY = day_city_yecheng }
+	}
+	else_if = {
+		limit = {
+			state_region = s:STATE_TONKIN
+			owner = {
+				exists = c:DAY
+				OR = { c:DAY ?= this AND = { country_definition = cd:HZA is_subject_of = c:DAY } }
+				exists = p:xF0E531.state.owner p:xF0E531.state.owner ?= this
+			}
+		}
+		day_place_region = { TITLE = day_place_bac_ky }
+	}
+	else = { day_place_restore = yes }
+}
+
+# Two fixed seats only. The previous seat loses Zhili first.
+day_place_seats = {
+	if = {
+		limit = { s:STATE_HUIJING = { any_scope_state = { is_capital = yes owner = { exists = c:DAY c:DAY ?= this } } } }
+		s:STATE_HENAN = { every_scope_state = { day_place_update = yes } }
+		s:STATE_HUIJING = { every_scope_state = { day_place_update = yes } }
+	}
+	else = {
+		s:STATE_HUIJING = { every_scope_state = { day_place_update = yes } }
+		s:STATE_HENAN = { every_scope_state = { day_place_update = yes } }
+	}
+}
+
+# The periodic repair also covers older saves, hand-moved capitals and tag changes.
+day_place_refresh = {
+	day_place_seats = yes
+	s:STATE_GUANGDONG = { every_scope_state = { day_place_update = yes } }
+	s:STATE_BEIJING = { every_scope_state = { day_place_update = yes } }
+	s:STATE_NANJING = { every_scope_state = { day_place_update = yes } }
+	s:STATE_SHENGJING = { every_scope_state = { day_place_update = yes } }
+	s:STATE_SHAOZHOU = { every_scope_state = { day_place_update = yes } }
+	s:STATE_SOUTH_SUMATRA = { every_scope_state = { day_place_update = yes } }
+	s:STATE_HAWAIIAN_ISLANDS = { every_scope_state = { day_place_update = yes } }
+	s:STATE_WEST_BORNEO = { every_scope_state = { day_place_update = yes } }
+	s:STATE_WEST_JAVA = { every_scope_state = { day_place_update = yes } }
+	s:STATE_TONKIN = { every_scope_state = { day_place_update = yes } }
+}

@@ -1,0 +1,59 @@
+﻿flowcontainer = {
+	name = "widget_daw_roll"
+	direction = vertical
+	spacing = 5
+	ignoreinvisible = yes
+	textbox = {
+		autoresize = yes
+		min_width = 478
+		max_width = 478
+		multiline = yes
+		text = "daw_days_left"
+		fontsize = 18
+		visible = "[GetScriptedGui('daw_show_clock').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	textbox = {
+		autoresize = yes
+		min_width = 478
+		max_width = 478
+		multiline = yes
+		text = "daw_mobilize"
+		fontsize = 18
+		visible = "[GetScriptedGui('daw_show_play').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	textbox = {
+		autoresize = yes
+		min_width = 478
+		max_width = 478
+		multiline = yes
+		text = "dmd_envoys"
+		fontsize = 17
+		visible = "[GetScriptedGui('dmd_negotiating').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	textbox = {
+		autoresize = yes
+		min_width = 478
+		max_width = 478
+		multiline = yes
+		text = "daw_resist"
+		fontsize = 17
+		visible = "[Not(GetScriptedGui('dmd_negotiating').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		datamodel = "[GetPlayer.MakeScope.GetList('daw_roll')]"
+		item = {
+			flowcontainer = {
+				datacontext = "[Scope.GetCountry]"
+				visible = "[GetScriptedGui('daw_show_opponent').IsValid(GuiScope.SetRoot(Country.MakeScope).End)]"
+				button = {
+					using = glow_button
+					size = { 478 30 }
+					onclick = "[InformationPanelBar.OpenCountryPanel(Country.Self)]"
+					textbox = { parentanchor = center autoresize = yes max_width = 465 fontsize = 16 raw_text = "[Country.GetFlagTextIcon] [Country.GetNameNoFormatting]" alwaystransparent = yes }
+				}
+			}
+		}
+	}
+}

@@ -1,14 +1,43 @@
-﻿dc_dt_old = { scope = country is_valid = { day_policy_in_journal = yes always = yes } effect = { if = { limit = { day_policy_in_journal = yes always = yes } dt_set_old = yes } } }
+﻿dc_dt_old = { scope = country is_valid = { day_policy_in_journal = yes NOT = { dt_old = yes } always = yes } effect = { if = { limit = { day_policy_in_journal = yes NOT = { dt_old = yes } always = yes } dt_set_old = yes } } }
 
 dc_dt_mark_old = { scope = country is_valid = { c:DAY ?= this dt_old = yes } }
 
-dc_dt_civic = { scope = country is_valid = { day_policy_in_journal = yes has_technology_researched = democracy } effect = { if = { limit = { day_policy_in_journal = yes has_technology_researched = democracy } dt_set_civic = yes } } }
+dc_dt_review_old = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this NOT = { has_variable = dt_pending } always = yes scope:ward ?= { dt_eligible = yes dt_changes_old = yes } }
+	effect = { dt_review_old = yes }
+}
+
+dc_dt_same_old = { scope = country saved_scopes = { ward } is_valid = { scope:ward ?= { dt_changes_old = no } } }
+
+dc_dt_civic = { scope = country is_valid = { day_policy_in_journal = yes NOT = { dt_civic = yes } has_technology_researched = democracy } effect = { if = { limit = { day_policy_in_journal = yes NOT = { dt_civic = yes } has_technology_researched = democracy } dt_set_civic = yes } } }
 
 dc_dt_mark_civic = { scope = country is_valid = { c:DAY ?= this dt_civic = yes } }
 
-dc_dt_labor = { scope = country is_valid = { day_policy_in_journal = yes has_technology_researched = socialism } effect = { if = { limit = { day_policy_in_journal = yes has_technology_researched = socialism } dt_set_labor = yes } } }
+dc_dt_review_civic = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this NOT = { has_variable = dt_pending } has_technology_researched = democracy scope:ward ?= { dt_eligible = yes dt_changes_civic = yes } }
+	effect = { dt_review_civic = yes }
+}
+
+dc_dt_same_civic = { scope = country saved_scopes = { ward } is_valid = { scope:ward ?= { dt_changes_civic = no } } }
+
+dc_dt_labor = { scope = country is_valid = { day_policy_in_journal = yes NOT = { dt_labor = yes } has_technology_researched = socialism } effect = { if = { limit = { day_policy_in_journal = yes NOT = { dt_labor = yes } has_technology_researched = socialism } dt_set_labor = yes } } }
 
 dc_dt_mark_labor = { scope = country is_valid = { c:DAY ?= this dt_labor = yes } }
+
+dc_dt_review_labor = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this NOT = { has_variable = dt_pending } has_technology_researched = socialism scope:ward ?= { dt_eligible = yes dt_changes_labor = yes } }
+	effect = { dt_review_labor = yes }
+}
+
+dc_dt_same_labor = { scope = country saved_scopes = { ward } is_valid = { scope:ward ?= { dt_changes_labor = no } } }
+
+dc_dt_pending = { scope = country is_valid = { has_variable = dt_pending } }
 
 dc_dt_start_rail = { scope = country is_valid = { day_policy_in_journal = yes c:DAY ?= this any_subject_or_below = { day_manageable = yes NOT = { has_variable = day_rail } } } effect = { if = { limit = { day_policy_in_journal = yes } dt_start_rail = yes } } }
 

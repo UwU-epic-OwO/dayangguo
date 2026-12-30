@@ -1,0 +1,90 @@
+﻿rc_cliques_button = {
+	name = rc_cliques_button
+	desc = rc_cliques_button_desc
+	visible = { rc_cliques_visible = yes }
+	possible = {
+		custom_tooltip = { text = rc_wait_tt NOT = { has_variable = rc_wait } }
+		hidden_trigger = { rc_can_annex = yes }
+	}
+	effect = { rc_absorb = yes }
+	cooldown = { months = 12 }
+	ai_chance = { value = 1 }
+}
+rc_stop_button = {
+	name = rc_stop_button
+	desc = rc_stop_button_desc
+	visible = { rc_active = yes rc_war = yes }
+	possible = { custom_tooltip = { text = day_ui_stop_tt rc_can_stop = yes } }
+	effect = { custom_tooltip = rc_stop_tt hidden_effect = { rc_stop = yes } }
+	ai_chance = { value = 0 }
+}
+rc_order_1_button = {
+	name = rc_order_1_button
+	desc = rc_order_1_button_desc
+	visible = { rc_show_1 = yes }
+	possible = {
+		custom_tooltip = { text = day_ui_reclaim_pending_tt NOT = { has_variable = da_reclaim_pending } }
+		custom_tooltip = { text = rc_ready_1_tt rc_can_1 = yes }
+	}
+	effect = {
+		if = {
+			limit = { rc_can_1 = yes NOT = { has_variable = da_reclaim_pending } }
+			set_variable = { name = da_reclaim_pending days = 7 }
+			if = { limit = { rc_chi_1 = no } trigger_event = { id = day_reclaim_crisis.5 popup = yes } }
+			else_if = { limit = { rc_tpg_1 = no } trigger_event = { id = day_reclaim_crisis.6 popup = yes } }
+			else = { trigger_event = { id = day_reclaim_crisis.1 popup = yes } }
+		}
+	}
+	ai_chance = { value = 1 }
+}
+rc_order_2_button = {
+	name = rc_order_2_button
+	desc = rc_order_2_button_desc
+	visible = { rc_show_2 = yes }
+	possible = {
+		custom_tooltip = { text = day_ui_reclaim_pending_tt NOT = { has_variable = da_reclaim_pending } }
+		custom_tooltip = { text = rc_ready_2_tt rc_can_2 = yes }
+	}
+	effect = {
+		if = {
+			limit = { rc_can_2 = yes NOT = { has_variable = da_reclaim_pending } }
+			set_variable = { name = da_reclaim_pending days = 7 }
+			trigger_event = { id = day_reclaim_crisis.2 popup = yes }
+		}
+	}
+	ai_chance = { value = 1 }
+}
+rc_order_3_button = {
+	name = rc_order_3_button
+	desc = rc_order_3_button_desc
+	visible = { rc_show_3 = yes }
+	possible = {
+		custom_tooltip = { text = day_ui_reclaim_pending_tt NOT = { has_variable = da_reclaim_pending } }
+		custom_tooltip = { text = rc_ready_3_tt rc_can_3 = yes }
+	}
+	effect = {
+		if = {
+			limit = { rc_can_3 = yes NOT = { has_variable = da_reclaim_pending } }
+			set_variable = { name = da_reclaim_pending days = 7 }
+			trigger_event = { id = day_reclaim_crisis.3 popup = yes }
+		}
+	}
+	ai_chance = { value = 1 }
+}
+rc_order_4_button = {
+	name = rc_order_4_button
+	desc = rc_order_4_button_desc
+	visible = { rc_show_4 = yes }
+	possible = {
+		custom_tooltip = { text = day_ui_reclaim_pending_tt NOT = { has_variable = da_reclaim_pending } }
+		custom_tooltip = { text = rc_ready_4_tt rc_can_4 = yes }
+	}
+	effect = {
+		if = {
+			limit = { rc_can_4 = yes NOT = { has_variable = da_reclaim_pending } }
+			set_variable = { name = da_reclaim_pending days = 7 }
+			trigger_event = { id = day_reclaim_crisis.4 popup = yes }
+		}
+	}
+	ai_chance = { value = 1 }
+}

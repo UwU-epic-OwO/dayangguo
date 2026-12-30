@@ -1,0 +1,76 @@
+﻿je_day_shanhe = {
+	group = je_group_day_homeland
+	icon = "gfx/interface/icons/day_journal/day_je_tablets.dds"
+	activation_description = { always = yes }
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	is_shown_when_inactive = { c:DAY ?= this is_player = yes NOT = { AND = { has_variable = db_heard has_variable = day_dingding_done_var has_variable = day_former_dynasty_done_var has_variable = db_demobilized has_variable = day_han_culture_var has_variable = day_integrate_tibet_done_var } } }
+	possible = {
+		c:DAY ?= this
+		is_player = yes
+		custom_tooltip = {
+			text = db_first_case_tt
+			OR = {
+				AND = { NOT = { has_variable = db_heard } custom_tooltip = { text = db_two_shores_tt db_two_shores = yes }
+		custom_tooltip = { text = day_ui_hearing_tt NOT = { has_variable = db_hearing_pending } } }
+				AND = { NOT = { has_variable = day_dingding_done_var } custom_tooltip = { text = day_dingding_decision_shown_tt  has_variable = control_north_china_var }
+		s:STATE_HENAN.region_state:DAY ?= { state_has_building_type_levels = { target = bt:bianjing_monument value >= 1 } }
+				custom_tooltip = {
+			text = day_dingding_henan_tt
+			s:STATE_HENAN.region_state:DAY = {
+				is_incorporated = yes
+			}
+		} }
+				AND = { NOT = { has_variable = day_former_dynasty_done_var } custom_tooltip = { text = day_former_dynasty_decision_shown_tt  has_variable = control_all_of_china_var } }
+				AND = { NOT = { has_variable = db_demobilized } custom_tooltip = { text = db_garrison_tt db_military_case = yes }
+		custom_tooltip = { text = day_ui_garrison_tt NOT = { has_variable = db_garrison_pending } } }
+				AND = { NOT = { has_variable = day_han_culture_var } custom_tooltip = {
+			text = add_han_primary_culture_decision_possible_tt
+			OR = {
+				has_variable = control_south_china_var
+				any_state_in_south_china = {
+					OR = {
+						owner = root
+						owner = {
+							is_subject_of = root
+						}
+					}
+					percent >= 0.9
+				}
+				any_state_in_china = {
+					OR = {
+						owner = root
+						owner = {
+							is_subject_of = root
+						}
+					}
+					percent >= 0.5
+				}
+			}
+		} }
+				AND = { NOT = { has_variable = day_integrate_tibet_done_var } exists = c:TIB
+		custom_tooltip = {
+			text = day_integrate_tibet_need_china_tt
+			has_variable = china_unified_var
+		}
+
+		custom_tooltip = {
+			text = day_integrate_tibet_need_subject_tt
+			c:TIB ?= {
+				is_subject_of = c:DAY
+			}
+		} }
+			}
+		}
+	}
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = { has_variable = db_heard has_variable = day_dingding_done_var has_variable = day_former_dynasty_done_var has_variable = db_demobilized has_variable = day_han_culture_var has_variable = day_integrate_tibet_done_var }
+	}
+	scripted_button = shanhe_hearing_button
+	scripted_button = shanhe_day_dingding_decision_button
+	scripted_button = shanhe_day_former_dynasty_decision_button
+	scripted_button = shanhe_garrison_button
+	scripted_button = shanhe_add_han_primary_culture_decision_button
+	scripted_button = shanhe_day_integrate_tibet_decision_button
+}

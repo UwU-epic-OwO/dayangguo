@@ -1,0 +1,30 @@
+﻿namespace = day_dawn_order
+# Power-bloc leadership, market changes and royal succession can lag by a tick.
+day_dawn_order.1 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this has_variable = daw_o_founded }
+	immediate = { daw_o_global = yes daw_o_restore_principles = yes }
+}
+day_dawn_order.2 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this has_variable = daw_o_founded }
+	immediate = {
+		daw_o_global = yes
+		daw_o_restore_principles = yes
+		if = { limit = { dwm_opened = yes } dwm_scan = yes }
+	}
+}
+# A voluntary accession or early surrender may precede both global passes.
+day_dawn_order.3 = {
+	type = country_event
+	hidden = yes
+	trigger = {
+		daw_o_landed = yes
+		daw_o_shared = no
+		c:DAY ?= { var:daw_route ?= 2 exists = ruler }
+		NOT = { has_journal_entry = je_sikh_sovereignty }
+	}
+	immediate = { daw_o_invest = yes }
+}

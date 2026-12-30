@@ -1,0 +1,8 @@
+﻿LZH = {
+	flag_definition = { coa = day_XJC_military_sea priority = 9100 }
+	flag_definition = {
+		coa = day_XJC_charter_sea
+		priority = 9200
+		trigger = { scope:target ?= { has_variable = day_luzon_civil } }
+	}
+}

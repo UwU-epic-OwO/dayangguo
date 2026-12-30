@@ -1,0 +1,911 @@
+﻿
+daw_r_signal = {
+	every_country = {
+		limit = {
+			daw_w_pending = yes is_revolutionary = no is_secessionist = no
+			NOT = { has_law_or_variant = law_type:law_council_republic }
+		}
+		every_civil_war = {
+			limit = {
+				is_civil_war_type = revolution civil_war_progress < 1
+				political_movement ?= {
+					OR = {
+						is_political_movement_type = movement_socialist
+						is_political_movement_type = movement_communist
+						is_political_movement_type = movement_anarchist
+					}
+					political_movement_support >= 0.05
+					political_movement_radicalism >= 1
+				}
+			}
+			add_civil_war_progress = 1
+		}
+	}
+}
+daw_r_eve = {
+	# Never end a domestic war, an unrelated play, or a secession.
+	every_country = {
+		limit = {
+			has_variable = dw_new_uprising
+			num_states > 0 is_revolutionary = yes is_secessionist = no
+			civil_war_origin_country ?= { daw_w_pending = yes NOT = { exists = var:daw_r_rebels } }
+		}
+		save_scope_as = daw_r_new
+		civil_war_origin_country = { save_scope_as = daw_r_old }
+		random_diplomatic_play = {
+			limit = {
+				is_diplomatic_play_type = dp_revolution is_war = no
+				initiator ?= scope:daw_r_new target ?= scope:daw_r_old
+			}
+			scope:daw_r_old = { set_variable = { name = daw_r_rebels value = scope:daw_r_new } }
+			scope:daw_r_new = {
+				set_variable = { name = daw_r_origin value = scope:daw_r_old }
+				set_variable = daw_ally
+			}
+			end_play = yes
+		}
+	}
+}
+# A belligerent that has already signed its own peace cannot sign twice.
+daw_r_departures = {
+	every_country = {
+		limit = { daw_w_pending = yes has_variable = daw_r_restored NOT = { var:daw_r_rebels ?= { num_states > 0 } } }
+		save_scope_as = daw_r_departing
+		if = {
+			limit = {
+				NOT = { c:DAY.var:daw_w_play ?= { is_war = yes any_scope_play_involved = { scope:daw_r_departing ?= this } } }
+			}
+			remove_variable = daw_enemy
+		}
+	}
+	if = {
+		limit = {
+			has_variable = daw_w_fought
+			NOR = { any_country = { daw_w_pending = yes } has_variable = daw_r_recognized has_variable = daw_defeated_guest }
+		}
+		set_variable = daw_w_failed
+	}
+}
+daw_r_telegram = {
+	save_scope_as = daw_r_sender
+	c:DAY ?= {
+		if = {
+			limit = {
+				var:daw_route ?= 3 var:daw_phase ?= 6 has_variable = daw_revised
+				NOT = { has_variable = daw_r_report }
+				var:daw_w_play ?= { is_war = yes }
+				any_country = { daw_w_pending = yes }
+			}
+			set_variable = { name = daw_r_report value = scope:daw_r_sender }
+			if = { limit = { scope:daw_r_sender = { has_variable = daw_r_restored } } set_variable = daw_r_setback }
+			trigger_event = { id = day_dawn.220 popup = yes }
+		}
+	}
+}
+# Queue the reports in reading order on the same evening. No reply moves the clock.
+daw_r_press = {
+	if = {
+		limit = { has_variable = daw_revised any_country = { daw_w_pending = yes } }
+		trigger_event = { id = day_dawn.213 popup = yes }
+	}
+	else = { dw_issue_young = yes }
+}
+daw_r_counter = {
+	every_country = {
+		limit = { daw_w_pending = yes var:daw_r_rebels ?= { num_states > 0 var:daw_r_origin ?= prev } }
+		save_scope_as = daw_r_old
+		var:daw_r_rebels = { save_scope_as = daw_r_new }
+		scope:daw_w_match = {
+			add_war_goal = { holder = scope:daw_r_old type = daw_r_restore primary_demand = yes target_country = scope:daw_r_new }
+		}
+	}
+}
+daw_r_restore_tag = {
+	if = { limit = { country_definition = cd:ABK NOT = { exists = c:ABK } } change_tag = ABK }
+	else_if = { limit = { country_definition = cd:ABS NOT = { exists = c:ABS } } change_tag = ABS }
+	else_if = { limit = { country_definition = cd:ABU NOT = { exists = c:ABU } } change_tag = ABU }
+	else_if = { limit = { country_definition = cd:ACE NOT = { exists = c:ACE } } change_tag = ACE }
+	else_if = { limit = { country_definition = cd:ACH NOT = { exists = c:ACH } } change_tag = ACH }
+	else_if = { limit = { country_definition = cd:ADG NOT = { exists = c:ADG } } change_tag = ADG }
+	else_if = { limit = { country_definition = cd:ADR NOT = { exists = c:ADR } } change_tag = ADR }
+	else_if = { limit = { country_definition = cd:AFG NOT = { exists = c:AFG } } change_tag = AFG }
+	else_if = { limit = { country_definition = cd:AFS NOT = { exists = c:AFS } } change_tag = AFS }
+	else_if = { limit = { country_definition = cd:AGC NOT = { exists = c:AGC } } change_tag = AGC }
+	else_if = { limit = { country_definition = cd:AGJ NOT = { exists = c:AGJ } } change_tag = AGJ }
+	else_if = { limit = { country_definition = cd:AHG NOT = { exists = c:AHG } } change_tag = AHG }
+	else_if = { limit = { country_definition = cd:AHU NOT = { exists = c:AHU } } change_tag = AHU }
+	else_if = { limit = { country_definition = cd:AIN NOT = { exists = c:AIN } } change_tag = AIN }
+	else_if = { limit = { country_definition = cd:AIR NOT = { exists = c:AIR } } change_tag = AIR }
+	else_if = { limit = { country_definition = cd:AIT NOT = { exists = c:AIT } } change_tag = AIT }
+	else_if = { limit = { country_definition = cd:AJJ NOT = { exists = c:AJJ } } change_tag = AJJ }
+	else_if = { limit = { country_definition = cd:AJR NOT = { exists = c:AJR } } change_tag = AJR }
+	else_if = { limit = { country_definition = cd:ALA NOT = { exists = c:ALA } } change_tag = ALA }
+	else_if = { limit = { country_definition = cd:ALB NOT = { exists = c:ALB } } change_tag = ALB }
+	else_if = { limit = { country_definition = cd:ALD NOT = { exists = c:ALD } } change_tag = ALD }
+	else_if = { limit = { country_definition = cd:ALI NOT = { exists = c:ALI } } change_tag = ALI }
+	else_if = { limit = { country_definition = cd:ALK NOT = { exists = c:ALK } } change_tag = ALK }
+	else_if = { limit = { country_definition = cd:ALT NOT = { exists = c:ALT } } change_tag = ALT }
+	else_if = { limit = { country_definition = cd:ALW NOT = { exists = c:ALW } } change_tag = ALW }
+	else_if = { limit = { country_definition = cd:AMZ NOT = { exists = c:AMZ } } change_tag = AMZ }
+	else_if = { limit = { country_definition = cd:ANH NOT = { exists = c:ANH } } change_tag = ANH }
+	else_if = { limit = { country_definition = cd:ANK NOT = { exists = c:ANK } } change_tag = ANK }
+	else_if = { limit = { country_definition = cd:ANL NOT = { exists = c:ANL } } change_tag = ANL }
+	else_if = { limit = { country_definition = cd:ANU NOT = { exists = c:ANU } } change_tag = ANU }
+	else_if = { limit = { country_definition = cd:APC NOT = { exists = c:APC } } change_tag = APC }
+	else_if = { limit = { country_definition = cd:ARA NOT = { exists = c:ARA } } change_tag = ARA }
+	else_if = { limit = { country_definition = cd:ARB NOT = { exists = c:ARB } } change_tag = ARB }
+	else_if = { limit = { country_definition = cd:ARG NOT = { exists = c:ARG } } change_tag = ARG }
+	else_if = { limit = { country_definition = cd:ARK NOT = { exists = c:ARK } } change_tag = ARK }
+	else_if = { limit = { country_definition = cd:ARM NOT = { exists = c:ARM } } change_tag = ARM }
+	else_if = { limit = { country_definition = cd:ARN NOT = { exists = c:ARN } } change_tag = ARN }
+	else_if = { limit = { country_definition = cd:ARP NOT = { exists = c:ARP } } change_tag = ARP }
+	else_if = { limit = { country_definition = cd:ARS NOT = { exists = c:ARS } } change_tag = ARS }
+	else_if = { limit = { country_definition = cd:ASA NOT = { exists = c:ASA } } change_tag = ASA }
+	else_if = { limit = { country_definition = cd:ASH NOT = { exists = c:ASH } } change_tag = ASH }
+	else_if = { limit = { country_definition = cd:ASM NOT = { exists = c:ASM } } change_tag = ASM }
+	else_if = { limit = { country_definition = cd:ASS NOT = { exists = c:ASS } } change_tag = ASS }
+	else_if = { limit = { country_definition = cd:ASU NOT = { exists = c:ASU } } change_tag = ASU }
+	else_if = { limit = { country_definition = cd:ATB NOT = { exists = c:ATB } } change_tag = ATB }
+	else_if = { limit = { country_definition = cd:ATL NOT = { exists = c:ATL } } change_tag = ATL }
+	else_if = { limit = { country_definition = cd:ATR NOT = { exists = c:ATR } } change_tag = ATR }
+	else_if = { limit = { country_definition = cd:AUL NOT = { exists = c:AUL } } change_tag = AUL }
+	else_if = { limit = { country_definition = cd:AUS NOT = { exists = c:AUS } } change_tag = AUS }
+	else_if = { limit = { country_definition = cd:AWA NOT = { exists = c:AWA } } change_tag = AWA }
+	else_if = { limit = { country_definition = cd:AWS NOT = { exists = c:AWS } } change_tag = AWS }
+	else_if = { limit = { country_definition = cd:AYI NOT = { exists = c:AYI } } change_tag = AYI }
+	else_if = { limit = { country_definition = cd:AYM NOT = { exists = c:AYM } } change_tag = AYM }
+	else_if = { limit = { country_definition = cd:AZB NOT = { exists = c:AZB } } change_tag = AZB }
+	else_if = { limit = { country_definition = cd:BAD NOT = { exists = c:BAD } } change_tag = BAD }
+	else_if = { limit = { country_definition = cd:BAG NOT = { exists = c:BAG } } change_tag = BAG }
+	else_if = { limit = { country_definition = cd:BAH NOT = { exists = c:BAH } } change_tag = BAH }
+	else_if = { limit = { country_definition = cd:BAL NOT = { exists = c:BAL } } change_tag = BAL }
+	else_if = { limit = { country_definition = cd:BAS NOT = { exists = c:BAS } } change_tag = BAS }
+	else_if = { limit = { country_definition = cd:BAV NOT = { exists = c:BAV } } change_tag = BAV }
+	else_if = { limit = { country_definition = cd:BCE NOT = { exists = c:BCE } } change_tag = BCE }
+	else_if = { limit = { country_definition = cd:BEI NOT = { exists = c:BEI } } change_tag = BEI }
+	else_if = { limit = { country_definition = cd:BEL NOT = { exists = c:BEL } } change_tag = BEL }
+	else_if = { limit = { country_definition = cd:BEN NOT = { exists = c:BEN } } change_tag = BEN }
+	else_if = { limit = { country_definition = cd:BER NOT = { exists = c:BER } } change_tag = BER }
+	else_if = { limit = { country_definition = cd:BGI NOT = { exists = c:BGI } } change_tag = BGI }
+	else_if = { limit = { country_definition = cd:BGL NOT = { exists = c:BGL } } change_tag = BGL }
+	else_if = { limit = { country_definition = cd:BGM NOT = { exists = c:BGM } } change_tag = BGM }
+	else_if = { limit = { country_definition = cd:BHI NOT = { exists = c:BHI } } change_tag = BHI }
+	else_if = { limit = { country_definition = cd:BHN NOT = { exists = c:BHN } } change_tag = BHN }
+	else_if = { limit = { country_definition = cd:BHO NOT = { exists = c:BHO } } change_tag = BHO }
+	else_if = { limit = { country_definition = cd:BHT NOT = { exists = c:BHT } } change_tag = BHT }
+	else_if = { limit = { country_definition = cd:BHU NOT = { exists = c:BHU } } change_tag = BHU }
+	else_if = { limit = { country_definition = cd:BHV NOT = { exists = c:BHV } } change_tag = BHV }
+	else_if = { limit = { country_definition = cd:BHW NOT = { exists = c:BHW } } change_tag = BHW }
+	else_if = { limit = { country_definition = cd:BIC NOT = { exists = c:BIC } } change_tag = BIC }
+	else_if = { limit = { country_definition = cd:BIH NOT = { exists = c:BIH } } change_tag = BIH }
+	else_if = { limit = { country_definition = cd:BIK NOT = { exists = c:BIK } } change_tag = BIK }
+	else_if = { limit = { country_definition = cd:BJA NOT = { exists = c:BJA } } change_tag = BJA }
+	else_if = { limit = { country_definition = cd:BKH NOT = { exists = c:BKH } } change_tag = BKH }
+	else_if = { limit = { country_definition = cd:BKR NOT = { exists = c:BKR } } change_tag = BKR }
+	else_if = { limit = { country_definition = cd:BLA NOT = { exists = c:BLA } } change_tag = BLA }
+	else_if = { limit = { country_definition = cd:BLE NOT = { exists = c:BLE } } change_tag = BLE }
+	else_if = { limit = { country_definition = cd:BLF NOT = { exists = c:BLF } } change_tag = BLF }
+	else_if = { limit = { country_definition = cd:BLG NOT = { exists = c:BLG } } change_tag = BLG }
+	else_if = { limit = { country_definition = cd:BLH NOT = { exists = c:BLH } } change_tag = BLH }
+	else_if = { limit = { country_definition = cd:BMB NOT = { exists = c:BMB } } change_tag = BMB }
+	else_if = { limit = { country_definition = cd:BMM NOT = { exists = c:BMM } } change_tag = BMM }
+	else_if = { limit = { country_definition = cd:BND NOT = { exists = c:BND } } change_tag = BND }
+	else_if = { limit = { country_definition = cd:BNG NOT = { exists = c:BNG } } change_tag = BNG }
+	else_if = { limit = { country_definition = cd:BNJ NOT = { exists = c:BNJ } } change_tag = BNJ }
+	else_if = { limit = { country_definition = cd:BNN NOT = { exists = c:BNN } } change_tag = BNN }
+	else_if = { limit = { country_definition = cd:BNT NOT = { exists = c:BNT } } change_tag = BNT }
+	else_if = { limit = { country_definition = cd:BNY NOT = { exists = c:BNY } } change_tag = BNY }
+	else_if = { limit = { country_definition = cd:BOB NOT = { exists = c:BOB } } change_tag = BOB }
+	else_if = { limit = { country_definition = cd:BOH NOT = { exists = c:BOH } } change_tag = BOH }
+	else_if = { limit = { country_definition = cd:BOL NOT = { exists = c:BOL } } change_tag = BOL }
+	else_if = { limit = { country_definition = cd:BOR NOT = { exists = c:BOR } } change_tag = BOR }
+	else_if = { limit = { country_definition = cd:BOS NOT = { exists = c:BOS } } change_tag = BOS }
+	else_if = { limit = { country_definition = cd:BRA NOT = { exists = c:BRA } } change_tag = BRA }
+	else_if = { limit = { country_definition = cd:BRD NOT = { exists = c:BRD } } change_tag = BRD }
+	else_if = { limit = { country_definition = cd:BRE NOT = { exists = c:BRE } } change_tag = BRE }
+	else_if = { limit = { country_definition = cd:BRG NOT = { exists = c:BRG } } change_tag = BRG }
+	else_if = { limit = { country_definition = cd:BRI NOT = { exists = c:BRI } } change_tag = BRI }
+	else_if = { limit = { country_definition = cd:BRK NOT = { exists = c:BRK } } change_tag = BRK }
+	else_if = { limit = { country_definition = cd:BRN NOT = { exists = c:BRN } } change_tag = BRN }
+	else_if = { limit = { country_definition = cd:BRU NOT = { exists = c:BRU } } change_tag = BRU }
+	else_if = { limit = { country_definition = cd:BRY NOT = { exists = c:BRY } } change_tag = BRY }
+	else_if = { limit = { country_definition = cd:BRZ NOT = { exists = c:BRZ } } change_tag = BRZ }
+	else_if = { limit = { country_definition = cd:BSS NOT = { exists = c:BSS } } change_tag = BSS }
+	else_if = { limit = { country_definition = cd:BST NOT = { exists = c:BST } } change_tag = BST }
+	else_if = { limit = { country_definition = cd:BTG NOT = { exists = c:BTG } } change_tag = BTG }
+	else_if = { limit = { country_definition = cd:BTN NOT = { exists = c:BTN } } change_tag = BTN }
+	else_if = { limit = { country_definition = cd:BUG NOT = { exists = c:BUG } } change_tag = BUG }
+	else_if = { limit = { country_definition = cd:BUK NOT = { exists = c:BUK } } change_tag = BUK }
+	else_if = { limit = { country_definition = cd:BUL NOT = { exists = c:BUL } } change_tag = BUL }
+	else_if = { limit = { country_definition = cd:BUN NOT = { exists = c:BUN } } change_tag = BUN }
+	else_if = { limit = { country_definition = cd:BUR NOT = { exists = c:BUR } } change_tag = BUR }
+	else_if = { limit = { country_definition = cd:BYE NOT = { exists = c:BYE } } change_tag = BYE }
+	else_if = { limit = { country_definition = cd:BYZ NOT = { exists = c:BYZ } } change_tag = BYZ }
+	else_if = { limit = { country_definition = cd:CAL NOT = { exists = c:CAL } } change_tag = CAL }
+	else_if = { limit = { country_definition = cd:CAM NOT = { exists = c:CAM } } change_tag = CAM }
+	else_if = { limit = { country_definition = cd:CAN NOT = { exists = c:CAN } } change_tag = CAN }
+	else_if = { limit = { country_definition = cd:CAR NOT = { exists = c:CAR } } change_tag = CAR }
+	else_if = { limit = { country_definition = cd:CAS NOT = { exists = c:CAS } } change_tag = CAS }
+	else_if = { limit = { country_definition = cd:CAT NOT = { exists = c:CAT } } change_tag = CAT }
+	else_if = { limit = { country_definition = cd:CAU NOT = { exists = c:CAU } } change_tag = CAU }
+	else_if = { limit = { country_definition = cd:CAY NOT = { exists = c:CAY } } change_tag = CAY }
+	else_if = { limit = { country_definition = cd:CCM NOT = { exists = c:CCM } } change_tag = CCM }
+	else_if = { limit = { country_definition = cd:CEY NOT = { exists = c:CEY } } change_tag = CEY }
+	else_if = { limit = { country_definition = cd:CHC NOT = { exists = c:CHC } } change_tag = CHC }
+	else_if = { limit = { country_definition = cd:CHE NOT = { exists = c:CHE } } change_tag = CHE }
+	else_if = { limit = { country_definition = cd:CHI NOT = { exists = c:CHI } } change_tag = CHI }
+	else_if = { limit = { country_definition = cd:CHK NOT = { exists = c:CHK } } change_tag = CHK }
+	else_if = { limit = { country_definition = cd:CHL NOT = { exists = c:CHL } } change_tag = CHL }
+	else_if = { limit = { country_definition = cd:CHP NOT = { exists = c:CHP } } change_tag = CHP }
+	else_if = { limit = { country_definition = cd:CHT NOT = { exists = c:CHT } } change_tag = CHT }
+	else_if = { limit = { country_definition = cd:CHV NOT = { exists = c:CHV } } change_tag = CHV }
+	else_if = { limit = { country_definition = cd:CHW NOT = { exists = c:CHW } } change_tag = CHW }
+	else_if = { limit = { country_definition = cd:CIR NOT = { exists = c:CIR } } change_tag = CIR }
+	else_if = { limit = { country_definition = cd:CKC NOT = { exists = c:CKC } } change_tag = CKC }
+	else_if = { limit = { country_definition = cd:CLI NOT = { exists = c:CLI } } change_tag = CLI }
+	else_if = { limit = { country_definition = cd:CLM NOT = { exists = c:CLM } } change_tag = CLM }
+	else_if = { limit = { country_definition = cd:CMB NOT = { exists = c:CMB } } change_tag = CMB }
+	else_if = { limit = { country_definition = cd:CMI NOT = { exists = c:CMI } } change_tag = CMI }
+	else_if = { limit = { country_definition = cd:CNW NOT = { exists = c:CNW } } change_tag = CNW }
+	else_if = { limit = { country_definition = cd:COB NOT = { exists = c:COB } } change_tag = COB }
+	else_if = { limit = { country_definition = cd:COC NOT = { exists = c:COC } } change_tag = COC }
+	else_if = { limit = { country_definition = cd:COL NOT = { exists = c:COL } } change_tag = COL }
+	else_if = { limit = { country_definition = cd:COM NOT = { exists = c:COM } } change_tag = COM }
+	else_if = { limit = { country_definition = cd:CON NOT = { exists = c:CON } } change_tag = CON }
+	else_if = { limit = { country_definition = cd:COO NOT = { exists = c:COO } } change_tag = COO }
+	else_if = { limit = { country_definition = cd:COR NOT = { exists = c:COR } } change_tag = COR }
+	else_if = { limit = { country_definition = cd:COS NOT = { exists = c:COS } } change_tag = COS }
+	else_if = { limit = { country_definition = cd:CRE NOT = { exists = c:CRE } } change_tag = CRE }
+	else_if = { limit = { country_definition = cd:CRI NOT = { exists = c:CRI } } change_tag = CRI }
+	else_if = { limit = { country_definition = cd:CRO NOT = { exists = c:CRO } } change_tag = CRO }
+	else_if = { limit = { country_definition = cd:CSA NOT = { exists = c:CSA } } change_tag = CSA }
+	else_if = { limit = { country_definition = cd:CSC NOT = { exists = c:CSC } } change_tag = CSC }
+	else_if = { limit = { country_definition = cd:CTF NOT = { exists = c:CTF } } change_tag = CTF }
+	else_if = { limit = { country_definition = cd:CTR NOT = { exists = c:CTR } } change_tag = CTR }
+	else_if = { limit = { country_definition = cd:CUB NOT = { exists = c:CUB } } change_tag = CUB }
+	else_if = { limit = { country_definition = cd:CYP NOT = { exists = c:CYP } } change_tag = CYP }
+	else_if = { limit = { country_definition = cd:CYR NOT = { exists = c:CYR } } change_tag = CYR }
+	else_if = { limit = { country_definition = cd:CZH NOT = { exists = c:CZH } } change_tag = CZH }
+	else_if = { limit = { country_definition = cd:D00 NOT = { exists = c:D00 } } change_tag = D00 }
+	else_if = { limit = { country_definition = cd:D01 NOT = { exists = c:D01 } } change_tag = D01 }
+	else_if = { limit = { country_definition = cd:D02 NOT = { exists = c:D02 } } change_tag = D02 }
+	else_if = { limit = { country_definition = cd:D03 NOT = { exists = c:D03 } } change_tag = D03 }
+	else_if = { limit = { country_definition = cd:D04 NOT = { exists = c:D04 } } change_tag = D04 }
+	else_if = { limit = { country_definition = cd:D05 NOT = { exists = c:D05 } } change_tag = D05 }
+	else_if = { limit = { country_definition = cd:D06 NOT = { exists = c:D06 } } change_tag = D06 }
+	else_if = { limit = { country_definition = cd:D07 NOT = { exists = c:D07 } } change_tag = D07 }
+	else_if = { limit = { country_definition = cd:D08 NOT = { exists = c:D08 } } change_tag = D08 }
+	else_if = { limit = { country_definition = cd:D09 NOT = { exists = c:D09 } } change_tag = D09 }
+	else_if = { limit = { country_definition = cd:D10 NOT = { exists = c:D10 } } change_tag = D10 }
+	else_if = { limit = { country_definition = cd:D11 NOT = { exists = c:D11 } } change_tag = D11 }
+	else_if = { limit = { country_definition = cd:D12 NOT = { exists = c:D12 } } change_tag = D12 }
+	else_if = { limit = { country_definition = cd:D13 NOT = { exists = c:D13 } } change_tag = D13 }
+	else_if = { limit = { country_definition = cd:D14 NOT = { exists = c:D14 } } change_tag = D14 }
+	else_if = { limit = { country_definition = cd:D15 NOT = { exists = c:D15 } } change_tag = D15 }
+	else_if = { limit = { country_definition = cd:D16 NOT = { exists = c:D16 } } change_tag = D16 }
+	else_if = { limit = { country_definition = cd:D17 NOT = { exists = c:D17 } } change_tag = D17 }
+	else_if = { limit = { country_definition = cd:D18 NOT = { exists = c:D18 } } change_tag = D18 }
+	else_if = { limit = { country_definition = cd:D19 NOT = { exists = c:D19 } } change_tag = D19 }
+	else_if = { limit = { country_definition = cd:D20 NOT = { exists = c:D20 } } change_tag = D20 }
+	else_if = { limit = { country_definition = cd:D21 NOT = { exists = c:D21 } } change_tag = D21 }
+	else_if = { limit = { country_definition = cd:D22 NOT = { exists = c:D22 } } change_tag = D22 }
+	else_if = { limit = { country_definition = cd:D23 NOT = { exists = c:D23 } } change_tag = D23 }
+	else_if = { limit = { country_definition = cd:D24 NOT = { exists = c:D24 } } change_tag = D24 }
+	else_if = { limit = { country_definition = cd:D25 NOT = { exists = c:D25 } } change_tag = D25 }
+	else_if = { limit = { country_definition = cd:D26 NOT = { exists = c:D26 } } change_tag = D26 }
+	else_if = { limit = { country_definition = cd:D27 NOT = { exists = c:D27 } } change_tag = D27 }
+	else_if = { limit = { country_definition = cd:D28 NOT = { exists = c:D28 } } change_tag = D28 }
+	else_if = { limit = { country_definition = cd:D29 NOT = { exists = c:D29 } } change_tag = D29 }
+	else_if = { limit = { country_definition = cd:D30 NOT = { exists = c:D30 } } change_tag = D30 }
+	else_if = { limit = { country_definition = cd:D31 NOT = { exists = c:D31 } } change_tag = D31 }
+	else_if = { limit = { country_definition = cd:D32 NOT = { exists = c:D32 } } change_tag = D32 }
+	else_if = { limit = { country_definition = cd:D33 NOT = { exists = c:D33 } } change_tag = D33 }
+	else_if = { limit = { country_definition = cd:D34 NOT = { exists = c:D34 } } change_tag = D34 }
+	else_if = { limit = { country_definition = cd:D35 NOT = { exists = c:D35 } } change_tag = D35 }
+	else_if = { limit = { country_definition = cd:D36 NOT = { exists = c:D36 } } change_tag = D36 }
+	else_if = { limit = { country_definition = cd:D37 NOT = { exists = c:D37 } } change_tag = D37 }
+	else_if = { limit = { country_definition = cd:D38 NOT = { exists = c:D38 } } change_tag = D38 }
+	else_if = { limit = { country_definition = cd:D39 NOT = { exists = c:D39 } } change_tag = D39 }
+	else_if = { limit = { country_definition = cd:D40 NOT = { exists = c:D40 } } change_tag = D40 }
+	else_if = { limit = { country_definition = cd:D41 NOT = { exists = c:D41 } } change_tag = D41 }
+	else_if = { limit = { country_definition = cd:D42 NOT = { exists = c:D42 } } change_tag = D42 }
+	else_if = { limit = { country_definition = cd:D43 NOT = { exists = c:D43 } } change_tag = D43 }
+	else_if = { limit = { country_definition = cd:D44 NOT = { exists = c:D44 } } change_tag = D44 }
+	else_if = { limit = { country_definition = cd:D45 NOT = { exists = c:D45 } } change_tag = D45 }
+	else_if = { limit = { country_definition = cd:D46 NOT = { exists = c:D46 } } change_tag = D46 }
+	else_if = { limit = { country_definition = cd:D47 NOT = { exists = c:D47 } } change_tag = D47 }
+	else_if = { limit = { country_definition = cd:D48 NOT = { exists = c:D48 } } change_tag = D48 }
+	else_if = { limit = { country_definition = cd:D49 NOT = { exists = c:D49 } } change_tag = D49 }
+	else_if = { limit = { country_definition = cd:D50 NOT = { exists = c:D50 } } change_tag = D50 }
+	else_if = { limit = { country_definition = cd:D51 NOT = { exists = c:D51 } } change_tag = D51 }
+	else_if = { limit = { country_definition = cd:D52 NOT = { exists = c:D52 } } change_tag = D52 }
+	else_if = { limit = { country_definition = cd:D53 NOT = { exists = c:D53 } } change_tag = D53 }
+	else_if = { limit = { country_definition = cd:D54 NOT = { exists = c:D54 } } change_tag = D54 }
+	else_if = { limit = { country_definition = cd:D55 NOT = { exists = c:D55 } } change_tag = D55 }
+	else_if = { limit = { country_definition = cd:D56 NOT = { exists = c:D56 } } change_tag = D56 }
+	else_if = { limit = { country_definition = cd:D57 NOT = { exists = c:D57 } } change_tag = D57 }
+	else_if = { limit = { country_definition = cd:D58 NOT = { exists = c:D58 } } change_tag = D58 }
+	else_if = { limit = { country_definition = cd:D59 NOT = { exists = c:D59 } } change_tag = D59 }
+	else_if = { limit = { country_definition = cd:D60 NOT = { exists = c:D60 } } change_tag = D60 }
+	else_if = { limit = { country_definition = cd:D61 NOT = { exists = c:D61 } } change_tag = D61 }
+	else_if = { limit = { country_definition = cd:D62 NOT = { exists = c:D62 } } change_tag = D62 }
+	else_if = { limit = { country_definition = cd:D63 NOT = { exists = c:D63 } } change_tag = D63 }
+	else_if = { limit = { country_definition = cd:D64 NOT = { exists = c:D64 } } change_tag = D64 }
+	else_if = { limit = { country_definition = cd:D65 NOT = { exists = c:D65 } } change_tag = D65 }
+	else_if = { limit = { country_definition = cd:D66 NOT = { exists = c:D66 } } change_tag = D66 }
+	else_if = { limit = { country_definition = cd:D67 NOT = { exists = c:D67 } } change_tag = D67 }
+	else_if = { limit = { country_definition = cd:D68 NOT = { exists = c:D68 } } change_tag = D68 }
+	else_if = { limit = { country_definition = cd:D69 NOT = { exists = c:D69 } } change_tag = D69 }
+	else_if = { limit = { country_definition = cd:D70 NOT = { exists = c:D70 } } change_tag = D70 }
+	else_if = { limit = { country_definition = cd:D71 NOT = { exists = c:D71 } } change_tag = D71 }
+	else_if = { limit = { country_definition = cd:D72 NOT = { exists = c:D72 } } change_tag = D72 }
+	else_if = { limit = { country_definition = cd:D73 NOT = { exists = c:D73 } } change_tag = D73 }
+	else_if = { limit = { country_definition = cd:D74 NOT = { exists = c:D74 } } change_tag = D74 }
+	else_if = { limit = { country_definition = cd:D75 NOT = { exists = c:D75 } } change_tag = D75 }
+	else_if = { limit = { country_definition = cd:D76 NOT = { exists = c:D76 } } change_tag = D76 }
+	else_if = { limit = { country_definition = cd:D77 NOT = { exists = c:D77 } } change_tag = D77 }
+	else_if = { limit = { country_definition = cd:D78 NOT = { exists = c:D78 } } change_tag = D78 }
+	else_if = { limit = { country_definition = cd:D79 NOT = { exists = c:D79 } } change_tag = D79 }
+	else_if = { limit = { country_definition = cd:D80 NOT = { exists = c:D80 } } change_tag = D80 }
+	else_if = { limit = { country_definition = cd:D81 NOT = { exists = c:D81 } } change_tag = D81 }
+	else_if = { limit = { country_definition = cd:D82 NOT = { exists = c:D82 } } change_tag = D82 }
+	else_if = { limit = { country_definition = cd:D83 NOT = { exists = c:D83 } } change_tag = D83 }
+	else_if = { limit = { country_definition = cd:D84 NOT = { exists = c:D84 } } change_tag = D84 }
+	else_if = { limit = { country_definition = cd:D85 NOT = { exists = c:D85 } } change_tag = D85 }
+	else_if = { limit = { country_definition = cd:D86 NOT = { exists = c:D86 } } change_tag = D86 }
+	else_if = { limit = { country_definition = cd:D87 NOT = { exists = c:D87 } } change_tag = D87 }
+	else_if = { limit = { country_definition = cd:D88 NOT = { exists = c:D88 } } change_tag = D88 }
+	else_if = { limit = { country_definition = cd:D89 NOT = { exists = c:D89 } } change_tag = D89 }
+	else_if = { limit = { country_definition = cd:D90 NOT = { exists = c:D90 } } change_tag = D90 }
+	else_if = { limit = { country_definition = cd:D91 NOT = { exists = c:D91 } } change_tag = D91 }
+	else_if = { limit = { country_definition = cd:D92 NOT = { exists = c:D92 } } change_tag = D92 }
+	else_if = { limit = { country_definition = cd:D93 NOT = { exists = c:D93 } } change_tag = D93 }
+	else_if = { limit = { country_definition = cd:D94 NOT = { exists = c:D94 } } change_tag = D94 }
+	else_if = { limit = { country_definition = cd:D95 NOT = { exists = c:D95 } } change_tag = D95 }
+	else_if = { limit = { country_definition = cd:D96 NOT = { exists = c:D96 } } change_tag = D96 }
+	else_if = { limit = { country_definition = cd:D97 NOT = { exists = c:D97 } } change_tag = D97 }
+	else_if = { limit = { country_definition = cd:D98 NOT = { exists = c:D98 } } change_tag = D98 }
+	else_if = { limit = { country_definition = cd:D99 NOT = { exists = c:D99 } } change_tag = D99 }
+	else_if = { limit = { country_definition = cd:DAG NOT = { exists = c:DAG } } change_tag = DAG }
+	else_if = { limit = { country_definition = cd:DAH NOT = { exists = c:DAH } } change_tag = DAH }
+	else_if = { limit = { country_definition = cd:DAI NOT = { exists = c:DAI } } change_tag = DAI }
+	else_if = { limit = { country_definition = cd:DAK NOT = { exists = c:DAK } } change_tag = DAK }
+	else_if = { limit = { country_definition = cd:DAY NOT = { exists = c:DAY } } change_tag = DAY }
+	else_if = { limit = { country_definition = cd:DEI NOT = { exists = c:DEI } } change_tag = DEI }
+	else_if = { limit = { country_definition = cd:DEN NOT = { exists = c:DEN } } change_tag = DEN }
+	else_if = { limit = { country_definition = cd:DES NOT = { exists = c:DES } } change_tag = DES }
+	else_if = { limit = { country_definition = cd:DFR NOT = { exists = c:DFR } } change_tag = DFR }
+	else_if = { limit = { country_definition = cd:DFT NOT = { exists = c:DFT } } change_tag = DFT }
+	else_if = { limit = { country_definition = cd:DGR NOT = { exists = c:DGR } } change_tag = DGR }
+	else_if = { limit = { country_definition = cd:DHA NOT = { exists = c:DHA } } change_tag = DHA }
+	else_if = { limit = { country_definition = cd:DIN NOT = { exists = c:DIN } } change_tag = DIN }
+	else_if = { limit = { country_definition = cd:DIO NOT = { exists = c:DIO } } change_tag = DIO }
+	else_if = { limit = { country_definition = cd:DIR NOT = { exists = c:DIR } } change_tag = DIR }
+	else_if = { limit = { country_definition = cd:DKT NOT = { exists = c:DKT } } change_tag = DKT }
+	else_if = { limit = { country_definition = cd:DLA NOT = { exists = c:DLA } } change_tag = DLA }
+	else_if = { limit = { country_definition = cd:DLM NOT = { exists = c:DLM } } change_tag = DLM }
+	else_if = { limit = { country_definition = cd:DNK NOT = { exists = c:DNK } } change_tag = DNK }
+	else_if = { limit = { country_definition = cd:DOM NOT = { exists = c:DOM } } change_tag = DOM }
+	else_if = { limit = { country_definition = cd:DON NOT = { exists = c:DON } } change_tag = DON }
+	else_if = { limit = { country_definition = cd:DRA NOT = { exists = c:DRA } } change_tag = DRA }
+	else_if = { limit = { country_definition = cd:DZG NOT = { exists = c:DZG } } change_tag = DZG }
+	else_if = { limit = { country_definition = cd:ECU NOT = { exists = c:ECU } } change_tag = ECU }
+	else_if = { limit = { country_definition = cd:EDE NOT = { exists = c:EDE } } change_tag = EDE }
+	else_if = { limit = { country_definition = cd:EGY NOT = { exists = c:EGY } } change_tag = EGY }
+	else_if = { limit = { country_definition = cd:ELS NOT = { exists = c:ELS } } change_tag = ELS }
+	else_if = { limit = { country_definition = cd:ENG NOT = { exists = c:ENG } } change_tag = ENG }
+	else_if = { limit = { country_definition = cd:EOT NOT = { exists = c:EOT } } change_tag = EOT }
+	else_if = { limit = { country_definition = cd:EQT NOT = { exists = c:EQT } } change_tag = EQT }
+	else_if = { limit = { country_definition = cd:EQU NOT = { exists = c:EQU } } change_tag = EQU }
+	else_if = { limit = { country_definition = cd:EST NOT = { exists = c:EST } } change_tag = EST }
+	else_if = { limit = { country_definition = cd:ETH NOT = { exists = c:ETH } } change_tag = ETH }
+	else_if = { limit = { country_definition = cd:EWE NOT = { exists = c:EWE } } change_tag = EWE }
+	else_if = { limit = { country_definition = cd:EZO NOT = { exists = c:EZO } } change_tag = EZO }
+	else_if = { limit = { country_definition = cd:FER NOT = { exists = c:FER } } change_tag = FER }
+	else_if = { limit = { country_definition = cd:FIN NOT = { exists = c:FIN } } change_tag = FIN }
+	else_if = { limit = { country_definition = cd:FJI NOT = { exists = c:FJI } } change_tag = FJI }
+	else_if = { limit = { country_definition = cd:FLA NOT = { exists = c:FLA } } change_tag = FLA }
+	else_if = { limit = { country_definition = cd:FLR NOT = { exists = c:FLR } } change_tag = FLR }
+	else_if = { limit = { country_definition = cd:FND NOT = { exists = c:FND } } change_tag = FND }
+	else_if = { limit = { country_definition = cd:FNG NOT = { exists = c:FNG } } change_tag = FNG }
+	else_if = { limit = { country_definition = cd:FRA NOT = { exists = c:FRA } } change_tag = FRA }
+	else_if = { limit = { country_definition = cd:FRM NOT = { exists = c:FRM } } change_tag = FRM }
+	else_if = { limit = { country_definition = cd:FRS NOT = { exists = c:FRS } } change_tag = FRS }
+	else_if = { limit = { country_definition = cd:FSA NOT = { exists = c:FSA } } change_tag = FSA }
+	else_if = { limit = { country_definition = cd:FTJ NOT = { exists = c:FTJ } } change_tag = FTJ }
+	else_if = { limit = { country_definition = cd:FTR NOT = { exists = c:FTR } } change_tag = FTR }
+	else_if = { limit = { country_definition = cd:FZN NOT = { exists = c:FZN } } change_tag = FZN }
+	else_if = { limit = { country_definition = cd:GAL NOT = { exists = c:GAL } } change_tag = GAL }
+	else_if = { limit = { country_definition = cd:GAO NOT = { exists = c:GAO } } change_tag = GAO }
+	else_if = { limit = { country_definition = cd:GAR NOT = { exists = c:GAR } } change_tag = GAR }
+	else_if = { limit = { country_definition = cd:GBR NOT = { exists = c:GBR } } change_tag = GBR }
+	else_if = { limit = { country_definition = cd:GCO NOT = { exists = c:GCO } } change_tag = GCO }
+	else_if = { limit = { country_definition = cd:GEO NOT = { exists = c:GEO } } change_tag = GEO }
+	else_if = { limit = { country_definition = cd:GER NOT = { exists = c:GER } } change_tag = GER }
+	else_if = { limit = { country_definition = cd:GGO NOT = { exists = c:GGO } } change_tag = GGO }
+	else_if = { limit = { country_definition = cd:GJM NOT = { exists = c:GJM } } change_tag = GJM }
+	else_if = { limit = { country_definition = cd:GLD NOT = { exists = c:GLD } } change_tag = GLD }
+	else_if = { limit = { country_definition = cd:GLI NOT = { exists = c:GLI } } change_tag = GLI }
+	else_if = { limit = { country_definition = cd:GNG NOT = { exists = c:GNG } } change_tag = GNG }
+	else_if = { limit = { country_definition = cd:GNI NOT = { exists = c:GNI } } change_tag = GNI }
+	else_if = { limit = { country_definition = cd:GRE NOT = { exists = c:GRE } } change_tag = GRE }
+	else_if = { limit = { country_definition = cd:GRG NOT = { exists = c:GRG } } change_tag = GRG }
+	else_if = { limit = { country_definition = cd:GRI NOT = { exists = c:GRI } } change_tag = GRI }
+	else_if = { limit = { country_definition = cd:GRN NOT = { exists = c:GRN } } change_tag = GRN }
+	else_if = { limit = { country_definition = cd:GUA NOT = { exists = c:GUA } } change_tag = GUA }
+	else_if = { limit = { country_definition = cd:GUI NOT = { exists = c:GUI } } change_tag = GUI }
+	else_if = { limit = { country_definition = cd:GUJ NOT = { exists = c:GUJ } } change_tag = GUJ }
+	else_if = { limit = { country_definition = cd:GWA NOT = { exists = c:GWA } } change_tag = GWA }
+	else_if = { limit = { country_definition = cd:GZA NOT = { exists = c:GZA } } change_tag = GZA }
+	else_if = { limit = { country_definition = cd:HAI NOT = { exists = c:HAI } } change_tag = HAI }
+	else_if = { limit = { country_definition = cd:HAM NOT = { exists = c:HAM } } change_tag = HAM }
+	else_if = { limit = { country_definition = cd:HAN NOT = { exists = c:HAN } } change_tag = HAN }
+	else_if = { limit = { country_definition = cd:HAR NOT = { exists = c:HAR } } change_tag = HAR }
+	else_if = { limit = { country_definition = cd:HAU NOT = { exists = c:HAU } } change_tag = HAU }
+	else_if = { limit = { country_definition = cd:HAW NOT = { exists = c:HAW } } change_tag = HAW }
+	else_if = { limit = { country_definition = cd:HBC NOT = { exists = c:HBC } } change_tag = HBC }
+	else_if = { limit = { country_definition = cd:HDJ NOT = { exists = c:HDJ } } change_tag = HDJ }
+	else_if = { limit = { country_definition = cd:HDY NOT = { exists = c:HDY } } change_tag = HDY }
+	else_if = { limit = { country_definition = cd:HEK NOT = { exists = c:HEK } } change_tag = HEK }
+	else_if = { limit = { country_definition = cd:HER NOT = { exists = c:HER } } change_tag = HER }
+	else_if = { limit = { country_definition = cd:HES NOT = { exists = c:HES } } change_tag = HES }
+	else_if = { limit = { country_definition = cd:HHE NOT = { exists = c:HHE } } change_tag = HHE }
+	else_if = { limit = { country_definition = cd:HLA NOT = { exists = c:HLA } } change_tag = HLA }
+	else_if = { limit = { country_definition = cd:HMB NOT = { exists = c:HMB } } change_tag = HMB }
+	else_if = { limit = { country_definition = cd:HNA NOT = { exists = c:HNA } } change_tag = HNA }
+	else_if = { limit = { country_definition = cd:HND NOT = { exists = c:HND } } change_tag = HND }
+	else_if = { limit = { country_definition = cd:HOB NOT = { exists = c:HOB } } change_tag = HOB }
+	else_if = { limit = { country_definition = cd:HOH NOT = { exists = c:HOH } } change_tag = HOH }
+	else_if = { limit = { country_definition = cd:HOL NOT = { exists = c:HOL } } change_tag = HOL }
+	else_if = { limit = { country_definition = cd:HON NOT = { exists = c:HON } } change_tag = HON }
+	else_if = { limit = { country_definition = cd:HRE NOT = { exists = c:HRE } } change_tag = HRE }
+	else_if = { limit = { country_definition = cd:HRO NOT = { exists = c:HRO } } change_tag = HRO }
+	else_if = { limit = { country_definition = cd:HTH NOT = { exists = c:HTH } } change_tag = HTH }
+	else_if = { limit = { country_definition = cd:HUN NOT = { exists = c:HUN } } change_tag = HUN }
+	else_if = { limit = { country_definition = cd:HYD NOT = { exists = c:HYD } } change_tag = HYD }
+	else_if = { limit = { country_definition = cd:HZA NOT = { exists = c:HZA } } change_tag = HZA }
+	else_if = { limit = { country_definition = cd:HZJ NOT = { exists = c:HZJ } } change_tag = HZJ }
+	else_if = { limit = { country_definition = cd:HZN NOT = { exists = c:HZN } } change_tag = HZN }
+	else_if = { limit = { country_definition = cd:HZY NOT = { exists = c:HZY } } change_tag = HZY }
+	else_if = { limit = { country_definition = cd:IBE NOT = { exists = c:IBE } } change_tag = IBE }
+	else_if = { limit = { country_definition = cd:IBL NOT = { exists = c:IBL } } change_tag = IBL }
+	else_if = { limit = { country_definition = cd:IBO NOT = { exists = c:IBO } } change_tag = IBO }
+	else_if = { limit = { country_definition = cd:ICL NOT = { exists = c:ICL } } change_tag = ICL }
+	else_if = { limit = { country_definition = cd:IDA NOT = { exists = c:IDA } } change_tag = IDA }
+	else_if = { limit = { country_definition = cd:IDN NOT = { exists = c:IDN } } change_tag = IDN }
+	else_if = { limit = { country_definition = cd:IDS NOT = { exists = c:IDS } } change_tag = IDS }
+	else_if = { limit = { country_definition = cd:IND NOT = { exists = c:IND } } change_tag = IND }
+	else_if = { limit = { country_definition = cd:ION NOT = { exists = c:ION } } change_tag = ION }
+	else_if = { limit = { country_definition = cd:IQU NOT = { exists = c:IQU } } change_tag = IQU }
+	else_if = { limit = { country_definition = cd:IRC NOT = { exists = c:IRC } } change_tag = IRC }
+	else_if = { limit = { country_definition = cd:IRE NOT = { exists = c:IRE } } change_tag = IRE }
+	else_if = { limit = { country_definition = cd:IRO NOT = { exists = c:IRO } } change_tag = IRO }
+	else_if = { limit = { country_definition = cd:IRQ NOT = { exists = c:IRQ } } change_tag = IRQ }
+	else_if = { limit = { country_definition = cd:ISQ NOT = { exists = c:ISQ } } change_tag = ISQ }
+	else_if = { limit = { country_definition = cd:ISR NOT = { exists = c:ISR } } change_tag = ISR }
+	else_if = { limit = { country_definition = cd:ITA NOT = { exists = c:ITA } } change_tag = ITA }
+	else_if = { limit = { country_definition = cd:IUS NOT = { exists = c:IUS } } change_tag = IUS }
+	else_if = { limit = { country_definition = cd:JAB NOT = { exists = c:JAB } } change_tag = JAB }
+	else_if = { limit = { country_definition = cd:JAI NOT = { exists = c:JAI } } change_tag = JAI }
+	else_if = { limit = { country_definition = cd:JAM NOT = { exists = c:JAM } } change_tag = JAM }
+	else_if = { limit = { country_definition = cd:JAN NOT = { exists = c:JAN } } change_tag = JAN }
+	else_if = { limit = { country_definition = cd:JAP NOT = { exists = c:JAP } } change_tag = JAP }
+	else_if = { limit = { country_definition = cd:JAS NOT = { exists = c:JAS } } change_tag = JAS }
+	else_if = { limit = { country_definition = cd:JAV NOT = { exists = c:JAV } } change_tag = JAV }
+	else_if = { limit = { country_definition = cd:JEY NOT = { exists = c:JEY } } change_tag = JEY }
+	else_if = { limit = { country_definition = cd:JHN NOT = { exists = c:JHN } } change_tag = JHN }
+	else_if = { limit = { country_definition = cd:JLF NOT = { exists = c:JLF } } change_tag = JLF }
+	else_if = { limit = { country_definition = cd:JMB NOT = { exists = c:JMB } } change_tag = JMB }
+	else_if = { limit = { country_definition = cd:JOD NOT = { exists = c:JOD } } change_tag = JOD }
+	else_if = { limit = { country_definition = cd:JOH NOT = { exists = c:JOH } } change_tag = JOH }
+	else_if = { limit = { country_definition = cd:JUN NOT = { exists = c:JUN } } change_tag = JUN }
+	else_if = { limit = { country_definition = cd:KAB NOT = { exists = c:KAB } } change_tag = KAB }
+	else_if = { limit = { country_definition = cd:KAF NOT = { exists = c:KAF } } change_tag = KAF }
+	else_if = { limit = { country_definition = cd:KAL NOT = { exists = c:KAL } } change_tag = KAL }
+	else_if = { limit = { country_definition = cd:KAN NOT = { exists = c:KAN } } change_tag = KAN }
+	else_if = { limit = { country_definition = cd:KAS NOT = { exists = c:KAS } } change_tag = KAS }
+	else_if = { limit = { country_definition = cd:KAT NOT = { exists = c:KAT } } change_tag = KAT }
+	else_if = { limit = { country_definition = cd:KAZ NOT = { exists = c:KAZ } } change_tag = KAZ }
+	else_if = { limit = { country_definition = cd:KBA NOT = { exists = c:KBA } } change_tag = KBA }
+	else_if = { limit = { country_definition = cd:KBD NOT = { exists = c:KBD } } change_tag = KBD }
+	else_if = { limit = { country_definition = cd:KBU NOT = { exists = c:KBU } } change_tag = KBU }
+	else_if = { limit = { country_definition = cd:KFA NOT = { exists = c:KFA } } change_tag = KFA }
+	else_if = { limit = { country_definition = cd:KHI NOT = { exists = c:KHI } } change_tag = KHI }
+	else_if = { limit = { country_definition = cd:KHM NOT = { exists = c:KHM } } change_tag = KHM }
+	else_if = { limit = { country_definition = cd:KHN NOT = { exists = c:KHN } } change_tag = KHN }
+	else_if = { limit = { country_definition = cd:KHP NOT = { exists = c:KHP } } change_tag = KHP }
+	else_if = { limit = { country_definition = cd:KHR NOT = { exists = c:KHR } } change_tag = KHR }
+	else_if = { limit = { country_definition = cd:KKI NOT = { exists = c:KKI } } change_tag = KKI }
+	else_if = { limit = { country_definition = cd:KKY NOT = { exists = c:KKY } } change_tag = KKY }
+	else_if = { limit = { country_definition = cd:KLM NOT = { exists = c:KLM } } change_tag = KLM }
+	else_if = { limit = { country_definition = cd:KLO NOT = { exists = c:KLO } } change_tag = KLO }
+	else_if = { limit = { country_definition = cd:KLT NOT = { exists = c:KLT } } change_tag = KLT }
+	else_if = { limit = { country_definition = cd:KMC NOT = { exists = c:KMC } } change_tag = KMC }
+	else_if = { limit = { country_definition = cd:KNG NOT = { exists = c:KNG } } change_tag = KNG }
+	else_if = { limit = { country_definition = cd:KNK NOT = { exists = c:KNK } } change_tag = KNK }
+	else_if = { limit = { country_definition = cd:KNO NOT = { exists = c:KNO } } change_tag = KNO }
+	else_if = { limit = { country_definition = cd:KNT NOT = { exists = c:KNT } } change_tag = KNT }
+	else_if = { limit = { country_definition = cd:KOK NOT = { exists = c:KOK } } change_tag = KOK }
+	else_if = { limit = { country_definition = cd:KON NOT = { exists = c:KON } } change_tag = KON }
+	else_if = { limit = { country_definition = cd:KOR NOT = { exists = c:KOR } } change_tag = KOR }
+	else_if = { limit = { country_definition = cd:KOT NOT = { exists = c:KOT } } change_tag = KOT }
+	else_if = { limit = { country_definition = cd:KPR NOT = { exists = c:KPR } } change_tag = KPR }
+	else_if = { limit = { country_definition = cd:KRA NOT = { exists = c:KRA } } change_tag = KRA }
+	else_if = { limit = { country_definition = cd:KRG NOT = { exists = c:KRG } } change_tag = KRG }
+	else_if = { limit = { country_definition = cd:KRL NOT = { exists = c:KRL } } change_tag = KRL }
+	else_if = { limit = { country_definition = cd:KRN NOT = { exists = c:KRN } } change_tag = KRN }
+	else_if = { limit = { country_definition = cd:KRT NOT = { exists = c:KRT } } change_tag = KRT }
+	else_if = { limit = { country_definition = cd:KRU NOT = { exists = c:KRU } } change_tag = KRU }
+	else_if = { limit = { country_definition = cd:KSN NOT = { exists = c:KSN } } change_tag = KSN }
+	else_if = { limit = { country_definition = cd:KSS NOT = { exists = c:KSS } } change_tag = KSS }
+	else_if = { limit = { country_definition = cd:KTI NOT = { exists = c:KTI } } change_tag = KTI }
+	else_if = { limit = { country_definition = cd:KUK NOT = { exists = c:KUK } } change_tag = KUK }
+	else_if = { limit = { country_definition = cd:KUN NOT = { exists = c:KUN } } change_tag = KUN }
+	else_if = { limit = { country_definition = cd:KUR NOT = { exists = c:KUR } } change_tag = KUR }
+	else_if = { limit = { country_definition = cd:KUT NOT = { exists = c:KUT } } change_tag = KUT }
+	else_if = { limit = { country_definition = cd:KYR NOT = { exists = c:KYR } } change_tag = KYR }
+	else_if = { limit = { country_definition = cd:KZH NOT = { exists = c:KZH } } change_tag = KZH }
+	else_if = { limit = { country_definition = cd:KZM NOT = { exists = c:KZM } } change_tag = KZM }
+	else_if = { limit = { country_definition = cd:LAD NOT = { exists = c:LAD } } change_tag = LAD }
+	else_if = { limit = { country_definition = cd:LAH NOT = { exists = c:LAH } } change_tag = LAH }
+	else_if = { limit = { country_definition = cd:LAN NOT = { exists = c:LAN } } change_tag = LAN }
+	else_if = { limit = { country_definition = cd:LAO NOT = { exists = c:LAO } } change_tag = LAO }
+	else_if = { limit = { country_definition = cd:LAT NOT = { exists = c:LAT } } change_tag = LAT }
+	else_if = { limit = { country_definition = cd:LBA NOT = { exists = c:LBA } } change_tag = LBA }
+	else_if = { limit = { country_definition = cd:LBL NOT = { exists = c:LBL } } change_tag = LBL }
+	else_if = { limit = { country_definition = cd:LBY NOT = { exists = c:LBY } } change_tag = LBY }
+	else_if = { limit = { country_definition = cd:LEB NOT = { exists = c:LEB } } change_tag = LEB }
+	else_if = { limit = { country_definition = cd:LEO NOT = { exists = c:LEO } } change_tag = LEO }
+	else_if = { limit = { country_definition = cd:LGA NOT = { exists = c:LGA } } change_tag = LGA }
+	else_if = { limit = { country_definition = cd:LIB NOT = { exists = c:LIB } } change_tag = LIB }
+	else_if = { limit = { country_definition = cd:LIM NOT = { exists = c:LIM } } change_tag = LIM }
+	else_if = { limit = { country_definition = cd:LIP NOT = { exists = c:LIP } } change_tag = LIP }
+	else_if = { limit = { country_definition = cd:LIT NOT = { exists = c:LIT } } change_tag = LIT }
+	else_if = { limit = { country_definition = cd:LKT NOT = { exists = c:LKT } } change_tag = LKT }
+	else_if = { limit = { country_definition = cd:LMW NOT = { exists = c:LMW } } change_tag = LMW }
+	else_if = { limit = { country_definition = cd:LND NOT = { exists = c:LND } } change_tag = LND }
+	else_if = { limit = { country_definition = cd:LNG NOT = { exists = c:LNG } } change_tag = LNG }
+	else_if = { limit = { country_definition = cd:LOM NOT = { exists = c:LOM } } change_tag = LOM }
+	else_if = { limit = { country_definition = cd:LOU NOT = { exists = c:LOU } } change_tag = LOU }
+	else_if = { limit = { country_definition = cd:LUA NOT = { exists = c:LUA } } change_tag = LUA }
+	else_if = { limit = { country_definition = cd:LUB NOT = { exists = c:LUB } } change_tag = LUB }
+	else_if = { limit = { country_definition = cd:LUC NOT = { exists = c:LUC } } change_tag = LUC }
+	else_if = { limit = { country_definition = cd:LUO NOT = { exists = c:LUO } } change_tag = LUO }
+	else_if = { limit = { country_definition = cd:LUR NOT = { exists = c:LUR } } change_tag = LUR }
+	else_if = { limit = { country_definition = cd:LUX NOT = { exists = c:LUX } } change_tag = LUX }
+	else_if = { limit = { country_definition = cd:LZH NOT = { exists = c:LZH } } change_tag = LZH }
+	else_if = { limit = { country_definition = cd:LZO NOT = { exists = c:LZO } } change_tag = LZO }
+	else_if = { limit = { country_definition = cd:MAD NOT = { exists = c:MAD } } change_tag = MAD }
+	else_if = { limit = { country_definition = cd:MAH NOT = { exists = c:MAH } } change_tag = MAH }
+	else_if = { limit = { country_definition = cd:MAI NOT = { exists = c:MAI } } change_tag = MAI }
+	else_if = { limit = { country_definition = cd:MAK NOT = { exists = c:MAK } } change_tag = MAK }
+	else_if = { limit = { country_definition = cd:MAL NOT = { exists = c:MAL } } change_tag = MAL }
+	else_if = { limit = { country_definition = cd:MAS NOT = { exists = c:MAS } } change_tag = MAS }
+	else_if = { limit = { country_definition = cd:MAY NOT = { exists = c:MAY } } change_tag = MAY }
+	else_if = { limit = { country_definition = cd:MAZ NOT = { exists = c:MAZ } } change_tag = MAZ }
+	else_if = { limit = { country_definition = cd:MBS NOT = { exists = c:MBS } } change_tag = MBS }
+	else_if = { limit = { country_definition = cd:MCH NOT = { exists = c:MCH } } change_tag = MCH }
+	else_if = { limit = { country_definition = cd:MCO NOT = { exists = c:MCO } } change_tag = MCO }
+	else_if = { limit = { country_definition = cd:MCR NOT = { exists = c:MCR } } change_tag = MCR }
+	else_if = { limit = { country_definition = cd:MDK NOT = { exists = c:MDK } } change_tag = MDK }
+	else_if = { limit = { country_definition = cd:MEC NOT = { exists = c:MEC } } change_tag = MEC }
+	else_if = { limit = { country_definition = cd:MEI NOT = { exists = c:MEI } } change_tag = MEI }
+	else_if = { limit = { country_definition = cd:MEW NOT = { exists = c:MEW } } change_tag = MEW }
+	else_if = { limit = { country_definition = cd:MEX NOT = { exists = c:MEX } } change_tag = MEX }
+	else_if = { limit = { country_definition = cd:MGB NOT = { exists = c:MGB } } change_tag = MGB }
+	else_if = { limit = { country_definition = cd:MGD NOT = { exists = c:MGD } } change_tag = MGD }
+	else_if = { limit = { country_definition = cd:MGH NOT = { exists = c:MGH } } change_tag = MGH }
+	else_if = { limit = { country_definition = cd:MGL NOT = { exists = c:MGL } } change_tag = MGL }
+	else_if = { limit = { country_definition = cd:MHR NOT = { exists = c:MHR } } change_tag = MHR }
+	else_if = { limit = { country_definition = cd:MJK NOT = { exists = c:MJK } } change_tag = MJK }
+	else_if = { limit = { country_definition = cd:MJT NOT = { exists = c:MJT } } change_tag = MJT }
+	else_if = { limit = { country_definition = cd:MKT NOT = { exists = c:MKT } } change_tag = MKT }
+	else_if = { limit = { country_definition = cd:MKU NOT = { exists = c:MKU } } change_tag = MKU }
+	else_if = { limit = { country_definition = cd:MLD NOT = { exists = c:MLD } } change_tag = MLD }
+	else_if = { limit = { country_definition = cd:MLT NOT = { exists = c:MLT } } change_tag = MLT }
+	else_if = { limit = { country_definition = cd:MNB NOT = { exists = c:MNB } } change_tag = MNB }
+	else_if = { limit = { country_definition = cd:MNC NOT = { exists = c:MNC } } change_tag = MNC }
+	else_if = { limit = { country_definition = cd:MND NOT = { exists = c:MND } } change_tag = MND }
+	else_if = { limit = { country_definition = cd:MNG NOT = { exists = c:MNG } } change_tag = MNG }
+	else_if = { limit = { country_definition = cd:MNL NOT = { exists = c:MNL } } change_tag = MNL }
+	else_if = { limit = { country_definition = cd:MNP NOT = { exists = c:MNP } } change_tag = MNP }
+	else_if = { limit = { country_definition = cd:MOD NOT = { exists = c:MOD } } change_tag = MOD }
+	else_if = { limit = { country_definition = cd:MOL NOT = { exists = c:MOL } } change_tag = MOL }
+	else_if = { limit = { country_definition = cd:MON NOT = { exists = c:MON } } change_tag = MON }
+	else_if = { limit = { country_definition = cd:MOR NOT = { exists = c:MOR } } change_tag = MOR }
+	else_if = { limit = { country_definition = cd:MOS NOT = { exists = c:MOS } } change_tag = MOS }
+	else_if = { limit = { country_definition = cd:MPH NOT = { exists = c:MPH } } change_tag = MPH }
+	else_if = { limit = { country_definition = cd:MRD NOT = { exists = c:MRD } } change_tag = MRD }
+	else_if = { limit = { country_definition = cd:MRI NOT = { exists = c:MRI } } change_tag = MRI }
+	else_if = { limit = { country_definition = cd:MRV NOT = { exists = c:MRV } } change_tag = MRV }
+	else_if = { limit = { country_definition = cd:MSC NOT = { exists = c:MSC } } change_tag = MSC }
+	else_if = { limit = { country_definition = cd:MSH NOT = { exists = c:MSH } } change_tag = MSH }
+	else_if = { limit = { country_definition = cd:MSI NOT = { exists = c:MSI } } change_tag = MSI }
+	else_if = { limit = { country_definition = cd:MSK NOT = { exists = c:MSK } } change_tag = MSK }
+	else_if = { limit = { country_definition = cd:MSN NOT = { exists = c:MSN } } change_tag = MSN }
+	else_if = { limit = { country_definition = cd:MST NOT = { exists = c:MST } } change_tag = MST }
+	else_if = { limit = { country_definition = cd:MTB NOT = { exists = c:MTB } } change_tag = MTB }
+	else_if = { limit = { country_definition = cd:MTC NOT = { exists = c:MTC } } change_tag = MTC }
+	else_if = { limit = { country_definition = cd:MTP NOT = { exists = c:MTP } } change_tag = MTP }
+	else_if = { limit = { country_definition = cd:MUG NOT = { exists = c:MUG } } change_tag = MUG }
+	else_if = { limit = { country_definition = cd:MUI NOT = { exists = c:MUI } } change_tag = MUI }
+	else_if = { limit = { country_definition = cd:MYB NOT = { exists = c:MYB } } change_tag = MYB }
+	else_if = { limit = { country_definition = cd:MYS NOT = { exists = c:MYS } } change_tag = MYS }
+	else_if = { limit = { country_definition = cd:MZB NOT = { exists = c:MZB } } change_tag = MZB }
+	else_if = { limit = { country_definition = cd:NAG NOT = { exists = c:NAG } } change_tag = NAG }
+	else_if = { limit = { country_definition = cd:NAH NOT = { exists = c:NAH } } change_tag = NAH }
+	else_if = { limit = { country_definition = cd:NAL NOT = { exists = c:NAL } } change_tag = NAL }
+	else_if = { limit = { country_definition = cd:NAM NOT = { exists = c:NAM } } change_tag = NAM }
+	else_if = { limit = { country_definition = cd:NAR NOT = { exists = c:NAR } } change_tag = NAR }
+	else_if = { limit = { country_definition = cd:NAS NOT = { exists = c:NAS } } change_tag = NAS }
+	else_if = { limit = { country_definition = cd:NAV NOT = { exists = c:NAV } } change_tag = NAV }
+	else_if = { limit = { country_definition = cd:NAW NOT = { exists = c:NAW } } change_tag = NAW }
+	else_if = { limit = { country_definition = cd:NBA NOT = { exists = c:NBA } } change_tag = NBA }
+	else_if = { limit = { country_definition = cd:NBS NOT = { exists = c:NBS } } change_tag = NBS }
+	else_if = { limit = { country_definition = cd:NCA NOT = { exists = c:NCA } } change_tag = NCA }
+	else_if = { limit = { country_definition = cd:NCR NOT = { exists = c:NCR } } change_tag = NCR }
+	else_if = { limit = { country_definition = cd:NEJ NOT = { exists = c:NEJ } } change_tag = NEJ }
+	else_if = { limit = { country_definition = cd:NEN NOT = { exists = c:NEN } } change_tag = NEN }
+	else_if = { limit = { country_definition = cd:NEP NOT = { exists = c:NEP } } change_tag = NEP }
+	else_if = { limit = { country_definition = cd:NET NOT = { exists = c:NET } } change_tag = NET }
+	else_if = { limit = { country_definition = cd:NEW NOT = { exists = c:NEW } } change_tag = NEW }
+	else_if = { limit = { country_definition = cd:NGA NOT = { exists = c:NGA } } change_tag = NGA }
+	else_if = { limit = { country_definition = cd:NGF NOT = { exists = c:NGF } } change_tag = NGF }
+	else_if = { limit = { country_definition = cd:NIC NOT = { exists = c:NIC } } change_tag = NIC }
+	else_if = { limit = { country_definition = cd:NNV NOT = { exists = c:NNV } } change_tag = NNV }
+	else_if = { limit = { country_definition = cd:NOR NOT = { exists = c:NOR } } change_tag = NOR }
+	else_if = { limit = { country_definition = cd:NPU NOT = { exists = c:NPU } } change_tag = NPU }
+	else_if = { limit = { country_definition = cd:NRU NOT = { exists = c:NRU } } change_tag = NRU }
+	else_if = { limit = { country_definition = cd:NUE NOT = { exists = c:NUE } } change_tag = NUE }
+	else_if = { limit = { country_definition = cd:NVJ NOT = { exists = c:NVJ } } change_tag = NVJ }
+	else_if = { limit = { country_definition = cd:NVL NOT = { exists = c:NVL } } change_tag = NVL }
+	else_if = { limit = { country_definition = cd:NVS NOT = { exists = c:NVS } } change_tag = NVS }
+	else_if = { limit = { country_definition = cd:NYM NOT = { exists = c:NYM } } change_tag = NYM }
+	else_if = { limit = { country_definition = cd:NZP NOT = { exists = c:NZP } } change_tag = NZP }
+	else_if = { limit = { country_definition = cd:OAX NOT = { exists = c:OAX } } change_tag = OAX }
+	else_if = { limit = { country_definition = cd:OCC NOT = { exists = c:OCC } } change_tag = OCC }
+	else_if = { limit = { country_definition = cd:OGD NOT = { exists = c:OGD } } change_tag = OGD }
+	else_if = { limit = { country_definition = cd:OLD NOT = { exists = c:OLD } } change_tag = OLD }
+	else_if = { limit = { country_definition = cd:OMA NOT = { exists = c:OMA } } change_tag = OMA }
+	else_if = { limit = { country_definition = cd:OMO NOT = { exists = c:OMO } } change_tag = OMO }
+	else_if = { limit = { country_definition = cd:ONT NOT = { exists = c:ONT } } change_tag = ONT }
+	else_if = { limit = { country_definition = cd:ORA NOT = { exists = c:ORA } } change_tag = ORA }
+	else_if = { limit = { country_definition = cd:ORG NOT = { exists = c:ORG } } change_tag = ORG }
+	else_if = { limit = { country_definition = cd:ORI NOT = { exists = c:ORI } } change_tag = ORI }
+	else_if = { limit = { country_definition = cd:ORM NOT = { exists = c:ORM } } change_tag = ORM }
+	else_if = { limit = { country_definition = cd:ORN NOT = { exists = c:ORN } } change_tag = ORN }
+	else_if = { limit = { country_definition = cd:OUA NOT = { exists = c:OUA } } change_tag = OUA }
+	else_if = { limit = { country_definition = cd:OVB NOT = { exists = c:OVB } } change_tag = OVB }
+	else_if = { limit = { country_definition = cd:OVM NOT = { exists = c:OVM } } change_tag = OVM }
+	else_if = { limit = { country_definition = cd:OYO NOT = { exists = c:OYO } } change_tag = OYO }
+	else_if = { limit = { country_definition = cd:OZH NOT = { exists = c:OZH } } change_tag = OZH }
+	else_if = { limit = { country_definition = cd:PAK NOT = { exists = c:PAK } } change_tag = PAK }
+	else_if = { limit = { country_definition = cd:PAL NOT = { exists = c:PAL } } change_tag = PAL }
+	else_if = { limit = { country_definition = cd:PAN NOT = { exists = c:PAN } } change_tag = PAN }
+	else_if = { limit = { country_definition = cd:PAP NOT = { exists = c:PAP } } change_tag = PAP }
+	else_if = { limit = { country_definition = cd:PAR NOT = { exists = c:PAR } } change_tag = PAR }
+	else_if = { limit = { country_definition = cd:PAT NOT = { exists = c:PAT } } change_tag = PAT }
+	else_if = { limit = { country_definition = cd:PAU NOT = { exists = c:PAU } } change_tag = PAU }
+	else_if = { limit = { country_definition = cd:PBC NOT = { exists = c:PBC } } change_tag = PBC }
+	else_if = { limit = { country_definition = cd:PCO NOT = { exists = c:PCO } } change_tag = PCO }
+	else_if = { limit = { country_definition = cd:PDI NOT = { exists = c:PDI } } change_tag = PDI }
+	else_if = { limit = { country_definition = cd:PER NOT = { exists = c:PER } } change_tag = PER }
+	else_if = { limit = { country_definition = cd:PEU NOT = { exists = c:PEU } } change_tag = PEU }
+	else_if = { limit = { country_definition = cd:PHI NOT = { exists = c:PHI } } change_tag = PHI }
+	else_if = { limit = { country_definition = cd:PHL NOT = { exists = c:PHL } } change_tag = PHL }
+	else_if = { limit = { country_definition = cd:PLC NOT = { exists = c:PLC } } change_tag = PLC }
+	else_if = { limit = { country_definition = cd:PLP NOT = { exists = c:PLP } } change_tag = PLP }
+	else_if = { limit = { country_definition = cd:PLT NOT = { exists = c:PLT } } change_tag = PLT }
+	else_if = { limit = { country_definition = cd:PLY NOT = { exists = c:PLY } } change_tag = PLY }
+	else_if = { limit = { country_definition = cd:PNI NOT = { exists = c:PNI } } change_tag = PNI }
+	else_if = { limit = { country_definition = cd:PNM NOT = { exists = c:PNM } } change_tag = PNM }
+	else_if = { limit = { country_definition = cd:PNS NOT = { exists = c:PNS } } change_tag = PNS }
+	else_if = { limit = { country_definition = cd:POL NOT = { exists = c:POL } } change_tag = POL }
+	else_if = { limit = { country_definition = cd:POM NOT = { exists = c:POM } } change_tag = POM }
+	else_if = { limit = { country_definition = cd:PON NOT = { exists = c:PON } } change_tag = PON }
+	else_if = { limit = { country_definition = cd:POR NOT = { exists = c:POR } } change_tag = POR }
+	else_if = { limit = { country_definition = cd:PRA NOT = { exists = c:PRA } } change_tag = PRA }
+	else_if = { limit = { country_definition = cd:PRC NOT = { exists = c:PRC } } change_tag = PRC }
+	else_if = { limit = { country_definition = cd:PRG NOT = { exists = c:PRG } } change_tag = PRG }
+	else_if = { limit = { country_definition = cd:PRK NOT = { exists = c:PRK } } change_tag = PRK }
+	else_if = { limit = { country_definition = cd:PRM NOT = { exists = c:PRM } } change_tag = PRM }
+	else_if = { limit = { country_definition = cd:PRU NOT = { exists = c:PRU } } change_tag = PRU }
+	else_if = { limit = { country_definition = cd:PTA NOT = { exists = c:PTA } } change_tag = PTA }
+	else_if = { limit = { country_definition = cd:PTN NOT = { exists = c:PTN } } change_tag = PTN }
+	else_if = { limit = { country_definition = cd:PUD NOT = { exists = c:PUD } } change_tag = PUD }
+	else_if = { limit = { country_definition = cd:PUE NOT = { exists = c:PUE } } change_tag = PUE }
+	else_if = { limit = { country_definition = cd:PWN NOT = { exists = c:PWN } } change_tag = PWN }
+	else_if = { limit = { country_definition = cd:QIA NOT = { exists = c:QIA } } change_tag = QIA }
+	else_if = { limit = { country_definition = cd:QUE NOT = { exists = c:QUE } } change_tag = QUE }
+	else_if = { limit = { country_definition = cd:QWR NOT = { exists = c:QWR } } change_tag = QWR }
+	else_if = { limit = { country_definition = cd:RAJ NOT = { exists = c:RAJ } } change_tag = RAJ }
+	else_if = { limit = { country_definition = cd:RGB NOT = { exists = c:RGB } } change_tag = RGB }
+	else_if = { limit = { country_definition = cd:RHE NOT = { exists = c:RHE } } change_tag = RHE }
+	else_if = { limit = { country_definition = cd:RHN NOT = { exists = c:RHN } } change_tag = RHN }
+	else_if = { limit = { country_definition = cd:RIO NOT = { exists = c:RIO } } change_tag = RIO }
+	else_if = { limit = { country_definition = cd:ROM NOT = { exists = c:ROM } } change_tag = ROM }
+	else_if = { limit = { country_definition = cd:RSM NOT = { exists = c:RSM } } change_tag = RSM }
+	else_if = { limit = { country_definition = cd:RSR NOT = { exists = c:RSR } } change_tag = RSR }
+	else_if = { limit = { country_definition = cd:RUS NOT = { exists = c:RUS } } change_tag = RUS }
+	else_if = { limit = { country_definition = cd:RWD NOT = { exists = c:RWD } } change_tag = RWD }
+	else_if = { limit = { country_definition = cd:RYU NOT = { exists = c:RYU } } change_tag = RYU }
+	else_if = { limit = { country_definition = cd:SAF NOT = { exists = c:SAF } } change_tag = SAF }
+	else_if = { limit = { country_definition = cd:SAH NOT = { exists = c:SAH } } change_tag = SAH }
+	else_if = { limit = { country_definition = cd:SAK NOT = { exists = c:SAK } } change_tag = SAK }
+	else_if = { limit = { country_definition = cd:SAN NOT = { exists = c:SAN } } change_tag = SAN }
+	else_if = { limit = { country_definition = cd:SAR NOT = { exists = c:SAR } } change_tag = SAR }
+	else_if = { limit = { country_definition = cd:SAT NOT = { exists = c:SAT } } change_tag = SAT }
+	else_if = { limit = { country_definition = cd:SAV NOT = { exists = c:SAV } } change_tag = SAV }
+	else_if = { limit = { country_definition = cd:SAX NOT = { exists = c:SAX } } change_tag = SAX }
+	else_if = { limit = { country_definition = cd:SC1 NOT = { exists = c:SC1 } } change_tag = SC1 }
+	else_if = { limit = { country_definition = cd:SC2 NOT = { exists = c:SC2 } } change_tag = SC2 }
+	else_if = { limit = { country_definition = cd:SC3 NOT = { exists = c:SC3 } } change_tag = SC3 }
+	else_if = { limit = { country_definition = cd:SC4 NOT = { exists = c:SC4 } } change_tag = SC4 }
+	else_if = { limit = { country_definition = cd:SCA NOT = { exists = c:SCA } } change_tag = SCA }
+	else_if = { limit = { country_definition = cd:SCH NOT = { exists = c:SCH } } change_tag = SCH }
+	else_if = { limit = { country_definition = cd:SCM NOT = { exists = c:SCM } } change_tag = SCM }
+	else_if = { limit = { country_definition = cd:SCN NOT = { exists = c:SCN } } change_tag = SCN }
+	else_if = { limit = { country_definition = cd:SCO NOT = { exists = c:SCO } } change_tag = SCO }
+	else_if = { limit = { country_definition = cd:SCR NOT = { exists = c:SCR } } change_tag = SCR }
+	else_if = { limit = { country_definition = cd:SCT NOT = { exists = c:SCT } } change_tag = SCT }
+	else_if = { limit = { country_definition = cd:SCW NOT = { exists = c:SCW } } change_tag = SCW }
+	else_if = { limit = { country_definition = cd:SDM NOT = { exists = c:SDM } } change_tag = SDM }
+	else_if = { limit = { country_definition = cd:SEL NOT = { exists = c:SEL } } change_tag = SEL }
+	else_if = { limit = { country_definition = cd:SEQ NOT = { exists = c:SEQ } } change_tag = SEQ }
+	else_if = { limit = { country_definition = cd:SER NOT = { exists = c:SER } } change_tag = SER }
+	else_if = { limit = { country_definition = cd:SGF NOT = { exists = c:SGF } } change_tag = SGF }
+	else_if = { limit = { country_definition = cd:SGU NOT = { exists = c:SGU } } change_tag = SGU }
+	else_if = { limit = { country_definition = cd:SHA NOT = { exists = c:SHA } } change_tag = SHA }
+	else_if = { limit = { country_definition = cd:SHN NOT = { exists = c:SHN } } change_tag = SHN }
+	else_if = { limit = { country_definition = cd:SHS NOT = { exists = c:SHS } } change_tag = SHS }
+	else_if = { limit = { country_definition = cd:SHW NOT = { exists = c:SHW } } change_tag = SHW }
+	else_if = { limit = { country_definition = cd:SIA NOT = { exists = c:SIA } } change_tag = SIA }
+	else_if = { limit = { country_definition = cd:SIB NOT = { exists = c:SIB } } change_tag = SIB }
+	else_if = { limit = { country_definition = cd:SIC NOT = { exists = c:SIC } } change_tag = SIC }
+	else_if = { limit = { country_definition = cd:SIH NOT = { exists = c:SIH } } change_tag = SIH }
+	else_if = { limit = { country_definition = cd:SIK NOT = { exists = c:SIK } } change_tag = SIK }
+	else_if = { limit = { country_definition = cd:SIL NOT = { exists = c:SIL } } change_tag = SIL }
+	else_if = { limit = { country_definition = cd:SIN NOT = { exists = c:SIN } } change_tag = SIN }
+	else_if = { limit = { country_definition = cd:SKH NOT = { exists = c:SKH } } change_tag = SKH }
+	else_if = { limit = { country_definition = cd:SKM NOT = { exists = c:SKM } } change_tag = SKM }
+	else_if = { limit = { country_definition = cd:SKY NOT = { exists = c:SKY } } change_tag = SKY }
+	else_if = { limit = { country_definition = cd:SLK NOT = { exists = c:SLK } } change_tag = SLK }
+	else_if = { limit = { country_definition = cd:SLO NOT = { exists = c:SLO } } change_tag = SLO }
+	else_if = { limit = { country_definition = cd:SLS NOT = { exists = c:SLS } } change_tag = SLS }
+	else_if = { limit = { country_definition = cd:SLV NOT = { exists = c:SLV } } change_tag = SLV }
+	else_if = { limit = { country_definition = cd:SLW NOT = { exists = c:SLW } } change_tag = SLW }
+	else_if = { limit = { country_definition = cd:SMB NOT = { exists = c:SMB } } change_tag = SMB }
+	else_if = { limit = { country_definition = cd:SMI NOT = { exists = c:SMI } } change_tag = SMI }
+	else_if = { limit = { country_definition = cd:SML NOT = { exists = c:SML } } change_tag = SML }
+	else_if = { limit = { country_definition = cd:SNA NOT = { exists = c:SNA } } change_tag = SNA }
+	else_if = { limit = { country_definition = cd:SNG NOT = { exists = c:SNG } } change_tag = SNG }
+	else_if = { limit = { country_definition = cd:SOK NOT = { exists = c:SOK } } change_tag = SOK }
+	else_if = { limit = { country_definition = cd:SPA NOT = { exists = c:SPA } } change_tag = SPA }
+	else_if = { limit = { country_definition = cd:SPC NOT = { exists = c:SPC } } change_tag = SPC }
+	else_if = { limit = { country_definition = cd:SPU NOT = { exists = c:SPU } } change_tag = SPU }
+	else_if = { limit = { country_definition = cd:SRA NOT = { exists = c:SRA } } change_tag = SRA }
+	else_if = { limit = { country_definition = cd:SRB NOT = { exists = c:SRB } } change_tag = SRB }
+	else_if = { limit = { country_definition = cd:SRK NOT = { exists = c:SRK } } change_tag = SRK }
+	else_if = { limit = { country_definition = cd:SRR NOT = { exists = c:SRR } } change_tag = SRR }
+	else_if = { limit = { country_definition = cd:SSU NOT = { exists = c:SSU } } change_tag = SSU }
+	else_if = { limit = { country_definition = cd:STG NOT = { exists = c:STG } } change_tag = STG }
+	else_if = { limit = { country_definition = cd:SUD NOT = { exists = c:SUD } } change_tag = SUD }
+	else_if = { limit = { country_definition = cd:SUL NOT = { exists = c:SUL } } change_tag = SUL }
+	else_if = { limit = { country_definition = cd:SUR NOT = { exists = c:SUR } } change_tag = SUR }
+	else_if = { limit = { country_definition = cd:SVN NOT = { exists = c:SVN } } change_tag = SVN }
+	else_if = { limit = { country_definition = cd:SWE NOT = { exists = c:SWE } } change_tag = SWE }
+	else_if = { limit = { country_definition = cd:SWI NOT = { exists = c:SWI } } change_tag = SWI }
+	else_if = { limit = { country_definition = cd:SWT NOT = { exists = c:SWT } } change_tag = SWT }
+	else_if = { limit = { country_definition = cd:SWZ NOT = { exists = c:SWZ } } change_tag = SWZ }
+	else_if = { limit = { country_definition = cd:SYR NOT = { exists = c:SYR } } change_tag = SYR }
+	else_if = { limit = { country_definition = cd:TAR NOT = { exists = c:TAR } } change_tag = TAR }
+	else_if = { limit = { country_definition = cd:TBI NOT = { exists = c:TBI } } change_tag = TBI }
+	else_if = { limit = { country_definition = cd:TEK NOT = { exists = c:TEK } } change_tag = TEK }
+	else_if = { limit = { country_definition = cd:TEX NOT = { exists = c:TEX } } change_tag = TEX }
+	else_if = { limit = { country_definition = cd:TGI NOT = { exists = c:TGI } } change_tag = TGI }
+	else_if = { limit = { country_definition = cd:TGR NOT = { exists = c:TGR } } change_tag = TGR }
+	else_if = { limit = { country_definition = cd:THL NOT = { exists = c:THL } } change_tag = THL }
+	else_if = { limit = { country_definition = cd:TIB NOT = { exists = c:TIB } } change_tag = TIB }
+	else_if = { limit = { country_definition = cd:TID NOT = { exists = c:TID } } change_tag = TID }
+	else_if = { limit = { country_definition = cd:TIP NOT = { exists = c:TIP } } change_tag = TIP }
+	else_if = { limit = { country_definition = cd:TIR NOT = { exists = c:TIR } } change_tag = TIR }
+	else_if = { limit = { country_definition = cd:TIS NOT = { exists = c:TIS } } change_tag = TIS }
+	else_if = { limit = { country_definition = cd:TIV NOT = { exists = c:TIV } } change_tag = TIV }
+	else_if = { limit = { country_definition = cd:TJI NOT = { exists = c:TJI } } change_tag = TJI }
+	else_if = { limit = { country_definition = cd:TKE NOT = { exists = c:TKE } } change_tag = TKE }
+	else_if = { limit = { country_definition = cd:TKI NOT = { exists = c:TKI } } change_tag = TKI }
+	else_if = { limit = { country_definition = cd:TMN NOT = { exists = c:TMN } } change_tag = TMN }
+	else_if = { limit = { country_definition = cd:TNG NOT = { exists = c:TNG } } change_tag = TNG }
+	else_if = { limit = { country_definition = cd:TNS NOT = { exists = c:TNS } } change_tag = TNS }
+	else_if = { limit = { country_definition = cd:TOB NOT = { exists = c:TOB } } change_tag = TOB }
+	else_if = { limit = { country_definition = cd:TPG NOT = { exists = c:TPG } } change_tag = TPG }
+	else_if = { limit = { country_definition = cd:TPI NOT = { exists = c:TPI } } change_tag = TPI }
+	else_if = { limit = { country_definition = cd:TPS NOT = { exists = c:TPS } } change_tag = TPS }
+	else_if = { limit = { country_definition = cd:TRA NOT = { exists = c:TRA } } change_tag = TRA }
+	else_if = { limit = { country_definition = cd:TRC NOT = { exists = c:TRC } } change_tag = TRC }
+	else_if = { limit = { country_definition = cd:TRE NOT = { exists = c:TRE } } change_tag = TRE }
+	else_if = { limit = { country_definition = cd:TRH NOT = { exists = c:TRH } } change_tag = TRH }
+	else_if = { limit = { country_definition = cd:TRI NOT = { exists = c:TRI } } change_tag = TRI }
+	else_if = { limit = { country_definition = cd:TRK NOT = { exists = c:TRK } } change_tag = TRK }
+	else_if = { limit = { country_definition = cd:TRM NOT = { exists = c:TRM } } change_tag = TRM }
+	else_if = { limit = { country_definition = cd:TRN NOT = { exists = c:TRN } } change_tag = TRN }
+	else_if = { limit = { country_definition = cd:TRS NOT = { exists = c:TRS } } change_tag = TRS }
+	else_if = { limit = { country_definition = cd:TRZ NOT = { exists = c:TRZ } } change_tag = TRZ }
+	else_if = { limit = { country_definition = cd:TSW NOT = { exists = c:TSW } } change_tag = TSW }
+	else_if = { limit = { country_definition = cd:TUA NOT = { exists = c:TUA } } change_tag = TUA }
+	else_if = { limit = { country_definition = cd:TUG NOT = { exists = c:TUG } } change_tag = TUG }
+	else_if = { limit = { country_definition = cd:TUN NOT = { exists = c:TUN } } change_tag = TUN }
+	else_if = { limit = { country_definition = cd:TUR NOT = { exists = c:TUR } } change_tag = TUR }
+	else_if = { limit = { country_definition = cd:TUS NOT = { exists = c:TUS } } change_tag = TUS }
+	else_if = { limit = { country_definition = cd:TUV NOT = { exists = c:TUV } } change_tag = TUV }
+	else_if = { limit = { country_definition = cd:TWT NOT = { exists = c:TWT } } change_tag = TWT }
+	else_if = { limit = { country_definition = cd:TZA NOT = { exists = c:TZA } } change_tag = TZA }
+	else_if = { limit = { country_definition = cd:TZB NOT = { exists = c:TZB } } change_tag = TZB }
+	else_if = { limit = { country_definition = cd:TZC NOT = { exists = c:TZC } } change_tag = TZC }
+	else_if = { limit = { country_definition = cd:TZD NOT = { exists = c:TZD } } change_tag = TZD }
+	else_if = { limit = { country_definition = cd:TZE NOT = { exists = c:TZE } } change_tag = TZE }
+	else_if = { limit = { country_definition = cd:TZF NOT = { exists = c:TZF } } change_tag = TZF }
+	else_if = { limit = { country_definition = cd:UBD NOT = { exists = c:UBD } } change_tag = UBD }
+	else_if = { limit = { country_definition = cd:UCA NOT = { exists = c:UCA } } change_tag = UCA }
+	else_if = { limit = { country_definition = cd:UDM NOT = { exists = c:UDM } } change_tag = UDM }
+	else_if = { limit = { country_definition = cd:UKR NOT = { exists = c:UKR } } change_tag = UKR }
+	else_if = { limit = { country_definition = cd:ULS NOT = { exists = c:ULS } } change_tag = ULS }
+	else_if = { limit = { country_definition = cd:ULT NOT = { exists = c:ULT } } change_tag = ULT }
+	else_if = { limit = { country_definition = cd:UNL NOT = { exists = c:UNL } } change_tag = UNL }
+	else_if = { limit = { country_definition = cd:UOM NOT = { exists = c:UOM } } change_tag = UOM }
+	else_if = { limit = { country_definition = cd:URL NOT = { exists = c:URL } } change_tag = URL }
+	else_if = { limit = { country_definition = cd:URU NOT = { exists = c:URU } } change_tag = URU }
+	else_if = { limit = { country_definition = cd:USA NOT = { exists = c:USA } } change_tag = USA }
+	else_if = { limit = { country_definition = cd:UTE NOT = { exists = c:UTE } } change_tag = UTE }
+	else_if = { limit = { country_definition = cd:UTR NOT = { exists = c:UTR } } change_tag = UTR }
+	else_if = { limit = { country_definition = cd:UYA NOT = { exists = c:UYA } } change_tag = UYA }
+	else_if = { limit = { country_definition = cd:UZB NOT = { exists = c:UZB } } change_tag = UZB }
+	else_if = { limit = { country_definition = cd:UZH NOT = { exists = c:UZH } } change_tag = UZH }
+	else_if = { limit = { country_definition = cd:VEN NOT = { exists = c:VEN } } change_tag = VEN }
+	else_if = { limit = { country_definition = cd:VIE NOT = { exists = c:VIE } } change_tag = VIE }
+	else_if = { limit = { country_definition = cd:VND NOT = { exists = c:VND } } change_tag = VND }
+	else_if = { limit = { country_definition = cd:VNT NOT = { exists = c:VNT } } change_tag = VNT }
+	else_if = { limit = { country_definition = cd:VNZ NOT = { exists = c:VNZ } } change_tag = VNZ }
+	else_if = { limit = { country_definition = cd:WAD NOT = { exists = c:WAD } } change_tag = WAD }
+	else_if = { limit = { country_definition = cd:WAL NOT = { exists = c:WAL } } change_tag = WAL }
+	else_if = { limit = { country_definition = cd:WBL NOT = { exists = c:WBL } } change_tag = WBL }
+	else_if = { limit = { country_definition = cd:WEI NOT = { exists = c:WEI } } change_tag = WEI }
+	else_if = { limit = { country_definition = cd:WES NOT = { exists = c:WES } } change_tag = WES }
+	else_if = { limit = { country_definition = cd:WIN NOT = { exists = c:WIN } } change_tag = WIN }
+	else_if = { limit = { country_definition = cd:WLD NOT = { exists = c:WLD } } change_tag = WLD }
+	else_if = { limit = { country_definition = cd:WLG NOT = { exists = c:WLG } } change_tag = WLG }
+	else_if = { limit = { country_definition = cd:WLL NOT = { exists = c:WLL } } change_tag = WLL }
+	else_if = { limit = { country_definition = cd:WLO NOT = { exists = c:WLO } } change_tag = WLO }
+	else_if = { limit = { country_definition = cd:WLS NOT = { exists = c:WLS } } change_tag = WLS }
+	else_if = { limit = { country_definition = cd:WLT NOT = { exists = c:WLT } } change_tag = WLT }
+	else_if = { limit = { country_definition = cd:WSG NOT = { exists = c:WSG } } change_tag = WSG }
+	else_if = { limit = { country_definition = cd:WTU NOT = { exists = c:WTU } } change_tag = WTU }
+	else_if = { limit = { country_definition = cd:WUR NOT = { exists = c:WUR } } change_tag = WUR }
+	else_if = { limit = { country_definition = cd:WYU NOT = { exists = c:WYU } } change_tag = WYU }
+	else_if = { limit = { country_definition = cd:XHO NOT = { exists = c:XHO } } change_tag = XHO }
+	else_if = { limit = { country_definition = cd:XIB NOT = { exists = c:XIB } } change_tag = XIB }
+	else_if = { limit = { country_definition = cd:XIN NOT = { exists = c:XIN } } change_tag = XIN }
+	else_if = { limit = { country_definition = cd:XJA NOT = { exists = c:XJA } } change_tag = XJA }
+	else_if = { limit = { country_definition = cd:XJB NOT = { exists = c:XJB } } change_tag = XJB }
+	else_if = { limit = { country_definition = cd:XJC NOT = { exists = c:XJC } } change_tag = XJC }
+	else_if = { limit = { country_definition = cd:XJD NOT = { exists = c:XJD } } change_tag = XJD }
+	else_if = { limit = { country_definition = cd:XJE NOT = { exists = c:XJE } } change_tag = XJE }
+	else_if = { limit = { country_definition = cd:XJF NOT = { exists = c:XJF } } change_tag = XJF }
+	else_if = { limit = { country_definition = cd:XJS NOT = { exists = c:XJS } } change_tag = XJS }
+	else_if = { limit = { country_definition = cd:YAK NOT = { exists = c:YAK } } change_tag = YAK }
+	else_if = { limit = { country_definition = cd:YEM NOT = { exists = c:YEM } } change_tag = YEM }
+	else_if = { limit = { country_definition = cd:YKA NOT = { exists = c:YKA } } change_tag = YKA }
+	else_if = { limit = { country_definition = cd:YOG NOT = { exists = c:YOG } } change_tag = YOG }
+	else_if = { limit = { country_definition = cd:YUC NOT = { exists = c:YUC } } change_tag = YUC }
+	else_if = { limit = { country_definition = cd:YUE NOT = { exists = c:YUE } } change_tag = YUE }
+	else_if = { limit = { country_definition = cd:YUG NOT = { exists = c:YUG } } change_tag = YUG }
+	else_if = { limit = { country_definition = cd:YUN NOT = { exists = c:YUN } } change_tag = YUN }
+	else_if = { limit = { country_definition = cd:YUZ NOT = { exists = c:YUZ } } change_tag = YUZ }
+	else_if = { limit = { country_definition = cd:ZAI NOT = { exists = c:ZAI } } change_tag = ZAI }
+	else_if = { limit = { country_definition = cd:ZAN NOT = { exists = c:ZAN } } change_tag = ZAN }
+	else_if = { limit = { country_definition = cd:ZHI NOT = { exists = c:ZHI } } change_tag = ZHI }
+	else_if = { limit = { country_definition = cd:ZIM NOT = { exists = c:ZIM } } change_tag = ZIM }
+	else_if = { limit = { country_definition = cd:ZND NOT = { exists = c:ZND } } change_tag = ZND }
+	else_if = { limit = { country_definition = cd:ZUL NOT = { exists = c:ZUL } } change_tag = ZUL }
+	else_if = { limit = { country_definition = cd:ZWY NOT = { exists = c:ZWY } } change_tag = ZWY }
+}

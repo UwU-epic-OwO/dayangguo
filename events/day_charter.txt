@@ -4,30 +4,26 @@ day_charter.1 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = day_act_3
+	gui_window = day_act_2
 	title = day_charter.1.t
 	desc = day_charter.1.d
 	flavor = day_charter.1.f
 	event_image = { video = "day_hz_registry" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this dt_old = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
+	trigger = { c:DAY ?= this always = yes scope:ward ?= { dt_eligible = yes dt_changes_old = yes } }
 	option = {
 		name = day_charter.1.a
-		trigger = { dt_old = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
-		if = { limit = { dt_old = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
-			scope:ward = { day_order_restore = yes }
+		trigger = { always = yes scope:ward ?= { dt_eligible = yes dt_changes_old = yes } }
+		if = { limit = { always = yes scope:ward ?= { dt_eligible = yes dt_changes_old = yes } }
+			scope:ward = {
+				if = { limit = { enacting_any_law = yes } cancel_enactment = yes }
+				dt_laws_old = yes
+			}
 		}
 	}
 	option = {
 		name = day_charter.1.b
-		trigger = { dt_old = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } scope:ward ?= { NOT = { has_variable = day_lock } } }
-		if = { limit = { dt_old = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } scope:ward ?= { NOT = { has_variable = day_lock } } }
-			scope:ward = { day_order_restore = yes day_order_lock = yes }
-		}
-	}
-	option = {
-		name = day_charter.1.c
 
 		default_option = yes
 	}
@@ -40,30 +36,26 @@ day_charter.2 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = day_act_3
+	gui_window = day_act_2
 	title = day_charter.2.t
 	desc = day_charter.2.d
 	flavor = day_charter.2.f
 	event_image = { video = "day_hz_registry" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this dt_civic = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
+	trigger = { c:DAY ?= this has_technology_researched = democracy scope:ward ?= { dt_eligible = yes dt_changes_civic = yes } }
 	option = {
 		name = day_charter.2.a
-		trigger = { dt_civic = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
-		if = { limit = { dt_civic = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
-			scope:ward = { day_order_restore = yes }
+		trigger = { has_technology_researched = democracy scope:ward ?= { dt_eligible = yes dt_changes_civic = yes } }
+		if = { limit = { has_technology_researched = democracy scope:ward ?= { dt_eligible = yes dt_changes_civic = yes } }
+			scope:ward = {
+				if = { limit = { enacting_any_law = yes } cancel_enactment = yes }
+				dt_laws_civic = yes
+			}
 		}
 	}
 	option = {
 		name = day_charter.2.b
-		trigger = { dt_civic = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } scope:ward ?= { NOT = { has_variable = day_lock } } }
-		if = { limit = { dt_civic = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } scope:ward ?= { NOT = { has_variable = day_lock } } }
-			scope:ward = { day_order_restore = yes day_order_lock = yes }
-		}
-	}
-	option = {
-		name = day_charter.2.c
 
 		default_option = yes
 	}
@@ -76,30 +68,26 @@ day_charter.3 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = day_act_3
+	gui_window = day_act_2
 	title = day_charter.3.t
 	desc = day_charter.3.d
 	flavor = day_charter.3.f
 	event_image = { video = "day_hz_registry" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this dt_labor = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
+	trigger = { c:DAY ?= this has_technology_researched = socialism scope:ward ?= { dt_eligible = yes dt_changes_labor = yes } }
 	option = {
 		name = day_charter.3.a
-		trigger = { dt_labor = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
-		if = { limit = { dt_labor = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } }
-			scope:ward = { day_order_restore = yes }
+		trigger = { has_technology_researched = socialism scope:ward ?= { dt_eligible = yes dt_changes_labor = yes } }
+		if = { limit = { has_technology_researched = socialism scope:ward ?= { dt_eligible = yes dt_changes_labor = yes } }
+			scope:ward = {
+				if = { limit = { enacting_any_law = yes } cancel_enactment = yes }
+				dt_laws_labor = yes
+			}
 		}
 	}
 	option = {
 		name = day_charter.3.b
-		trigger = { dt_labor = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } scope:ward ?= { NOT = { has_variable = day_lock } } }
-		if = { limit = { dt_labor = yes scope:ward ?= { dt_eligible = yes day_can_restore = yes } scope:ward ?= { NOT = { has_variable = day_lock } } }
-			scope:ward = { day_order_restore = yes day_order_lock = yes }
-		}
-	}
-	option = {
-		name = day_charter.3.c
 
 		default_option = yes
 	}

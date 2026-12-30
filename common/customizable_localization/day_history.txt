@@ -1,0 +1,11 @@
+﻿day_guangzhou_reply = {
+	type = country
+	text = { trigger = { NOT = { exists = c:CHI } } localization_key = shoufushanhe.7.fallen_a }
+	text = { localization_key = shoufushanhe.7.a }
+}
+
+day_zong_reply = {
+	type = country
+	text = { trigger = { OR = { has_variable = control_north_china_var has_variable = china_unified_var has_variable = control_all_of_china_var } } localization_key = leshiyiming.10.north_a }
+	text = { localization_key = leshiyiming.10.a }
+}

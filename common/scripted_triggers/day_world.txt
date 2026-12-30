@@ -7,30 +7,3 @@
 		}
 	}
 }
-dw_route_1 = {
-	OR = {
-		var:dpf_route ?= 1
-		AND = { NOT = { has_variable = dpf_route } var:dpa_project ?= 1 }
-	}
-}
-
-dw_route_2 = {
-	OR = {
-		var:dpf_route ?= 2
-		AND = { NOT = { has_variable = dpf_route } var:dpa_project ?= 2 }
-	}
-}
-
-dw_route_3 = {
-	OR = {
-		var:dpf_route ?= 3
-		AND = { NOT = { has_variable = dpf_route } var:dpa_project ?= 3 }
-	}
-}
-
-dw_route_4 = {
-	OR = {
-		var:dpf_route ?= 4
-		AND = { NOT = { has_variable = dpf_route } var:dpa_project ?= 4 }
-	}
-}

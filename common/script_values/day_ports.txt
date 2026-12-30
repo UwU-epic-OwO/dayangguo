@@ -1,0 +1,18 @@
+﻿# Per port, using the Southern Frontier land valuation.
+day_port_price = {
+	value = gdp
+	multiply = 0.25
+	add = { value = state_population multiply = 0.1 }
+	min = 100000
+	round = yes
+}
+day_ports_total = {
+	value = 0
+	if = {
+		limit = { NOT = { country_rank = rank_value:great_power } }
+		every_state = {
+			limit = { day_port_target = yes }
+			add = day_port_price
+		}
+	}
+}

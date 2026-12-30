@@ -13051,7 +13051,7 @@ RU_ML_ADJ = {
 			c:HRE = {
 				OR = {
 					has_law = law_type:law_parliamentary_republic
-					has_law = law_type:law_presidential_republic
+					has_law_or_variant = law_type:law_presidential_republic
 				}
 			}
 			}
@@ -13078,7 +13078,7 @@ RU_ML_ADJ = {
 			c:HRE = {
 				OR = {
 					has_law = law_type:law_parliamentary_republic
-					has_law = law_type:law_presidential_republic
+					has_law_or_variant = law_type:law_presidential_republic
 				}
 				has_law = law_type:law_technocracy
 			}
@@ -13406,7 +13406,7 @@ RU_ML_ADJ = {
 			c:FRA = {
 				OR = {
 					has_law = law_type:law_parliamentary_republic
-					has_law = law_type:law_presidential_republic
+					has_law_or_variant = law_type:law_presidential_republic
 				}
 			}
 			}

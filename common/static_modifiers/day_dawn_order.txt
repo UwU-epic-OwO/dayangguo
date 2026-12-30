@@ -1,0 +1,7 @@
+﻿daw_o_charter = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	power_bloc_disallow_war_bool = yes
+	power_bloc_cohesion_add = 100
+	power_bloc_cohesion_per_member_add = 3
+	power_bloc_cohesion_mult = 1
+}

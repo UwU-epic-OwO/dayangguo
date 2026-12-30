@@ -2,7 +2,7 @@
 # 十座纪念碑的碑位分布（state_region）：
 #   崖山英烈祠 = GUANGDONG、朱子祠 = FUJIAN、稼轩祠 = JIANGXI、文山祠 = JIANGXI、
 #   陆公祠 = ZHEJIANG、岳王庙 = HENAN、蕲王祠 = XIAN、宗公祠 = ZHEJIANG、
-#   燕云归汉纪念碑 = BEIJING、汴梁故都遗址 = HENAN。
+#   燕云归汉纪念碑 = BEIJING、汴京都城 = HENAN。
 # 去重后共 7 个州：江西、浙江、河南各承载两座碑。
 #
 # 计数一律要求 level >= 1，以免把「施工中」的碑算作已落成。

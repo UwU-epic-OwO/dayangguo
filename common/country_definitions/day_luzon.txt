@@ -1,0 +1,8 @@
+﻿LZH = {
+	color = { 125 62 135 }
+	country_type = recognized
+	tier = principality
+	cultures = { hua tagalog ilocano visayan filipino_mestizo }
+	religion = catholic
+	capital = STATE_LUZON
+}

@@ -1,5 +1,0 @@
-﻿on_monthly_pulse_country = { on_actions = { dpc_review_compacts } }
-dpc_review_compacts = {
-	trigger = { OR = { has_variable = dpc_constitution has_variable = dpc_labor has_variable = dpc_oath } }
-	effect = { dpc_check_laws = yes }
-}

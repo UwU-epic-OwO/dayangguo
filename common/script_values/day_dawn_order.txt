@@ -1,0 +1,6 @@
+﻿# Every parent has strictly more descendants than any one of its children.
+# Descending order therefore visits leaves first, at any depth.
+daw_o_leaves_first = {
+	value = 0
+	every_subject_or_below = { subtract = 1 }
+}

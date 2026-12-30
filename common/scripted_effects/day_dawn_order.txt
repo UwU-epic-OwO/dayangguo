@@ -1,0 +1,469 @@
+﻿daw_o_cancel_bill = {
+	if = { limit = { enacting_any_law = yes } cancel_enactment = yes }
+}
+daw_o_monarchy = {
+	# Both partners must satisfy the two vanilla pact maintenance tests.
+	if = { limit = { has_law = law_type:law_shinsengumi } activate_law = law_type:law_national_guard }
+	if = {
+		limit = { OR = {
+				has_law = law_type:law_bakufu
+				has_law = law_type:law_elder_council
+				has_law = law_type:law_anarchy
+				has_law = law_type:law_labour_suffrage
+			} }
+		activate_law = law_type:law_oligarchy
+	}
+	if = {
+		limit = { country_has_monarchy_law = no }
+		daw_o_exit_collective = yes
+		activate_law = law_type:law_monarchy
+	}
+}
+daw_o_exit_collective = {
+	if = { limit = { has_law = law_type:law_revolutionary_guard } activate_law = law_type:law_professional_army }
+	if = { limit = { has_law = law_type:law_communal_administration } activate_law = law_type:law_appointed_bureaucrats }
+	if = { limit = { has_law = law_type:law_factory_councils } activate_law = law_type:law_right_to_associate }
+	if = { limit = { has_law = law_type:law_collectivized_agriculture } activate_law = law_type:law_commercialized_agriculture }
+	if = {
+		limit = { OR = { has_law = law_type:law_cooperative_ownership has_law = law_type:law_command_economy } }
+		activate_law = law_type:law_interventionism
+	}
+}
+daw_o_republic = {
+	# Remove laws tied to monarchies, chiefdoms or the shogunate before
+	# switching governance. Subjecthood cannot survive a republic.
+	if = { limit = { has_law = law_type:law_shinsengumi } activate_law = law_type:law_national_guard }
+	if = { limit = { has_law_or_variant = law_type:law_serfdom } activate_law = law_type:law_tenant_farmers }
+	if = { limit = { has_law = law_type:law_women_in_the_fields } activate_law = law_type:law_women_own_property }
+	if = { limit = { NOT = { has_law = law_type:law_slavery_banned } } activate_law = law_type:law_slavery_banned }
+	if = { limit = { has_law = law_type:law_subjecthood } activate_law = law_type:law_multicultural }
+	if = {
+		limit = { c:DAY ?= { var:daw_route ?= 3 } }
+		if = { limit = { OR = { has_law = law_type:law_hereditary_bureaucrats has_law = law_type:law_crownland_diets } } activate_law = law_type:law_appointed_bureaucrats }
+		if = { limit = { OR = { has_law = law_type:law_latifundias has_law = law_type:law_expanded_latifundias } } activate_law = law_type:law_tenant_farmers }
+		if = { limit = { NOT = { has_law = law_type:law_council_republic } } activate_law = law_type:law_council_republic }
+		if = { limit = { NOT = { has_law = law_type:law_cooperative_ownership } } activate_law = law_type:law_cooperative_ownership }
+		if = { limit = { NOT = { has_law = law_type:law_worker_protections } } activate_law = law_type:law_worker_protections }
+		if = { limit = { NOT = { OR = { has_law_or_variant = law_type:law_old_age_pension has_law = law_type:law_wage_subsidies } } } activate_law = law_type:law_wage_subsidies }
+	}
+	else = {
+		if = {
+			limit = { OR = {
+					has_law_or_variant = law_type:law_autocracy
+					has_law = law_type:law_bakufu
+					has_law = law_type:law_elder_council
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_labour_suffrage
+				} }
+			activate_law = law_type:law_oligarchy
+		}
+		daw_o_exit_collective = yes
+		if = { limit = { NOT = { OR = { has_law_or_variant = law_type:law_parliamentary_republic has_law_or_variant = law_type:law_presidential_republic } } } activate_law = law_type:law_parliamentary_republic }
+		if = { limit = { NOT = { has_law = law_type:law_protected_speech } } activate_law = law_type:law_protected_speech }
+		if = { limit = { NOT = { has_law = law_type:law_guaranteed_liberties } } activate_law = law_type:law_guaranteed_liberties }
+	}
+	# A council republic can activate temporary factory councils via an amendment.
+	# Apply the permanent association law AFTER the government and economy.
+	if = { limit = { NOT = { has_law = law_type:law_right_to_associate } } activate_law = law_type:law_right_to_associate }
+	if = { limit = { NOT = { has_law = law_type:law_universal_suffrage } } activate_law = law_type:law_universal_suffrage }
+	if = { limit = { has_law = law_type:law_isolationism } activate_law = law_type:law_protectionism }
+}
+
+# Only the final seal may replace a bloc. Let market ownership settle before
+# creating the replacement on the first delayed pass.
+daw_o_prepare_bloc = {
+	if = { limit = { is_subject = yes } make_independent = yes }
+	if = {
+		limit = { is_in_power_bloc = yes is_power_bloc_leader = no }
+		leave_power_bloc = yes
+	}
+	if = {
+		limit = { is_power_bloc_leader = yes }
+		daw_o_remember_principles = yes
+		if = {
+			limit = { has_variable = daw_pr_target }
+			power_bloc = { destroy_power_bloc = yes }
+		}
+	}
+}
+# Both retained and newly founded blocs take the final name exactly once.
+daw_o_name_bloc = {
+	if = {
+		limit = { var:daw_route ?= 2 day_id_song = yes }
+		power_bloc = { change_power_bloc_name = DAW_SONG_CELESTIAL }
+	}
+	else_if = {
+		limit = { var:daw_route ?= 2 }
+		power_bloc = { change_power_bloc_name = DAW_CROWN_EMPIRE }
+	}
+	else_if = {
+		limit = { var:daw_route ?= 3 }
+		power_bloc = { change_power_bloc_name = DAW_WORKERS_INTERNATIONAL }
+	}
+	else_if = {
+		limit = { var:daw_route ?= 4 }
+		power_bloc = { change_power_bloc_name = DAW_EARTH_GOVERNMENT }
+	}
+}
+daw_o_bloc = {
+	if = {
+		limit = { is_in_power_bloc = no }
+		if = {
+			limit = { var:daw_route ?= 2 }
+
+			if = {
+				limit = { has_dlc_feature = power_bloc_features }
+				if = {
+					limit = { var:daw_pr_vassalization ?= 3 }
+
+					create_power_bloc = {
+						name = DAW_CROWN_EMPIRE
+						map_color = { 174 120 36 }
+						identity = identity_sovereign_empire
+						principle = principle_vassalization_3
+					}
+				}
+				else_if = {
+					limit = { var:daw_pr_vassalization ?= 2 }
+
+					create_power_bloc = {
+						name = DAW_CROWN_EMPIRE
+						map_color = { 174 120 36 }
+						identity = identity_sovereign_empire
+						principle = principle_vassalization_2
+					}
+				}
+				else = {
+
+					create_power_bloc = {
+						name = DAW_CROWN_EMPIRE
+						map_color = { 174 120 36 }
+						identity = identity_sovereign_empire
+						principle = principle_vassalization_1
+					}
+				}
+			}
+			else = {
+				create_power_bloc = {
+					name = DAW_CROWN_EMPIRE
+					map_color = { 174 120 36 }
+					identity = identity_trade_league
+					principle = principle_internal_trade_1
+				}
+			}
+		}
+		else_if = {
+			limit = { var:daw_route ?= 3 }
+
+			if = {
+				limit = { has_dlc_feature = power_bloc_features }
+				if = {
+					limit = { var:daw_pr_creative_legislature ?= 3 }
+
+					create_power_bloc = {
+						name = DAW_WORKERS_INTERNATIONAL
+						map_color = { 165 34 33 }
+						identity = identity_ideological_union
+						principle = principle_creative_legislature_3
+					}
+				}
+				else_if = {
+					limit = { var:daw_pr_creative_legislature ?= 2 }
+
+					create_power_bloc = {
+						name = DAW_WORKERS_INTERNATIONAL
+						map_color = { 165 34 33 }
+						identity = identity_ideological_union
+						principle = principle_creative_legislature_2
+					}
+				}
+				else = {
+
+					create_power_bloc = {
+						name = DAW_WORKERS_INTERNATIONAL
+						map_color = { 165 34 33 }
+						identity = identity_ideological_union
+						principle = principle_creative_legislature_1
+					}
+				}
+			}
+			else = {
+				create_power_bloc = {
+					name = DAW_WORKERS_INTERNATIONAL
+					map_color = { 165 34 33 }
+					identity = identity_trade_league
+					principle = principle_internal_trade_1
+				}
+			}
+		}
+		else = {
+
+			if = {
+				limit = { has_dlc_feature = power_bloc_features }
+				if = {
+					limit = { var:daw_pr_creative_legislature ?= 3 }
+
+					create_power_bloc = {
+						name = DAW_EARTH_GOVERNMENT
+						map_color = { 38 97 151 }
+						identity = identity_ideological_union
+						principle = principle_creative_legislature_3
+					}
+				}
+				else_if = {
+					limit = { var:daw_pr_creative_legislature ?= 2 }
+
+					create_power_bloc = {
+						name = DAW_EARTH_GOVERNMENT
+						map_color = { 38 97 151 }
+						identity = identity_ideological_union
+						principle = principle_creative_legislature_2
+					}
+				}
+				else = {
+
+					create_power_bloc = {
+						name = DAW_EARTH_GOVERNMENT
+						map_color = { 38 97 151 }
+						identity = identity_ideological_union
+						principle = principle_creative_legislature_1
+					}
+				}
+			}
+			else = {
+				create_power_bloc = {
+					name = DAW_EARTH_GOVERNMENT
+					map_color = { 38 97 151 }
+					identity = identity_trade_league
+					principle = principle_internal_trade_1
+				}
+			}
+		}
+	}
+}
+daw_o_detach = {
+	if = { limit = { has_variable = day_admin } day_release_effect = yes }
+	if = {
+		limit = { is_country_type = company }
+		owning_company ?= { remove_owned_country = prev }
+		set_country_type = unrecognized
+	}
+	if = { limit = { is_subject = yes } make_independent = yes }
+	if = {
+		limit = { is_country_type = decentralized }
+		set_country_type = unrecognized
+		effect_starting_technology_tier_4_tech = yes
+		effect_starting_politics_traditional = yes
+	}
+	if = { limit = { is_country_type = colonial } set_country_type = recognized }
+	if = { limit = { NOT = { c:DAY ?= this } is_power_bloc_leader = yes } power_bloc = { destroy_power_bloc = yes } }
+}
+daw_o_invest = {
+	if = {
+		limit = { daw_o_shared = no }
+		daw_o_detach = yes
+		daw_o_monarchy = yes
+		# sikh_empire.7 exiles the current ruler when Punjab becomes a subject.
+		# Let the vanilla invalid outcome close the JE before sharing a ruler.
+		if = {
+			limit = { has_journal_entry = je_sikh_sovereignty }
+			if = {
+				limit = { NOT = { has_variable = sikh_empire_je_done } }
+				set_variable = sikh_empire_je_done
+				trigger_event = { id = day_dawn_order.3 days = 2 }
+			}
+		}
+		else_if = {
+			limit = { is_subject = no country_has_monarchy_law = yes c:DAY ?= { exists = ruler } }
+			c:DAY = { create_diplomatic_pact = { country = prev type = personal_union } }
+		}
+	}
+}
+daw_o_join = {
+	if = {
+		limit = {
+			is_subject = no
+			is_power_bloc_leader = no
+			c:DAY ?= { is_power_bloc_leader = yes }
+		}
+		# Give a new signatory leverage at accession, as in the Eastern
+		# Question settlement. Existing members sign once at the final seal.
+		if = {
+			limit = {
+				OR = {
+					NOT = { is_in_same_power_bloc = c:DAY }
+					c:DAY = { var:daw_phase ?= 8 NOT = { has_variable = daw_o_founded } }
+				}
+			}
+			if = { limit = { NOT = { is_in_same_power_bloc = c:DAY } } join_power_bloc = c:DAY }
+			c:DAY.power_bloc ?= { add_leverage = { target = prev value = 1000 } }
+			if = { limit = { "relations(c:DAY)" < relations_threshold:cordial } change_relations = { country = c:DAY value = 25 } }
+		}
+	}
+}
+daw_voluntary_crown = {
+	if = {
+		limit = {
+			daw_o_landed = yes
+			is_subject = no
+			country_has_monarchy_law = yes
+			c:DAY ?= { var:daw_route ?= 2 }
+		}
+		c:DAY = { daw_o_monarchy = yes }
+		daw_o_cancel_bill = yes
+		daw_o_invest = yes
+	}
+}
+
+# Keep the complete snapshot on DAY, which survives even the final annexation.
+daw_o_clear = {
+	if = { limit = { has_variable_list = daw_o_targets } clear_variable_list = daw_o_targets }
+}
+daw_o_register = {
+	if = { limit = { has_variable = daw_enemy } remove_variable = daw_enemy }
+	save_temporary_scope_as = daw_o_country
+	c:DAY = { add_to_variable_list = { name = daw_o_targets target = scope:daw_o_country } }
+}
+daw_o_apply = {
+	if = {
+		limit = { c:DAY ?= { daw_o_merge = yes } }
+		c:DAY = { annex = prev }
+	}
+	else_if = {
+		# A temporary revolutionary government belongs to the original country.
+		# Never settle an unrelated civil war during an enemy's capitulation.
+		limit = {
+			c:DAY ?= { var:daw_phase >= 8 }
+			is_revolutionary = yes
+			is_secessionist = no
+			civil_war_origin_country ?= { any_scope_state = { always = yes } NOT = { this = prev } }
+		}
+		civil_war_origin_country = { annex = prev }
+	}
+	else = {
+		if = { limit = { c:DAY ?= { NOT = { has_variable = daw_o_founded } } } daw_o_cancel_bill = yes }
+		if = {
+			limit = { c:DAY ?= { var:daw_route ?= 2 } }
+			daw_o_invest = yes
+		}
+		else = {
+			# These administrations are already being dissolved and reformed
+			# here. Prevent a second breakup on the next vanilla monthly pulse
+			# (including a separate capitulation before the final settlement).
+			if = { limit = { OR = { c:BIC ?= this c:DEI ?= this } } set_variable = bic_collapse_var }
+			else_if = { limit = { c:ALK ?= this } set_variable = alk_collapse_var }
+			daw_o_detach = yes
+			daw_o_republic = yes
+			daw_o_join = yes
+		}
+	}
+}
+daw_o_resolve = {
+	if = { limit = { var:daw_route ?= 2 } daw_o_monarchy = yes }
+	# The civic vote can still choose annexation during the war.
+	if = {
+		limit = {
+			daw_o_merge = no
+			OR = { var:daw_phase ?= 8 var:daw_route ?= 3 }
+			OR = { NOT = { has_variable = daw_pr_target } has_variable = daw_o_founded }
+		}
+		daw_o_bloc = yes
+	}
+	if = {
+		limit = { has_variable_list = daw_o_targets }
+		ordered_in_list = {
+			variable = daw_o_targets
+			order_by = daw_o_leaves_first
+			# Congress cannot decide an unfinished revolution. Apply the
+			# same exclusion in the signature snapshot and both follow-ups.
+			limit = {
+				daw_o_landed = yes
+				NOT = { AND = {
+						c:DAY ?= { var:daw_route ?= 3 }
+						OR = {
+							has_variable = daw_o_unsettled
+							AND = { is_revolutionary = yes is_secessionist = no }
+							var:daw_r_origin ?= { num_states > 0 }
+							var:daw_r_rebels ?= { num_states > 0 }
+							any_diplomatic_play = { is_diplomatic_play_type = dp_revolution target ?= prev }
+						}
+					} }
+			}
+			daw_o_apply = yes
+		}
+		daw_o_clear = yes
+	}
+	if = {
+		limit = {
+			var:daw_phase ?= 8 daw_o_merge = no is_power_bloc_leader = yes
+			OR = { NOT = { has_variable = daw_pr_target } has_variable = daw_o_founded }
+		}
+		if = {
+			limit = { power_bloc ?= { NOT = { has_modifier = daw_o_charter } } }
+			daw_o_name_bloc = yes
+			power_bloc = {
+				add_modifier = { name = daw_o_charter }
+				add_cohesion_percent = 1
+			}
+		}
+	}
+}
+daw_settle_enemy = {
+	if = {
+		limit = { daw_o_landed = yes c:DAY ?= { has_variable = daw_route } }
+		c:DAY = { daw_o_clear = yes }
+		every_subject_or_below = {
+			limit = { daw_o_landed = yes }
+			daw_o_register = yes
+		}
+		daw_o_register = yes
+		c:DAY = { daw_o_resolve = yes }
+	}
+}
+daw_o_global = {
+	daw_o_clear = yes
+	# The normal diplomatic country iterator can skip decentralized owners.
+	# Snapshot distinct state owners, including all split and colonial states.
+	every_state = {
+		owner ?= {
+			if = {
+				limit = {
+					NOT = { c:DAY ?= this }
+					c:DAY = { NOT = { is_target_in_variable_list = { name = daw_o_targets target = prev } } }
+				}
+				daw_o_register = yes
+			}
+		}
+	}
+	if = { limit = { is_subject = yes } make_independent = yes }
+	daw_o_resolve = yes
+	# Change DAY's regime only after the last old junior crown has been released.
+	if = { limit = { var:daw_route >= 3 } daw_o_republic = yes }
+}
+# Once at the seal. Visit each play through its initiator, including wars.
+# Preserve the red-route exclusion even after the play ceases to exist.
+daw_o_armistice = {
+	every_country = {
+		every_diplomatic_play = {
+			limit = { initiator ?= prev }
+			if = {
+				limit = { is_diplomatic_play_type = dp_revolution c:DAY ?= { var:daw_route ?= 3 } }
+				initiator ?= { set_variable = { name = daw_o_unsettled days = 10 } }
+				target ?= { set_variable = { name = daw_o_unsettled days = 10 } }
+			}
+			end_play = yes
+		}
+	}
+}
+daw_found_order = {
+	if = {
+		limit = { c:DAY ?= this var:daw_phase ?= 8 has_variable = daw_route NOT = { has_variable = daw_o_founded } }
+		if = { limit = { var:daw_route >= 2 } daw_o_cancel_bill = yes }
+		daw_o_armistice = yes
+		if = { limit = { daw_o_merge = no } daw_o_prepare_bloc = yes }
+		daw_o_global = yes
+		set_variable = daw_o_founded
+		trigger_event = { id = day_dawn_order.1 days = 2 }
+		trigger_event = { id = day_dawn_order.2 days = 5 }
+	}
+}

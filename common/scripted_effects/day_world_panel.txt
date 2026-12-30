@@ -29,7 +29,6 @@
 }
 dwm_scan = {
 	dws_refresh = yes
-	if = { limit = { dpb_active = yes } dpb_census = yes }
 	if = { limit = { NOT = { has_variable = dwm_view } } set_variable = { name = dwm_view value = 0 } }
 	if = { limit = { NOT = { has_variable = dwm_page } } set_variable = { name = dwm_page value = 1 } }
 	dwm_list = yes
@@ -46,7 +45,6 @@ dwm_do_enter = {
 dwm_do_leave = {
 	if = {
 		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes  }
-		dpb_cancel_order = yes
 		remove_variable = dwm_visible
 		if = { limit = { has_variable = dwm_monthly } remove_variable = dwm_monthly }
 		if = { limit = { has_variable_list = dwm_rows } clear_variable_list = dwm_rows }
@@ -77,8 +75,8 @@ dwm_do_pause = {
 
 dwm_do_view_external = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes OR = { NOT = { var:dwm_view = 0 } AND = { has_variable = dpb_filter var:dpb_filter > 0 } } }
-		if = { limit = { has_variable = dpb_filter } remove_variable = dpb_filter } set_variable = { name = dwm_view value = 0 }
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes NOT = { var:dwm_view = 0 } }
+		set_variable = { name = dwm_view value = 0 }
 		set_variable = { name = dwm_page value = 1 }
 		dwm_list = yes
 	}
@@ -86,8 +84,8 @@ dwm_do_view_external = {
 
 dwm_do_view_powers = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes OR = { NOT = { var:dwm_view = 1 } AND = { has_variable = dpb_filter var:dpb_filter > 0 } } }
-		if = { limit = { has_variable = dpb_filter } remove_variable = dpb_filter } set_variable = { name = dwm_view value = 1 }
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes NOT = { var:dwm_view = 1 } }
+		set_variable = { name = dwm_view value = 1 }
 		set_variable = { name = dwm_page value = 1 }
 		dwm_list = yes
 	}
@@ -95,8 +93,8 @@ dwm_do_view_powers = {
 
 dwm_do_view_independent = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes OR = { NOT = { var:dwm_view = 2 } AND = { has_variable = dpb_filter var:dpb_filter > 0 } } }
-		if = { limit = { has_variable = dpb_filter } remove_variable = dpb_filter } set_variable = { name = dwm_view value = 2 }
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes NOT = { var:dwm_view = 2 } }
+		set_variable = { name = dwm_view value = 2 }
 		set_variable = { name = dwm_page value = 1 }
 		dwm_list = yes
 	}
@@ -104,8 +102,8 @@ dwm_do_view_independent = {
 
 dwm_do_view_all = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes OR = { NOT = { var:dwm_view = 3 } AND = { has_variable = dpb_filter var:dpb_filter > 0 } } }
-		if = { limit = { has_variable = dpb_filter } remove_variable = dpb_filter } set_variable = { name = dwm_view value = 3 }
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes NOT = { var:dwm_view = 3 } }
+		set_variable = { name = dwm_view value = 3 }
 		set_variable = { name = dwm_page value = 1 }
 		dwm_list = yes
 	}
@@ -113,8 +111,8 @@ dwm_do_view_all = {
 
 dwm_do_view_bloc = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes OR = { NOT = { var:dwm_view = 4 } AND = { has_variable = dpb_filter var:dpb_filter > 0 } } }
-		if = { limit = { has_variable = dpb_filter } remove_variable = dpb_filter } set_variable = { name = dwm_view value = 4 }
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes NOT = { var:dwm_view = 4 } }
+		set_variable = { name = dwm_view value = 4 }
 		set_variable = { name = dwm_page value = 1 }
 		dwm_list = yes
 	}
@@ -122,8 +120,8 @@ dwm_do_view_bloc = {
 
 dwm_do_view_realm = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes OR = { NOT = { var:dwm_view = 5 } AND = { has_variable = dpb_filter var:dpb_filter > 0 } } }
-		if = { limit = { has_variable = dpb_filter } remove_variable = dpb_filter } set_variable = { name = dwm_view value = 5 }
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes NOT = { var:dwm_view = 5 } }
+		set_variable = { name = dwm_view value = 5 }
 		set_variable = { name = dwm_page value = 1 }
 		dwm_list = yes
 	}
@@ -131,8 +129,8 @@ dwm_do_view_realm = {
 
 dwm_do_view_pinned = {
 	if = {
-		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes OR = { NOT = { var:dwm_view = 6 } AND = { has_variable = dpb_filter var:dpb_filter > 0 } } }
-		if = { limit = { has_variable = dpb_filter } remove_variable = dpb_filter } set_variable = { name = dwm_view value = 6 }
+		limit = { c:DAY ?= this has_journal_entry = je_dx_horizon dwm_opened = yes NOT = { var:dwm_view = 6 } }
+		set_variable = { name = dwm_view value = 6 }
 		set_variable = { name = dwm_page value = 1 }
 		dwm_list = yes
 	}

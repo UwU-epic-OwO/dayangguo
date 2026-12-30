@@ -1,0 +1,845 @@
+﻿# Higher first. The lower five bits break distance ties from south to north.
+rc_rank = {
+	value = 0
+	if = {
+		limit = { state_region = s:STATE_GUANGDONG }
+		if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 199999 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 198975 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 196767 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 196415 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 196287 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 195199 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 194751 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 194271 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 194143 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 193727 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 193471 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 192479 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 192383 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 192383 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 191871 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 191391 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 191359 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 191263 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 190783 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 190719 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 190463 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 188895 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 188095 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 187935 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 187519 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 186143 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 182975 }
+		else = { add = 148799 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_SHAOZHOU }
+		if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 199998 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 198974 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 197342 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 197278 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 196222 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 195966 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 195262 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 195006 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 194878 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 194110 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 193918 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 193502 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 193246 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 192830 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 192414 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 192222 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 192222 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 191774 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 191678 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 191550 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 191454 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 189918 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 189054 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 188574 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 188510 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 187134 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 183550 }
+		else = { add = 148094 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_GUANGXI }
+		if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 200000 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 197152 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 196416 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 195968 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 195808 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 194976 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 194720 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 193696 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 193344 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 193312 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 192832 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 192608 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 191008 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 190272 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 190176 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 190112 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 189824 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 189472 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 189408 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 189312 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 188480 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 188448 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 187520 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 187264 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 186368 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 184928 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 184800 }
+		else = { add = 147008 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_FUJIAN }
+		if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 199995 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 197339 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 196891 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 196763 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 196763 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 196315 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 195323 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 195259 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 194587 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 194299 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 194267 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 193979 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 193307 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 192635 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 192539 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 192379 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 191899 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 191835 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 190747 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 190555 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 189595 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 189595 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 188987 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 188987 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 187739 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 187131 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 181979 }
+		else = { add = 148987 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_FORMOSA }
+		if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 199997 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 196765 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 195741 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 195069 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 194845 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 194109 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 194077 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 193789 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 193725 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 193437 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 193245 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 192125 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 191357 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 191197 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 190269 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 190205 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 190173 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 189181 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 188861 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 188221 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 188157 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 187581 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 187133 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 186589 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 186365 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 184541 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 179389 }
+		else = { add = 150461 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_ZHEJIANG }
+		if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 199990 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 198966 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 198230 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 197558 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 196502 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 196310 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 195734 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 195670 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 195254 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 194806 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 194454 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 194422 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 193910 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 193398 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 193238 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 192374 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 192310 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 191446 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 191350 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 191126 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 190230 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 189622 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 189462 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 188214 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 187254 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 186550 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 182262 }
+		else = { add = 146294 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_SOUTHERN_ANHUI }
+		if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 199985 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 198929 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 197905 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 197553 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 197489 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 197265 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 197233 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 197169 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 196305 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 196145 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 195537 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 195345 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 194577 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 194257 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 193777 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 193745 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 193521 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 193489 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 193073 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 192465 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 192049 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 191025 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 190257 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 190225 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 189617 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 187953 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 184689 }
+		else = { add = 144273 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_SUZHOU }
+		if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 199986 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 198962 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 198130 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 197170 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 196530 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 195570 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 195058 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 194962 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 194738 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 194578 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 194258 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 193714 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 193522 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 192690 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 192594 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 192210 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 191762 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 191474 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 191346 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 190706 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 189458 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 188722 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 188466 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 187506 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 186834 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 185618 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 181938 }
+		else = { add = 145874 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_NANJING }
+		if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 199984 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 198928 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 198224 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 198128 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 198000 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 196560 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 196464 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 196432 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 196080 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 195536 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 194672 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 194288 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 194288 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 194064 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 194032 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 193168 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 193008 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 192816 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 192528 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 191856 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 190992 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 190032 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 189392 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 189168 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 188656 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 186960 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 183792 }
+		else = { add = 144592 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_EASTERN_HUBEI }
+		if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 199989 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 198357 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 197813 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 197717 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 197493 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 197109 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 196469 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 196405 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 195829 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 195669 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 195317 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 195253 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 194965 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 194965 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 194549 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 194485 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 194261 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 193589 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 193557 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 193237 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 193237 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 192597 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 192501 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 191861 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 191221 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 190453 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 186101 }
+		else = { add = 144341 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_WESTERN_HUBEI }
+		if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 199988 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 197716 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 197556 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 196692 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 196500 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 196436 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 196308 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 196116 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 195348 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 195348 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 194996 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 194804 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 194292 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 194132 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 194132 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 193972 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 193748 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 193684 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 193396 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 193364 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 193108 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 192692 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 192660 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 192372 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 191348 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 191220 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 187956 }
+		else = { add = 143188 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_JIANGXI }
+		if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 199992 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 198360 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 197944 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 197272 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 196888 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 196568 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 196504 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 196440 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 196216 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 195704 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 195576 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 195224 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 195192 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 194904 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 194840 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 193592 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 193528 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 193368 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 193112 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 192824 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 192088 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 191992 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 191384 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 190680 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 190008 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 189656 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 184536 }
+		else = { add = 145944 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_CHONGQING }
+		if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 199991 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 197687 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 197687 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 196695 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 195703 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 195383 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 195351 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 194967 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 194487 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 194263 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 193911 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 193527 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 193463 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 193399 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 193271 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 192055 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 191895 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 191799 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 190999 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 190903 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 190391 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 190231 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 190135 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 189463 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 189463 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 188855 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 188759 }
+		else = { add = 142391 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_SICHUAN }
+		if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 199987 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 197683 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 196179 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 195731 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 195347 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 195347 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 194803 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 193331 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 193107 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 192499 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 192275 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 191923 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 191667 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 191443 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 191379 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 191379 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 191251 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 190227 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 189587 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 189427 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 189395 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 189235 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 189171 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 188211 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 188115 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 187507 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 186579 }
+		else = { add = 140403 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_YUNNAN }
+		if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 199996 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 196892 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 195804 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 195388 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 195356 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 192380 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 192380 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 192220 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 192092 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 191228 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 191164 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 190460 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 190012 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 189596 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 188796 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 188764 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 187964 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 187580 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 187228 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 186972 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 186556 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 186524 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 186364 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 185852 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 185628 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 185532 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 184156 }
+		else = { add = 143548 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_GUIZHOU }
+		if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 199994 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 197690 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 197146 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 196890 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 196186 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 195354 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 195162 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 194874 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 194746 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 193562 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 193466 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 193114 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 192378 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 192154 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 191674 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 191578 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 191034 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 190042 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 189690 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 189626 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 189562 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 189178 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 188730 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 188730 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 188218 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 187610 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 186778 }
+		else = { add = 144218 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_HUNAN }
+		if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 199993 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 197945 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 197817 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 197561 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 197273 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 196313 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 196281 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 195545 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 195353 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 195161 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 195033 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 194713 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 194681 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 194489 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 194457 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 194073 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 193721 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 193529 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 193433 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 193113 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 192377 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 192089 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 191801 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 191161 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 190777 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 189753 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 185625 }
+		else = { add = 145625 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_XIAN }
+		if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 199982 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 196590 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 196494 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 196110 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 195982 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 195950 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 195694 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 195342 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 194958 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 194062 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 194030 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 193646 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 193518 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 193454 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 193358 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 193358 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 192750 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 192526 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 191534 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 191214 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 191118 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 191086 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 190990 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 190702 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 190702 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 190542 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 188206 }
+		else = { add = 139694 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_SHANXI }
+		if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 199977 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 197705 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 197161 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 196649 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 196297 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 196233 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 195977 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 194857 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 193737 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 193737 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 193577 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 193513 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 193161 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 192073 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 191785 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 191785 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 191465 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 191433 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 191369 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 189673 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 189673 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 189033 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 188969 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 188073 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 187561 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 187497 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 187209 }
+		else = { add = 138121 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_GANSU }
+		if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 199975 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 194823 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 191431 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 191079 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 189671 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 189447 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 188167 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 187943 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 187591 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 187559 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 187495 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 187335 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 186919 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 186087 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 185959 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 185607 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 184999 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 184775 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 184679 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 184519 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 183783 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 183527 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 182951 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 182247 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 181959 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 181927 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 179367 }
+		else = { add = 131879 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_NINGXIA }
+		if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 199979 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 196107 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 195723 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 194827 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 194251 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 193515 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 193099 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 192875 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 192139 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 192139 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 191243 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 191211 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 191147 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 190763 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 190283 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 190219 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 189643 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 189611 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 189611 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 189291 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 188651 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 188555 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 187915 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 187243 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 187115 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 186827 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 184523 }
+		else = { add = 136747 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_NORTHERN_ANHUI }
+		if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 199983 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 199055 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 197391 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 197231 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 197103 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 197039 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 196431 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 196303 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 196303 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 196111 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 195951 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 195695 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 195023 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 194799 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 194703 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 194575 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 193263 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 192623 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 192399 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 192143 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 191919 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 191663 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 191375 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 191183 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 190095 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 188751 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 187343 }
+		else = { add = 141807 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_JIANGSU }
+		if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 199981 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 198061 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 197997 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 197901 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 197389 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 196717 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 196525 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 196301 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 195981 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 195821 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 195213 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 194989 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 194861 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 194125 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 193709 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 193357 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 192525 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 192109 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 191437 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 190893 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 190445 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 189613 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 189549 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 189389 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 188429 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 186509 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 185005 }
+		else = { add = 142605 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_BEIJING }
+		if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 199974 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 198534 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 196902 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 196646 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 195078 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 194982 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 194694 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 193062 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 192998 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 192742 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 191846 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 191750 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 191334 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 191206 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 190662 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 190278 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 189734 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 188742 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 188102 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 187718 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 187110 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 187110 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 186918 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 186758 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 186118 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 184902 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 184134 }
+		else = { add = 137670 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_ZHILI }
+		if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 199976 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 198536 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 197832 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 197704 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 196520 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 196104 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 195976 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 194248 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 194024 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 194024 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 193224 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 192648 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 192584 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 192296 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 191976 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 191240 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 191144 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 190120 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 189416 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 188968 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 188488 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 188200 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 188136 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 187496 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 187496 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 186344 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 185512 }
+		else = { add = 138632 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_SHANDONG }
+		if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 199978 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 198058 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 197834 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 197034 }
+		else_if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 196906 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 196906 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 196234 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 196138 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 196074 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 194730 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 194538 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 194410 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 193642 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 193578 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 193354 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 192362 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 190730 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 190378 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 190218 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 190186 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 189898 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 189226 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 188874 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 188714 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 187242 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 185962 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 185834 }
+		else = { add = 140714 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	else_if = {
+		limit = { state_region = s:STATE_HENAN }
+		if = { limit = { exists = s:STATE_HENAN.region_state:DAY } add = 199980 }
+		else_if = { limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:DAY } add = 199052 }
+		else_if = { limit = { exists = s:STATE_SHANXI.region_state:DAY } add = 197164 }
+		else_if = { limit = { exists = s:STATE_SHANDONG.region_state:DAY } add = 196908 }
+		else_if = { limit = { exists = s:STATE_JIANGSU.region_state:DAY } add = 196716 }
+		else_if = { limit = { exists = s:STATE_XIAN.region_state:DAY } add = 196588 }
+		else_if = { limit = { exists = s:STATE_ZHILI.region_state:DAY } add = 196524 }
+		else_if = { limit = { exists = s:STATE_EASTERN_HUBEI.region_state:DAY } add = 196396 }
+		else_if = { limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:DAY } add = 196300 }
+		else_if = { limit = { exists = s:STATE_WESTERN_HUBEI.region_state:DAY } add = 196108 }
+		else_if = { limit = { exists = s:STATE_NANJING.region_state:DAY } add = 195532 }
+		else_if = { limit = { exists = s:STATE_BEIJING.region_state:DAY } add = 195084 }
+		else_if = { limit = { exists = s:STATE_JIANGXI.region_state:DAY } add = 194892 }
+		else_if = { limit = { exists = s:STATE_HUNAN.region_state:DAY } add = 194476 }
+		else_if = { limit = { exists = s:STATE_ZHEJIANG.region_state:DAY } add = 193900 }
+		else_if = { limit = { exists = s:STATE_SUZHOU.region_state:DAY } add = 193708 }
+		else_if = { limit = { exists = s:STATE_CHONGQING.region_state:DAY } add = 193388 }
+		else_if = { limit = { exists = s:STATE_NINGXIA.region_state:DAY } add = 192876 }
+		else_if = { limit = { exists = s:STATE_SICHUAN.region_state:DAY } add = 192268 }
+		else_if = { limit = { exists = s:STATE_FUJIAN.region_state:DAY } add = 191820 }
+		else_if = { limit = { exists = s:STATE_SHAOZHOU.region_state:DAY } add = 191756 }
+		else_if = { limit = { exists = s:STATE_GUIZHOU.region_state:DAY } add = 191564 }
+		else_if = { limit = { exists = s:STATE_GUANGDONG.region_state:DAY } add = 190764 }
+		else_if = { limit = { exists = s:STATE_FORMOSA.region_state:DAY } add = 190252 }
+		else_if = { limit = { exists = s:STATE_GUANGXI.region_state:DAY } add = 189804 }
+		else_if = { limit = { exists = s:STATE_YUNNAN.region_state:DAY } add = 188780 }
+		else_if = { limit = { exists = s:STATE_GANSU.region_state:DAY } add = 188172 }
+		else = { add = 140908 if = { limit = { is_coastal = yes } add = 250000 } }
+	}
+	if = {
+		limit = { any_neighbouring_state = { c:DAY ?= owner } }
+		add = 500000
+	}
+}

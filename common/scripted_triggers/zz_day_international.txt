@@ -1,0 +1,31 @@
+﻿
+# Vanilla 1.15 checks these three demands against strategically adjacent enemies.
+# Only the actual holder of a DAY red demand gets the same treatment.
+REPLACE:pressing_liberation_wargoal_against_adjacent_country = {
+	any_enemy_in_diplo_play = {
+		has_strategic_adjacency = root
+		root = {
+			OR = {
+				war_participant_has_war_goal_of_type_against = { type = regime_change target = prev }
+				war_participant_has_war_goal_of_type_against = { type = liberate_country target = prev }
+				war_participant_has_war_goal_of_type_against = { type = liberate_subject target = prev }
+				war_participant_has_war_goal_of_type_against = { type = daw_w_workers target = prev }
+				war_participant_has_war_goal_of_type_against = { type = daw_r_recognize target = prev }
+			}
+		}
+	}
+}
+
+daw_r_international = {
+	OR = {
+		is_political_movement_type = movement_socialist
+		is_political_movement_type = movement_communist
+		is_political_movement_type = movement_anarchist
+	}
+}
+daw_r_candidate = {
+	daw_r_international = yes
+	political_movement_support >= 0.05
+	political_movement_radicalism >= 0.5
+	is_secessionist = no
+}

@@ -1,4 +1,35 @@
-﻿# DAY owns the last three manual orders. Regions survive changes of ownership.
+﻿# Country scope. Copy the title at dispatch, never a live state that may disappear.
+# A missing value belongs to an old order. An explicit base title is different.
+day_copy_receipt_name = {
+	if = {
+		limit = { has_variable = $OLD$ }
+		set_variable = { name = $NEW$ value = var:$OLD$ }
+	}
+	else_if = {
+		limit = { has_variable = $NEW$ }
+		remove_variable = $NEW$
+	}
+}
+
+day_save_receipt_name = {
+	if = {
+		limit = { $PLACE$ = { has_variable = day_place_region_mark } }
+		set_variable = { name = $NAME$ value = $PLACE$.var:day_place_region_mark }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_game_rule = no_dynamic_naming }
+			$PLACE$ = {
+				state_region = s:STATE_SAKHALIN
+				owner = { any_primary_culture = { has_discrimination_trait_group = language_group_sinitic } }
+			}
+		}
+		set_variable = { name = $NAME$ value = flag:day_place_kuye }
+	}
+	else = { set_variable = { name = $NAME$ value = flag:day_base_region } }
+}
+
+# DAY owns the last three manual orders. Regions survive changes of ownership.
 day_record_arrival = {
 	if = { limit = { NOT = { has_variable = day_log_serial } } set_variable = { name = day_log_serial value = 0 } }
 	change_variable = { name = day_log_serial add = 1 }
@@ -6,7 +37,9 @@ day_record_arrival = {
 		limit = { has_variable = day_log_2_people }
 		set_variable = { name = day_log_3_serial value = var:day_log_2_serial }
 		set_variable = { name = day_log_3_origin value = var:day_log_2_origin }
+		day_copy_receipt_name = { OLD = day_log_2_origin_name NEW = day_log_3_origin_name }
 		set_variable = { name = day_log_3_target value = var:day_log_2_target }
+		day_copy_receipt_name = { OLD = day_log_2_target_name NEW = day_log_3_target_name }
 		set_variable = { name = day_log_3_culture value = var:day_log_2_culture }
 		set_variable = { name = day_log_3_people value = var:day_log_2_people }
 		set_variable = { name = day_log_3_bill value = var:day_log_2_bill }
@@ -15,7 +48,9 @@ day_record_arrival = {
 		limit = { has_variable = day_log_1_people }
 		set_variable = { name = day_log_2_serial value = var:day_log_1_serial }
 		set_variable = { name = day_log_2_origin value = var:day_log_1_origin }
+		day_copy_receipt_name = { OLD = day_log_1_origin_name NEW = day_log_2_origin_name }
 		set_variable = { name = day_log_2_target value = var:day_log_1_target }
+		day_copy_receipt_name = { OLD = day_log_1_target_name NEW = day_log_2_target_name }
 		set_variable = { name = day_log_2_culture value = var:day_log_1_culture }
 		set_variable = { name = day_log_2_people value = var:day_log_1_people }
 		set_variable = { name = day_log_2_bill value = var:day_log_1_bill }
@@ -23,6 +58,8 @@ day_record_arrival = {
 	set_variable = { name = day_log_1_serial value = var:day_log_serial }
 	set_variable = { name = day_log_1_origin value = scope:$WORKERS$.state.state_region }
 	set_variable = { name = day_log_1_target value = scope:day_destination.state_region }
+	day_save_receipt_name = { PLACE = scope:$WORKERS$.state NAME = day_log_1_origin_name }
+	day_save_receipt_name = { PLACE = scope:day_destination NAME = day_log_1_target_name }
 	set_variable = { name = day_log_1_culture value = scope:$WORKERS$.culture }
 	set_variable = { name = day_log_1_people value = var:day_mig_batch }
 	set_variable = { name = day_log_1_bill value = { value = var:day_mig_batch multiply = $PRICE$ } }

@@ -1,0 +1,22 @@
+﻿on_diplomatic_play_started = { on_actions = { day_stamp_title } }
+day_stamp_title = {
+	trigger = { c:DAY ?= { has_variable = day_pending_title } NOT = { has_variable = day_title_id } }
+	effect = {
+		if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_taoyuan } set_variable = { name = day_title_id value = 1 } }
+		else_if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_north_1 } set_variable = { name = day_title_id value = 2 } }
+		else_if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_north_2 } set_variable = { name = day_title_id value = 3 } }
+		else_if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_north_3 } set_variable = { name = day_title_id value = 4 } }
+		else_if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_north_4 } set_variable = { name = day_title_id value = 5 } }
+		else_if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_luzon } set_variable = { name = day_title_id value = 6 } }
+		else_if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_indies } set_variable = { name = day_title_id value = 7 } }
+		else_if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_indies_allied } set_variable = { name = day_title_id value = 8 } }
+		else_if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_world_federate } set_variable = { name = day_title_id value = 13 } }
+		else_if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_world_crown } set_variable = { name = day_title_id value = 14 } }
+		else_if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_world_workers } set_variable = { name = day_title_id value = 15 } }
+		else_if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_world_subdue } set_variable = { name = day_title_id value = 16 } }
+		else_if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_nj_v } set_variable = { name = day_title_id value = 17 } }
+		else_if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_nj_s } set_variable = { name = day_title_id value = 18 } }
+		else_if = { limit = { c:DAY.var:day_pending_title ?= flag:day_war_nj_uk } set_variable = { name = day_title_id value = 19 } }
+		c:DAY = { remove_variable = day_pending_title }
+	}
+}

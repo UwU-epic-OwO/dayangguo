@@ -1,0 +1,532 @@
+﻿flowcontainer = {
+	name = "widget_daw_choice"
+	direction = vertical
+	ignoreinvisible = yes
+	spacing = 6
+	textbox = {
+		autoresize = yes
+		min_width = 466
+		max_width = 466
+		margin = { 12 6 }
+		multiline = yes
+		align = left|nobaseline
+		text = "daw_preface"
+		fontsize = 17
+	}
+	widget = {
+		name = "daw_tab_civic"
+		size = { 490 60 }
+		background = { using = entry_bg_fancy_dark }
+		icon = {
+			size = { 120 60 }
+			texture = "gfx/interface/day_world/charter_pop.dds"
+			alwaystransparent = yes
+		}
+		widget = {
+			position = { 120 0 }
+			size = { 370 60 }
+			alwaystransparent = yes
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('day_daw_preview', 'civic')]" }
+			textbox = {
+				parentanchor = center
+				position = { 0 0 }
+				autoresize = yes
+				max_width = 288
+				fontsize = 20
+				fontsize_min = 12
+				align = center|nobaseline
+				text = "daw_sign_civic_title"
+				alwaystransparent = yes
+			}
+			widget = {
+				position = { 328 0 }
+				size = { 36 60 }
+				alwaystransparent = yes
+				textbox = {
+					parentanchor = center
+					position = { 0 0 }
+					autoresize = yes
+					max_width = 30
+					fontsize = 19
+					fontsize_min = 12
+					align = center|nobaseline
+					text = "[Select_CString(GetVariableSystem.HasValue('day_daw_preview', 'civic'), '−', '＋')]"
+					alwaystransparent = yes
+				}
+			}
+		}
+		button = {
+			using = glow_button
+			size = { 490 60 }
+			onclick = "[GetVariableSystem.Set('day_daw_preview', Select_CString(GetVariableSystem.HasValue('day_daw_preview', 'civic'), '', 'civic'))]"
+		}
+	}
+	flowcontainer = {
+		name = "daw_preview_civic"
+		visible = "[GetVariableSystem.HasValue('day_daw_preview', 'civic')]"
+		direction = vertical
+		spacing = 4
+		ignoreinvisible = yes
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			background = { using = entry_bg_fancy_dark }
+			textbox = {
+				autoresize = yes
+				min_width = 466
+				max_width = 466
+				margin = { 12 6 }
+				multiline = yes
+				align = left|nobaseline
+				text = "daw_sign_civic_text"
+				fontsize = 17
+			}
+			widget = {
+				size = { 490 36 }
+				icon = { size = { 490 36 } texture = "gfx/interface/day_chart/register_fret.dds" alwaystransparent = yes }
+				textbox = {
+					parentanchor = center
+					position = { 0 0 }
+					autoresize = yes
+					max_width = 154
+					fontsize = 16
+					fontsize_min = 12
+					align = center|nobaseline
+					text = "daw_sign_civic_criteria"
+					alwaystransparent = yes
+				}
+			}
+
+			textbox = {
+				autoresize = yes
+				min_width = 466
+				max_width = 466
+				margin = { 12 6 }
+				multiline = yes
+				align = left|nobaseline
+				text = "daw_sign_civic_laws"
+				fontsize = 15
+			}
+		}
+		widget = {
+			size = { 490 23 }
+			textbox = {
+				parentanchor = center
+				position = { 0 0 }
+				autoresize = yes
+				max_width = 478
+				fontsize = 15
+				fontsize_min = 12
+				align = center|nobaseline
+				text = "daw_locked"
+				alwaystransparent = yes
+			}
+		}
+		button = {
+			using = default_button_action
+			size = { 490 36 }
+			text = "daw_sign_civic_button"
+			tooltip = "daw_sign_civic_tip"
+			enabled = "[GetScriptedGui('daw_sign_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('daw_sign_civic').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+	}
+	widget = {
+		name = "daw_tab_crown"
+		size = { 490 60 }
+		background = { using = entry_bg_fancy_dark }
+		icon = {
+			size = { 120 60 }
+			texture = "gfx/interface/day_world/oath.dds"
+			alwaystransparent = yes
+		}
+		widget = {
+			position = { 120 0 }
+			size = { 370 60 }
+			alwaystransparent = yes
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('day_daw_preview', 'crown')]" }
+			textbox = {
+				parentanchor = center
+				position = { 0 0 }
+				autoresize = yes
+				max_width = 288
+				fontsize = 20
+				fontsize_min = 12
+				align = center|nobaseline
+				text = "daw_sign_crown_title"
+				alwaystransparent = yes
+			}
+			widget = {
+				position = { 328 0 }
+				size = { 36 60 }
+				alwaystransparent = yes
+				textbox = {
+					parentanchor = center
+					position = { 0 0 }
+					autoresize = yes
+					max_width = 30
+					fontsize = 19
+					fontsize_min = 12
+					align = center|nobaseline
+					text = "[Select_CString(GetVariableSystem.HasValue('day_daw_preview', 'crown'), '−', '＋')]"
+					alwaystransparent = yes
+				}
+			}
+		}
+		button = {
+			using = glow_button
+			size = { 490 60 }
+			onclick = "[GetVariableSystem.Set('day_daw_preview', Select_CString(GetVariableSystem.HasValue('day_daw_preview', 'crown'), '', 'crown'))]"
+		}
+	}
+	flowcontainer = {
+		name = "daw_preview_crown"
+		visible = "[GetVariableSystem.HasValue('day_daw_preview', 'crown')]"
+		direction = vertical
+		spacing = 4
+		ignoreinvisible = yes
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			background = { using = entry_bg_fancy_dark }
+			textbox = {
+				autoresize = yes
+				min_width = 466
+				max_width = 466
+				margin = { 12 6 }
+				multiline = yes
+				align = left|nobaseline
+				text = "daw_sign_crown_text"
+				fontsize = 17
+			}
+			widget = {
+				size = { 490 36 }
+				icon = { size = { 490 36 } texture = "gfx/interface/day_chart/register_fret.dds" alwaystransparent = yes }
+				textbox = {
+					parentanchor = center
+					position = { 0 0 }
+					autoresize = yes
+					max_width = 154
+					fontsize = 16
+					fontsize_min = 12
+					align = center|nobaseline
+					text = "daw_sign_crown_criteria"
+					alwaystransparent = yes
+				}
+			}
+
+			textbox = {
+				autoresize = yes
+				min_width = 466
+				max_width = 466
+				margin = { 12 6 }
+				multiline = yes
+				align = left|nobaseline
+				text = "daw_sign_crown_laws"
+				fontsize = 15
+			}
+			textbox = {
+				autoresize = yes
+				min_width = 478
+				max_width = 478
+				multiline = yes
+				text = "daw_no_king"
+				fontsize = 15
+				margin = { 6 4 }
+				visible = "[GetScriptedGui('daw_no_king').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			textbox = {
+				autoresize = yes
+				min_width = 478
+				max_width = 478
+				multiline = yes
+				text = "daw_king_maybe"
+				fontsize = 15
+				margin = { 6 4 }
+				visible = "[GetScriptedGui('daw_king_maybe').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			textbox = {
+				autoresize = yes
+				min_width = 478
+				max_width = 478
+				multiline = yes
+				text = "daw_king_certain"
+				fontsize = 15
+				margin = { 6 4 }
+				visible = "[GetScriptedGui('daw_king_certain').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+		}
+		widget = {
+			size = { 490 23 }
+			textbox = {
+				parentanchor = center
+				position = { 0 0 }
+				autoresize = yes
+				max_width = 478
+				fontsize = 15
+				fontsize_min = 12
+				align = center|nobaseline
+				text = "daw_locked"
+				alwaystransparent = yes
+			}
+		}
+		button = {
+			using = default_button_action
+			size = { 490 36 }
+			text = "daw_sign_crown_button"
+			tooltip = "daw_sign_crown_tip"
+			enabled = "[GetScriptedGui('daw_sign_crown').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('daw_sign_crown').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+	}
+	widget = {
+		name = "daw_tab_red"
+		size = { 490 60 }
+		background = { using = entry_bg_fancy_dark }
+		icon = {
+			size = { 120 60 }
+			texture = "gfx/interface/day_world/congress.dds"
+			alwaystransparent = yes
+		}
+		widget = {
+			position = { 120 0 }
+			size = { 370 60 }
+			alwaystransparent = yes
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('day_daw_preview', 'red')]" }
+			textbox = {
+				parentanchor = center
+				position = { 0 0 }
+				autoresize = yes
+				max_width = 288
+				fontsize = 20
+				fontsize_min = 12
+				align = center|nobaseline
+				text = "daw_sign_red_title"
+				alwaystransparent = yes
+			}
+			widget = {
+				position = { 328 0 }
+				size = { 36 60 }
+				alwaystransparent = yes
+				textbox = {
+					parentanchor = center
+					position = { 0 0 }
+					autoresize = yes
+					max_width = 30
+					fontsize = 19
+					fontsize_min = 12
+					align = center|nobaseline
+					text = "[Select_CString(GetVariableSystem.HasValue('day_daw_preview', 'red'), '−', '＋')]"
+					alwaystransparent = yes
+				}
+			}
+		}
+		button = {
+			using = glow_button
+			size = { 490 60 }
+			onclick = "[GetVariableSystem.Set('day_daw_preview', Select_CString(GetVariableSystem.HasValue('day_daw_preview', 'red'), '', 'red'))]"
+		}
+	}
+	flowcontainer = {
+		name = "daw_preview_red"
+		visible = "[GetVariableSystem.HasValue('day_daw_preview', 'red')]"
+		direction = vertical
+		spacing = 4
+		ignoreinvisible = yes
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			background = { using = entry_bg_fancy_dark }
+			textbox = {
+				autoresize = yes
+				min_width = 466
+				max_width = 466
+				margin = { 12 6 }
+				multiline = yes
+				align = left|nobaseline
+				text = "daw_sign_red_text"
+				fontsize = 17
+			}
+			widget = {
+				size = { 490 36 }
+				icon = { size = { 490 36 } texture = "gfx/interface/day_chart/register_fret.dds" alwaystransparent = yes }
+				textbox = {
+					parentanchor = center
+					position = { 0 0 }
+					autoresize = yes
+					max_width = 154
+					fontsize = 16
+					fontsize_min = 12
+					align = center|nobaseline
+					text = "daw_sign_red_criteria"
+					alwaystransparent = yes
+				}
+			}
+
+			textbox = {
+				autoresize = yes
+				min_width = 466
+				max_width = 466
+				margin = { 12 6 }
+				multiline = yes
+				align = left|nobaseline
+				text = "daw_sign_red_laws"
+				fontsize = 15
+			}
+		}
+		widget = {
+			size = { 490 23 }
+			textbox = {
+				parentanchor = center
+				position = { 0 0 }
+				autoresize = yes
+				max_width = 478
+				fontsize = 15
+				fontsize_min = 12
+				align = center|nobaseline
+				text = "daw_locked"
+				alwaystransparent = yes
+			}
+		}
+		button = {
+			using = default_button_action
+			size = { 490 36 }
+			text = "daw_sign_red_button"
+			tooltip = "daw_sign_red_tip"
+			enabled = "[GetScriptedGui('daw_sign_red').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('daw_sign_red').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+	}
+	widget = {
+		name = "daw_tab_black"
+		size = { 490 60 }
+		background = { using = entry_bg_fancy_dark }
+		icon = {
+			size = { 120 60 }
+			texture = "gfx/interface/day_world/dominion.dds"
+			alwaystransparent = yes
+		}
+		widget = {
+			position = { 120 0 }
+			size = { 370 60 }
+			alwaystransparent = yes
+			background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+			background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('day_daw_preview', 'black')]" }
+			textbox = {
+				parentanchor = center
+				position = { 0 0 }
+				autoresize = yes
+				max_width = 288
+				fontsize = 20
+				fontsize_min = 12
+				align = center|nobaseline
+				text = "daw_sign_black_title"
+				alwaystransparent = yes
+			}
+			widget = {
+				position = { 328 0 }
+				size = { 36 60 }
+				alwaystransparent = yes
+				textbox = {
+					parentanchor = center
+					position = { 0 0 }
+					autoresize = yes
+					max_width = 30
+					fontsize = 19
+					fontsize_min = 12
+					align = center|nobaseline
+					text = "[Select_CString(GetVariableSystem.HasValue('day_daw_preview', 'black'), '−', '＋')]"
+					alwaystransparent = yes
+				}
+			}
+		}
+		button = {
+			using = glow_button
+			size = { 490 60 }
+			onclick = "[GetVariableSystem.Set('day_daw_preview', Select_CString(GetVariableSystem.HasValue('day_daw_preview', 'black'), '', 'black'))]"
+		}
+	}
+	flowcontainer = {
+		name = "daw_preview_black"
+		visible = "[GetVariableSystem.HasValue('day_daw_preview', 'black')]"
+		direction = vertical
+		spacing = 4
+		ignoreinvisible = yes
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			background = { using = entry_bg_fancy_dark }
+			textbox = {
+				autoresize = yes
+				min_width = 466
+				max_width = 466
+				margin = { 12 6 }
+				multiline = yes
+				align = left|nobaseline
+				text = "daw_sign_black_text"
+				fontsize = 17
+			}
+			widget = {
+				size = { 490 36 }
+				icon = { size = { 490 36 } texture = "gfx/interface/day_chart/register_fret.dds" alwaystransparent = yes }
+				textbox = {
+					parentanchor = center
+					position = { 0 0 }
+					autoresize = yes
+					max_width = 154
+					fontsize = 16
+					fontsize_min = 12
+					align = center|nobaseline
+					text = "daw_sign_black_criteria"
+					alwaystransparent = yes
+				}
+			}
+
+			textbox = {
+				autoresize = yes
+				min_width = 466
+				max_width = 466
+				margin = { 12 6 }
+				multiline = yes
+				align = left|nobaseline
+				text = "daw_sign_black_laws"
+				fontsize = 15
+			}
+			textbox = {
+				autoresize = yes
+				min_width = 466
+				max_width = 466
+				margin = { 12 6 }
+				multiline = yes
+				align = left|nobaseline
+				text = "dmd_warning"
+				fontsize = 15
+			}
+		}
+		widget = {
+			size = { 490 23 }
+			textbox = {
+				parentanchor = center
+				position = { 0 0 }
+				autoresize = yes
+				max_width = 478
+				fontsize = 15
+				fontsize_min = 12
+				align = center|nobaseline
+				text = "daw_locked"
+				alwaystransparent = yes
+			}
+		}
+		button = {
+			using = default_button_action
+			size = { 490 36 }
+			text = "daw_sign_black_button"
+			tooltip = "daw_sign_black_tip"
+			enabled = "[GetScriptedGui('daw_sign_black').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			onclick = "[GetScriptedGui('daw_sign_black').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+	}
+}

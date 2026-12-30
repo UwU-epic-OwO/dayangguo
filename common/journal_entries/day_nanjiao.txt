@@ -1,0 +1,37 @@
+﻿je_day_nanjiao = {
+	group = je_group_day_seas
+	highlight = yes
+	activation_description = { always = yes }
+	icon = "gfx/interface/icons/day_journal/day_je_tablets.dds"
+	is_shown_when_inactive = { c:DAY ?= this NOT = { has_variable = nj_done } }
+	possible = { c:DAY ?= this custom_tooltip = { text = nj_open_tt has_variable = day_nanyang_pillar_done_var } }
+	weight = 9150
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	scripted_button = nj_v_tribute_button
+	scripted_button = nj_v_attack_button
+	scripted_button = nj_v_buy_button
+	scripted_button = nj_v_demand_button
+	scripted_button = nj_v_restore_button
+	scripted_button = nj_v_tidy_button
+	scripted_button = nj_v_deed_button
+	scripted_button = nj_v_claim_button
+	scripted_button = nj_s_tribute_button
+	scripted_button = nj_s_attack_button
+	scripted_button = nj_s_buy_button
+	scripted_button = nj_s_demand_button
+	scripted_button = nj_s_restore_button
+	scripted_button = nj_s_tidy_button
+	scripted_button = nj_s_deed_button
+	scripted_button = nj_s_claim_button
+	scripted_button = nj_trade_button
+	scripted_button = nj_sumatra_button
+	scripted_button = nj_strait_button
+	scripted_button = nj_absent_button
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = { custom_tooltip = { text = nj_complete_tt has_variable = nj_done } }
+	}
+}

@@ -542,7 +542,7 @@ flowcontainer = {
         spacing = 4
         widget = {
             size = { 243 32 }
-            tooltip = "day_status_je_day_monuments_tt"
+            tooltip = "day_place_site_0_tt"
             background = { using = dark_area }
             icon = {
                 parentanchor = vcenter
@@ -573,7 +573,7 @@ flowcontainer = {
         }
         widget = {
             size = { 243 32 }
-            tooltip = "day_status_je_day_monuments_tt"
+            tooltip = "day_place_site_1_tt"
             background = { using = dark_area }
             icon = {
                 parentanchor = vcenter
@@ -607,7 +607,7 @@ flowcontainer = {
         spacing = 4
         widget = {
             size = { 243 32 }
-            tooltip = "day_status_je_day_monuments_tt"
+            tooltip = "day_place_site_2_tt"
             background = { using = dark_area }
             icon = {
                 parentanchor = vcenter
@@ -638,7 +638,7 @@ flowcontainer = {
         }
         widget = {
             size = { 243 32 }
-            tooltip = "day_status_je_day_monuments_tt"
+            tooltip = "day_place_site_3_tt"
             background = { using = dark_area }
             icon = {
                 parentanchor = vcenter
@@ -672,7 +672,7 @@ flowcontainer = {
         spacing = 4
         widget = {
             size = { 243 32 }
-            tooltip = "day_status_je_day_monuments_tt"
+            tooltip = "day_place_site_4_tt"
             background = { using = dark_area }
             icon = {
                 parentanchor = vcenter
@@ -703,7 +703,7 @@ flowcontainer = {
         }
         widget = {
             size = { 243 32 }
-            tooltip = "day_status_je_day_monuments_tt"
+            tooltip = "day_place_site_5_tt"
             background = { using = dark_area }
             icon = {
                 parentanchor = vcenter
@@ -728,7 +728,7 @@ flowcontainer = {
                 fontsize = 15
                 fontsize_min = 12
                 align = left|nobaseline
-                text = "day_status_je_day_monuments_5"
+                text = "day_place_tangyin_label"
                 alwaystransparent = yes
             }
         }
@@ -737,7 +737,7 @@ flowcontainer = {
         spacing = 4
         widget = {
             size = { 243 32 }
-            tooltip = "day_status_je_day_monuments_tt"
+            tooltip = "day_place_site_6_tt"
             background = { using = dark_area }
             icon = {
                 parentanchor = vcenter
@@ -768,7 +768,7 @@ flowcontainer = {
         }
         widget = {
             size = { 243 32 }
-            tooltip = "day_status_je_day_monuments_tt"
+            tooltip = "day_place_site_7_tt"
             background = { using = dark_area }
             icon = {
                 parentanchor = vcenter
@@ -802,7 +802,7 @@ flowcontainer = {
         spacing = 4
         widget = {
             size = { 243 32 }
-            tooltip = "day_status_je_day_monuments_tt"
+            tooltip = "day_place_site_8_tt"
             background = { using = dark_area }
             icon = {
                 parentanchor = vcenter
@@ -833,7 +833,7 @@ flowcontainer = {
         }
         widget = {
             size = { 243 32 }
-            tooltip = "day_status_je_day_monuments_tt"
+            tooltip = "day_place_site_9_tt"
             background = { using = dark_area }
             icon = {
                 parentanchor = vcenter
@@ -858,7 +858,7 @@ flowcontainer = {
                 fontsize = 15
                 fontsize_min = 12
                 align = left|nobaseline
-                text = "day_status_je_day_monuments_9"
+                text = "day_place_kaifeng_label"
                 alwaystransparent = yes
             }
         }

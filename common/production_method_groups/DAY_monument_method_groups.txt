@@ -97,5 +97,6 @@ pmg_default_building_bianjing = {
 
 	production_methods = {
 		pm_default_building_bianjing
+		pm_day_bianjing_capital
 	}
 }

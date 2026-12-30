@@ -1,0 +1,29 @@
+﻿# Per-country roster, frozen by the league event. No rank or ideology re-check.
+daw_w_pending = {
+	has_variable = daw_enemy
+	NOT = { c:DAY ?= this }
+	num_states > 0
+}
+daw_w_in_campaign = {
+	c:DAY ?= this
+	has_variable = daw_w_running
+	OR = { var:daw_phase ?= 5 var:daw_phase ?= 6 }
+}
+# A global war, a different play with the same chief or an ally fighting on cannot match.
+daw_w_live = {
+	exists = var:daw_w_play
+	OR = {
+		AND = {
+			var:daw_phase ?= 5
+			any_diplomatic_play = {
+				c:DAY.var:daw_w_play ?= this
+				is_war = no
+				any_scope_play_involved = { c:DAY ?= this }
+			}
+		}
+		AND = {
+			var:daw_phase ?= 6
+			any_scope_war = { c:DAY.var:daw_w_play ?= diplomatic_play }
+		}
+	}
+}

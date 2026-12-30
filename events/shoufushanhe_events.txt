@@ -28,14 +28,8 @@ shoufushanhe.1 = {
 		days = never_fire_again_modifier_time
 	}
 	immediate = {
-		add_involvement = {
-			strategic_region = sr:region_south_china
-			value = 5000
-		}
-		add_involvement = {
-			strategic_region = sr:region_north_china
-			value = 5000
-		}
+		day_reclaim_involvement = { REGION = region_south_china }
+		day_reclaim_involvement = { REGION = region_north_china }
 	}
 	option = {
 		name = shoufushanhe.1.a
@@ -167,7 +161,7 @@ shoufushanhe.4 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
-	gui_window = day_act_1
+	gui_window = day_act_3
 	title = shoufushanhe.4.t
 	desc = {
 		first_valid = {
@@ -188,54 +182,55 @@ shoufushanhe.4 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	trigger = {
 	}
-	cooldown = {
-		days = never_fire_again_modifier_time
-	}
-	immediate = {
-		s:STATE_GUANGDONG = {
-			add_claim = c:DAY
-		}
-		s:STATE_SHAOZHOU = {
-			add_claim = c:DAY
-		}
-		c:CHI ?= {
-			end_truce = c:DAY
+	option = {
+		name = shoufushanhe.4.a
+		trigger = { da_qing_free = yes da_qing_guangdong_targets = yes }
+		if = {
+			limit = { da_qing_free = yes da_qing_guangdong_targets = yes }
+			da_reclaim_prepare_1 = yes
+			day_open_bulletin = { TITLE = day_war_north_1 }
+			create_diplomatic_play = {
+				name = day_war_north_1
+				target_country = c:CHI
+				type = dp_return_state
+				target_state = scope:da_first_state
+				escalation = 80
+				add_war_goal = { holder = c:CHI type = humiliation target_country = c:DAY primary_demand = yes }
+				add_war_goal = { holder = c:CHI type = revoke_all_claims target_country = c:DAY }
+			}
+			day_close_bulletin = yes
 		}
 	}
 	option = {
-		name = shoufushanhe.4.a
-		default_option = yes
+		name = shoufushanhe.4.b
+		trigger = { da_qing_free = yes da_qing_guangdong_targets = yes }
 		if = {
-			limit = { da_qing_guangdong_targets = yes }
-			c:CHI = {
-				create_diplomatic_play = {
-					target_country = c:DAY
-					escalation = 85
-					type = dp_humiliation
-					add_war_goal = {
-						holder = c:CHI
-						type = revoke_all_claims
-						target_country = c:DAY
-					}
-				}
+			limit = { da_qing_free = yes da_qing_guangdong_targets = yes }
+			da_reclaim_prepare_1 = yes
+			day_open_bulletin = { TITLE = day_war_north_1 }
+			create_diplomatic_play = {
+				name = day_war_north_1
+				target_country = c:CHI
+				type = dp_return_state
+				target_state = scope:da_first_state
+				add_war_goal = { holder = c:CHI type = humiliation target_country = c:DAY primary_demand = yes }
+				add_war_goal = { holder = c:CHI type = revoke_all_claims target_country = c:DAY }
 			}
-			random_diplomatic_play = {
-				limit = {
-					is_diplomatic_play_type = dp_humiliation
-					initiator ?= c:CHI
-					target ?= c:DAY
-				}
-				if = {
-					limit = { exists = s:STATE_GUANGDONG.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUANGDONG.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_SHAOZHOU.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHAOZHOU.region_state:CHI primary_demand = yes }
-				}
-			}
+			day_close_bulletin = yes
 		}
-		else = { remove_variable = china_war_1_fired }
+	}
+	option = {
+		name = shoufushanhe.4.c
+		default_option = yes
+	}
+	after = {
+		if = { limit = { has_variable = da_reclaim_pending } remove_variable = da_reclaim_pending }
+		if = { limit = { has_variable = da_reclaim_lead } remove_variable = da_reclaim_lead }
+		if = {
+			limit = { var:da_reclaim_arming ?= 1 }
+			remove_variable = da_reclaim_arming
+			remove_variable = china_war_1_fired
+		}
 	}
 }
 
@@ -278,18 +273,18 @@ shoufushanhe.5 = {
 		s:STATE_SHAOZHOU.region_state:DAY = {
 			set_state_type = incorporated
 		}
-		add_involvement = {
-			strategic_region = sr:region_south_china
-			value = 5000
-		}
-		add_involvement = {
-			strategic_region = sr:region_north_china
-			value = 5000
-		}
+		day_reclaim_involvement = { REGION = region_south_china }
+		day_reclaim_involvement = { REGION = region_north_china }
 		set_variable = ready_to_conquer_south_china_var
 	}
 	option = {
 		name = shoufushanhe.5.a
+		if = {
+			limit = {
+				NOR = { has_variable = day_return_home_done_var has_variable = control_all_of_china_var has_variable = control_north_china_var has_variable = control_south_china_var }
+			}
+			custom_tooltip = day_ui_unlock_return_tt
+		}
 		default_option = yes
 		every_interest_group = {
 			add_modifier = {
@@ -369,8 +364,18 @@ shoufushanhe.7 = {
 	duration = 3
 	gui_window = day_act_1
 	title = shoufushanhe.7.t
-	desc = shoufushanhe.7.d
-	flavor = shoufushanhe.7.f
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { NOT = { exists = c:CHI } } desc = shoufushanhe.7.fallen_d }
+			triggered_desc = { desc = shoufushanhe.7.d }
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = { trigger = { NOT = { exists = c:CHI } } desc = shoufushanhe.7.fallen_f }
+			triggered_desc = { desc = shoufushanhe.7.f }
+		}
+	}
 	event_image = {
 		video = "day_hz_street"
 	}
@@ -386,18 +391,18 @@ shoufushanhe.7 = {
 		days = never_fire_again_modifier_time
 	}
 	immediate = {
-		add_involvement = {
-			strategic_region = sr:region_south_china
-			value = 5000
-		}
-		add_involvement = {
-			strategic_region = sr:region_north_china
-			value = 5000
-		}
+		day_reclaim_involvement = { REGION = region_south_china }
+		day_reclaim_involvement = { REGION = region_north_china }
 		set_variable = ready_to_conquer_south_china_var
 	}
 	option = {
-		name = shoufushanhe.7.a
+		name = shoufushanhe.7.reply
+		if = {
+			limit = {
+				NOR = { has_variable = day_return_home_done_var has_variable = control_all_of_china_var has_variable = control_north_china_var has_variable = control_south_china_var }
+			}
+			custom_tooltip = day_ui_unlock_return_tt
+		}
 		default_option = yes
 		sr:region_south_china = {
 			every_scope_state = {
@@ -418,6 +423,7 @@ shoufushanhe.71 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_2
 	title = shoufushanhe.71.t
 	desc = shoufushanhe.71.d
 	flavor = shoufushanhe.71.f
@@ -428,121 +434,37 @@ shoufushanhe.71 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	trigger = {
 	}
-	cooldown = {
-		days = never_fire_again_modifier_time
-	}
 	option = {
 		name = shoufushanhe.71.a
-		default_option = yes
+		trigger = { da_qing_free = yes da_qing_south_targets = yes }
 		if = {
-			limit = { da_qing_south_targets = yes }
-			# 无宣称则 return_state 目标无效——先宣示宗主权，再开战
-			every_state = {
-				limit = {
-					owner = c:CHI
-					OR = {
-						state_region = s:STATE_GUANGXI
-						state_region = s:STATE_FUJIAN
-						state_region = s:STATE_FORMOSA
-						state_region = s:STATE_ZHEJIANG
-						state_region = s:STATE_SOUTHERN_ANHUI
-						state_region = s:STATE_SUZHOU
-						state_region = s:STATE_NANJING
-						state_region = s:STATE_EASTERN_HUBEI
-						state_region = s:STATE_WESTERN_HUBEI
-						state_region = s:STATE_JIANGXI
-						state_region = s:STATE_CHONGQING
-						state_region = s:STATE_SICHUAN
-						state_region = s:STATE_YUNNAN
-						state_region = s:STATE_GUIZHOU
-						state_region = s:STATE_HUNAN
-					}
-				}
-				state_region = {
-					add_claim = c:DAY
-				}
+			limit = { da_qing_free = yes da_qing_south_targets = yes }
+			da_reclaim_prepare_2 = yes
+			day_open_bulletin = { TITLE = day_war_north_2 }
+			create_diplomatic_play = {
+				name = day_war_north_2
+				target_country = c:CHI
+				type = dp_return_state
+				target_state = scope:da_first_state
+				escalation = 80
+				add_war_goal = { holder = c:CHI type = humiliation target_country = c:DAY primary_demand = yes }
+				add_war_goal = { holder = c:CHI type = revoke_all_claims target_country = c:DAY }
 			}
-			c:CHI = {
-				create_diplomatic_play = {
-					target_country = c:DAY
-					escalation = 85
-					type = dp_humiliation
-					add_war_goal = {
-						holder = c:CHI
-						type = revoke_all_claims
-						target_country = c:DAY
-					}
-				}
-			}
-			random_diplomatic_play = {
-				limit = {
-					is_diplomatic_play_type = dp_humiliation
-					initiator ?= c:CHI
-					target ?= c:DAY
-				}
-				if = {
-					limit = { exists = s:STATE_GUANGXI.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUANGXI.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_FUJIAN.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_FUJIAN.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_FORMOSA.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_FORMOSA.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_ZHEJIANG.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_ZHEJIANG.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SOUTHERN_ANHUI.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_SUZHOU.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SUZHOU.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_NANJING.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NANJING.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_EASTERN_HUBEI.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_EASTERN_HUBEI.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_WESTERN_HUBEI.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_WESTERN_HUBEI.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_JIANGXI.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_JIANGXI.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_CHONGQING.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_CHONGQING.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_SICHUAN.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SICHUAN.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_YUNNAN.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_YUNNAN.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_GUIZHOU.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUIZHOU.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_HUNAN.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_HUNAN.region_state:CHI primary_demand = yes }
-				}
-			}
+			day_close_bulletin = yes
 		}
-		else = { remove_variable = china_war_2_fired }
+	}
+	option = {
+		name = shoufushanhe.71.b
+		default_option = yes
+	}
+	after = {
+		if = { limit = { has_variable = da_reclaim_pending } remove_variable = da_reclaim_pending }
+		if = { limit = { has_variable = da_reclaim_lead } remove_variable = da_reclaim_lead }
+		if = {
+			limit = { var:da_reclaim_arming ?= 2 }
+			remove_variable = da_reclaim_arming
+			remove_variable = china_war_2_fired
+		}
 	}
 }
 
@@ -550,6 +472,7 @@ shoufushanhe.8 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = shoufushanhe.8.t
 	desc = shoufushanhe.8.d
 	flavor = shoufushanhe.8.f
@@ -572,10 +495,7 @@ shoufushanhe.8 = {
 	}
 	immediate = {
 		set_variable = control_south_china_var
-		add_involvement = {
-			strategic_region = sr:region_north_china
-			value = 5000
-		}
+		day_reclaim_involvement = { REGION = region_north_china }
 	}
 	option = {
 		name = shoufushanhe.8.a
@@ -629,6 +549,7 @@ shoufushanhe.81 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_2
 	title = shoufushanhe.81.t
 	desc = shoufushanhe.81.d
 	flavor = shoufushanhe.81.f
@@ -639,96 +560,37 @@ shoufushanhe.81 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	trigger = {
 	}
-	cooldown = {
-		days = never_fire_again_modifier_time
-	}
 	option = {
 		name = shoufushanhe.81.a
-		default_option = yes
+		trigger = { da_qing_free = yes da_qing_north_targets = yes }
 		if = {
-			limit = { da_qing_north_targets = yes }
-			# 无宣称则 return_state 目标无效——先宣示宗主权，再开战
-			every_state = {
-				limit = {
-					owner = c:CHI
-					OR = {
-						state_region = s:STATE_XIAN
-						state_region = s:STATE_SHANXI
-						state_region = s:STATE_GANSU
-						state_region = s:STATE_NINGXIA
-						state_region = s:STATE_NORTHERN_ANHUI
-						state_region = s:STATE_JIANGSU
-						state_region = s:STATE_BEIJING
-						state_region = s:STATE_ZHILI
-						state_region = s:STATE_SHANDONG
-						state_region = s:STATE_HENAN
-					}
-				}
-				state_region = {
-					add_claim = c:DAY
-				}
+			limit = { da_qing_free = yes da_qing_north_targets = yes }
+			da_reclaim_prepare_3 = yes
+			day_open_bulletin = { TITLE = day_war_north_3 }
+			create_diplomatic_play = {
+				name = day_war_north_3
+				target_country = c:CHI
+				type = dp_return_state
+				target_state = scope:da_first_state
+				escalation = 80
+				add_war_goal = { holder = c:CHI type = humiliation target_country = c:DAY primary_demand = yes }
+				add_war_goal = { holder = c:CHI type = revoke_all_claims target_country = c:DAY }
 			}
-			c:CHI = {
-				create_diplomatic_play = {
-					target_country = c:DAY
-					escalation = 85
-					type = dp_humiliation
-					add_war_goal = {
-						holder = c:CHI
-						type = revoke_all_claims
-						target_country = c:DAY
-					}
-				}
-			}
-			random_diplomatic_play = {
-				limit = {
-					is_diplomatic_play_type = dp_humiliation
-					initiator ?= c:CHI
-					target ?= c:DAY
-				}
-				if = {
-					limit = { exists = s:STATE_XIAN.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_XIAN.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_SHANXI.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHANXI.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_GANSU.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GANSU.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_NINGXIA.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NINGXIA.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NORTHERN_ANHUI.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_JIANGSU.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_JIANGSU.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_BEIJING.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_BEIJING.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_ZHILI.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_ZHILI.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_SHANDONG.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHANDONG.region_state:CHI primary_demand = yes }
-				}
-				if = {
-					limit = { exists = s:STATE_HENAN.region_state:CHI }
-					add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_HENAN.region_state:CHI primary_demand = yes }
-				}
-			}
+			day_close_bulletin = yes
 		}
-		else = { remove_variable = china_war_3_fired }
+	}
+	option = {
+		name = shoufushanhe.81.b
+		default_option = yes
+	}
+	after = {
+		if = { limit = { has_variable = da_reclaim_pending } remove_variable = da_reclaim_pending }
+		if = { limit = { has_variable = da_reclaim_lead } remove_variable = da_reclaim_lead }
+		if = {
+			limit = { var:da_reclaim_arming ?= 3 }
+			remove_variable = da_reclaim_arming
+			remove_variable = china_war_3_fired
+		}
 	}
 }
 
@@ -736,6 +598,7 @@ shoufushanhe.9 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = shoufushanhe.9.t
 	desc = shoufushanhe.9.d
 	flavor = shoufushanhe.9.f
@@ -758,18 +621,9 @@ shoufushanhe.9 = {
 	}
 	immediate = {
 		set_variable = control_north_china_var
-		add_involvement = {
-			strategic_region = sr:region_central_asia
-			value = 5000
-		}
-		add_involvement = {
-			strategic_region = sr:region_northeast_asia
-			value = 5000
-		}
-		add_involvement = {
-			strategic_region = sr:region_himalayas
-			value = 5000
-		}
+		day_reclaim_involvement = { REGION = region_central_asia }
+		day_reclaim_involvement = { REGION = region_northeast_asia }
+		day_reclaim_involvement = { REGION = region_himalayas }
 	}
 	option = {
 		name = shoufushanhe.9.a
@@ -855,6 +709,7 @@ shoufushanhe.10 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_2
 	title = shoufushanhe.10.t
 	desc = shoufushanhe.10.d
 	flavor = shoufushanhe.10.f
@@ -865,45 +720,36 @@ shoufushanhe.10 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	trigger = {
 	}
-	cooldown = {
-		days = never_fire_again_modifier_time
-	}
 	option = {
 		name = shoufushanhe.10.a
-		default_option = yes
+		trigger = { da_qing_free = yes exists = c:CHI day_china_state_count < 27 }
 		if = {
-			limit = { exists = c:CHI }
-			c:CHI = {
-				create_diplomatic_play = {
-					target_country = c:DAY
-					escalation = 85
-					type = dp_humiliation
-					add_war_goal = {
-						holder = c:DAY
-						type = annex_country
-						target_country = c:CHI
-						primary_demand = yes
-					}
-					add_war_goal = {
-						holder = c:CHI
-						type = revoke_all_claims
-						target_country = c:DAY
-					}
-				}
+			limit = { da_qing_free = yes exists = c:CHI day_china_state_count < 27 }
+			da_reclaim_prepare_4 = yes
+			day_open_bulletin = { TITLE = day_war_north_4 }
+			create_diplomatic_play = {
+				name = day_war_north_4
+				target_country = c:CHI
+				type = dp_annex_war
+				escalation = 80
+				add_war_goal = { holder = c:CHI type = humiliation target_country = c:DAY primary_demand = yes }
+				add_war_goal = { holder = c:CHI type = revoke_all_claims target_country = c:DAY }
 			}
-			random_diplomatic_play = {
-				limit = {
-					is_diplomatic_play_type = dp_humiliation
-					initiator ?= c:CHI
-					target ?= c:DAY
-				}
-				if = {
-					limit = { c:TIB ?= { is_subject_of = c:CHI } }
-					add_war_goal = { holder = c:DAY type = annex_country target_country = c:TIB primary_demand = yes }
-				}
-			}
+			day_close_bulletin = yes
 		}
-		else = { remove_variable = china_war_4_fired }
+	}
+	option = {
+		name = shoufushanhe.10.b
+		default_option = yes
+	}
+	after = {
+		if = { limit = { has_variable = da_reclaim_pending } remove_variable = da_reclaim_pending }
+		if = { limit = { has_variable = da_reclaim_lead } remove_variable = da_reclaim_lead }
+		if = {
+			limit = { var:da_reclaim_arming ?= 4 }
+			remove_variable = da_reclaim_arming
+			remove_variable = china_war_4_fired
+		}
 	}
 }
 

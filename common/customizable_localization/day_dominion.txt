@@ -1,0 +1,709 @@
+﻿dmd_objective = {
+	type = country
+	text = { trigger = { var:daw_route ?= 1 } localization_key = dmd_subdue }
+	text = { localization_key = dmd_defeat_all }
+}
+
+dmd_country = {
+	type = country
+	text = { trigger = { var:dmd_face ?= { num_states > 0 } } localization_key = dmd_name }
+	text = { localization_key = dmd_fallback }
+}
+
+dmd_preview = {
+	type = country
+	text = { trigger = { NOT = { any_country = { dmd_candidate = yes } } } localization_key = dmd_none }
+	text = { trigger = { any_country = { count = 1 dmd_candidate = yes } } localization_key = dmd_single }
+	text = { localization_key = dmd_many }
+}
+
+dyc_dmd_ref_dmd_first_land = {
+	type = country
+	text = { trigger = { exists = var:dmd_first_land } localization_key = dmd_ref_dmd_first_land_v0 }
+	text = { localization_key = dmd_ref_dmd_first_land_v1 }
+}
+
+dyc_dmd_ref_dmd_last_land = {
+	type = country
+	text = { trigger = { exists = var:dmd_last_land } localization_key = dmd_ref_dmd_last_land_v0 }
+	text = { localization_key = dmd_ref_dmd_last_land_v1 }
+}
+
+dyc_dmd_ref_daw_sea_country = {
+	type = country
+	text = { trigger = { exists = var:daw_sea_country } localization_key = dmd_ref_daw_sea_country_v0 }
+	text = { localization_key = dmd_ref_daw_sea_country_v1 }
+}
+
+dyc_dmd_ref_daw_sea_ruler = {
+	type = country
+	text = { trigger = { exists = var:daw_sea_ruler } localization_key = dmd_ref_daw_sea_ruler_v0 }
+	text = { localization_key = dmd_ref_daw_sea_ruler_v1 }
+}
+
+dyc_dmd_ref_dmd_second = {
+	type = country
+	text = { trigger = { exists = var:dmd_second } localization_key = dmd_ref_dmd_second_v0 }
+	text = { localization_key = dmd_ref_dmd_second_v1 }
+}
+
+dyc_dmd_ref_dmd_third = {
+	type = country
+	text = { trigger = { exists = var:dmd_third } localization_key = dmd_ref_dmd_third_v0 }
+	text = { localization_key = dmd_ref_dmd_third_v1 }
+}
+
+dyc_day_dominion_1_t = {
+	type = country
+	text = { trigger = { dmd_can_sign = no db_crown = yes } localization_key = day_dominion.1.t_v0 }
+	text = { trigger = { dmd_can_sign = no } localization_key = day_dominion.1.t_v0 }
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } db_crown = yes } localization_key = day_dominion.1.t_v1 }
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } localization_key = day_dominion.1.t_v2 }
+	text = { trigger = { NOT = { any_country = { dmd_candidate = yes } } db_crown = yes } localization_key = day_dominion.1.t_v1 }
+	text = { trigger = { NOT = { any_country = { dmd_candidate = yes } } } localization_key = day_dominion.1.t_v2 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.1.t_v1 }
+	text = { localization_key = day_dominion.1.t_v2 }
+}
+
+dyc_day_dominion_1_d = {
+	type = country
+	text = { trigger = { dmd_can_sign = no db_crown = yes } localization_key = day_dominion.1.d_v0 }
+	text = { trigger = { dmd_can_sign = no } localization_key = day_dominion.1.d_v1 }
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } db_crown = yes } localization_key = day_dominion.1.d_v2 }
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } localization_key = day_dominion.1.d_v2 }
+	text = { trigger = { NOT = { any_country = { dmd_candidate = yes } } db_crown = yes } localization_key = day_dominion.1.d_v3 }
+	text = { trigger = { NOT = { any_country = { dmd_candidate = yes } } } localization_key = day_dominion.1.d_v4 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.1.d_v3 }
+	text = { localization_key = day_dominion.1.d_v4 }
+}
+
+dyc_day_dominion_1_f = {
+	type = country
+	text = { trigger = { dmd_can_sign = no db_crown = yes } localization_key = day_dominion.1.f_v0 }
+	text = { trigger = { dmd_can_sign = no } localization_key = day_dominion.1.f_v0 }
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } db_crown = yes } localization_key = day_dominion.1.f_v1 }
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } localization_key = day_dominion.1.f_v1 }
+	text = { trigger = { NOT = { any_country = { dmd_candidate = yes } } db_crown = yes } localization_key = day_dominion.1.f_v2 }
+	text = { trigger = { NOT = { any_country = { dmd_candidate = yes } } } localization_key = day_dominion.1.f_v2 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.1.f_v2 }
+	text = { localization_key = day_dominion.1.f_v2 }
+}
+
+dyc_day_dominion_1_a0 = {
+	type = country
+	text = { trigger = { dmd_can_sign = no db_crown = yes } localization_key = day_dominion.1.a0_v0 }
+	text = { trigger = { dmd_can_sign = no } localization_key = day_dominion.1.a0_v0 }
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } db_crown = yes } localization_key = day_dominion.1.a0_v1 }
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } localization_key = day_dominion.1.a0_v1 }
+	text = { trigger = { NOT = { any_country = { dmd_candidate = yes } } db_crown = yes } localization_key = day_dominion.1.a0_v2 }
+	text = { trigger = { NOT = { any_country = { dmd_candidate = yes } } } localization_key = day_dominion.1.a0_v3 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.1.a0_v2 }
+	text = { localization_key = day_dominion.1.a0_v3 }
+}
+
+dyc_day_dominion_1_a1 = {
+	type = country
+	text = { trigger = { dmd_can_sign = no db_crown = yes } localization_key = day_dominion.1.a1_v0 }
+	text = { trigger = { dmd_can_sign = no } localization_key = day_dominion.1.a1_v0 }
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } db_crown = yes } localization_key = day_dominion.1.a1_v1 }
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } localization_key = day_dominion.1.a1_v1 }
+	text = { trigger = { NOT = { any_country = { dmd_candidate = yes } } db_crown = yes } localization_key = day_dominion.1.a1_v1 }
+	text = { trigger = { NOT = { any_country = { dmd_candidate = yes } } } localization_key = day_dominion.1.a1_v1 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.1.a1_v1 }
+	text = { localization_key = day_dominion.1.a1_v1 }
+}
+
+dyc_day_dominion_1_tip1 = {
+	type = country
+	text = { trigger = { dmd_can_sign = no db_crown = yes } localization_key = day_dominion.1.tip1_v0 }
+	text = { trigger = { dmd_can_sign = no } localization_key = day_dominion.1.tip1_v0 }
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } db_crown = yes } localization_key = day_dominion.1.tip1_v1 }
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } localization_key = day_dominion.1.tip1_v1 }
+	text = { trigger = { NOT = { any_country = { dmd_candidate = yes } } db_crown = yes } localization_key = day_dominion.1.tip1_v1 }
+	text = { trigger = { NOT = { any_country = { dmd_candidate = yes } } } localization_key = day_dominion.1.tip1_v1 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.1.tip1_v1 }
+	text = { localization_key = day_dominion.1.tip1_v1 }
+}
+
+dyc_day_dominion_2_d = {
+	type = country
+	text = { trigger = { dmd_multiple = no db_crown = yes } localization_key = day_dominion.2.d_v0 }
+	text = { trigger = { dmd_multiple = no } localization_key = day_dominion.2.d_v1 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.2.d_v2 }
+	text = { localization_key = day_dominion.2.d_v3 }
+}
+
+dyc_day_dominion_3_t = {
+	type = country
+	text = { trigger = { has_variable = dmd_land db_crown = yes } localization_key = day_dominion.3.t_v0 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.3.t_v0 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.3.t_v1 }
+	text = { localization_key = day_dominion.3.t_v1 }
+}
+
+dyc_day_dominion_3_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_land db_crown = yes } localization_key = day_dominion.3.d_v0 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.3.d_v0 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.3.d_v1 }
+	text = { localization_key = day_dominion.3.d_v2 }
+}
+
+dyc_day_dominion_3_a0 = {
+	type = country
+	text = { trigger = { has_variable = dmd_land db_crown = yes } localization_key = day_dominion.3.a0_v0 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.3.a0_v0 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.3.a0_v1 }
+	text = { localization_key = day_dominion.3.a0_v1 }
+}
+
+dyc_day_dominion_3_a1 = {
+	type = country
+	text = { trigger = { has_variable = dmd_land db_crown = yes } localization_key = day_dominion.3.a1_v0 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.3.a1_v0 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.3.a1_v1 }
+	text = { localization_key = day_dominion.3.a1_v1 }
+}
+
+dyc_day_dominion_3_tip0 = {
+	type = country
+	text = { trigger = { has_variable = dmd_land db_crown = yes } localization_key = day_dominion.3.tip0_v0 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.3.tip0_v0 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.3.tip0_v1 }
+	text = { localization_key = day_dominion.3.tip0_v1 }
+}
+
+dyc_day_dominion_3_tip1 = {
+	type = country
+	text = { trigger = { has_variable = dmd_land db_crown = yes } localization_key = day_dominion.3.tip1_v0 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.3.tip1_v0 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.3.tip1_v1 }
+	text = { localization_key = day_dominion.3.tip1_v1 }
+}
+
+dyc_day_dominion_4_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_land var:daw_echo ?= 2 } localization_key = day_dominion.4.d_v0 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.4.d_v1 }
+	text = { trigger = { var:daw_echo ?= 2 } localization_key = day_dominion.4.d_v2 }
+	text = { localization_key = day_dominion.4.d_v3 }
+}
+
+dyc_day_dominion_4_tip0 = {
+	type = country
+	text = { trigger = { has_variable = dmd_land var:daw_echo ?= 2 } localization_key = day_dominion.4.tip0_v0 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.4.tip0_v0 }
+	text = { trigger = { var:daw_echo ?= 2 } localization_key = day_dominion.4.tip0_v1 }
+	text = { localization_key = day_dominion.4.tip0_v1 }
+}
+
+dyc_day_dominion_5_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.5.d_v0 }
+	text = { localization_key = day_dominion.5.d_v1 }
+}
+
+dyc_day_dominion_6_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_land dmd_multiple = no } localization_key = day_dominion.6.d_v0 }
+	text = { trigger = { dmd_multiple = no } localization_key = day_dominion.6.d_v0 }
+	text = { trigger = { any_country = { count = 2 daw_w_pending = yes } } localization_key = day_dominion.6.d_v1 }
+	text = { localization_key = day_dominion.6.d_v2 }
+}
+
+dyc_day_dominion_6_f = {
+	type = country
+	text = { trigger = { has_variable = dmd_land dmd_multiple = no } localization_key = day_dominion.6.f_v0 }
+	text = { trigger = { dmd_multiple = no } localization_key = day_dominion.6.f_v0 }
+	text = { trigger = { any_country = { count = 2 daw_w_pending = yes } } localization_key = day_dominion.6.f_v1 }
+	text = { localization_key = day_dominion.6.f_v1 }
+}
+
+dyc_day_dominion_6_a0 = {
+	type = country
+	text = { trigger = { has_variable = dmd_land dmd_multiple = no } localization_key = day_dominion.6.a0_v0 }
+	text = { trigger = { dmd_multiple = no } localization_key = day_dominion.6.a0_v0 }
+	text = { trigger = { any_country = { count = 2 daw_w_pending = yes } } localization_key = day_dominion.6.a0_v1 }
+	text = { localization_key = day_dominion.6.a0_v1 }
+}
+
+dyc_day_dominion_9_d = {
+	type = country
+	text = { trigger = { dmd_multiple = no db_crown = yes } localization_key = day_dominion.9.d_v0 }
+	text = { trigger = { dmd_multiple = no } localization_key = day_dominion.9.d_v1 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.9.d_v2 }
+	text = { localization_key = day_dominion.9.d_v3 }
+}
+
+dyc_day_dominion_10_t = {
+	type = country
+	text = { trigger = { has_variable = dmd_alone } localization_key = day_dominion.10.t_v0 }
+	text = { trigger = { has_variable = dmd_conceded var:daw_echo ?= 2 } localization_key = day_dominion.10.t_v1 }
+	text = { trigger = { has_variable = dmd_conceded } localization_key = day_dominion.10.t_v1 }
+	text = { trigger = { has_variable = dmd_deadline var:daw_echo ?= 2 } localization_key = day_dominion.10.t_v2 }
+	text = { trigger = { has_variable = dmd_deadline } localization_key = day_dominion.10.t_v2 }
+	text = { trigger = { var:daw_echo ?= 2 } localization_key = day_dominion.10.t_v3 }
+	text = { trigger = { has_variable = daw_echo } localization_key = day_dominion.10.t_v3 }
+	text = { trigger = { has_variable = dmd_opposed } localization_key = day_dominion.10.t_v4 }
+	text = { localization_key = day_dominion.10.t_v5 }
+}
+
+dyc_day_dominion_10_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_alone } localization_key = day_dominion.10.d_v0 }
+	text = { trigger = { has_variable = dmd_conceded var:daw_echo ?= 2 } localization_key = day_dominion.10.d_v1 }
+	text = { trigger = { has_variable = dmd_conceded } localization_key = day_dominion.10.d_v2 }
+	text = { trigger = { has_variable = dmd_deadline var:daw_echo ?= 2 } localization_key = day_dominion.10.d_v3 }
+	text = { trigger = { has_variable = dmd_deadline } localization_key = day_dominion.10.d_v4 }
+	text = { trigger = { var:daw_echo ?= 2 } localization_key = day_dominion.10.d_v5 }
+	text = { trigger = { has_variable = daw_echo } localization_key = day_dominion.10.d_v6 }
+	text = { trigger = { has_variable = dmd_opposed } localization_key = day_dominion.10.d_v7 }
+	text = { localization_key = day_dominion.10.d_v8 }
+}
+
+dyc_day_dominion_10_f = {
+	type = country
+	text = { trigger = { has_variable = dmd_alone } localization_key = day_dominion.10.f_v0 }
+	text = { trigger = { has_variable = dmd_conceded var:daw_echo ?= 2 } localization_key = day_dominion.10.f_v1 }
+	text = { trigger = { has_variable = dmd_conceded } localization_key = day_dominion.10.f_v1 }
+	text = { trigger = { has_variable = dmd_deadline var:daw_echo ?= 2 } localization_key = day_dominion.10.f_v2 }
+	text = { trigger = { has_variable = dmd_deadline } localization_key = day_dominion.10.f_v2 }
+	text = { trigger = { var:daw_echo ?= 2 } localization_key = day_dominion.10.f_v3 }
+	text = { trigger = { has_variable = daw_echo } localization_key = day_dominion.10.f_v3 }
+	text = { trigger = { has_variable = dmd_opposed } localization_key = day_dominion.10.f_v4 }
+	text = { localization_key = day_dominion.10.f_v5 }
+}
+
+dyc_day_dominion_10_a0 = {
+	type = country
+	text = { trigger = { has_variable = dmd_alone } localization_key = day_dominion.10.a0_v0 }
+	text = { trigger = { has_variable = dmd_conceded var:daw_echo ?= 2 } localization_key = day_dominion.10.a0_v1 }
+	text = { trigger = { has_variable = dmd_conceded } localization_key = day_dominion.10.a0_v1 }
+	text = { trigger = { has_variable = dmd_deadline var:daw_echo ?= 2 } localization_key = day_dominion.10.a0_v2 }
+	text = { trigger = { has_variable = dmd_deadline } localization_key = day_dominion.10.a0_v2 }
+	text = { trigger = { var:daw_echo ?= 2 } localization_key = day_dominion.10.a0_v3 }
+	text = { trigger = { has_variable = daw_echo } localization_key = day_dominion.10.a0_v3 }
+	text = { trigger = { has_variable = dmd_opposed } localization_key = day_dominion.10.a0_v4 }
+	text = { localization_key = day_dominion.10.a0_v5 }
+}
+
+dyc_day_dominion_10_tip0 = {
+	type = country
+	text = { trigger = { has_variable = dmd_alone } localization_key = day_dominion.10.tip0_v0 }
+	text = { trigger = { has_variable = dmd_conceded var:daw_echo ?= 2 } localization_key = day_dominion.10.tip0_v1 }
+	text = { trigger = { has_variable = dmd_conceded } localization_key = day_dominion.10.tip0_v1 }
+	text = { trigger = { has_variable = dmd_deadline var:daw_echo ?= 2 } localization_key = day_dominion.10.tip0_v1 }
+	text = { trigger = { has_variable = dmd_deadline } localization_key = day_dominion.10.tip0_v1 }
+	text = { trigger = { var:daw_echo ?= 2 } localization_key = day_dominion.10.tip0_v1 }
+	text = { trigger = { has_variable = daw_echo } localization_key = day_dominion.10.tip0_v1 }
+	text = { trigger = { has_variable = dmd_opposed } localization_key = day_dominion.10.tip0_v1 }
+	text = { localization_key = day_dominion.10.tip0_v1 }
+}
+
+dyc_day_dominion_11_t = {
+	type = country
+	text = { trigger = { has_variable = dmd_fallen } localization_key = day_dominion.11.t_v0 }
+	text = { trigger = { has_variable = dmd_at_front } localization_key = day_dominion.11.t_v1 }
+	text = { trigger = { NOT = { has_variable = dmd_play_seen } } localization_key = day_dominion.11.t_v2 }
+	text = { localization_key = day_dominion.11.t_v3 }
+}
+
+dyc_day_dominion_11_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_fallen } localization_key = day_dominion.11.d_v0 }
+	text = { trigger = { has_variable = dmd_at_front } localization_key = day_dominion.11.d_v1 }
+	text = { trigger = { NOT = { has_variable = dmd_play_seen } } localization_key = day_dominion.11.d_v2 }
+	text = { localization_key = day_dominion.11.d_v3 }
+}
+
+dyc_day_dominion_11_f = {
+	type = country
+	text = { trigger = { has_variable = dmd_fallen } localization_key = day_dominion.11.f_v0 }
+	text = { trigger = { has_variable = dmd_at_front } localization_key = day_dominion.11.f_v1 }
+	text = { trigger = { NOT = { has_variable = dmd_play_seen } } localization_key = day_dominion.11.f_v2 }
+	text = { localization_key = day_dominion.11.f_v3 }
+}
+
+dyc_day_dominion_11_a0 = {
+	type = country
+	text = { trigger = { has_variable = dmd_fallen } localization_key = day_dominion.11.a0_v0 }
+	text = { trigger = { has_variable = dmd_at_front } localization_key = day_dominion.11.a0_v1 }
+	text = { trigger = { NOT = { has_variable = dmd_play_seen } } localization_key = day_dominion.11.a0_v2 }
+	text = { localization_key = day_dominion.11.a0_v3 }
+}
+
+dyc_day_dominion_11_tip0 = {
+	type = country
+	text = { trigger = { has_variable = dmd_fallen } localization_key = day_dominion.11.tip0_v0 }
+	text = { trigger = { has_variable = dmd_at_front } localization_key = day_dominion.11.tip0_v1 }
+	text = { trigger = { NOT = { has_variable = dmd_play_seen } } localization_key = day_dominion.11.tip0_v2 }
+	text = { localization_key = day_dominion.11.tip0_v3 }
+}
+
+dyc_day_dominion_12_t = {
+	type = country
+	text = { trigger = { dmd_multiple = no has_variable = dmd_yielded } localization_key = day_dominion.12.t_v0 }
+	text = { trigger = { has_variable = dmd_land dmd_multiple = no } localization_key = day_dominion.12.t_v0 }
+	text = { trigger = { dmd_multiple = no } localization_key = day_dominion.12.t_v0 }
+	text = { trigger = { any_country = { count = 2 daw_w_pending = yes } } localization_key = day_dominion.12.t_v1 }
+	text = { localization_key = day_dominion.12.t_v1 }
+}
+
+dyc_day_dominion_12_d = {
+	type = country
+	text = { trigger = { dmd_multiple = no has_variable = dmd_yielded } localization_key = day_dominion.12.d_v0 }
+	text = { trigger = { has_variable = dmd_land dmd_multiple = no } localization_key = day_dominion.12.d_v1 }
+	text = { trigger = { dmd_multiple = no } localization_key = day_dominion.12.d_v1 }
+	text = { trigger = { any_country = { count = 2 daw_w_pending = yes } } localization_key = day_dominion.12.d_v2 }
+	text = { localization_key = day_dominion.12.d_v3 }
+}
+
+dyc_day_dominion_14_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_first_chief } localization_key = day_dominion.14.d_v0 }
+	text = { localization_key = day_dominion.14.d_v1 }
+}
+
+dyc_day_dominion_14_f = {
+	type = country
+	text = { trigger = { has_variable = dmd_first_chief } localization_key = day_dominion.14.f_v0 }
+	text = { localization_key = day_dominion.14.f_v1 }
+}
+
+dyc_day_dominion_15_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_land db_crown = yes } localization_key = day_dominion.15.d_v0 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.15.d_v1 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.15.d_v0 }
+	text = { localization_key = day_dominion.15.d_v1 }
+}
+
+dyc_day_dominion_16_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_group } localization_key = day_dominion.16.d_v0 }
+	text = { localization_key = day_dominion.16.d_v1 }
+}
+
+dyc_day_dominion_18_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_first_chief } localization_key = day_dominion.18.d_v0 }
+	text = { localization_key = day_dominion.18.d_v1 }
+}
+
+dyc_day_dominion_19_t = {
+	type = country
+	text = { trigger = { NOT = { has_variable = dmd_fallen } } localization_key = day_dominion.19.t_v0 }
+	text = { trigger = { NOT = { has_variable = dmd_keys } has_variable = dmd_group } localization_key = day_dominion.19.t_v1 }
+	text = { trigger = { has_variable = dmd_yielded } localization_key = day_dominion.19.t_v1 }
+	text = { trigger = { has_variable = dmd_group } localization_key = day_dominion.19.t_v1 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.19.t_v1 }
+	text = { localization_key = day_dominion.19.t_v1 }
+}
+
+dyc_day_dominion_19_d = {
+	type = country
+	text = { trigger = { NOT = { has_variable = dmd_fallen } } localization_key = day_dominion.19.d_v0 }
+	text = { trigger = { NOT = { has_variable = dmd_keys } has_variable = dmd_group } localization_key = day_dominion.19.d_v1 }
+	text = { trigger = { has_variable = dmd_yielded } localization_key = day_dominion.19.d_v2 }
+	text = { trigger = { has_variable = dmd_group } localization_key = day_dominion.19.d_v3 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.19.d_v4 }
+	text = { localization_key = day_dominion.19.d_v4 }
+}
+
+dyc_day_dominion_19_f = {
+	type = country
+	text = { trigger = { NOT = { has_variable = dmd_fallen } } localization_key = day_dominion.19.f_v0 }
+	text = { trigger = { NOT = { has_variable = dmd_keys } has_variable = dmd_group } localization_key = day_dominion.19.f_v1 }
+	text = { trigger = { has_variable = dmd_yielded } localization_key = day_dominion.19.f_v1 }
+	text = { trigger = { has_variable = dmd_group } localization_key = day_dominion.19.f_v1 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.19.f_v1 }
+	text = { localization_key = day_dominion.19.f_v1 }
+}
+
+dyc_day_dominion_19_a0 = {
+	type = country
+	text = { trigger = { NOT = { has_variable = dmd_fallen } } localization_key = day_dominion.19.a0_v0 }
+	text = { trigger = { NOT = { has_variable = dmd_keys } has_variable = dmd_group } localization_key = day_dominion.19.a0_v1 }
+	text = { trigger = { has_variable = dmd_yielded } localization_key = day_dominion.19.a0_v1 }
+	text = { trigger = { has_variable = dmd_group } localization_key = day_dominion.19.a0_v1 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.19.a0_v1 }
+	text = { localization_key = day_dominion.19.a0_v1 }
+}
+
+dyc_day_dominion_19_tip0 = {
+	type = country
+	text = { trigger = { NOT = { has_variable = dmd_fallen } } localization_key = day_dominion.19.tip0_v0 }
+	text = { trigger = { NOT = { has_variable = dmd_keys } has_variable = dmd_group } localization_key = day_dominion.19.tip0_v1 }
+	text = { trigger = { has_variable = dmd_yielded } localization_key = day_dominion.19.tip0_v1 }
+	text = { trigger = { has_variable = dmd_group } localization_key = day_dominion.19.tip0_v1 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.19.tip0_v1 }
+	text = { localization_key = day_dominion.19.tip0_v1 }
+}
+
+dyc_day_dominion_20_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_land db_crown = yes var:daw_echo ?= 2 } localization_key = day_dominion.20.d_v0 }
+	text = { trigger = { has_variable = dmd_land db_crown = yes } localization_key = day_dominion.20.d_v1 }
+	text = { trigger = { has_variable = dmd_land var:daw_echo ?= 2 } localization_key = day_dominion.20.d_v2 }
+	text = { trigger = { has_variable = dmd_land } localization_key = day_dominion.20.d_v3 }
+	text = { trigger = { db_crown = yes var:daw_echo ?= 2 } localization_key = day_dominion.20.d_v4 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.20.d_v5 }
+	text = { trigger = { var:daw_echo ?= 2 } localization_key = day_dominion.20.d_v6 }
+	text = { localization_key = day_dominion.20.d_v7 }
+}
+
+dyc_day_dominion_21_d = {
+	type = country
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } localization_key = day_dominion.21.d_v0 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.21.d_v1 }
+	text = { localization_key = day_dominion.21.d_v2 }
+}
+
+dyc_day_dominion_21_f = {
+	type = country
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } localization_key = day_dominion.21.f_v0 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.21.f_v1 }
+	text = { localization_key = day_dominion.21.f_v1 }
+}
+
+dyc_day_dominion_21_a0 = {
+	type = country
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } localization_key = day_dominion.21.a0_v0 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.21.a0_v1 }
+	text = { localization_key = day_dominion.21.a0_v1 }
+}
+
+dyc_day_dominion_21_tip0 = {
+	type = country
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } localization_key = day_dominion.21.tip0_v0 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.21.tip0_v1 }
+	text = { localization_key = day_dominion.21.tip0_v1 }
+}
+
+dyc_day_dominion_22_d = {
+	type = country
+	text = { trigger = { db_crown = yes has_variable = dmd_civil } localization_key = day_dominion.22.d_v0 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.22.d_v1 }
+	text = { trigger = { has_variable = dmd_civil } localization_key = day_dominion.22.d_v2 }
+	text = { localization_key = day_dominion.22.d_v3 }
+}
+
+dyc_day_dominion_23_t = {
+	type = country
+	text = { trigger = { has_variable = dmd_alone db_crown = yes } localization_key = day_dominion.23.t_v0 }
+	text = { trigger = { has_variable = dmd_alone } localization_key = day_dominion.23.t_v1 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.23.t_v0 }
+	text = { localization_key = day_dominion.23.t_v1 }
+}
+
+dyc_day_dominion_23_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_alone db_crown = yes } localization_key = day_dominion.23.d_v0 }
+	text = { trigger = { has_variable = dmd_alone } localization_key = day_dominion.23.d_v1 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.23.d_v2 }
+	text = { localization_key = day_dominion.23.d_v3 }
+}
+
+dyc_day_dominion_23_a0 = {
+	type = country
+	text = { trigger = { has_variable = dmd_alone db_crown = yes } localization_key = day_dominion.23.a0_v0 }
+	text = { trigger = { has_variable = dmd_alone } localization_key = day_dominion.23.a0_v1 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.23.a0_v0 }
+	text = { localization_key = day_dominion.23.a0_v1 }
+}
+
+dyc_day_dominion_24_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_alone } localization_key = day_dominion.24.d_v0 }
+	text = { trigger = { has_variable = daw_peace } localization_key = day_dominion.24.d_v1 }
+	text = { trigger = { NOT = { has_variable = dmd_fallen } } localization_key = day_dominion.24.d_v2 }
+	text = { trigger = { has_variable = dmd_group } localization_key = day_dominion.24.d_v3 }
+	text = { localization_key = day_dominion.24.d_v4 }
+}
+
+dyc_day_dominion_25_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_alone var:da_route ?= 3 } localization_key = day_dominion.25.d_v0 }
+	text = { trigger = { has_variable = dmd_alone var:da_route ?= 1 } localization_key = day_dominion.25.d_v1 }
+	text = { trigger = { has_variable = dmd_alone var:da_route ?= 2 } localization_key = day_dominion.25.d_v2 }
+	text = { trigger = { has_variable = dmd_alone } localization_key = day_dominion.25.d_v3 }
+	text = { trigger = { has_variable = daw_peace var:da_route ?= 3 } localization_key = day_dominion.25.d_v4 }
+	text = { trigger = { has_variable = daw_peace var:da_route ?= 1 } localization_key = day_dominion.25.d_v5 }
+	text = { trigger = { has_variable = daw_peace var:da_route ?= 2 } localization_key = day_dominion.25.d_v6 }
+	text = { trigger = { has_variable = daw_peace } localization_key = day_dominion.25.d_v7 }
+	text = { trigger = { NOT = { has_variable = dmd_fallen } var:da_route ?= 3 } localization_key = day_dominion.25.d_v8 }
+	text = { trigger = { NOT = { has_variable = dmd_fallen } var:da_route ?= 1 } localization_key = day_dominion.25.d_v9 }
+	text = { trigger = { NOT = { has_variable = dmd_fallen } var:da_route ?= 2 } localization_key = day_dominion.25.d_v10 }
+	text = { trigger = { NOT = { has_variable = dmd_fallen } } localization_key = day_dominion.25.d_v11 }
+	text = { trigger = { has_variable = dmd_group var:da_route ?= 3 } localization_key = day_dominion.25.d_v12 }
+	text = { trigger = { has_variable = dmd_group var:da_route ?= 1 } localization_key = day_dominion.25.d_v13 }
+	text = { trigger = { has_variable = dmd_group var:da_route ?= 2 } localization_key = day_dominion.25.d_v14 }
+	text = { trigger = { has_variable = dmd_group } localization_key = day_dominion.25.d_v15 }
+	text = { trigger = { var:da_route ?= 3 } localization_key = day_dominion.25.d_v16 }
+	text = { trigger = { var:da_route ?= 1 } localization_key = day_dominion.25.d_v17 }
+	text = { trigger = { var:da_route ?= 2 } localization_key = day_dominion.25.d_v18 }
+	text = { localization_key = day_dominion.25.d_v19 }
+}
+
+dyc_day_dominion_26_d = {
+	type = country
+	text = { trigger = { has_variable = dmd_fallen var:daw_echo ?= 2 } localization_key = day_dominion.26.d_v0 }
+	text = { trigger = { has_variable = dmd_fallen } localization_key = day_dominion.26.d_v1 }
+	text = { trigger = { has_variable = dmd_at_front var:daw_echo ?= 2 } localization_key = day_dominion.26.d_v2 }
+	text = { trigger = { has_variable = dmd_at_front } localization_key = day_dominion.26.d_v3 }
+	text = { trigger = { var:daw_echo ?= 2 } localization_key = day_dominion.26.d_v4 }
+	text = { localization_key = day_dominion.26.d_v5 }
+}
+
+dyc_day_dominion_27_t = {
+	type = country
+	text = { trigger = { has_variable = daw_sea_british has_variable = daw_sea_female } localization_key = day_dominion.27.t_v0 }
+	text = { trigger = { has_variable = daw_sea_british } localization_key = day_dominion.27.t_v1 }
+	text = { localization_key = day_dominion.27.t_v2 }
+}
+
+dyc_day_dominion_27_d = {
+	type = country
+	text = { trigger = { has_variable = daw_sea_british has_variable = daw_sea_female } localization_key = day_dominion.27.d_v0 }
+	text = { trigger = { has_variable = daw_sea_british } localization_key = day_dominion.27.d_v1 }
+	text = { localization_key = day_dominion.27.d_v2 }
+}
+
+dyc_day_dominion_27_f = {
+	type = country
+	text = { trigger = { has_variable = daw_sea_british has_variable = daw_sea_female } localization_key = day_dominion.27.f_v0 }
+	text = { trigger = { has_variable = daw_sea_british } localization_key = day_dominion.27.f_v0 }
+	text = { localization_key = day_dominion.27.f_v1 }
+}
+
+dyc_day_dominion_27_a0 = {
+	type = country
+	text = { trigger = { has_variable = daw_sea_british has_variable = daw_sea_female } localization_key = day_dominion.27.a0_v0 }
+	text = { trigger = { has_variable = daw_sea_british } localization_key = day_dominion.27.a0_v0 }
+	text = { localization_key = day_dominion.27.a0_v1 }
+}
+
+dyc_day_dominion_29_d = {
+	type = country
+	text = { trigger = { has_variable = daw_sea_british has_variable = daw_sea_female db_crown = yes } localization_key = day_dominion.29.d_v0 }
+	text = { trigger = { has_variable = daw_sea_british has_variable = daw_sea_female } localization_key = day_dominion.29.d_v0 }
+	text = { trigger = { has_variable = daw_sea_british db_crown = yes } localization_key = day_dominion.29.d_v0 }
+	text = { trigger = { has_variable = daw_sea_british } localization_key = day_dominion.29.d_v0 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.29.d_v1 }
+	text = { localization_key = day_dominion.29.d_v1 }
+}
+
+dyc_day_dominion_30_d = {
+	type = country
+	text = { trigger = { has_variable = daw_peace db_crown = yes } localization_key = day_dominion.30.d_v0 }
+	text = { trigger = { has_variable = daw_peace } localization_key = day_dominion.30.d_v1 }
+	text = { trigger = { NOT = { has_variable = dmd_fallen } db_crown = yes } localization_key = day_dominion.30.d_v2 }
+	text = { trigger = { NOT = { has_variable = dmd_fallen } } localization_key = day_dominion.30.d_v3 }
+	text = { trigger = { has_variable = dmd_group db_crown = yes } localization_key = day_dominion.30.d_v4 }
+	text = { trigger = { has_variable = dmd_group } localization_key = day_dominion.30.d_v5 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.30.d_v6 }
+	text = { localization_key = day_dominion.30.d_v7 }
+}
+
+dyc_day_dominion_30_f = {
+	type = country
+	text = { trigger = { has_variable = daw_peace db_crown = yes } localization_key = day_dominion.30.f_v0 }
+	text = { trigger = { has_variable = daw_peace } localization_key = day_dominion.30.f_v0 }
+	text = { trigger = { NOT = { has_variable = dmd_fallen } db_crown = yes } localization_key = day_dominion.30.f_v1 }
+	text = { trigger = { NOT = { has_variable = dmd_fallen } } localization_key = day_dominion.30.f_v1 }
+	text = { trigger = { has_variable = dmd_group db_crown = yes } localization_key = day_dominion.30.f_v1 }
+	text = { trigger = { has_variable = dmd_group } localization_key = day_dominion.30.f_v1 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.30.f_v1 }
+	text = { localization_key = day_dominion.30.f_v1 }
+}
+
+dyc_day_dominion_30_a0 = {
+	type = country
+	text = { trigger = { has_variable = daw_peace db_crown = yes } localization_key = day_dominion.30.a0_v0 }
+	text = { trigger = { has_variable = daw_peace } localization_key = day_dominion.30.a0_v0 }
+	text = { trigger = { NOT = { has_variable = dmd_fallen } db_crown = yes } localization_key = day_dominion.30.a0_v1 }
+	text = { trigger = { NOT = { has_variable = dmd_fallen } } localization_key = day_dominion.30.a0_v1 }
+	text = { trigger = { has_variable = dmd_group db_crown = yes } localization_key = day_dominion.30.a0_v1 }
+	text = { trigger = { has_variable = dmd_group } localization_key = day_dominion.30.a0_v1 }
+	text = { trigger = { db_crown = yes } localization_key = day_dominion.30.a0_v1 }
+	text = { localization_key = day_dominion.30.a0_v1 }
+}
+
+dyc_day_dominion_31_d = {
+	type = country
+	text = { trigger = { has_variable = daw_sea_british } localization_key = day_dominion.31.d_v0 }
+	text = { localization_key = day_dominion.31.d_v1 }
+}
+
+dyc_day_dominion_1_tip0 = {
+	type = country
+	text = { trigger = { dmd_can_sign = no } localization_key = day_dominion.1.tip0_v0 }
+	text = { trigger = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } localization_key = day_dominion.1.tip0_v1 }
+	text = { localization_key = day_dominion.1.tip0_v2 }
+}
+
+dyc_day_dominion_26_t_legacy = {
+	type = country
+	text = { trigger = { has_variable = dmd_active var:daw_phase ?= 9 } localization_key = day_dominion.26.t_legacy_v0 }
+	text = { localization_key = day_dominion.26.t_legacy_v1 }
+}
+
+dyc_day_dominion_26_d_legacy = {
+	type = country
+	text = { trigger = { has_variable = dmd_active var:daw_phase ?= 9 } localization_key = day_dominion.26.d_legacy_v0 }
+	text = { localization_key = day_dominion.26.d_legacy_v1 }
+}
+
+dyc_day_dominion_26_f_legacy = {
+	type = country
+	text = { trigger = { has_variable = dmd_active var:daw_phase ?= 9 } localization_key = day_dominion.26.f_legacy_v0 }
+	text = { localization_key = day_dominion.26.f_legacy_v1 }
+}
+
+dyc_day_dominion_26_tip0_legacy = {
+	type = country
+	text = { trigger = { has_variable = dmd_active var:daw_phase ?= 9 } localization_key = day_dominion.26.tip0_legacy_v0 }
+	text = { localization_key = day_dominion.26.tip0_legacy_v1 }
+}
+
+dyc_dmd_ref_daw_yielded_guest = {
+	type = country
+	text = { trigger = { exists = var:daw_yielded_guest } localization_key = dmd_ref_daw_yielded_guest_v0 }
+	text = { localization_key = dmd_ref_daw_yielded_guest_v1 }
+}
+
+dyc_je_dmd_talks_reason = {
+	type = country
+	text = { trigger = { dmd_multiple = no db_crown = yes } localization_key = je_dmd_talks_reason_v0 }
+	text = { trigger = { dmd_multiple = no } localization_key = je_dmd_talks_reason_v1 }
+	text = { trigger = { any_country = { count = 2 daw_w_pending = yes } db_crown = yes } localization_key = je_dmd_talks_reason_v2 }
+	text = { trigger = { any_country = { count = 2 daw_w_pending = yes } } localization_key = je_dmd_talks_reason_v3 }
+	text = { trigger = { db_crown = yes } localization_key = je_dmd_talks_reason_v4 }
+	text = { localization_key = je_dmd_talks_reason_v5 }
+}
+
+dyc_je_daw_clock_black_reason = {
+	type = country
+	text = { trigger = { has_variable = dmd_yielded var:daw_phase ?= 5 } localization_key = je_daw_clock_black_reason_v0 }
+	text = { trigger = { var:daw_phase ?= 5 } localization_key = je_daw_clock_black_reason_v1 }
+	text = { trigger = { var:daw_days <= 7 dmd_multiple = no } localization_key = je_daw_clock_black_reason_v2 }
+	text = { trigger = { var:daw_days <= 7 } localization_key = je_daw_clock_black_reason_v3 }
+	text = { trigger = { dmd_multiple = no db_crown = yes } localization_key = je_daw_clock_black_reason_v4 }
+	text = { trigger = { dmd_multiple = no } localization_key = je_daw_clock_black_reason_v5 }
+	text = { trigger = { any_country = { count = 2 daw_w_pending = yes } db_crown = yes } localization_key = je_daw_clock_black_reason_v6 }
+	text = { trigger = { any_country = { count = 2 daw_w_pending = yes } } localization_key = je_daw_clock_black_reason_v7 }
+	text = { trigger = { db_crown = yes } localization_key = je_daw_clock_black_reason_v8 }
+	text = { localization_key = je_daw_clock_black_reason_v9 }
+}
+
+dyc_je_daw_war_reason = {
+	type = country
+	text = { trigger = { has_variable = dmd_active has_variable = dmd_yielded var:daw_phase ?= 5 } localization_key = je_daw_war_reason_v0 }
+	text = { trigger = { has_variable = dmd_active dmd_multiple = no } localization_key = je_daw_war_reason_v1 }
+	text = { trigger = { has_variable = dmd_active any_country = { count = 2 daw_w_pending = yes } } localization_key = je_daw_war_reason_v2 }
+	text = { trigger = { has_variable = dmd_active } localization_key = je_daw_war_reason_v3 }
+	text = { trigger = { var:daw_route ?= 4 dmd_multiple = no } localization_key = je_daw_war_reason_v4 }
+	text = { trigger = { var:daw_route ?= 4 } localization_key = je_daw_war_reason_v5 }
+	text = { trigger = { var:daw_route ?= 3 } localization_key = je_daw_war_reason_v6 }
+	text = { localization_key = je_daw_war_reason_v7 }
+}

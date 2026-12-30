@@ -4,6 +4,68 @@ dt_modern = { dt_eligible = yes c:DAY ?= { has_variable = dt_template } }
 
 dt_old = { NOT = { has_variable = dt_template } }
 
+dt_changes_old = {
+	OR = {
+		AND = { NOT = { has_law = law_type:law_jiangjunfu } }
+		AND = { NOT = { has_law = law_type:law_keju } }
+		AND = { NOT = { has_law = law_type:law_panbo } }
+		AND = { NOT = { has_law = law_type:law_jiupin } }
+		AND = { NOT = { has_law = law_type:law_baojia } }
+		AND = { NOT = { has_law = law_type:law_tusi } }
+		AND = { NOT = { has_law = law_type:law_jiashu } }
+		AND = { NOT = { has_law = law_type:law_no_health_system } }
+		AND = { NOT = { has_law = law_type:law_censorship } }
+		AND = { NOT = { has_law = law_type:law_no_workers_rights } }
+		AND = { NOT = { has_law = law_type:law_child_labor_allowed } }
+		AND = { NOT = { has_law = law_type:law_no_social_security } }
+		AND = { NOT = { has_law = law_type:law_migration_controls } }
+		AND = { NOT = { has_law = law_type:law_colonial_exploitation } }
+		AND = { NOT = { has_law = law_type:law_commercialized_agriculture } }
+		AND = { NOT = { has_law = law_type:law_peasant_levies } }
+		AND = { NOT = { has_law = law_type:law_per_capita_based_taxation } }
+		AND = { c:DAY ?= { has_variable = british_sumatra_deal_var } NOT = { has_law = law_type:law_slavery_banned } }
+		AND = { NOT = { c:DAY ?= { has_variable = british_sumatra_deal_var } } NOT = { has_law = law_type:law_day_zhanqi } }
+	}
+}
+
 dt_civic = { has_variable = dt_template var:dt_template = 2 }
 
+dt_changes_civic = {
+	OR = {
+		AND = { has_law_or_variant = law_type:law_serfdom NOT = { has_law = law_type:law_tenant_farmers } }
+		AND = { has_law = law_type:law_women_in_the_fields NOT = { has_law = law_type:law_women_own_property } }
+		AND = { NOT = { has_law = law_type:law_slavery_banned } }
+		AND = { NOT = { has_law = law_type:law_right_of_assembly } }
+		AND = { NOT = { has_law = law_type:law_right_to_associate } }
+		AND = { NOT = { has_law = law_type:law_appointed_bureaucrats } }
+		AND = { NOT = { has_law = law_type:law_dedicated_police } }
+		AND = { NOT = { has_law = law_type:law_cultural_exclusion } }
+		AND = { NOT = { has_law = law_type:law_total_separation } }
+		AND = { NOT = { has_law = law_type:law_public_schools } }
+		AND = { NOT = { has_law = law_type:law_census_voting } }
+		AND = { NOT = { has_law = law_type:law_parliamentary_republic } }
+		AND = { NOT = { has_law = law_type:law_interventionism } }
+		AND = { NOT = { has_law = law_type:law_regulatory_bodies } }
+	}
+}
+
 dt_labor = { has_variable = dt_template var:dt_template = 3 }
+
+dt_changes_labor = {
+	OR = {
+		AND = { has_law_or_variant = law_type:law_serfdom NOT = { has_law = law_type:law_tenant_farmers } }
+		AND = { has_law = law_type:law_women_in_the_fields NOT = { has_law = law_type:law_women_own_property } }
+		AND = { NOT = { has_law = law_type:law_slavery_banned } }
+		AND = { NOT = { has_law = law_type:law_right_of_assembly } }
+		AND = { NOT = { has_law = law_type:law_right_to_associate } }
+		AND = { NOT = { has_law = law_type:law_appointed_bureaucrats } }
+		AND = { NOT = { has_law = law_type:law_dedicated_police } }
+		AND = { NOT = { has_law = law_type:law_cultural_exclusion } }
+		AND = { NOT = { has_law = law_type:law_total_separation } }
+		AND = { NOT = { has_law = law_type:law_public_schools } }
+		AND = { NOT = { has_law = law_type:law_council_republic } }
+		AND = { NOT = { has_law = law_type:law_universal_suffrage } }
+		AND = { NOT = { has_law = law_type:law_cooperative_ownership } }
+		AND = { NOT = { has_law = law_type:law_worker_protections } }
+	}
+}

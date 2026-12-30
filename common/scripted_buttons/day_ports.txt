@@ -1,0 +1,28 @@
+﻿day_ports_reclaim_button = {
+	name = day_ports_button
+	desc = day_ports_button_desc
+	visible = { c:DAY ?= this has_journal_entry = je_day_reclaim_china day_ports_present = yes }
+	possible = { day_ports_ready = yes }
+	effect = {
+		if = {
+			limit = { has_journal_entry = je_day_reclaim_china day_ports_ready = yes }
+			custom_tooltip = day_ports_result_tt
+			hidden_effect = { day_ports_collect = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+day_ports_office_button = {
+	name = day_ports_button
+	desc = day_ports_button_desc
+	visible = { c:DAY ?= this has_variable = china_unified_var NOT = { has_journal_entry = je_day_reclaim_china } day_ports_present = yes }
+	possible = { day_ports_ready = yes }
+	effect = {
+		if = {
+			limit = { has_variable = china_unified_var NOT = { has_journal_entry = je_day_reclaim_china } day_ports_ready = yes }
+			custom_tooltip = day_ports_result_tt
+			hidden_effect = { day_ports_collect = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}

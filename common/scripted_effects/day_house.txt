@@ -282,7 +282,6 @@ day_house_inherit = {
 	else_if = { limit = { owner ?= { var:day_house ?= 2001 } } set_last_name = HM0566 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_2001 } } set_variable = { name = dynasty_var value = flag:house_day_2001 } } }
 	else_if = { limit = { owner ?= { var:day_house ?= 2002 } } set_last_name = HM1478 if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_2002 } } set_variable = { name = dynasty_var value = flag:house_day_2002 } } }
 	else_if = { limit = { owner ?= { var:day_house ?= 2003 } } set_last_name = db_Shen if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_2003 } } set_variable = { name = dynasty_var value = flag:house_day_2003 } } }
-	else_if = { limit = { owner ?= { var:day_house ?= 2004 } } set_last_name = dx_Liang if = { limit = { NOT = { var:dynasty_var ?= flag:house_day_2004 } } set_variable = { name = dynasty_var value = flag:house_day_2004 } } }
 }
 day_house_identify = {
 	if = { limit = { ruler ?= { has_template = day_zhao_jing_lan_character_template } } set_variable = { name = day_house value = 177 } }
@@ -296,7 +295,6 @@ day_house_identify = {
 	else_if = { limit = { ruler ?= { has_template = day_tie_zhen_wei_character_template } } set_variable = { name = day_house value = 2002 } }
 	else_if = { limit = { ruler ?= { has_template = day_su_zi_you_character_template } } set_variable = { name = day_house value = 131 } }
 	else_if = { limit = { ruler ?= { has_template = day_shen_yan_qiu_character_template } } set_variable = { name = day_house value = 2003 } }
-	else_if = { limit = { ruler ?= { has_template = day_liang_zhen_duo_character_template } } set_variable = { name = day_house value = 2004 } }
 }
 day_house_sync = {
 	if = {

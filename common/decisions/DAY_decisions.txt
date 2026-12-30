@@ -39,6 +39,7 @@ release_special_subjects_decision_off = {
 
 add_han_primary_culture_decision = {
 	is_shown = {
+		is_player = no # Players use the shared journal buttons in je_day_shanhe.
 		exists = c:DAY
 		c:DAY ?= ROOT
 		NOT = {

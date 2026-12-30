@@ -1,0 +1,372 @@
+﻿daw_prepare = {
+	if = {
+		limit = {
+			c:DAY ?= this is_player = yes
+			day_preview_horizon = yes NOT = { has_variable = daw_phase }
+		}
+		set_variable = { name = daw_phase value = 1 }
+		add_journal_entry = { type = je_daw_first target = c:DAY }
+	}
+}
+daw_tick = {
+	if = {
+		limit = { NOT = { has_variable = daw_phase } has_journal_entry = je_dx_horizon }
+		daw_prepare = yes
+	}
+	else_if = { limit = { var:daw_phase ?= 2 } daw_find_crown = yes }
+}
+daw_find_crown = {
+	if = { limit = { has_variable = daw_guest } remove_variable = daw_guest }
+	if = { limit = { has_variable = daw_certain } remove_variable = daw_certain }
+	if = {
+		limit = { daw_crown = yes any_country = { daw_royal = yes } }
+		ordered_country = {
+			limit = { daw_royal = yes }
+			order_by = "relations(c:DAY)"
+			position = 0 check_range_bounds = no
+			save_scope_as = daw_candidate
+			c:DAY = {
+				set_variable = { name = daw_guest value = scope:daw_candidate }
+				if = {
+					limit = { scope:daw_candidate = { has_treaty_alliance_with = { TARGET = c:DAY } } }
+					set_variable = daw_certain
+				}
+			}
+		}
+	}
+}
+daw_clear_roster = {
+	every_country = {
+		limit = { has_variable = daw_prewar_prestige }
+		remove_variable = daw_prewar_prestige
+	}
+	every_country = {
+		limit = { OR = { has_variable = daw_enemy has_variable = daw_ally } }
+		if = { limit = { has_variable = daw_enemy } remove_variable = daw_enemy }
+		if = { limit = { has_variable = daw_ally } remove_variable = daw_ally }
+	}
+	if = { limit = { has_variable_list = daw_roll } clear_variable_list = daw_roll }
+	if = { limit = { has_variable = daw_days } remove_variable = daw_days }
+}
+daw_muster = {
+	every_country = {
+		limit = { daw_foreign = yes }
+		if = { limit = { daw_partner = yes } set_variable = daw_ally }
+		else_if = {
+			limit = { country_rank = rank_value:great_power }
+			set_variable = daw_enemy
+			if = {
+				limit = { c:DAY = { OR = { var:daw_route ?= 1 var:daw_route ?= 2 } } }
+				set_variable = { name = daw_prewar_prestige value = prestige }
+			}
+		}
+	}
+	if = {
+		limit = { var:daw_route ?= 2 }
+		set_variable = daw_revised
+		if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.102 popup = yes days = 1 } }
+		else = { trigger_event = { id = day_dawn.103 popup = yes days = 1 } }
+	}
+	else_if = {
+		limit = { var:daw_route ?= 4 }
+		set_variable = daw_revised
+		if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.304 popup = yes days = 1 } }
+		else = { trigger_event = { id = day_dawn.302 popup = yes days = 1 } }
+	}
+	else_if = {
+		limit = { var:daw_route ?= 3 }
+		set_variable = daw_revised
+		trigger_event = { id = day_dawn.202 popup = yes days = 1 }
+	}
+	else = {
+		daw_paper_opening = yes
+		if = { limit = { has_variable = dmd_active } dmd_open = yes }
+		else_if = {
+			limit = { any_country = { daw_w_pending = yes } }
+			trigger_event = { id = day_dawn.80 days = 28 }
+		}
+		else = { trigger_event = { id = day_dawn.80 days = 14 } }
+	}
+}
+daw_welcome = {
+	if = {
+		limit = { var:daw_guest ?= { has_variable = daw_enemy daw_royal = yes } }
+		var:daw_guest = {
+			if = { limit = { exists = ruler } ruler = { save_scope_as = daw_writer } c:DAY = { set_variable = { name = daw_guest_writer value = scope:daw_writer } } }
+			remove_variable = daw_enemy
+			set_variable = daw_ally
+			daw_voluntary_crown = yes
+		}
+		set_variable = daw_invited
+	}
+}
+daw_invite = {
+	if = {
+		limit = { var:daw_guest ?= { has_variable = daw_enemy daw_royal = yes } }
+		if = { limit = { exists = var:daw_guest.ruler } set_variable = { name = daw_guest_writer value = var:daw_guest.ruler } }
+		set_variable = daw_asked
+		if = { limit = { has_variable = daw_certain } daw_welcome = yes }
+		else = { random = { chance = 50 daw_welcome = yes } }
+	}
+}
+daw_record_delivery = {
+	if = {
+		limit = { has_variable = daw_revised var:daw_route ?= 2 var:daw_phase ?= 6 }
+		if = {
+			limit = { exists = var:daw_defeated_guest NOT = { var:daw_defeated_guest ?= scope:target_country } }
+			set_variable = { name = daw_other_defeat value = var:daw_defeated_guest }
+		}
+		if = {
+			limit = { scope:target_country ?= { any_country = { is_direct_subject_of = scope:target_country daw_o_landed = yes } } }
+			set_variable = daw_crown_submissions
+		}
+	}
+	if = {
+		limit = { has_variable = daw_revised var:daw_route ?= 4 }
+		if = { limit = { has_variable = daw_signatory } remove_variable = daw_signatory }
+		scope:target_country = {
+			ordered_country = {
+				limit = { is_direct_subject_of = scope:target_country daw_o_landed = yes }
+				order_by = prestige position = 0 check_range_bounds = no
+				save_temporary_scope_as = daw_subject
+				c:DAY = { set_variable = { name = daw_signatory value = scope:daw_subject } }
+			}
+		}
+	}
+	if = {
+		limit = { var:daw_phase ?= 5 }
+		set_variable = { name = daw_yielded_guest value = scope:target_country }
+		if = { limit = { has_variable = dmd_active } set_variable = dmd_yielded }
+		if = {
+			limit = { has_variable = daw_revised var:daw_route ?= 2 any_country = { daw_w_pending = yes NOT = { scope:target_country ?= this } } }
+			ordered_country = { limit = { daw_w_pending = yes NOT = { scope:target_country ?= this } } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_main_opponent value = scope:daw_selected } } }
+			trigger_event = { id = day_dawn.114 popup = yes days = 2 }
+		}
+		else_if = {
+			limit = { has_variable = daw_revised var:daw_route ?= 4 any_country = { daw_w_pending = yes NOT = { scope:target_country ?= this } } }
+			ordered_country = { limit = { daw_w_pending = yes NOT = { scope:target_country ?= this } } order_by = prestige position = 0 check_range_bounds = no save_temporary_scope_as = daw_selected c:DAY = { set_variable = { name = daw_main_opponent value = scope:daw_selected } } }
+			trigger_event = { id = day_dawn.343 popup = yes days = 2 }
+		}
+	}
+	else_if = {
+		limit = { var:daw_phase ?= 6 }
+		set_variable = { name = daw_defeated_guest value = scope:target_country }
+		if = {
+			limit = { var:daw_route ?= 2 }
+			if = {
+				limit = { scope:target_country = { db_crown = yes exists = ruler } }
+				set_variable = { name = daw_crown_loss value = scope:target_country }
+				set_variable = { name = daw_crown_ruler value = scope:target_country.ruler }
+			}
+			else_if = {
+				limit = { scope:target_country = { db_crown = no } }
+				set_variable = { name = daw_new_kingdom value = scope:target_country }
+			}
+		}
+		if = {
+			limit = {
+				OR = { var:daw_route ?= 1 var:daw_route ?= 2 }
+				NOT = { has_variable = daw_sea_done }
+				scope:target_country = {
+					db_crown = yes
+					any_scope_state = { is_coastal = yes }
+					ruler ?= { is_character_alive = yes is_in_exile_pool = no }
+				}
+				OR = {
+					NOT = { has_variable = daw_sea_country }
+					AND = {
+						has_variable = daw_sea_day
+						NOT = { has_variable = daw_sea_british }
+						OR = {
+							scope:target_country ?= c:GBR
+							scope:target_country.var:daw_prewar_prestige > var:daw_sea_power
+						}
+					}
+				}
+			}
+			set_variable = { name = daw_sea_day days = 1 }
+			set_variable = { name = daw_sea_country value = scope:target_country }
+			set_variable = { name = daw_sea_ruler value = scope:target_country.ruler }
+			set_variable = { name = daw_sea_power value = scope:target_country.prestige }
+			if = {
+				limit = { scope:target_country ?= { has_variable = daw_prewar_prestige } }
+				set_variable = { name = daw_sea_power value = scope:target_country.var:daw_prewar_prestige }
+			}
+			if = { limit = { scope:target_country ?= c:GBR } set_variable = daw_sea_british }
+			if = { limit = { scope:target_country.ruler ?= { is_female = yes } } set_variable = daw_sea_female }
+			else_if = { limit = { has_variable = daw_sea_female } remove_variable = daw_sea_female }
+		}
+	}
+	scope:target_country ?= {
+		if = { limit = { has_variable = daw_prewar_prestige } remove_variable = daw_prewar_prestige }
+	}
+}
+daw_league = {
+	if = {
+		limit = { var:daw_phase ?= 3 any_country = { daw_w_pending = yes } }
+		set_variable = { name = daw_phase value = 4 }
+		set_variable = { name = daw_days value = 70 }
+		if = { limit = { has_variable_list = daw_roll } clear_variable_list = daw_roll }
+		every_country = {
+			limit = { daw_w_pending = yes }
+			save_temporary_scope_as = daw_row
+			c:DAY = { add_to_variable_list = { name = daw_roll target = scope:daw_row } }
+		}
+		if = {
+			limit = { dmd_multiple = yes }
+			daw_paper_league = yes
+		}
+		if = { limit = { var:daw_route ?= 1 } add_journal_entry = { type = je_daw_clock_black target = c:DAY } }
+		else_if = { limit = { var:daw_route ?= 2 } add_journal_entry = { type = je_daw_clock_crown target = c:DAY } }
+		else_if = { limit = { var:daw_route ?= 3 } add_journal_entry = { type = je_daw_clock_red target = c:DAY } }
+		else_if = { limit = { var:daw_route ?= 4 } add_journal_entry = { type = je_daw_clock_civic target = c:DAY } }
+		if = { limit = { has_variable = dmd_active } set_variable = dmd_deadline }
+		trigger_event = { id = day_dawn.81 days = 1 }
+	}
+	else_if = { limit = { var:daw_phase ?= 3 } daw_unopposed = yes }
+}
+daw_countdown = {
+	if = {
+		limit = { var:daw_phase ?= 4 }
+		change_variable = { name = daw_days subtract = 1 }
+		if = { limit = { var:daw_route ?= 3 var:daw_days ?= 8 } daw_r_signal = yes }
+		if = {
+			limit = { var:daw_route ?= 3 var:daw_days ?= 1 }
+			dw_watch_new_councils = yes
+			daw_r_eve = yes
+			daw_r_press = yes
+		}
+		if = {
+			limit = { has_variable = dmd_active }
+			dmd_prune = yes
+			if = { limit = { any_country = { daw_w_pending = yes } } dmd_speaker = yes }
+		}
+		if = { limit = { has_variable = dmd_active NOT = { any_country = { daw_w_pending = yes } } } daw_unopposed = yes }
+		else_if = { limit = { var:daw_days > 0 } trigger_event = { id = day_dawn.81 days = 1 } }
+		else_if = {
+			limit = { any_country = { daw_w_pending = yes } }
+			set_variable = { name = daw_phase value = 5 }
+			daw_begin_play = yes
+		}
+		else = { daw_unopposed = yes }
+	}
+}
+daw_war_started = {
+	if = {
+		limit = { var:daw_phase ?= 5 }
+		set_variable = { name = daw_phase value = 6 }
+		add_journal_entry = { type = je_daw_war target = c:DAY }
+		if = { limit = { has_variable = dmd_active } dmd_front = yes }
+		else = {
+			daw_paper_war = yes
+			if = {
+				limit = { has_variable = daw_revised NOT = { has_variable = daw_took_field } }
+				set_variable = daw_took_field
+				set_variable = { name = daw_main_opponent value = var:daw_w_chief }
+				if = { limit = { var:daw_route ?= 4 } trigger_event = { id = day_dawn.316 popup = yes days = 8 } }
+				if = { limit = { var:daw_route ?= 2 } trigger_event = { id = day_dawn.116 popup = yes days = 8 } }
+			}
+		}
+	}
+}
+daw_win = {
+	if = {
+		limit = {
+			OR = { var:daw_phase ?= 5 var:daw_phase ?= 6 }
+			NOT = { any_country = { daw_w_pending = yes } }
+		}
+		set_variable = { name = daw_phase value = 7 }
+		daw_clear_roster = yes
+		if = { limit = { has_variable = dmd_active } dmd_reports = yes }
+		else_if = {
+			limit = { has_variable = daw_revised var:daw_route ?= 2 }
+			if = { limit = { has_variable = daw_defeated_guest } daw_paper_victory = yes }
+			if = { limit = { has_variable = daw_crown_loss } trigger_event = { id = day_dawn.118 popup = yes days = 7 } }
+			else_if = { limit = { has_variable = daw_new_kingdom } trigger_event = { id = day_dawn.122 popup = yes days = 7 } }
+			else = { if = { limit = { exists = var:daw_oath_writer NOT = { ruler ?= var:daw_oath_writer } } trigger_event = { id = day_dawn.127 popup = yes days = 7 } } else = { trigger_event = { id = day_dawn.128 popup = yes days = 7 } } }
+		}
+		else_if = {
+			limit = { has_variable = daw_revised var:daw_route ?= 4 }
+			if = {
+				limit = { has_variable = daw_defeated_guest }
+				daw_paper_victory = yes
+				trigger_event = { id = day_dawn.318 popup = yes days = 7 }
+			}
+			else = { trigger_event = { id = day_dawn.312 popup = yes days = 3 } }
+		}
+		else_if = {
+			limit = { has_variable = daw_revised var:daw_route ?= 3 }
+			if = {
+				limit = { OR = { has_variable = daw_defeated_guest has_variable = daw_r_recognized } }
+				daw_paper_victory = yes
+				trigger_event = { id = day_dawn.221 popup = yes days = 7 }
+			}
+			else = { trigger_event = { id = day_dawn.226 popup = yes days = 7 } }
+		}
+		else = {
+			daw_paper_victory = yes
+			trigger_event = { id = day_dawn.51 popup = yes days = 7 }
+		}
+	}
+}
+daw_unopposed = {
+	if = {
+		limit = { has_variable = daw_route var:daw_phase >= 3 var:daw_phase <= 5 }
+		if = { limit = { has_variable = dmd_active var:daw_phase ?= 5 } set_variable = dmd_conceded }
+		set_variable = { name = daw_phase value = 7 }
+		set_variable = daw_peace
+		daw_clear_roster = yes
+		if = { limit = { has_variable = dmd_active } trigger_event = { id = day_dominion.10 popup = yes days = 4 } }
+		else_if = {
+			limit = { has_variable = daw_revised var:daw_route ?= 2 }
+			if = { limit = { has_variable = daw_yielded_guest } trigger_event = { id = day_dawn.113 popup = yes days = 3 } }
+			else = { trigger_event = { id = day_dawn.107 popup = yes days = 3 } }
+		}
+		else_if = {
+			limit = { has_variable = daw_revised var:daw_route ?= 4 }
+			if = { limit = { has_variable = daw_yielded_guest } trigger_event = { id = day_dawn.313 popup = yes days = 3 } }
+			else = { trigger_event = { id = day_dawn.312 popup = yes days = 3 } }
+		}
+		else_if = {
+			limit = { has_variable = daw_revised var:daw_route ?= 3 }
+			if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dawn.226 popup = yes days = 7 } }
+			else = { trigger_event = { id = day_dawn.223 popup = yes days = 3 } }
+		}
+		else = { trigger_event = { id = day_dawn.3 popup = yes days = 1 } }
+	}
+}
+daw_lose = {
+	if = {
+		limit = { OR = { var:daw_phase ?= 5 var:daw_phase ?= 6 } }
+		set_variable = { name = daw_phase value = 10 }
+		daw_clear_roster = yes
+		if = { limit = { has_variable = dmd_active } trigger_event = { id = day_dominion.11 popup = yes days = 4 } }
+		else_if = { limit = { has_variable = daw_revised var:daw_route ?= 2 } trigger_event = { id = day_dawn.124 popup = yes days = 3 } }
+		else_if = { limit = { has_variable = daw_revised var:daw_route ?= 4 } trigger_event = { id = day_dawn.319 popup = yes days = 3 } }
+		else_if = { limit = { has_variable = daw_revised var:daw_route ?= 3 } trigger_event = { id = day_dawn.224 popup = yes days = 3 } }
+		else = { trigger_event = { id = day_dawn.61 popup = yes days = 3 } }
+	}
+}
+daw_seal = {
+	if = {
+		limit = { var:daw_phase ?= 7 }
+		set_variable = { name = daw_phase value = 8 }
+		daw_found_order = yes
+		if = { limit = { has_variable = daw_revised var:daw_route ?= 2 } trigger_event = { id = day_dawn.130 popup = yes days = 7 } }
+		else = { trigger_event = { id = day_dawn.83 days = 7 } }
+	}
+}
+daw_finish = {
+	if = {
+		limit = { var:daw_phase ?= 8 }
+		set_variable = { name = daw_phase value = 9 }
+		daw_paper_end = yes
+		if = { limit = { has_variable = dmd_active } trigger_event = { id = day_dominion.25 popup = yes days = 4 } }
+		else = { if = { limit = { has_variable = daw_guest } remove_variable = daw_guest }
+			if = { limit = { has_variable = daw_certain } remove_variable = daw_certain }
+			if = { limit = { has_variable = daw_asked } remove_variable = daw_asked }
+			if = { limit = { has_variable = daw_invited } remove_variable = daw_invited }
+			if = { limit = { has_variable = daw_echo } remove_variable = daw_echo }
+			if = { limit = { has_variable = daw_peace } remove_variable = daw_peace } }
+	}
+}

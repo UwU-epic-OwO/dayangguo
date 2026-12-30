@@ -1,0 +1,123 @@
+﻿nj_strength = { value = army_power_projection add = naval_power_projection min = 1 }
+nj_weekly = { value = tax_income max = 5000000 min = 0 }
+nj_compensation = { value = c:GBR.nj_weekly multiply = 12 min = 100000 }
+nj_v_army = {
+	value = 0
+	if = {
+		limit = { exists = c:DAI }
+		add = c:DAI.army_power_projection
+		c:DAI = { every_subject_or_below = { add = army_power_projection } }
+	}
+}
+nj_v_fleet = {
+	value = 0
+	if = {
+		limit = { exists = c:DAI }
+		add = c:DAI.naval_power_projection
+		c:DAI = { every_subject_or_below = { add = naval_power_projection } }
+	}
+}
+nj_v_ratio = {
+	value = nj_strength
+	if = { limit = { c:DAI ?= { is_subject = yes } } divide = c:DAI.overlord.nj_strength }
+}
+nj_v_price = {
+	value = 0
+	if = {
+		limit = { c:DAI ?= { is_subject = yes } }
+		add = { value = c:DAI.gdp multiply = 0.25 }
+		add = { value = c:DAI.total_population multiply = 0.1 }
+		if = { limit = { nj_v_ratio < 0.5 } multiply = 1.75 }
+		else_if = { limit = { nj_v_ratio >= 5 } multiply = 0.6 }
+		else_if = { limit = { nj_v_ratio >= 2 } multiply = 0.8 }
+		if = { limit = { c:DAI.overlord ?= { "relations(c:DAY)" >= 50 } } multiply = 0.8 }
+		else_if = { limit = { c:DAI.overlord ?= { "relations(c:DAY)" <= -50 } } multiply = 1.5 }
+		min = 100000
+		round = yes
+	}
+}
+nj_v_land_price = {
+	value = 0
+	every_state = {
+		limit = { nj_v_deed = yes }
+		add = { value = gdp multiply = 0.25 }
+		add = { value = state_population multiply = 0.1 }
+	}
+	min = 100000
+	round = yes
+}
+nj_v_quote = {
+	value = 0
+	every_scope_state = {
+		limit = { OR = { state_region = s:STATE_TONKIN state_region = s:STATE_ANNAM state_region = s:STATE_MEKONG } is_treaty_port = no owner = { nj_safe = yes } }
+		add = { value = gdp multiply = 0.25 }
+		add = { value = state_population multiply = 0.1 }
+	}
+	every_subject_or_below = { every_scope_state = {
+		limit = { OR = { state_region = s:STATE_TONKIN state_region = s:STATE_ANNAM state_region = s:STATE_MEKONG } is_treaty_port = no owner = { nj_safe = yes } }
+		add = { value = gdp multiply = 0.25 }
+		add = { value = state_population multiply = 0.1 }
+	} }
+	min = 100000
+	round = yes
+}
+nj_s_army = {
+	value = 0
+	if = {
+		limit = { exists = c:SIA }
+		add = c:SIA.army_power_projection
+		c:SIA = { every_subject_or_below = { add = army_power_projection } }
+	}
+}
+nj_s_fleet = {
+	value = 0
+	if = {
+		limit = { exists = c:SIA }
+		add = c:SIA.naval_power_projection
+		c:SIA = { every_subject_or_below = { add = naval_power_projection } }
+	}
+}
+nj_s_ratio = {
+	value = nj_strength
+	if = { limit = { c:SIA ?= { is_subject = yes } } divide = c:SIA.overlord.nj_strength }
+}
+nj_s_price = {
+	value = 0
+	if = {
+		limit = { c:SIA ?= { is_subject = yes } }
+		add = { value = c:SIA.gdp multiply = 0.25 }
+		add = { value = c:SIA.total_population multiply = 0.1 }
+		if = { limit = { nj_s_ratio < 0.5 } multiply = 1.75 }
+		else_if = { limit = { nj_s_ratio >= 5 } multiply = 0.6 }
+		else_if = { limit = { nj_s_ratio >= 2 } multiply = 0.8 }
+		if = { limit = { c:SIA.overlord ?= { "relations(c:DAY)" >= 50 } } multiply = 0.8 }
+		else_if = { limit = { c:SIA.overlord ?= { "relations(c:DAY)" <= -50 } } multiply = 1.5 }
+		min = 100000
+		round = yes
+	}
+}
+nj_s_land_price = {
+	value = 0
+	every_state = {
+		limit = { nj_s_deed = yes }
+		add = { value = gdp multiply = 0.25 }
+		add = { value = state_population multiply = 0.1 }
+	}
+	min = 100000
+	round = yes
+}
+nj_s_quote = {
+	value = 0
+	every_scope_state = {
+		limit = { OR = { state_region = s:STATE_BANGKOK state_region = s:STATE_NAKHON_RATCHASIMA state_region = s:STATE_CHIANG_MAI } is_treaty_port = no owner = { nj_safe = yes } }
+		add = { value = gdp multiply = 0.25 }
+		add = { value = state_population multiply = 0.1 }
+	}
+	every_subject_or_below = { every_scope_state = {
+		limit = { OR = { state_region = s:STATE_BANGKOK state_region = s:STATE_NAKHON_RATCHASIMA state_region = s:STATE_CHIANG_MAI } is_treaty_port = no owner = { nj_safe = yes } }
+		add = { value = gdp multiply = 0.25 }
+		add = { value = state_population multiply = 0.1 }
+	} }
+	min = 100000
+	round = yes
+}

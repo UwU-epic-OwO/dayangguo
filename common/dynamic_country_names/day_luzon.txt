@@ -1,0 +1,9 @@
+﻿LZH = {
+	dynamic_country_name = {
+		name = day_luzon_civil_name
+		adjective = LZH_ADJ
+		is_main_tag_only = yes
+		priority = 9200
+		trigger = { scope:actor ?= { has_variable = day_luzon_civil } }
+	}
+}

@@ -22,39 +22,11 @@
 }
 
 DAY_subject_laws_effect = {
-	if = { limit = { dt_modern = yes } dt_apply = yes }
-	else = {
-		if = { limit = { has_variable = dt_autonomous } remove_variable = dt_autonomous }
-		set_variable = day_charter
-		activate_law = law_type:law_jiangjunfu
-		activate_law = law_type:law_keju
-		activate_law = law_type:law_panbo
-		activate_law = law_type:law_jiupin
-		activate_law = law_type:law_baojia
-		activate_law = law_type:law_tusi
-		activate_law = law_type:law_jiashu
-		activate_law = law_type:law_no_health_system
-		activate_law = law_type:law_censorship
-		activate_law = law_type:law_no_workers_rights
-		activate_law = law_type:law_child_labor_allowed
-		activate_law = law_type:law_no_social_security
-		activate_law = law_type:law_migration_controls
-		activate_law = law_type:law_colonial_exploitation
-		activate_law = law_type:law_commercialized_agriculture
-		activate_law = law_type:law_peasant_levies
-		activate_law = law_type:law_per_capita_based_taxation
-		if = {
-			limit = {
-				c:DAY ?= {
-					has_variable = british_sumatra_deal_var
-				}
-			}
-			activate_law = law_type:law_slavery_banned
-		}
-		else = {
-			activate_law = law_type:law_day_zhanqi
-		}
+	if = { limit = { dt_modern = yes }
+		if = { limit = { c:DAY ?= { dt_labor = yes } } dt_laws_labor = yes }
+		else = { dt_laws_civic = yes }
 	}
+	else = { dt_laws_old = yes }
 }
 
 DAY_subject_strategy_effect = {

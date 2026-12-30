@@ -16,22 +16,42 @@ day_hz_industrial = {
 		}
 	}
 }
+day_hz_wardrobe_eligible = {
+	exists = home_country
+	OR = {
+		culture = cu:hua
+		AND = {
+			exists = c:DAY
+			home_country = {
+				OR = {
+					this = c:DAY
+					is_subject_of = c:DAY
+				}
+			}
+			NOT = { culture = cu:manchu }
+			culture = {
+				OR = {
+					has_discrimination_trait = tradition_sinosphere
+					has_discrimination_trait = tradition_zhourao
+				}
+			}
+		}
+	}
+}
 day_hz_person = {
 	OR = {
 		AND = {
 			exists = scope:character
 			scope:character = {
 				is_adult = yes
-				culture = cu:hua
-				exists = home_country
+				day_hz_wardrobe_eligible = yes
 			}
 		}
 		AND = {
 			NOT = { exists = scope:character }
 			exists = scope:pop
 			scope:pop = {
-				culture = cu:hua
-				exists = home_country
+				day_hz_wardrobe_eligible = yes
 			}
 		}
 	}

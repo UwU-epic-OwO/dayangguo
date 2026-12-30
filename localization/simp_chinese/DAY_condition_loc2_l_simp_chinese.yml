@@ -4,26 +4,26 @@
  # ============================================================
 
  # ---- 南洋：收复吕宋 ----
- je_reclaim_luzon_complete_tt: "使[concept_country]#bold 菲律宾#!成为汉洲附庸；或在菲律宾不复存在后，由汉洲或其附庸控制[GetStateRegion('STATE_LUZON').GetName]、[GetStateRegion('STATE_VISAYAS').GetName]与[GetStateRegion('STATE_MINDANAO').GetName]\n\n#italic 须在和谈中正式取得；仅军事占领不计。#!"
+ je_reclaim_luzon_complete_tt: "使#bold 菲律宾#!成为汉洲属国。若菲律宾已不存在，则汉洲或其属国须在[GetStateRegion('STATE_LUZON').GetName]、[GetStateRegion('STATE_VISAYAS').GetName]和[GetStateRegion('STATE_MINDANAO').GetName]三地均有辖地。\n\n#italic 仅军事占领不计。#!"
 
  # ---- 南洋：经略东印度 ----
- je_influence_east_india_complete_tt: "击败[concept_country]#bold 东印度#!、吞并该国或取得宗主权。若该国已不存在，也可直接控制[GetStateRegion('STATE_WEST_JAVA').GetName]、[GetStateRegion('STATE_CENTRAL_JAVA').GetName]、[GetStateRegion('STATE_WEST_BORNEO').GetName]与[GetStateRegion('STATE_EAST_BORNEO').GetName]。"
+ je_influence_east_india_complete_tt: "击败、吞并东印度，或使其成为汉洲属国。若东印度已不存在，汉洲也可在[GetPlayer.GetCustom('day_current_west_java')]、[GetStateRegion('STATE_CENTRAL_JAVA').GetName]、$STATE_WEST_BORNEO$、[GetStateRegion('STATE_EAST_BORNEO').GetName]四地均取得直辖地。"
 
  # ---- 华夷之辩：诸族整合 ----
- je_huayizhibian_integrate_complete_tt: "西洲人加入汉洲文化圈且平均[concept_acceptance]达到 75，槐岛人、周饶人和毛利人各达到 50。也可通过[concept_law]#bold 多元文化法#!结案。"
- je_huayizhibian_integrate_fail_tt: "爆发[concept_civil_war]#bold 分离主义内战#!，且内战进度达 75%"
+ je_huayizhibian_integrate_complete_tt: "西洲人加入汉洲文化圈，且平均[concept_acceptance]达到75。槐岛人、周饶人和毛利人的平均接纳度各达到50。也可施行[GetLawType('law_multicultural').GetName]完成日志。"
+ je_huayizhibian_integrate_fail_tt: "任一分离主义运动的内战进度达到75%。"
 
  # ---- 政治危机：妥协 ----
  je_day_political_crisis_complete_tt: "保留均田制，并落实农民代表、资格性选举、普选或君主制下的赵宋正统。"
 
  # ---- 内战善后 ----
- je_day_civil_war_rebuild_complete_tt: "周饶大陆（[GetGeographicRegion('geographic_region_zhourao_region').GetName]）全部州区域均已[concept_incorporated_state]#bold 并入#!，且动乱降至 25% 以下"
+ je_day_civil_war_rebuild_complete_tt: "周饶大陆（[GetGeographicRegion('geographic_region_zhourao_region').GetName]）各州均已[concept_incorporated_state]，且各州动乱度均不超过25%。"
 
  # ---- 备战 ----
- je_prepare_army_complete_tt: "完成[concept_army]#bold 军备#!：已研究[GetTechnology('general_staff').GetName]与[GetTechnology('screw_frigate').GetName]，全部[concept_building]#bold 兵营#!脱离「无组织」状态，后勤中心不缺货，舰队满编 #bold 40#! 艘——或已选择抢先开战"
+ je_prepare_army_complete_tt: "已研究[GetTechnology('general_staff').GetName]与[GetTechnology('screw_frigate').GetName]。全部兵营均已脱离「无组织」状态，陆军无非正规步兵及线列步兵，陆海军后勤中心均不缺货，至少有#bold 40#!艘满员战舰。\n\n也可选择#bold 提前出师#!，放弃整军奖励。"
 
  # ---- 重建琼州 ----
- je_rebuild_qiongzhou_complete_tt: "[GetStateRegion('STATE_GUANGDONG').GetName]动乱低于 #bold 20%#!，重工业 ≥#bold 10#! 级、轻工业 ≥#bold 20#! 级、[concept_building]#bold 大学#! ≥#bold 10#! 级，失业率低于 #bold 10%#!，且半数人口生活水平达 #bold 11#!"
+ je_rebuild_qiongzhou_complete_tt: "[GetPlayer.GetCustom('day_current_guangdong')]汉洲辖区重工业至少#bold 10#!级、轻工业至少#bold 20#!级、大学至少#bold 10#!级。失业率低于#bold 10%#!，动乱度低于#bold 20%#!，至少半数人口生活水平达到#bold 11#!。"
 
  # ---- 定汉文化为主流 ----
- add_han_primary_culture_decision_possible_tt: "已完成[concept_journal_entry]#bold 舆图重光#!；或已控制[GetGeographicRegion('geographic_region_day_jiangnan').GetName]九成州区域；或已控制[GetGeographicRegion('geographic_region_china').GetName]半数州区域\n\n#italic 须在和谈中正式取得；仅军事占领不计。#!"
+ add_han_primary_culture_decision_possible_tt: "满足以下任一项即可。\n· 已触发《$shoufushanhe.8.t$》。\n· 汉洲与藩属合计领有[GetGeographicRegion('geographic_region_south_china').GetName]至少九成的州。\n· 汉洲与藩属合计领有[GetGeographicRegion('geographic_region_china').GetName]至少半数的州。\n\n#italic 此处的中华包括华南、华北两区，计入华北的蒙古四州。仅军事占领不计。#!"

@@ -1,0 +1,30 @@
+﻿daw_ready = {
+	c:DAY ?= this is_player = yes is_subject = no
+	is_at_war = no is_diplomatic_play_committed_participant = no
+	var:daw_phase ?= 2 NOT = { has_variable = daw_route }
+}
+daw_foreign = {
+	NOT = { c:DAY ?= this }
+	dws_independent_country = yes
+	dws_eligible = yes
+}
+daw_royal = {
+	daw_foreign = yes
+	country_rank = rank_value:great_power
+	db_crown = yes
+	"relations(c:DAY)" >= relations_threshold:friendly
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+}
+daw_partner = {
+	OR = {
+		AND = {
+			c:DAY = { var:daw_route ?= 3 }
+			OR = {
+				has_law_or_variant = law_type:law_council_republic
+				AND = { has_treaty_alliance_with = { TARGET = c:DAY } daw_red = yes }
+			}
+		}
+		AND = { c:DAY = { var:daw_route ?= 4 } has_treaty_alliance_with = { TARGET = c:DAY } daw_civic = yes }
+	}
+}

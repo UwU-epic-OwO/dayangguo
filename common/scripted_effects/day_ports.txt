@@ -1,0 +1,18 @@
+﻿day_ports_collect = {
+	if = {
+		limit = { day_ports_ready = yes }
+		if = {
+			limit = { NOT = { country_rank = rank_value:great_power } }
+			# Pay before changing any ownership. State mergers invalidate the old scopes.
+			add_treasury = { value = day_ports_total multiply = -1 }
+			every_state = {
+				limit = { day_port_target = yes }
+				owner = { add_treasury = prev.day_port_price }
+			}
+		}
+		every_state = {
+			limit = { day_port_target = yes }
+			set_state_owner = c:DAY
+		}
+	}
+}

@@ -1,0 +1,194 @@
+﻿nj_v = {
+	icon = "gfx/interface/icons/war_goals/annex_country.dds"
+	kind = custom
+	settings = { require_target_be_part_of_war skip_build_list assent_required }
+	execution_priority = 80
+	contestion_type = control_any_target_country_state
+	target_type = country
+	possible = { c:DAY ?= this var:nj_target ?= scope:target_country c:DAY.var:nj_stage ?= 1 }
+	valid = { c:DAY ?= this var:nj_target ?= scope:target_country c:DAY.var:nj_stage ?= 1 }
+	maneuvers = { value = 10 }
+	infamy = { value = 15 }
+	on_enforced = {
+		if = {
+			limit = { c:DAY.var:nj_play ?= scope:diplomatic_play }
+			c:DAY = { set_variable = nj_paid_v nj_schedule = yes }
+		}
+	}
+	ai = { is_significant_demand = yes }
+}
+nj_s = {
+	icon = "gfx/interface/icons/war_goals/annex_country.dds"
+	kind = custom
+	settings = { require_target_be_part_of_war skip_build_list assent_required }
+	execution_priority = 80
+	contestion_type = control_any_target_country_state
+	target_type = country
+	possible = { c:DAY ?= this var:nj_target ?= scope:target_country c:DAY.var:nj_stage ?= 2 }
+	valid = { c:DAY ?= this var:nj_target ?= scope:target_country c:DAY.var:nj_stage ?= 2 }
+	maneuvers = { value = 10 }
+	infamy = { value = 15 }
+	on_enforced = {
+		if = {
+			limit = { c:DAY.var:nj_play ?= scope:diplomatic_play }
+			c:DAY = { set_variable = nj_paid_s nj_schedule = yes }
+		}
+	}
+	ai = { is_significant_demand = yes }
+}
+# The seized posts and indemnity are defended at home. Country variants also
+# cover existing plays and demands with no reachable belligerent state.
+nj_uk = {
+	icon = "gfx/interface/icons/war_goals/annex_country.dds"
+	kind = custom
+	settings = { require_target_be_part_of_war skip_build_list assent_required }
+	execution_priority = 80
+	contestion_type = control_own_capital
+	target_type = country
+	possible = { c:DAY ?= this var:nj_target ?= scope:target_country c:DAY.var:nj_stage ?= 3 }
+	valid = { c:DAY ?= this var:nj_target ?= scope:target_country c:DAY.var:nj_stage ?= 3 }
+	maneuvers = { value = 10 }
+	infamy = { value = 15 }
+	on_enforced = {
+		if = {
+			limit = { c:DAY.var:nj_play ?= scope:diplomatic_play }
+			c:DAY = { set_variable = nj_paid_uk nj_schedule = yes }
+		}
+	}
+	ai = { is_significant_demand = yes }
+}
+nj_b = {
+	icon = "gfx/interface/icons/war_goals/annex_country.dds"
+	kind = custom
+	settings = { require_target_be_part_of_war skip_build_list assent_required }
+	execution_priority = 80
+	contestion_type = control_own_capital
+	target_type = country
+	possible = { c:DAY ?= this var:nj_target ?= scope:target_country c:DAY.var:nj_stage ?= 3 }
+	valid = { c:DAY ?= this var:nj_target ?= scope:target_country c:DAY.var:nj_stage ?= 3 }
+	maneuvers = { value = 10 }
+	infamy = { value = 0 }
+	on_enforced = {
+		if = {
+			limit = { c:DAY.var:nj_play ?= scope:diplomatic_play }
+			c:DAY = { set_variable = nj_paid_b nj_schedule = yes }
+		}
+	}
+	ai = { is_significant_demand = yes }
+}
+nj_u = {
+	icon = "gfx/interface/icons/war_goals/annex_country.dds"
+	kind = custom
+	settings = { require_target_be_part_of_war skip_build_list assent_required }
+	execution_priority = 80
+	contestion_type = control_own_capital
+	target_type = country
+	possible = { c:DAY ?= this var:nj_target ?= scope:target_country c:DAY.var:nj_stage ?= 3 }
+	valid = { c:DAY ?= this var:nj_target ?= scope:target_country c:DAY.var:nj_stage ?= 3 }
+	maneuvers = { value = 10 }
+	infamy = { value = 0 }
+	on_enforced = {
+		if = {
+			limit = { c:DAY.var:nj_play ?= scope:diplomatic_play }
+			c:DAY = { set_variable = nj_paid_u nj_schedule = yes }
+		}
+	}
+	ai = { is_significant_demand = yes }
+}
+nj_i = {
+	icon = "gfx/interface/icons/war_goals/annex_country.dds"
+	kind = custom
+	settings = { require_target_be_part_of_war skip_build_list assent_required }
+	execution_priority = 80
+	contestion_type = control_own_capital
+	target_type = country
+	possible = { c:DAY ?= this var:nj_target ?= scope:target_country c:DAY.var:nj_stage ?= 3 }
+	valid = { c:DAY ?= this var:nj_target ?= scope:target_country c:DAY.var:nj_stage ?= 3 }
+	maneuvers = { value = 10 }
+	infamy = { value = 0 }
+	on_enforced = {
+		if = {
+			limit = { c:DAY.var:nj_play ?= scope:diplomatic_play }
+			c:DAY = { set_variable = nj_paid_i nj_schedule = yes }
+		}
+	}
+	ai = { is_significant_demand = yes }
+}
+nj_r = {
+	icon = "gfx/interface/icons/war_goals/annex_country.dds"
+	kind = custom
+	settings = { require_target_be_part_of_war skip_build_list assent_required }
+	execution_priority = 80
+	contestion_type = control_any_target_country_state
+	target_type = country
+	possible = { c:GBR ?= this scope:target_country ?= { c:DAY ?= this } c:DAY.var:nj_stage ?= 3 }
+	valid = { c:GBR ?= this scope:target_country ?= { c:DAY ?= this } c:DAY.var:nj_stage ?= 3 }
+	maneuvers = { value = 10 }
+	infamy = { value = 0 }
+	on_enforced = {
+		if = {
+			limit = { c:DAY.var:nj_play ?= scope:diplomatic_play }
+			c:DAY = { set_variable = nj_paid_r nj_schedule = yes }
+		}
+	}
+	ai = { is_significant_demand = yes }
+}
+
+# Regional articles use the actual wartime owner, including the Raj.
+nj_b_front = {
+	icon = "gfx/interface/icons/war_goals/annex_country.dds"
+	kind = custom
+	settings = { require_target_be_part_of_war skip_build_list assent_required }
+	execution_priority = 80
+	contestion_type = control_target_state
+	target_type = state
+	possible = { c:DAY ?= this scope:target_country ?= { nj_british = yes } scope:target_state ?= { nj_b_front_state = yes } c:DAY.var:nj_stage ?= 3 }
+	valid = { c:DAY ?= this scope:target_country ?= { nj_british = yes } scope:target_state ?= { nj_b_front_state = yes } c:DAY.var:nj_stage ?= 3 }
+	maneuvers = { value = 10 }
+	infamy = { value = 0 }
+	on_enforced = {
+		if = {
+			limit = { c:DAY.var:nj_play ?= scope:diplomatic_play }
+			c:DAY = { set_variable = nj_paid_b nj_schedule = yes }
+		}
+	}
+	ai = { is_significant_demand = yes }
+}
+nj_i_front = {
+	icon = "gfx/interface/icons/war_goals/annex_country.dds"
+	kind = custom
+	settings = { require_target_be_part_of_war skip_build_list assent_required }
+	execution_priority = 80
+	contestion_type = control_target_state
+	target_type = state
+	possible = { c:DAY ?= this scope:target_country ?= { nj_british = yes } scope:target_state ?= { nj_i_front_state = yes } c:DAY.var:nj_stage ?= 3 }
+	valid = { c:DAY ?= this scope:target_country ?= { nj_british = yes } scope:target_state ?= { nj_i_front_state = yes } c:DAY.var:nj_stage ?= 3 }
+	maneuvers = { value = 10 }
+	infamy = { value = 0 }
+	on_enforced = {
+		if = {
+			limit = { c:DAY.var:nj_play ?= scope:diplomatic_play }
+			c:DAY = { set_variable = nj_paid_i nj_schedule = yes }
+		}
+	}
+	ai = { is_significant_demand = yes }
+}
+nj_u_front = {
+	icon = "gfx/interface/icons/war_goals/annex_country.dds"
+	kind = custom
+	settings = { require_target_be_part_of_war skip_build_list assent_required }
+	execution_priority = 80
+	contestion_type = control_target_state
+	target_type = state
+	possible = { c:DAY ?= this scope:target_country ?= { nj_british = yes } scope:target_state ?= { nj_u_front_state = yes } c:DAY.var:nj_stage ?= 3 }
+	valid = { c:DAY ?= this scope:target_country ?= { nj_british = yes } scope:target_state ?= { nj_u_front_state = yes } c:DAY.var:nj_stage ?= 3 }
+	maneuvers = { value = 10 }
+	infamy = { value = 0 }
+	on_enforced = {
+		if = {
+			limit = { c:DAY.var:nj_play ?= scope:diplomatic_play }
+			c:DAY = { set_variable = nj_paid_u nj_schedule = yes }
+		}
+	}
+	ai = { is_significant_demand = yes }
+}

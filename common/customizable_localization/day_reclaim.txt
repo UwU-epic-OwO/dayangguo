@@ -1,0 +1,5 @@
+﻿day_reclaim_terms = {
+	type = country
+	text = { trigger = { exists = c:CHI } localization_key = day_reclaim_annex }
+	text = { localization_key = day_reclaim_united }
+}

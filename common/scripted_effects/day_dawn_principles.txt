@@ -1,0 +1,1137 @@
+﻿# Country scope. Record once, before replacing the old DAY-led bloc.
+daw_o_remember_principles = {
+	if = {
+		limit = {
+			c:DAY ?= this
+			is_power_bloc_leader = yes
+			has_dlc_feature = power_bloc_features
+			NOT = { has_variable = daw_pr_target }
+			daw_o_merge = no
+			OR = {
+				AND = {
+					var:daw_route ?= 2
+					power_bloc ?= { NOT = { has_identity = identity:identity_sovereign_empire } }
+				}
+				AND = {
+					OR = { var:daw_route ?= 3 var:daw_route ?= 4 }
+					power_bloc ?= { NOT = { has_identity = identity:identity_ideological_union } }
+				}
+			}
+		}
+		set_variable = { name = daw_pr_target value = var:daw_route days = 10 }
+		if = {
+			limit = { power_bloc ?= {
+					has_identity = identity:identity_trade_league
+					has_principle_group = principle_group:principle_group_external_trade
+					NOT = { has_principle_group = principle_group:principle_group_internal_trade }
+				} }
+			set_variable = { name = daw_pr_last_external_trade days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= {
+					has_identity = identity:identity_sovereign_empire
+					has_principle_group = principle_group:principle_group_vassalization
+					NOT = { has_principle_group = principle_group:principle_group_exploit_members }
+				} }
+			set_variable = { name = daw_pr_last_vassalization days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= {
+					has_identity = identity:identity_ideological_union
+					has_principle_group = principle_group:principle_group_creative_legislature
+					NOT = { has_principle_group = principle_group:principle_group_ideological_truth }
+				} }
+			set_variable = { name = daw_pr_last_creative_legislature days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= {
+					has_identity = identity:identity_military_treaty_organization
+					has_principle_group = principle_group:principle_group_defensive_cooperation
+					NOT = { has_principle_group = principle_group:principle_group_aggressive_coordination }
+				} }
+			set_variable = { name = daw_pr_last_defensive_cooperation days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= {
+					has_identity = identity:identity_religious
+					has_principle_group = principle_group:principle_group_sacred_civics
+					NOT = { has_principle_group = principle_group:principle_group_divine_economics }
+				} }
+			set_variable = { name = daw_pr_last_sacred_civics days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= {
+					has_identity = identity:identity_cultural
+					has_principle_group = principle_group:principle_group_freedom_of_movement
+					NOT = { has_principle_group = principle_group:principle_group_shared_canon }
+				} }
+			set_variable = { name = daw_pr_last_freedom_of_movement days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_construction_3 } }
+			set_variable = { name = daw_pr_construction value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_construction_2 } }
+			set_variable = { name = daw_pr_construction value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_construction_1 } }
+			set_variable = { name = daw_pr_construction value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_market_unification_3 } }
+			set_variable = { name = daw_pr_market_unification value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_market_unification_2 } }
+			set_variable = { name = daw_pr_market_unification value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_market_unification_1 } }
+			set_variable = { name = daw_pr_market_unification value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_vassalization_3 } }
+			set_variable = { name = daw_pr_vassalization value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_vassalization_2 } }
+			set_variable = { name = daw_pr_vassalization value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_vassalization_1 } }
+			set_variable = { name = daw_pr_vassalization value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_advanced_research_3 } }
+			set_variable = { name = daw_pr_advanced_research value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_advanced_research_2 } }
+			set_variable = { name = daw_pr_advanced_research value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_advanced_research_1 } }
+			set_variable = { name = daw_pr_advanced_research value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_defensive_cooperation_3 } }
+			set_variable = { name = daw_pr_defensive_cooperation value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_defensive_cooperation_2 } }
+			set_variable = { name = daw_pr_defensive_cooperation value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_defensive_cooperation_1 } }
+			set_variable = { name = daw_pr_defensive_cooperation value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_external_trade_3 } }
+			set_variable = { name = daw_pr_external_trade value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_external_trade_2 } }
+			set_variable = { name = daw_pr_external_trade value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_external_trade_1 } }
+			set_variable = { name = daw_pr_external_trade value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_food_standardization_3 } }
+			set_variable = { name = daw_pr_food_standardization value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_food_standardization_2 } }
+			set_variable = { name = daw_pr_food_standardization value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_food_standardization_1 } }
+			set_variable = { name = daw_pr_food_standardization value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_police_coordination_3 } }
+			set_variable = { name = daw_pr_police_coordination value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_police_coordination_2 } }
+			set_variable = { name = daw_pr_police_coordination value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_police_coordination_1 } }
+			set_variable = { name = daw_pr_police_coordination value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_transport_3 } }
+			set_variable = { name = daw_pr_transport value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_transport_2 } }
+			set_variable = { name = daw_pr_transport value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_transport_1 } }
+			set_variable = { name = daw_pr_transport value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_military_industry_3 } }
+			set_variable = { name = daw_pr_military_industry value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_military_industry_2 } }
+			set_variable = { name = daw_pr_military_industry value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_military_industry_1 } }
+			set_variable = { name = daw_pr_military_industry value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_colonial_offices_3 } }
+			set_variable = { name = daw_pr_colonial_offices value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_colonial_offices_2 } }
+			set_variable = { name = daw_pr_colonial_offices value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_colonial_offices_1 } }
+			set_variable = { name = daw_pr_colonial_offices value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_foreign_investment_3 } }
+			set_variable = { name = daw_pr_foreign_investment value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_foreign_investment_2 } }
+			set_variable = { name = daw_pr_foreign_investment value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_foreign_investment_1 } }
+			set_variable = { name = daw_pr_foreign_investment value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_creative_legislature_3 } }
+			set_variable = { name = daw_pr_creative_legislature value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_creative_legislature_2 } }
+			set_variable = { name = daw_pr_creative_legislature value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_creative_legislature_1 } }
+			set_variable = { name = daw_pr_creative_legislature value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_freedom_of_movement_3 } }
+			set_variable = { name = daw_pr_freedom_of_movement value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_freedom_of_movement_2 } }
+			set_variable = { name = daw_pr_freedom_of_movement value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_freedom_of_movement_1 } }
+			set_variable = { name = daw_pr_freedom_of_movement value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_sacred_civics_3 } }
+			set_variable = { name = daw_pr_sacred_civics value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_sacred_civics_2 } }
+			set_variable = { name = daw_pr_sacred_civics value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_sacred_civics_1 } }
+			set_variable = { name = daw_pr_sacred_civics value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_companies_3 } }
+			set_variable = { name = daw_pr_companies value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_companies_2 } }
+			set_variable = { name = daw_pr_companies value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_companies_1 } }
+			set_variable = { name = daw_pr_companies value = 1 days = 10 }
+		}
+		if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_navy_3 } }
+			set_variable = { name = daw_pr_navy value = 3 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_navy_2 } }
+			set_variable = { name = daw_pr_navy value = 2 days = 10 }
+		}
+		else_if = {
+			limit = { power_bloc ?= { has_principle = principle:principle_navy_1 } }
+			set_variable = { name = daw_pr_navy value = 1 days = 10 }
+		}
+	}
+}
+
+# The primary group already has its saved tier from creation. Fill only vacant
+# slots in descending order, checking the current bloc again after every grant.
+daw_o_restore_principles = {
+	if = {
+		limit = {
+			c:DAY ?= this
+			has_variable = daw_pr_target
+			is_power_bloc_leader = yes
+			has_dlc_feature = power_bloc_features
+			OR = {
+				AND = {
+					var:daw_pr_target ?= 2
+					country_has_monarchy_law = yes
+					power_bloc ?= { has_identity = identity:identity_sovereign_empire }
+				}
+				AND = {
+					OR = { var:daw_pr_target ?= 3 var:daw_pr_target ?= 4 }
+					power_bloc ?= { has_identity = identity:identity_ideological_union }
+				}
+			}
+		}
+		if = {
+			limit = {
+				var:daw_pr_construction ?= 3
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_construction }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_construction_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_market_unification ?= 3
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_market_unification }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_market_unification_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_vassalization ?= 3
+
+				NOT = { has_variable = daw_pr_last_vassalization }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_vassalization }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_vassalization_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_advanced_research ?= 3
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_advanced_research }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_advanced_research_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_defensive_cooperation ?= 3
+
+				NOT = { has_variable = daw_pr_last_defensive_cooperation }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_defensive_cooperation }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_defensive_cooperation_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_external_trade ?= 3
+
+				NOT = { has_variable = daw_pr_last_external_trade }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_external_trade }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_external_trade_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_food_standardization ?= 3
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_food_standardization }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_food_standardization_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_police_coordination ?= 3
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_police_coordination }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_police_coordination_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_transport ?= 3
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_transport }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_transport_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_military_industry ?= 3
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_military_industry }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_military_industry_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_colonial_offices ?= 3
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_colonial_offices }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_colonial_offices_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_foreign_investment ?= 3
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_foreign_investment }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_foreign_investment_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_creative_legislature ?= 3
+
+				NOT = { has_variable = daw_pr_last_creative_legislature }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_creative_legislature }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_creative_legislature_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_freedom_of_movement ?= 3
+				NOT = { has_law_or_variant = law_type:law_closed_borders }
+				NOT = { has_variable = daw_pr_last_freedom_of_movement }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_freedom_of_movement }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_freedom_of_movement_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_sacred_civics ?= 3
+
+				NOT = { has_variable = daw_pr_last_sacred_civics }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_sacred_civics }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_sacred_civics_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_companies ?= 3
+				has_dlc_feature = mp1_charter_companies
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_companies }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_companies_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_navy ?= 3
+				has_dlc_feature = ep2_content
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_navy }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_navy_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_construction ?= 2
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_construction }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_construction_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_market_unification ?= 2
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_market_unification }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_market_unification_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_vassalization ?= 2
+
+				NOT = { has_variable = daw_pr_last_vassalization }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_vassalization }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_vassalization_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_advanced_research ?= 2
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_advanced_research }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_advanced_research_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_defensive_cooperation ?= 2
+
+				NOT = { has_variable = daw_pr_last_defensive_cooperation }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_defensive_cooperation }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_defensive_cooperation_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_external_trade ?= 2
+
+				NOT = { has_variable = daw_pr_last_external_trade }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_external_trade }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_external_trade_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_food_standardization ?= 2
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_food_standardization }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_food_standardization_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_police_coordination ?= 2
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_police_coordination }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_police_coordination_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_transport ?= 2
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_transport }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_transport_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_military_industry ?= 2
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_military_industry }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_military_industry_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_colonial_offices ?= 2
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_colonial_offices }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_colonial_offices_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_foreign_investment ?= 2
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_foreign_investment }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_foreign_investment_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_creative_legislature ?= 2
+
+				NOT = { has_variable = daw_pr_last_creative_legislature }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_creative_legislature }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_creative_legislature_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_freedom_of_movement ?= 2
+				NOT = { has_law_or_variant = law_type:law_closed_borders }
+				NOT = { has_variable = daw_pr_last_freedom_of_movement }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_freedom_of_movement }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_freedom_of_movement_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_sacred_civics ?= 2
+
+				NOT = { has_variable = daw_pr_last_sacred_civics }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_sacred_civics }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_sacred_civics_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_companies ?= 2
+				has_dlc_feature = mp1_charter_companies
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_companies }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_companies_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_navy ?= 2
+				has_dlc_feature = ep2_content
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_navy }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_navy_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_construction ?= 1
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_construction }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_construction_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_market_unification ?= 1
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_market_unification }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_market_unification_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_vassalization ?= 1
+
+				NOT = { has_variable = daw_pr_last_vassalization }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_vassalization }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_vassalization_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_advanced_research ?= 1
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_advanced_research }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_advanced_research_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_defensive_cooperation ?= 1
+
+				NOT = { has_variable = daw_pr_last_defensive_cooperation }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_defensive_cooperation }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_defensive_cooperation_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_external_trade ?= 1
+
+				NOT = { has_variable = daw_pr_last_external_trade }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_external_trade }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_external_trade_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_food_standardization ?= 1
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_food_standardization }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_food_standardization_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_police_coordination ?= 1
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_police_coordination }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_police_coordination_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_transport ?= 1
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_transport }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_transport_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_military_industry ?= 1
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_military_industry }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_military_industry_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_colonial_offices ?= 1
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_colonial_offices }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_colonial_offices_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_foreign_investment ?= 1
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_foreign_investment }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_foreign_investment_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_creative_legislature ?= 1
+
+				NOT = { has_variable = daw_pr_last_creative_legislature }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_creative_legislature }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_creative_legislature_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_freedom_of_movement ?= 1
+				NOT = { has_law_or_variant = law_type:law_closed_borders }
+				NOT = { has_variable = daw_pr_last_freedom_of_movement }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_freedom_of_movement }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_freedom_of_movement_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_sacred_civics ?= 1
+
+				NOT = { has_variable = daw_pr_last_sacred_civics }
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_sacred_civics }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_sacred_civics_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_companies ?= 1
+				has_dlc_feature = mp1_charter_companies
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_companies }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_companies_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_navy ?= 1
+				has_dlc_feature = ep2_content
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_navy }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_navy_1 }
+		}
+		# Only a genuinely spare slot may take a former primary.
+		if = {
+			limit = {
+				var:daw_pr_external_trade ?= 3
+
+				has_variable = daw_pr_last_external_trade
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_external_trade }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_external_trade_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_external_trade ?= 2
+
+				has_variable = daw_pr_last_external_trade
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_external_trade }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_external_trade_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_external_trade ?= 1
+
+				has_variable = daw_pr_last_external_trade
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_external_trade }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_external_trade_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_vassalization ?= 3
+
+				has_variable = daw_pr_last_vassalization
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_vassalization }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_vassalization_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_vassalization ?= 2
+
+				has_variable = daw_pr_last_vassalization
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_vassalization }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_vassalization_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_vassalization ?= 1
+
+				has_variable = daw_pr_last_vassalization
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_vassalization }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_vassalization_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_creative_legislature ?= 3
+
+				has_variable = daw_pr_last_creative_legislature
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_creative_legislature }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_creative_legislature_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_creative_legislature ?= 2
+
+				has_variable = daw_pr_last_creative_legislature
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_creative_legislature }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_creative_legislature_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_creative_legislature ?= 1
+
+				has_variable = daw_pr_last_creative_legislature
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_creative_legislature }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_creative_legislature_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_defensive_cooperation ?= 3
+
+				has_variable = daw_pr_last_defensive_cooperation
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_defensive_cooperation }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_defensive_cooperation_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_defensive_cooperation ?= 2
+
+				has_variable = daw_pr_last_defensive_cooperation
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_defensive_cooperation }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_defensive_cooperation_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_defensive_cooperation ?= 1
+
+				has_variable = daw_pr_last_defensive_cooperation
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_defensive_cooperation }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_defensive_cooperation_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_sacred_civics ?= 3
+
+				has_variable = daw_pr_last_sacred_civics
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_sacred_civics }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_sacred_civics_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_sacred_civics ?= 2
+
+				has_variable = daw_pr_last_sacred_civics
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_sacred_civics }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_sacred_civics_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_sacred_civics ?= 1
+
+				has_variable = daw_pr_last_sacred_civics
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_sacred_civics }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_sacred_civics_1 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_freedom_of_movement ?= 3
+				NOT = { has_law_or_variant = law_type:law_closed_borders }
+				has_variable = daw_pr_last_freedom_of_movement
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_freedom_of_movement }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_freedom_of_movement_3 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_freedom_of_movement ?= 2
+				NOT = { has_law_or_variant = law_type:law_closed_borders }
+				has_variable = daw_pr_last_freedom_of_movement
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_freedom_of_movement }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_freedom_of_movement_2 }
+		}
+		if = {
+			limit = {
+				var:daw_pr_freedom_of_movement ?= 1
+				NOT = { has_law_or_variant = law_type:law_closed_borders }
+				has_variable = daw_pr_last_freedom_of_movement
+				power_bloc ?= {
+					NOT = { has_principle_group = principle_group:principle_group_freedom_of_movement }
+					free_principle_slots > 0
+					used_principle_slots < 4
+				}
+			}
+			power_bloc = { add_principle = principle_freedom_of_movement_1 }
+		}
+	}
+}

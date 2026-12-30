@@ -9,6 +9,14 @@
 # 现已并入此处，该事件删除。
 
 day_reclaim_finale_rewards = {
+	if = {
+		limit = { has_variable = day_nanyang_pillar_done_var is_player = yes }
+		custom_tooltip = day_ui_unlock_world_tt
+	}
+	if = {
+		limit = { has_journal_entry = je_chongyangguizhou NOT = { has_journal_entry = je_populate_frontiers } }
+		custom_tooltip = day_ui_unlock_frontier_tt
+	}
 	# All three settlements have already set china_unified_var.
 	hidden_effect = { dw_issue_3 = yes }
 	# 各派系共享收复失地的声望
@@ -37,6 +45,7 @@ day_reclaim_finale_rewards = {
 		}
 		# 设路线变量：南洋 JE 现在由 nanyang_first_var 门控，
 		# 只启动事件链而不设变量的话，南洋日志不会出现。
+		custom_tooltip = day_ui_unlock_south_tt
 		set_variable = nanyang_first_var
 		trigger_event = {
 			id = nanyangxinju.03
@@ -56,5 +65,20 @@ day_reclaim_finale_rewards = {
 			}
 		}
 		add_claim = c:DAY
+	}
+}
+
+# 收复山河可能多次涉及同一战略区域。1.15.3 的介入值上限为 10000。
+# 四级始于 5000、五级始于 9000，按所在等级上界预留空间。
+day_reclaim_involvement = {
+	if = {
+		limit = {
+			NOT = { has_strategic_region_interest_tier = { strategic_region = sr:$REGION$ value >= 4 } }
+		}
+		add_involvement = { strategic_region = sr:$REGION$ value = 5000 }
+	}
+	else_if = {
+		limit = { has_strategic_region_interest_tier = { strategic_region = sr:$REGION$ value = 4 } }
+		add_involvement = { strategic_region = sr:$REGION$ value = 1000 }
 	}
 }

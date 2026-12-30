@@ -1,0 +1,1309 @@
+﻿nj_native_m = {
+	every_state = {
+		limit = {
+			is_capital = yes nj_m = yes is_treaty_port = no
+			owner = {
+				is_country_type = decentralized nj_safe = yes
+				NOR = { scope:nj_dest ?= this c:DAY ?= this }
+				nj_m_native = yes
+				NOT = { any_subject_or_below = { always = yes } }
+				NOT = { any_scope_state = { OR = { nj_m = no is_treaty_port = yes } } }
+			}
+		}
+		owner = { save_scope_as = nj_native_owner }
+		scope:nj_dest = { annex = scope:nj_native_owner }
+	}
+}
+nj_collect_m = {
+	nj_native_m = yes
+	every_country = {
+		limit = {
+			NOR = { scope:nj_dest ?= this c:DAY ?= this }
+			nj_m_native = yes
+			NOT = { is_country_type = decentralized }
+			NOT = { any_subject_or_below = { always = yes } }
+			NOT = { any_scope_state = { OR = { is_treaty_port = yes nj_m = no } } }
+			num_states > 0
+		}
+		scope:nj_dest = { annex = prev }
+	}
+	every_state = {
+		limit = {
+			nj_m = yes is_treaty_port = no
+			NOT = { is_capital = yes c:DAY ?= owner }
+			owner = { NOT = { scope:nj_dest ?= this } nj_m_native = yes }
+		}
+		set_state_owner = scope:nj_dest
+	}
+}
+nj_native_b = {
+	every_state = {
+		limit = {
+			is_capital = yes nj_b = yes is_treaty_port = no
+			owner = {
+				is_country_type = decentralized nj_safe = yes
+				NOR = { scope:nj_dest ?= this c:DAY ?= this }
+				nj_b_native = yes
+				NOT = { any_subject_or_below = { always = yes } }
+				NOT = { any_scope_state = { OR = { nj_b = no is_treaty_port = yes } } }
+			}
+		}
+		owner = { save_scope_as = nj_native_owner }
+		scope:nj_dest = { annex = scope:nj_native_owner }
+	}
+}
+nj_collect_b = {
+	nj_native_b = yes
+	every_country = {
+		limit = {
+			NOR = { scope:nj_dest ?= this c:DAY ?= this }
+			nj_b_native = yes
+			NOT = { is_country_type = decentralized }
+			NOT = { any_subject_or_below = { always = yes } }
+			NOT = { any_scope_state = { OR = { is_treaty_port = yes nj_b = no } } }
+			num_states > 0
+		}
+		scope:nj_dest = { annex = prev }
+	}
+	every_state = {
+		limit = {
+			nj_b = yes is_treaty_port = no
+			NOT = { is_capital = yes c:DAY ?= owner }
+			owner = { NOT = { scope:nj_dest ?= this } nj_b_native = yes }
+		}
+		set_state_owner = scope:nj_dest
+	}
+}
+nj_native_u = {
+	every_state = {
+		limit = {
+			is_capital = yes nj_u = yes is_treaty_port = no
+			owner = {
+				is_country_type = decentralized nj_safe = yes
+				NOR = { scope:nj_dest ?= this c:DAY ?= this }
+				nj_u_native = yes
+				NOT = { any_subject_or_below = { always = yes } }
+				NOT = { any_scope_state = { OR = { nj_u = no is_treaty_port = yes } } }
+			}
+		}
+		owner = { save_scope_as = nj_native_owner }
+		scope:nj_dest = { annex = scope:nj_native_owner }
+	}
+}
+nj_collect_u = {
+	nj_native_u = yes
+	every_country = {
+		limit = {
+			NOR = { scope:nj_dest ?= this c:DAY ?= this }
+			nj_u_native = yes
+			NOT = { is_country_type = decentralized }
+			NOT = { any_subject_or_below = { always = yes } }
+			NOT = { any_scope_state = { OR = { is_treaty_port = yes nj_u = no } } }
+			num_states > 0
+		}
+		scope:nj_dest = { annex = prev }
+	}
+	every_state = {
+		limit = {
+			nj_u = yes is_treaty_port = no
+			NOT = { is_capital = yes c:DAY ?= owner }
+			owner = { NOT = { scope:nj_dest ?= this } nj_u_native = yes }
+		}
+		set_state_owner = scope:nj_dest
+	}
+}
+nj_restore_b = {
+	if = {
+		limit = { NOT = { exists = c:BUR } any_scope_state = { nj_b = yes is_treaty_port = no is_capital = no } }
+		ordered_scope_state = {
+			limit = { nj_b = yes is_treaty_port = no is_capital = no }
+			order_by = state_population position = 0
+			save_scope_as = nj_seat
+		}
+		create_country = {
+			origin = c:DAY tag = BUR state = scope:nj_seat
+			on_created = {
+				c:DAY = { create_diplomatic_pact = { country = prev type = puppet } }
+			}
+		}
+
+	}
+	if = {
+		limit = { c:BUR ?= { day_manageable = yes } }
+		every_scope_state = {
+			limit = { nj_b = yes is_treaty_port = no is_capital = no }
+			set_state_owner = c:BUR
+		}
+	}
+}
+nj_restore_u = {
+	if = {
+		limit = { NOT = { exists = c:XJF } any_scope_state = { nj_u = yes is_treaty_port = no is_capital = no } }
+		ordered_scope_state = {
+			limit = { nj_u = yes is_treaty_port = no is_capital = no }
+			order_by = state_population position = 0
+			save_scope_as = nj_seat
+		}
+		create_country = {
+			origin = c:DAY tag = XJF state = scope:nj_seat
+			on_created = {
+				c:DAY = { create_diplomatic_pact = { country = prev type = colony } }
+			}
+		}
+		c:XJF ?= { if = { limit = { day_manageable = yes } DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes } }
+	}
+	if = {
+		limit = { c:XJF ?= { day_manageable = yes } }
+		every_scope_state = {
+			limit = { nj_u = yes is_treaty_port = no is_capital = no }
+			set_state_owner = c:XJF
+		}
+	}
+}
+
+nj_clear_pending = { remove_variable = nj_pending }
+nj_cash = {
+	set_variable = { name = nj_bill value = { value = c:GBR.nj_weekly multiply = 12 min = 100000 } }
+	c:GBR = { add_treasury = { value = c:DAY.var:nj_bill multiply = -1 } }
+	add_treasury = var:nj_bill
+	remove_variable = nj_bill
+}
+nj_notice = {
+	set_variable = nj_review
+	nj_dispatch = yes
+}
+nj_dispatch = {
+	if = {
+		limit = {
+			has_variable = nj_review
+			NOR = { has_variable = nj_pending has_variable = nj_done has_variable = nj_rupture }
+		}
+		if = {
+			limit = { nj_uk = yes }
+			set_variable = { name = nj_pending days = 125 }
+			trigger_event = { id = day_nanjiao.11 popup = yes }
+		}
+		else = { nj_absent = yes }
+	}
+}
+nj_malaya_dest = {
+	save_scope_as = nj_dest
+	if = {
+		limit = { c:HZA ?= { day_manageable = yes any_scope_state = { state_region = s:STATE_BANGKOK is_treaty_port = no } } }
+		c:HZA = { save_scope_as = nj_dest }
+	}
+	else_if = {
+		limit = { c:SIA ?= { day_manageable = yes } }
+		c:SIA = { save_scope_as = nj_dest }
+	}
+}
+nj_place_malaya = {
+	if = {
+		limit = {
+			has_variable = nj_rupture
+			NOR = { has_variable = nj_malaya_placed has_variable = nj_stage has_variable = nj_ports has_variable = nj_done }
+			nj_free = yes
+		}
+		nj_malaya_dest = yes
+		if = {
+			limit = { scope:nj_dest ?= { day_manageable = yes nj_free = yes } }
+			s:STATE_MALAYA.region_state:DAY ?= {
+				if = { limit = { is_treaty_port = no is_capital = no } set_state_owner = scope:nj_dest }
+			}
+			set_variable = nj_malaya_placed
+		}
+		else_if = { limit = { c:DAY ?= scope:nj_dest } set_variable = nj_malaya_placed }
+	}
+}
+nj_absent = {
+	remove_variable = nj_review
+	nj_malaya_dest = yes
+	nj_collect_m = yes
+	if = { limit = { has_variable = nj_rupture } nj_burma = yes remove_variable = nj_rupture }
+	set_variable = nj_done
+	nj_clear_pending = yes
+}
+nj_partition = {
+	remove_variable = nj_review
+	c:GBR = { save_scope_as = nj_dest }
+	nj_collect_m = yes
+	change_relations = { country = c:GBR value = 50 }
+	set_variable = nj_done
+}
+nj_break = {
+	nj_malaya_dest = yes
+	nj_collect_m = yes
+	set_variable = nj_malaya_placed
+	remove_variable = british_sumatra_deal_var
+	every_scope_treaty = {
+		limit = { binds = c:GBR }
+		withdraw = { country = root apply_break_penalties = no }
+	}
+	if = { limit = { has_truce_with = c:GBR } end_truce = c:GBR }
+	set_relations = { country = c:GBR value = -100 }
+	c:GBR = {
+		if = { limit = { has_truce_with = c:DAY } end_truce = c:DAY }
+		create_diplomatic_catalyst = { type = catalyst_event_negative target = c:DAY }
+		if = {
+			limit = { NOT = { has_diplomatic_pact = { who = c:DAY type = rivalry } } }
+			create_diplomatic_pact = { country = c:DAY type = rivalry }
+		}
+	}
+	s:STATE_MALAYA = { add_claim = c:GBR }
+	remove_variable = nj_review
+	set_variable = nj_rupture
+}
+nj_buffer = {
+	c:SIA = { save_scope_as = nj_dest }
+	nj_collect_s = yes
+	create_bidirectional_truce = { country = c:SIA months = 120 }
+	c:GBR = { create_bidirectional_truce = { country = c:SIA months = 120 } }
+	change_relations = { country = c:GBR value = 40 }
+	set_variable = nj_done
+}
+nj_invest_britain = {
+	if = {
+		limit = { nj_can_invest_britain = yes }
+		create_treaty = {
+			name = nj_treaty
+			first_country = c:DAY
+			second_country = c:GBR
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = foreign_investment_rights source_country = c:GBR target_country = c:DAY }
+			}
+		}
+		if = { limit = { nj_invest_held = no } nj_cash = yes }
+	}
+	else = { nj_cash = yes }
+}
+nj_trade = {
+	if = {
+		limit = { nj_can_trade = yes }
+		create_treaty = {
+			name = nj_treaty
+			first_country = c:DAY
+			second_country = c:GBR
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = trade_privilege source_country = c:GBR target_country = c:DAY }
+			}
+		}
+		if = { limit = { c:GBR ?= { nj_trade_given = no } } nj_cash = yes }
+	}
+	else = { nj_cash = yes }
+	if = {
+		limit = { nj_can_invest_india = yes }
+		create_treaty = {
+			name = nj_treaty
+			first_country = c:DAY
+			second_country = c:BIC
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = foreign_investment_rights source_country = c:BIC target_country = c:DAY }
+			}
+		}
+		if = { limit = { nj_invest_held = no } nj_invest_britain = yes }
+	}
+	else = { nj_invest_britain = yes }
+	nj_buffer = yes
+}
+nj_sumatra = {
+	remove_variable = british_sumatra_deal_var
+	every_state = {
+		limit = { nj_u = yes is_treaty_port = yes owner = { nj_british = yes nj_safe = yes } }
+		set_state_type = unincorporated
+	}
+	save_scope_as = nj_dest
+	nj_collect_u = yes
+	nj_restore_u = yes
+}
+nj_burma = {
+	every_state = {
+		limit = { nj_b = yes is_treaty_port = yes owner = { nj_british = yes nj_safe = yes } }
+		set_state_type = unincorporated
+	}
+	if = {
+		limit = { c:BUR ?= { nj_safe = yes OR = { nj_british = yes AND = { is_subject = no nj_small = yes } } } }
+		c:BUR = { if = { limit = { is_subject = yes } make_independent = yes } }
+		create_diplomatic_pact = { country = c:BUR type = puppet }
+	}
+	save_scope_as = nj_dest
+	if = { limit = { c:BUR ?= { day_manageable = yes } } c:BUR = { save_scope_as = nj_dest } }
+	nj_collect_b = yes
+	nj_restore_b = yes
+}
+nj_release = {
+	if = {
+		limit = { nj_uk_india_land = yes }
+		if = {
+			limit = { c:HND ?= { is_player = no OR = { is_subject = no nj_india = yes } } }
+			c:HND = { save_scope_as = nj_indian_seat }
+		}
+		else_if = {
+			limit = { c:BIC ?= { is_player = no OR = { is_subject = no nj_india = yes } } }
+			c:BIC = { save_scope_as = nj_indian_seat }
+		}
+		else_if = {
+			limit = { NOT = { exists = c:HND } }
+			c:GBR = {
+				ordered_scope_state = {
+					limit = { is_in_geographic_region = geographic_region_india is_capital = no }
+					order_by = state_population position = 0 save_scope_as = nj_delhi
+				}
+				if = {
+					limit = { exists = scope:nj_delhi }
+					create_country = { origin = c:GBR tag = HND state = scope:nj_delhi }
+					c:HND ?= { save_scope_as = nj_indian_seat }
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:nj_indian_seat }
+			c:GBR = {
+				every_scope_state = {
+					limit = { is_in_geographic_region = geographic_region_india is_capital = no }
+					set_state_owner = scope:nj_indian_seat
+				}
+			}
+		}
+	}
+	every_country = {
+		limit = { nj_india = yes overlord ?= { nj_india = no } }
+		make_independent = yes
+	}
+}
+nj_launch_v = {
+	if = {
+		limit = { nj_free = yes NOT = { has_variable = nj_stage } scope:nj_foe ?= { nj_safe = yes is_subject = no NOT = { c:DAY ?= this } } }
+
+		if = { limit = { has_truce_with = scope:nj_foe } end_truce = scope:nj_foe }
+		scope:nj_foe = { if = { limit = { has_truce_with = c:DAY } end_truce = c:DAY } }
+		set_variable = { name = nj_stage value = 1 }
+		set_variable = { name = nj_target value = scope:nj_foe }
+		set_variable = nj_launch
+		day_open_bulletin = { TITLE = day_war_nj_v }
+		create_diplomatic_play = {
+			target_country = scope:nj_foe
+			name = day_war_nj_v
+			type = dp_nj_v
+			escalation = 80
+			add_war_goal = { holder = scope:nj_foe type = humiliation primary_demand = yes target_country = c:DAY }
+		}
+		day_close_bulletin = yes
+		remove_variable = nj_launch
+		nj_schedule = yes
+	}
+}
+nj_launch_s = {
+	if = {
+		limit = { nj_free = yes NOT = { has_variable = nj_stage } scope:nj_foe ?= { nj_safe = yes is_subject = no NOT = { c:DAY ?= this } } }
+
+		if = { limit = { has_truce_with = scope:nj_foe } end_truce = scope:nj_foe }
+		scope:nj_foe = { if = { limit = { has_truce_with = c:DAY } end_truce = c:DAY } }
+		set_variable = { name = nj_stage value = 2 }
+		set_variable = { name = nj_target value = scope:nj_foe }
+		set_variable = nj_launch
+		day_open_bulletin = { TITLE = day_war_nj_s }
+		create_diplomatic_play = {
+			target_country = scope:nj_foe
+			name = day_war_nj_s
+			type = dp_nj_s
+			escalation = 80
+			add_war_goal = { holder = scope:nj_foe type = humiliation primary_demand = yes target_country = c:DAY }
+		}
+		day_close_bulletin = yes
+		remove_variable = nj_launch
+		nj_schedule = yes
+	}
+}
+nj_launch_uk = {
+	if = {
+		limit = { nj_free = yes NOT = { has_variable = nj_stage } scope:nj_foe ?= { c:GBR ?= this nj_safe = yes is_subject = no NOT = { c:DAY ?= this } } }
+		nj_place_malaya = yes
+		if = { limit = { has_truce_with = scope:nj_foe } end_truce = scope:nj_foe }
+		scope:nj_foe = { if = { limit = { has_truce_with = c:DAY } end_truce = c:DAY } }
+		set_variable = { name = nj_stage value = 3 }
+		set_variable = { name = nj_target value = scope:nj_foe }
+		set_variable = nj_launch
+		nj_seize = yes
+		set_relations = { country = c:GBR value = -100 }
+		if = { limit = { nj_uk_burma = yes } set_variable = nj_ask_b }
+		if = { limit = { nj_uk_sumatra = yes } set_variable = nj_ask_u }
+		if = { limit = { OR = { nj_raj = yes nj_uk_india_land = yes } } set_variable = nj_ask_i }
+		day_open_bulletin = { TITLE = day_war_nj_uk }
+		create_diplomatic_play = {
+			target_country = scope:nj_foe
+			name = day_war_nj_uk
+			type = dp_nj_uk
+			escalation = 80
+			add_war_goal = { holder = scope:nj_foe type = humiliation primary_demand = yes target_country = c:DAY }
+		}
+		day_close_bulletin = yes
+		remove_variable = nj_launch
+		nj_schedule = yes
+	}
+}
+nj_seize = {
+	if = { limit = { p:x0080B0.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_0080b0 value = p:x0080B0.state.owner } set_variable = nj_ports }
+	if = { limit = { p:x08673B.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_08673b value = p:x08673B.state.owner } set_variable = nj_ports }
+	if = { limit = { p:x23578B.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_23578b value = p:x23578B.state.owner } set_variable = nj_ports }
+	if = { limit = { p:x374A68.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_374a68 value = p:x374A68.state.owner } set_variable = nj_ports }
+	if = { limit = { p:x660411.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_660411 value = p:x660411.state.owner } set_variable = nj_ports }
+	if = { limit = { p:x66170B.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_66170b value = p:x66170B.state.owner } set_variable = nj_ports }
+	if = { limit = { p:x6CFA94.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_6cfa94 value = p:x6CFA94.state.owner } set_variable = nj_ports }
+	if = { limit = { p:x76546D.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_76546d value = p:x76546D.state.owner } set_variable = nj_ports }
+	if = { limit = { p:x78EF92.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_78ef92 value = p:x78EF92.state.owner } set_variable = nj_ports }
+	if = { limit = { p:x8080B0.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_8080b0 value = p:x8080B0.state.owner } set_variable = nj_ports }
+	if = { limit = { p:x80C0B0.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_80c0b0 value = p:x80C0B0.state.owner } set_variable = nj_ports }
+	if = { limit = { p:x8E3305.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_8e3305 value = p:x8E3305.state.owner } set_variable = nj_ports }
+	if = { limit = { p:xAA2287.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_aa2287 value = p:xAA2287.state.owner } set_variable = nj_ports }
+	if = { limit = { p:xAF3737.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_af3737 value = p:xAF3737.state.owner } set_variable = nj_ports }
+	if = { limit = { p:xB6B53D.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_b6b53d value = p:xB6B53D.state.owner } set_variable = nj_ports }
+	if = { limit = { p:xC00130.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_c00130 value = p:xC00130.state.owner } set_variable = nj_ports }
+	if = { limit = { p:xC84C4C.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_c84c4c value = p:xC84C4C.state.owner } set_variable = nj_ports }
+	if = { limit = { p:xCAB9F2.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_cab9f2 value = p:xCAB9F2.state.owner } set_variable = nj_ports }
+	if = { limit = { p:xCF3E8D.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_cf3e8d value = p:xCF3E8D.state.owner } set_variable = nj_ports }
+	if = { limit = { p:xD8E596.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_d8e596 value = p:xD8E596.state.owner } set_variable = nj_ports }
+	if = { limit = { p:xE87C53.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_e87c53 value = p:xE87C53.state.owner } set_variable = nj_ports }
+	if = { limit = { p:xF9F87A.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_f9f87a value = p:xF9F87A.state.owner } set_variable = nj_ports }
+	if = { limit = { p:xFCBAFC.state.owner ?= { nj_british = yes nj_safe = yes } } set_variable = { name = nj_port_fcbafc value = p:xFCBAFC.state.owner } set_variable = nj_ports }
+	if = {
+		limit = {
+			c:GBR ?= p:xC00130.state.owner c:GBR ?= p:x8080B0.state.owner c:GBR ?= p:x08673B.state.owner
+			has_variable = nj_port_c00130 has_variable = nj_port_8080b0 has_variable = nj_port_08673b
+		}
+		s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY provinces = { xC00130 x8080B0 x08673B } } }
+	}
+	s:STATE_MALAYA = {
+		every_scope_state = { limit = { owner = { nj_british = yes nj_safe = yes } } set_state_owner = c:DAY }
+	}
+}
+nj_return = {
+	nj_malaya_dest = yes
+	if = {
+		limit = { has_variable = nj_port_0080b0 }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:x0080B0.state.owner }
+			if = { limit = { var:nj_port_0080b0 ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_0080b0 provinces = { x0080B0 } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { x0080B0 } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:x0080B0.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { x0080B0 } } }
+		}
+		remove_variable = nj_port_0080b0
+	}
+	if = {
+		limit = { has_variable = nj_port_08673b }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:x08673B.state.owner }
+			if = { limit = { var:nj_port_08673b ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_08673b provinces = { x08673B } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { x08673B } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:x08673B.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { x08673B } } }
+		}
+		remove_variable = nj_port_08673b
+	}
+	if = {
+		limit = { has_variable = nj_port_23578b }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:x23578B.state.owner }
+			if = { limit = { var:nj_port_23578b ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_23578b provinces = { x23578B } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { x23578B } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:x23578B.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { x23578B } } }
+		}
+		remove_variable = nj_port_23578b
+	}
+	if = {
+		limit = { has_variable = nj_port_374a68 }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:x374A68.state.owner }
+			if = { limit = { var:nj_port_374a68 ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_374a68 provinces = { x374A68 } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { x374A68 } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:x374A68.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { x374A68 } } }
+		}
+		remove_variable = nj_port_374a68
+	}
+	if = {
+		limit = { has_variable = nj_port_660411 }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:x660411.state.owner }
+			if = { limit = { var:nj_port_660411 ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_660411 provinces = { x660411 } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { x660411 } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:x660411.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { x660411 } } }
+		}
+		remove_variable = nj_port_660411
+	}
+	if = {
+		limit = { has_variable = nj_port_66170b }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:x66170B.state.owner }
+			if = { limit = { var:nj_port_66170b ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_66170b provinces = { x66170B } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { x66170B } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:x66170B.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { x66170B } } }
+		}
+		remove_variable = nj_port_66170b
+	}
+	if = {
+		limit = { has_variable = nj_port_6cfa94 }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:x6CFA94.state.owner }
+			if = { limit = { var:nj_port_6cfa94 ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_6cfa94 provinces = { x6CFA94 } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { x6CFA94 } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:x6CFA94.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { x6CFA94 } } }
+		}
+		remove_variable = nj_port_6cfa94
+	}
+	if = {
+		limit = { has_variable = nj_port_76546d }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:x76546D.state.owner }
+			if = { limit = { var:nj_port_76546d ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_76546d provinces = { x76546D } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { x76546D } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:x76546D.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { x76546D } } }
+		}
+		remove_variable = nj_port_76546d
+	}
+	if = {
+		limit = { has_variable = nj_port_78ef92 }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:x78EF92.state.owner }
+			if = { limit = { var:nj_port_78ef92 ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_78ef92 provinces = { x78EF92 } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { x78EF92 } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:x78EF92.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { x78EF92 } } }
+		}
+		remove_variable = nj_port_78ef92
+	}
+	if = {
+		limit = { has_variable = nj_port_8080b0 }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:x8080B0.state.owner }
+			if = { limit = { var:nj_port_8080b0 ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_8080b0 provinces = { x8080B0 } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { x8080B0 } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:x8080B0.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { x8080B0 } } }
+		}
+		remove_variable = nj_port_8080b0
+	}
+	if = {
+		limit = { has_variable = nj_port_80c0b0 }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:x80C0B0.state.owner }
+			if = { limit = { var:nj_port_80c0b0 ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_80c0b0 provinces = { x80C0B0 } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { x80C0B0 } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:x80C0B0.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { x80C0B0 } } }
+		}
+		remove_variable = nj_port_80c0b0
+	}
+	if = {
+		limit = { has_variable = nj_port_8e3305 }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:x8E3305.state.owner }
+			if = { limit = { var:nj_port_8e3305 ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_8e3305 provinces = { x8E3305 } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { x8E3305 } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:x8E3305.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { x8E3305 } } }
+		}
+		remove_variable = nj_port_8e3305
+	}
+	if = {
+		limit = { has_variable = nj_port_aa2287 }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:xAA2287.state.owner }
+			if = { limit = { var:nj_port_aa2287 ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_aa2287 provinces = { xAA2287 } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { xAA2287 } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:xAA2287.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { xAA2287 } } }
+		}
+		remove_variable = nj_port_aa2287
+	}
+	if = {
+		limit = { has_variable = nj_port_af3737 }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:xAF3737.state.owner }
+			if = { limit = { var:nj_port_af3737 ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_af3737 provinces = { xAF3737 } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { xAF3737 } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:xAF3737.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { xAF3737 } } }
+		}
+		remove_variable = nj_port_af3737
+	}
+	if = {
+		limit = { has_variable = nj_port_b6b53d }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:xB6B53D.state.owner }
+			if = { limit = { var:nj_port_b6b53d ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_b6b53d provinces = { xB6B53D } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { xB6B53D } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:xB6B53D.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { xB6B53D } } }
+		}
+		remove_variable = nj_port_b6b53d
+	}
+	if = {
+		limit = { has_variable = nj_port_c00130 }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:xC00130.state.owner }
+			if = { limit = { var:nj_port_c00130 ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_c00130 provinces = { xC00130 } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { xC00130 } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:xC00130.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { xC00130 } } }
+		}
+		remove_variable = nj_port_c00130
+	}
+	if = {
+		limit = { has_variable = nj_port_c84c4c }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:xC84C4C.state.owner }
+			if = { limit = { var:nj_port_c84c4c ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_c84c4c provinces = { xC84C4C } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { xC84C4C } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:xC84C4C.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { xC84C4C } } }
+		}
+		remove_variable = nj_port_c84c4c
+	}
+	if = {
+		limit = { has_variable = nj_port_cab9f2 }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:xCAB9F2.state.owner }
+			if = { limit = { var:nj_port_cab9f2 ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_cab9f2 provinces = { xCAB9F2 } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { xCAB9F2 } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:xCAB9F2.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { xCAB9F2 } } }
+		}
+		remove_variable = nj_port_cab9f2
+	}
+	if = {
+		limit = { has_variable = nj_port_cf3e8d }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:xCF3E8D.state.owner }
+			if = { limit = { var:nj_port_cf3e8d ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_cf3e8d provinces = { xCF3E8D } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { xCF3E8D } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:xCF3E8D.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { xCF3E8D } } }
+		}
+		remove_variable = nj_port_cf3e8d
+	}
+	if = {
+		limit = { has_variable = nj_port_d8e596 }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:xD8E596.state.owner }
+			if = { limit = { var:nj_port_d8e596 ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_d8e596 provinces = { xD8E596 } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { xD8E596 } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:xD8E596.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { xD8E596 } } }
+		}
+		remove_variable = nj_port_d8e596
+	}
+	if = {
+		limit = { has_variable = nj_port_e87c53 }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:xE87C53.state.owner }
+			if = { limit = { var:nj_port_e87c53 ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_e87c53 provinces = { xE87C53 } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { xE87C53 } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:xE87C53.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { xE87C53 } } }
+		}
+		remove_variable = nj_port_e87c53
+	}
+	if = {
+		limit = { has_variable = nj_port_f9f87a }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:xF9F87A.state.owner }
+			if = { limit = { var:nj_port_f9f87a ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_f9f87a provinces = { xF9F87A } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { xF9F87A } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:xF9F87A.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { xF9F87A } } }
+		}
+		remove_variable = nj_port_f9f87a
+	}
+	if = {
+		limit = { has_variable = nj_port_fcbafc }
+		if = {
+			limit = { has_variable = nj_restore_ports exists = c:GBR c:DAY ?= p:xFCBAFC.state.owner }
+			if = { limit = { var:nj_port_fcbafc ?= { nj_british = yes } } s:STATE_MALAYA = { set_owner_of_provinces = { country = c:DAY.var:nj_port_fcbafc provinces = { xFCBAFC } } } }
+			else = { s:STATE_MALAYA = { set_owner_of_provinces = { country = c:GBR provinces = { xFCBAFC } } } }
+		}
+		else_if = {
+			limit = {
+				has_variable = nj_paid_uk NOT = { has_variable = nj_restore_ports }
+				scope:nj_dest ?= { day_manageable = yes } c:DAY ?= p:xFCBAFC.state.owner
+			}
+			s:STATE_MALAYA = { set_owner_of_provinces = { country = scope:nj_dest provinces = { xFCBAFC } } }
+		}
+		remove_variable = nj_port_fcbafc
+	}
+	remove_variable = nj_ports
+	remove_variable = nj_restore_ports
+}
+
+nj_schedule = { trigger_event = { id = day_nanjiao.90 days = 1 } }
+nj_resolve = {
+	if = {
+		limit = {
+			has_variable = nj_stage
+			OR = {
+				has_variable = nj_closed has_variable = nj_lost
+				NOR = {
+					any_diplomatic_play = { c:DAY.var:nj_play ?= this any_scope_play_involved = { c:DAY ?= this } }
+					any_scope_war = { c:DAY.var:nj_play ?= diplomatic_play }
+				}
+			}
+		}
+		if = {
+			limit = { has_variable = nj_yield NOT = { has_variable = nj_lost } }
+			if = { limit = { var:nj_stage = 1 } set_variable = nj_paid_v }
+			else_if = { limit = { var:nj_stage = 2 } set_variable = nj_paid_s }
+			else = {
+				set_variable = nj_paid_uk
+				if = { limit = { has_variable = nj_ask_b } set_variable = nj_paid_b }
+				if = { limit = { has_variable = nj_ask_u } set_variable = nj_paid_u }
+				if = { limit = { has_variable = nj_ask_i } set_variable = nj_paid_i }
+			}
+		}
+		if = {
+			limit = { var:nj_stage = 3 }
+			if = {
+				limit = { OR = { has_variable = nj_lost has_variable = nj_paid_r NOT = { has_variable = nj_paid_uk } } }
+				set_variable = nj_restore_ports
+			}
+			nj_return = yes
+			if = {
+				limit = { NOT = { has_variable = nj_lost } }
+				if = { limit = { has_variable = nj_paid_b } nj_burma = yes }
+				if = { limit = { has_variable = nj_paid_u } nj_sumatra = yes }
+				if = { limit = { has_variable = nj_paid_i } nj_release = yes }
+				if = {
+					limit = { has_variable = nj_paid_uk exists = c:GBR }
+					nj_cash = yes
+					if = { limit = { NOT = { has_variable = nj_ask_b } } nj_burma = yes }
+				}
+			}
+			if = {
+				limit = {
+					has_variable = nj_paid_uk
+					NOR = { has_variable = nj_lost has_variable = nj_paid_r }
+					OR = { NOT = { has_variable = nj_ask_i } has_variable = nj_paid_i }
+					OR = { NOT = { has_variable = nj_ask_b } has_variable = nj_paid_b }
+					OR = { NOT = { has_variable = nj_ask_u } has_variable = nj_paid_u }
+				}
+				set_variable = nj_done
+				if = { limit = { has_variable = nj_fought } trigger_event = { id = day_nanjiao.15 popup = yes } }
+				else = { trigger_event = { id = day_nanjiao.14 popup = yes } }
+				if = {
+					limit = { nj_pegu_offer = yes NOR = { has_variable = nj_pegu_seen has_variable = nj_pegu_wait } }
+					set_variable = { name = nj_pegu_wait days = 7 }
+					trigger_event = { id = day_nanjiao.17 days = 5 popup = yes }
+				}
+			}
+			else = { trigger_event = { id = day_nanjiao.16 popup = yes } }
+		}
+		else_if = {
+			limit = { has_variable = nj_paid_v NOT = { has_variable = nj_lost } }
+			nj_v_conquer = yes
+		}
+		else_if = {
+			limit = { has_variable = nj_paid_s NOT = { has_variable = nj_lost } }
+			nj_s_conquer = yes
+		}
+		else = { trigger_event = { id = day_nanjiao.16 popup = yes } }
+		remove_variable = nj_target
+		remove_variable = nj_stage
+		remove_variable = nj_play
+		remove_variable = nj_lost
+		remove_variable = nj_yield
+		remove_variable = nj_closed
+		remove_variable = nj_fought
+		remove_variable = nj_ask_b
+		remove_variable = nj_ask_i
+		remove_variable = nj_ask_u
+		remove_variable = nj_paid_b
+		remove_variable = nj_paid_i
+		remove_variable = nj_paid_u
+		remove_variable = nj_paid_uk
+		remove_variable = nj_paid_s
+		remove_variable = nj_paid_v
+		remove_variable = nj_paid_r
+		remove_variable = nj_outsider
+	}
+}
+nj_native_v = {
+	every_state = {
+		limit = {
+			is_capital = yes nj_v = yes is_treaty_port = no
+			owner = {
+				is_country_type = decentralized nj_safe = yes
+				NOR = { scope:nj_dest ?= this c:DAY ?= this }
+				nj_v_local = yes
+				NOT = { any_subject_or_below = { always = yes } }
+				NOT = { any_scope_state = { OR = { nj_v = no is_treaty_port = yes } } }
+			}
+		}
+		owner = { save_scope_as = nj_native_owner }
+		scope:nj_dest = { annex = scope:nj_native_owner }
+	}
+}
+nj_collect_v = {
+	nj_native_v = yes
+	every_country = {
+		limit = {
+			NOR = { scope:nj_dest ?= this c:DAY ?= this }
+			nj_v_local = yes
+			NOT = { is_country_type = decentralized }
+			NOT = { any_subject_or_below = { always = yes } }
+			NOT = { any_scope_state = { OR = { is_treaty_port = yes nj_v = no } } }
+			num_states > 0
+		}
+		scope:nj_dest = { annex = prev }
+	}
+	every_state = {
+		limit = {
+			nj_v = yes is_treaty_port = no
+			NOT = { is_capital = yes c:DAY ?= owner }
+			owner = { NOT = { scope:nj_dest ?= this } nj_v_local = yes }
+		}
+		set_state_owner = scope:nj_dest
+	}
+}
+nj_restore_v = {
+	if = {
+		limit = { NOT = { exists = c:DAI } any_scope_state = { nj_v = yes is_treaty_port = no is_capital = no } }
+		ordered_scope_state = {
+			limit = { nj_v = yes is_treaty_port = no is_capital = no }
+			order_by = state_population position = 0
+			save_scope_as = nj_seat
+		}
+		create_country = {
+			origin = c:DAY tag = DAI state = scope:nj_seat
+			on_created = {
+				c:DAY = { create_diplomatic_pact = { country = prev type = puppet } }
+			}
+		}
+
+	}
+	if = {
+		limit = { c:DAI ?= { day_manageable = yes } }
+		every_scope_state = {
+			limit = { nj_v = yes is_treaty_port = no is_capital = no }
+			set_state_owner = c:DAI
+		}
+	}
+}
+
+nj_v_admit = {
+	if = {
+		limit = { nj_v_peace = yes }
+		create_diplomatic_pact = { country = c:DAI type = protectorate }
+		if = { limit = { c:DAI ?= { is_direct_subject_of = c:DAY is_subject_type = subject_type_protectorate } } nj_v_accept = yes }
+	}
+}
+nj_v_buy = {
+	if = {
+		limit = { nj_v_sold = yes c:DAI ?= { is_direct_subject_of = scope:nj_seller nj_free = yes } day_expansion_funds >= nj_v_price }
+		set_variable = { name = nj_payment value = nj_v_price }
+		transfer_subject = c:DAI
+		c:DAI ?= {
+			if = {
+				limit = { is_direct_subject_of = c:DAY is_subject_type = subject_type_tributary }
+				change_subject_type = subject_type_protectorate
+			}
+			else_if = {
+				limit = { is_direct_subject_of = c:DAY is_subject_type = subject_type_vassal }
+				change_subject_type = subject_type_puppet
+			}
+		}
+		if = {
+			limit = { c:DAI ?= { is_direct_subject_of = c:DAY NOR = { is_subject_type = subject_type_tributary is_subject_type = subject_type_vassal } } }
+			add_treasury = { value = var:nj_payment multiply = -1 }
+			scope:nj_seller = { add_treasury = c:DAY.var:nj_payment }
+			nj_v_accept = yes
+		}
+		remove_variable = nj_payment
+	}
+}
+nj_v_accept = {
+	save_scope_as = nj_dest
+	if = { limit = { c:DAI ?= { day_manageable = yes } } c:DAI = { save_scope_as = nj_dest } }
+	nj_collect_v = yes
+	nj_v_finish = yes
+}
+nj_v_vacant = {
+	save_scope_as = nj_dest
+	nj_collect_v = yes
+	nj_restore_v = yes
+	nj_v_finish = yes
+}
+nj_v_finish = {
+	set_variable = nj_v_done
+	set_variable = nj_v_checked
+	nj_clear_pending = yes
+
+}
+
+nj_v_deal = {
+	if = {
+		limit = { nj_v_talk = yes day_expansion_funds >= nj_v_land_price }
+		set_variable = { name = nj_payment value = nj_v_land_price }
+		add_treasury = { value = var:nj_payment multiply = -1 }
+		scope:nj_foreign = { add_treasury = c:DAY.var:nj_payment }
+		remove_variable = nj_payment
+		nj_v_cede = yes
+	}
+}
+nj_v_cede = {
+	every_state = { limit = { nj_v_deed = yes } set_state_owner = c:DAY }
+	if = { limit = { NOT = { any_state = { nj_v_outside = yes } } } nj_v_accept = yes }
+}
+nj_v_conquer = {
+	if = {
+		limit = { has_variable = nj_outsider }
+		var:nj_target ?= { save_scope_as = nj_foreign }
+		if = {
+			limit = { exists = scope:nj_foreign }
+			set_variable = { name = nj_counterparty value = scope:nj_foreign days = 1 }
+			nj_v_cede = yes
+		}
+	}
+	else_if = {
+		limit = {
+			c:DAI ?= { nj_safe = yes OR = { c:DAY.var:nj_target ?= this c:DAY.var:nj_target ?= top_overlord } }
+		}
+		every_state = {
+			limit = {
+				nj_v = yes is_treaty_port = no
+				owner = { nj_safe = yes c:DAI ?= top_overlord NOT = { c:DAI ?= this } capital ?= { nj_v = yes } }
+			}
+			set_state_owner = c:DAY
+		}
+		if = {
+			limit = {
+				c:DAI ?= {
+					NOT = { any_subject_or_below = { always = yes } }
+					NOT = { any_scope_state = { OR = { nj_v = no is_treaty_port = yes } } }
+				}
+			}
+			annex = c:DAI
+		}
+		else = { c:DAI ?= { every_scope_state = { limit = { nj_v = yes is_treaty_port = no } set_state_owner = c:DAY } } }
+		nj_v_accept = yes
+	}
+	else_if = { limit = { nj_v_known = no NOT = { any_state = { nj_v_outside = yes } } } nj_v_accept = yes }
+}
+nj_native_s = {
+	every_state = {
+		limit = {
+			is_capital = yes nj_s = yes is_treaty_port = no
+			owner = {
+				is_country_type = decentralized nj_safe = yes
+				NOR = { scope:nj_dest ?= this c:DAY ?= this }
+				nj_s_donor = yes
+				NOT = { any_subject_or_below = { always = yes } }
+				NOT = { any_scope_state = { OR = { nj_s = no is_treaty_port = yes } } }
+			}
+		}
+		owner = { save_scope_as = nj_native_owner }
+		scope:nj_dest = { annex = scope:nj_native_owner }
+	}
+}
+nj_collect_s = {
+	nj_native_s = yes
+	every_country = {
+		limit = {
+			NOR = { scope:nj_dest ?= this c:DAY ?= this }
+			nj_s_donor = yes
+			NOT = { is_country_type = decentralized }
+			NOT = { any_subject_or_below = { always = yes } }
+			NOT = { any_scope_state = { OR = { is_treaty_port = yes nj_s = no } } }
+			num_states > 0
+		}
+		scope:nj_dest = { annex = prev }
+	}
+	every_state = {
+		limit = {
+			nj_s = yes is_treaty_port = no
+			NOT = { is_capital = yes c:DAY ?= owner }
+			owner = { NOT = { scope:nj_dest ?= this } nj_s_donor = yes }
+		}
+		set_state_owner = scope:nj_dest
+	}
+}
+nj_restore_s = {
+	if = {
+		limit = { NOT = { exists = c:SIA } any_scope_state = { nj_s = yes is_treaty_port = no is_capital = no } }
+		ordered_scope_state = {
+			limit = { nj_s = yes is_treaty_port = no is_capital = no }
+			order_by = state_population position = 0
+			save_scope_as = nj_seat
+		}
+		create_country = {
+			origin = c:DAY tag = SIA state = scope:nj_seat
+			on_created = {
+				c:DAY = { create_diplomatic_pact = { country = prev type = puppet } }
+			}
+		}
+
+	}
+	if = {
+		limit = { c:SIA ?= { day_manageable = yes } }
+		every_scope_state = {
+			limit = { nj_s = yes is_treaty_port = no is_capital = no }
+			set_state_owner = c:SIA
+		}
+	}
+}
+
+nj_s_admit = {
+	if = {
+		limit = { nj_s_peace = yes }
+		create_diplomatic_pact = { country = c:SIA type = protectorate }
+		if = { limit = { c:SIA ?= { is_direct_subject_of = c:DAY is_subject_type = subject_type_protectorate } } nj_s_accept = yes }
+	}
+}
+nj_s_buy = {
+	if = {
+		limit = { nj_s_sold = yes c:SIA ?= { is_direct_subject_of = scope:nj_seller nj_free = yes } day_expansion_funds >= nj_s_price }
+		set_variable = { name = nj_payment value = nj_s_price }
+		transfer_subject = c:SIA
+		c:SIA ?= {
+			if = {
+				limit = { is_direct_subject_of = c:DAY is_subject_type = subject_type_tributary }
+				change_subject_type = subject_type_protectorate
+			}
+			else_if = {
+				limit = { is_direct_subject_of = c:DAY is_subject_type = subject_type_vassal }
+				change_subject_type = subject_type_puppet
+			}
+		}
+		if = {
+			limit = { c:SIA ?= { is_direct_subject_of = c:DAY NOR = { is_subject_type = subject_type_tributary is_subject_type = subject_type_vassal } } }
+			add_treasury = { value = var:nj_payment multiply = -1 }
+			scope:nj_seller = { add_treasury = c:DAY.var:nj_payment }
+			nj_s_accept = yes
+		}
+		remove_variable = nj_payment
+	}
+}
+nj_s_accept = {
+	save_scope_as = nj_dest
+	if = { limit = { c:SIA ?= { day_manageable = yes } } c:SIA = { save_scope_as = nj_dest } }
+	nj_collect_s = yes
+	nj_s_finish = yes
+}
+nj_s_vacant = {
+	save_scope_as = nj_dest
+	nj_collect_s = yes
+	nj_restore_s = yes
+	nj_s_finish = yes
+}
+nj_s_finish = {
+	set_variable = nj_s_done
+
+	nj_clear_pending = yes
+	nj_notice = yes
+}
+
+nj_s_deal = {
+	if = {
+		limit = { nj_s_talk = yes day_expansion_funds >= nj_s_land_price }
+		set_variable = { name = nj_payment value = nj_s_land_price }
+		add_treasury = { value = var:nj_payment multiply = -1 }
+		scope:nj_foreign = { add_treasury = c:DAY.var:nj_payment }
+		remove_variable = nj_payment
+		nj_s_cede = yes
+	}
+}
+nj_s_cede = {
+	every_state = { limit = { nj_s_deed = yes } set_state_owner = c:DAY }
+	if = { limit = { NOT = { any_state = { nj_s_outside = yes } } } nj_s_accept = yes }
+}
+nj_s_conquer = {
+	if = {
+		limit = { has_variable = nj_outsider }
+		var:nj_target ?= { save_scope_as = nj_foreign }
+		if = {
+			limit = { exists = scope:nj_foreign }
+			set_variable = { name = nj_counterparty value = scope:nj_foreign days = 1 }
+			nj_s_cede = yes
+		}
+	}
+	else_if = {
+		limit = {
+			c:SIA ?= { nj_safe = yes OR = { c:DAY.var:nj_target ?= this c:DAY.var:nj_target ?= top_overlord } }
+		}
+		every_state = {
+			limit = {
+				nj_s = yes is_treaty_port = no
+				owner = { nj_safe = yes c:SIA ?= top_overlord NOT = { c:SIA ?= this } capital ?= { nj_s = yes } }
+			}
+			set_state_owner = c:DAY
+		}
+		if = {
+			limit = {
+				c:SIA ?= {
+					NOT = { any_subject_or_below = { always = yes } }
+					NOT = { any_scope_state = { OR = { nj_s = no is_treaty_port = yes } } }
+				}
+			}
+			annex = c:SIA
+		}
+		else = { c:SIA ?= { every_scope_state = { limit = { nj_s = yes is_treaty_port = no } set_state_owner = c:DAY } } }
+		nj_s_accept = yes
+	}
+	else_if = { limit = { nj_s_known = no NOT = { any_state = { nj_s_outside = yes } } } nj_s_accept = yes }
+}
+
+# Diplomatic play scope. Prefer the Raj, then direct British holdings, then
+# the largest participating dependency. Never require attacking a neutral.
+nj_front_article = {
+	if = {
+		limit = { c:BIC ?= { nj_british = yes is_diplomatic_play_enemy_of = c:DAY any_scope_state = { nj_$KEY$_front_state = yes } } }
+		c:BIC = { save_scope_as = nj_$KEY$_owner }
+	}
+	else_if = {
+		limit = { c:GBR = { any_scope_state = { nj_$KEY$_front_state = yes } } }
+		c:GBR = { save_scope_as = nj_$KEY$_owner }
+	}
+	else_if = {
+		limit = { c:GBR = { any_subject_or_below = { is_diplomatic_play_enemy_of = c:DAY any_scope_state = { nj_$KEY$_front_state = yes } } } }
+		c:GBR = {
+			ordered_subject_or_below = {
+				limit = { is_diplomatic_play_enemy_of = c:DAY any_scope_state = { nj_$KEY$_front_state = yes } }
+				order_by = total_population
+				position = 0
+				save_scope_as = nj_$KEY$_owner
+			}
+		}
+	}
+	scope:nj_$KEY$_owner ?= {
+		ordered_scope_state = {
+			limit = { nj_$KEY$_front_state = yes }
+			order_by = state_population
+			position = 0
+			save_scope_as = nj_$KEY$_front
+		}
+	}
+	if = {
+		limit = { exists = scope:nj_$KEY$_front }
+		add_war_goal = { holder = c:DAY type = nj_$KEY$_front primary_demand = yes target_state = scope:nj_$KEY$_front }
+	}
+	else = { add_war_goal = { holder = c:DAY type = nj_$KEY$ primary_demand = yes target_country = c:GBR } }
+}

@@ -1,5 +1,7 @@
 ﻿# The British proposal requires both signatories and a Qing administration in Guangdong.
 da_qiongzhou_talks_possible = {
+	NOT = { exists = c:TPG }
+	NOT = { has_global_variable = china_shatters }
 	exists = c:GBR
 	exists = c:CHI
 	exists = s:STATE_GUANGDONG.region_state:CHI

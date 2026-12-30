@@ -871,6 +871,7 @@ scrollarea = {
                             block "day_folio_size" { size = { 526 514 } }
                             parentanchor = hcenter
                             scrollbarpolicy_horizontal = always_off
+                            scrollbarpolicy_vertical = as_needed
                             scrollbar_vertical = { using = vertical_scrollbar }
                             scrollwidget = {
                                 flowcontainer = {
@@ -1019,6 +1020,11 @@ day_act_window = {
 }
 
 day_act_window = {
+	name = "day_act_4"
+	blockoverride "day_folio_size" { size = { 526 336 } }
+}
+
+day_act_window = {
 	name = "day_act_3_1char_tabloid"
 	blockoverride "day_folio_size" { size = { 526 406 } }
 
@@ -1098,6 +1104,24 @@ day_act_window = {
 	}
 }
 
+day_act_window = {
+    name = "day_act_eve"
+    blockoverride "day_folio_size" { size = { 526 514 } }
+    widget = {
+        size = { 0 0 }
+        state = {
+            name = "eve_open"
+            trigger_on_create = yes
+            on_start = "[PdxGuiWidget.TriggerAnimation(Select_CString(And(Not(GameIsMultiplayer), And(TimeKeeper.CanTogglePause, Not(TimeKeeper.IsPaused))), 'eve_pause', 'eve_skip'))]"
+        }
+        state = {
+            name = "eve_pause"
+            on_start = "[TimeKeeper.TogglePause]"
+        }
+        state = { name = "eve_skip" }
+    }
+}
+
 types dw_window_types {
 	type dw_broadsheet = default_popup_two_lines {
 		datacontext = "[EventWindow.GetEvent]"
@@ -1150,29 +1174,45 @@ types dw_window_types {
 				parentanchor = hcenter
 				background = { using = entry_bg_fancy_dark margin = { 4 4 } }
 				icon = {
-					size = { 928 464 }
+					parentanchor = hcenter
 					block "dw_illustration" {}
 					alwaystransparent = yes
 				}
 			}
-			textbox = {
-				minimumsize = { 922 30 }
-				maximumsize = { 922 -1 }
-				multiline = yes
-				autoresize = yes
+			scrollarea = {
+				minimumsize = { 950 -1 }
+				maximumsize = { 950 192 }
+				autoresizescrollarea = yes
 				parentanchor = hcenter
-				align = hcenter|vcenter
-				using = fontsize_large
-				raw_text = "#bold [EventWindow.GetDescription]#!"
-			}
-			textbox = {
-				minimumsize = { 892 -1 }
-				maximumsize = { 892 -1 }
-				multiline = yes
-				autoresize = yes
-				parentanchor = hcenter
-				align = hcenter|nobaseline
-				raw_text = "[EventWindow.GetFlavor]"
+				scrollbarpolicy_horizontal = always_off
+				scrollbarpolicy_vertical = as_needed
+				scrollbar_vertical = { using = vertical_scrollbar }
+				scrollwidget = {
+					flowcontainer = {
+						direction = vertical
+						spacing = 9
+						minimumsize = { 924 -1 }
+						textbox = {
+							minimumsize = { 922 30 }
+							maximumsize = { 922 -1 }
+							multiline = yes
+							autoresize = yes
+							parentanchor = hcenter
+							align = hcenter|vcenter
+							using = fontsize_large
+							raw_text = "#bold [EventWindow.GetDescription]#!"
+						}
+						textbox = {
+							minimumsize = { 892 -1 }
+							maximumsize = { 892 -1 }
+							multiline = yes
+							autoresize = yes
+							parentanchor = hcenter
+							align = hcenter|nobaseline
+							raw_text = "[EventWindow.GetFlavor]"
+						}
+					}
+				}
 			}
 			flowcontainer = {
 				direction = vertical
@@ -1262,6 +1302,7 @@ types dw_window_types {
 dw_broadsheet = {
 	name = "dw_war"
 	blockoverride "dw_illustration" {
+		size = { 928 464 }
 		texture = "gfx/interface/day_world/war.dds"
 	}
 }
@@ -1269,6 +1310,7 @@ dw_broadsheet = {
 dw_broadsheet = {
 	name = "dw_north"
 	blockoverride "dw_illustration" {
+		size = { 928 464 }
 		texture = "gfx/interface/day_world/north.dds"
 	}
 }
@@ -1276,13 +1318,63 @@ dw_broadsheet = {
 dw_broadsheet = {
 	name = "dw_victory"
 	blockoverride "dw_illustration" {
+		size = { 928 464 }
 		texture = "gfx/interface/day_world/victory.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_dominion"
+	blockoverride "dw_illustration" {
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/tideturn.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_oath"
+	blockoverride "dw_illustration" {
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/oath.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_congress"
+	blockoverride "dw_illustration" {
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/imprint.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_charter_pop"
+	blockoverride "dw_illustration" {
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/charter_pop.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_coalition"
+	blockoverride "dw_illustration" {
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/seals.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_thunder"
+	blockoverride "dw_illustration" {
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/salvo.dds"
 	}
 }
 
 dw_broadsheet = {
 	name = "dw_ww_edict"
 	blockoverride "dw_illustration" {
+		size = { 928 464 }
 		texture = "gfx/interface/day_world/edict.dds"
 	}
 }
@@ -1290,90 +1382,111 @@ dw_broadsheet = {
 dw_broadsheet = {
 	name = "dw_ww_liberation"
 	blockoverride "dw_illustration" {
+		size = { 928 464 }
 		texture = "gfx/interface/day_world/liberation.dds"
-	}
-}
-
-dw_broadsheet = {
-	name = "dw_ww_workers"
-	blockoverride "dw_illustration" {
-		texture = "gfx/interface/day_world/workers.dds"
-	}
-}
-
-dw_broadsheet = {
-	name = "dw_ww_thunder"
-	blockoverride "dw_illustration" {
-		texture = "gfx/interface/day_world/thunder.dds"
-	}
-}
-
-dw_broadsheet = {
-	name = "dw_ww_lastflag"
-	blockoverride "dw_illustration" {
-		texture = "gfx/interface/day_world/lastflag.dds"
-	}
-}
-
-dw_broadsheet = {
-	name = "dw_ww_charter_pop"
-	blockoverride "dw_illustration" {
-		texture = "gfx/interface/day_world/charter_pop.dds"
 	}
 }
 
 dw_broadsheet = {
 	name = "dw_ww_alarm_pop"
 	blockoverride "dw_illustration" {
+		size = { 928 464 }
 		texture = "gfx/interface/day_world/alarm_pop.dds"
 	}
 }
 
 dw_broadsheet = {
-	name = "dw_ww_assembly_pop"
+	name = "dw_ww_last_surrender"
 	blockoverride "dw_illustration" {
-		texture = "gfx/interface/day_world/assembly_pop.dds"
+		size = { 824 464 }
+		texture = "gfx/interface/day_world/last_surrender.dds"
 	}
 }
 
 dw_broadsheet = {
-	name = "dw_ww_coalition"
+	name = "dw_ww_lastflag"
 	blockoverride "dw_illustration" {
-		texture = "gfx/interface/day_world/coalition.dds"
-	}
-}
-
-dw_broadsheet = {
-	name = "dw_ww_dispatch"
-	blockoverride "dw_illustration" {
-		texture = "gfx/interface/day_world/dispatch.dds"
-	}
-}
-
-dw_broadsheet = {
-	name = "dw_ww_oath"
-	blockoverride "dw_illustration" {
-		texture = "gfx/interface/day_world/oath.dds"
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/lastflag.dds"
 	}
 }
 
 dw_broadsheet = {
 	name = "dw_ww_diadem"
 	blockoverride "dw_illustration" {
-		texture = "gfx/interface/day_world/diadem.dds"
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/covenant.dds"
 	}
 }
 
 dw_broadsheet = {
-	name = "dw_ww_congress"
+	name = "dw_ww_workers"
 	blockoverride "dw_illustration" {
-		texture = "gfx/interface/day_world/congress.dds"
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/workers.dds"
 	}
 }
 
 dw_broadsheet = {
-	name = "dw_ww_dominion"
+	name = "dw_ww_assembly_pop"
 	blockoverride "dw_illustration" {
-		texture = "gfx/interface/day_world/dominion.dds"
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/assembly_pop.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_assembly"
+	blockoverride "dw_illustration" {
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/ferry.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_after_yashan"
+	blockoverride "dw_illustration" {
+		size = { 824 464 }
+		texture = "gfx/interface/day_world/after_yashan.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_court_league"
+	blockoverride "dw_illustration" {
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/coalition.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_warrant"
+	blockoverride "dw_illustration" {
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/warrant.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_collapse"
+	blockoverride "dw_illustration" {
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/collapse.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_uprising"
+	blockoverride "dw_illustration" {
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/uprising.dds"
+	}
+}
+
+dw_broadsheet = {
+	name = "dw_ww_rising"
+	blockoverride "dw_illustration" {
+		size = { 928 464 }
+		texture = "gfx/interface/day_world/rising.dds"
 	}
 }

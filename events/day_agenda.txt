@@ -19,7 +19,7 @@ day_agenda.1 = {
 			limit = { c:DAY ?= this has_journal_entry = je_day_law_amendments enacting_any_law = yes exists = currently_enacting_law enactment_phase < 2 NOT = { has_modifier = fa_cost } exists = scope:fa_bill currently_enacting_law ?= scope:fa_bill has_variable = fa_window OR = { AND = { var:fa_window = 1 enactment_phase < 1 } AND = { var:fa_window = 2 enactment_phase = 1 } } }
 			hidden_effect = {
 				add_enactment_phase = 1
-				add_modifier = { name = fa_cost months = 12 }
+				add_modifier = { name = fa_cost years = 5 is_decaying = yes }
 			}
 		}
 	}

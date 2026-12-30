@@ -1,0 +1,38 @@
+﻿namespace = day_dawn_war
+day_dawn_war.1 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { daw_w_in_campaign = yes has_variable = daw_w_queued }
+			remove_variable = daw_w_queued
+			daw_w_review = yes
+		}
+	}
+}
+day_dawn_war.2 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { num_states > 0 has_variable = daw_r_origin NOT = { var:daw_r_origin ?= { num_states > 0 } } }
+			daw_r_restore_tag = yes
+			remove_variable = daw_r_origin
+			if = {
+				limit = { var:daw_r_old_seat ?= { owner ?= prev } is_at_war = yes is_diplomatic_play_ally_of = c:DAY }
+				daw_r_telegram = yes
+			}
+			remove_variable = daw_r_old_seat
+		}
+	}
+}
+day_dawn_war.3 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = { num_states > 0 NOT = { var:daw_r_rebels ?= { num_states > 0 } } }
+			daw_r_telegram = yes
+		}
+	}
+}

@@ -1,0 +1,10 @@
+﻿
+INJECT:DEFAULT = {
+	dynamic_country_name = {
+		name = daw_r_government
+		adjective = generic_revolt_socialist_adj
+		is_main_tag_only = no
+		priority = 12000
+		trigger = { scope:actor ?= { var:daw_r_origin ?= { num_states > 0 } } }
+	}
+}

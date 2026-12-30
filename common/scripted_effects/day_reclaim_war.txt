@@ -1,0 +1,132 @@
+﻿# Country scope. Only a confirmed order makes claims or breaks a truce.
+da_reclaim_prepare_1 = {
+	if = { limit = { has_truce_with = c:CHI } end_truce = c:CHI }
+	s:STATE_GUANGDONG.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_SHAOZHOU.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	set_variable = { name = da_reclaim_lead value = scope:da_first_state }
+	set_variable = { name = da_reclaim_arming value = 1 }
+	set_variable = china_war_1_fired
+}
+da_reclaim_prepare_2 = {
+	if = { limit = { has_truce_with = c:CHI } end_truce = c:CHI }
+	s:STATE_GUANGXI.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_FUJIAN.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_FORMOSA.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_ZHEJIANG.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_SOUTHERN_ANHUI.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_SUZHOU.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_NANJING.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_EASTERN_HUBEI.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_WESTERN_HUBEI.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_JIANGXI.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_CHONGQING.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_SICHUAN.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_YUNNAN.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_GUIZHOU.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_HUNAN.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	set_variable = { name = da_reclaim_lead value = scope:da_first_state }
+	set_variable = { name = da_reclaim_arming value = 2 }
+	set_variable = china_war_2_fired
+}
+da_reclaim_prepare_3 = {
+	if = { limit = { has_truce_with = c:CHI } end_truce = c:CHI }
+	s:STATE_XIAN.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_SHANXI.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_GANSU.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_NINGXIA.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_NORTHERN_ANHUI.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_JIANGSU.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_BEIJING.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_ZHILI.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_SHANDONG.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	s:STATE_HENAN.region_state:CHI ?= {
+		state_region = { add_claim = c:DAY }
+		if = { limit = { NOT = { exists = scope:da_first_state } } save_scope_as = da_first_state }
+	}
+	set_variable = { name = da_reclaim_lead value = scope:da_first_state }
+	set_variable = { name = da_reclaim_arming value = 3 }
+	set_variable = china_war_3_fired
+}
+da_reclaim_prepare_4 = {
+	if = { limit = { has_truce_with = c:CHI } end_truce = c:CHI }
+	set_variable = { name = da_reclaim_arming value = 4 }
+	set_variable = china_war_4_fired
+}

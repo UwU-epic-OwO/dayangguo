@@ -1,7 +1,4 @@
-﻿# 顺天安化部：编户移民须先定华夷之辨、行身份之政。
-# 解锁＝任务 + 科技：完成「华夷之辩」+ 身份档案技术（era 3）。
-# 原先要求「移民控制法」，但那条法律与本 mod 的多元文化路线相冲突，改为华夷之辩。
-yi_min_bu = {
+﻿yi_min_bu = {
 	building_group = bg_monuments
 	icon = "gfx/interface/icons/building_icons/yi_min_bu.png"
 	expandable = no
@@ -29,10 +26,7 @@ yi_min_bu = {
 	can_build_government = {
 		custom_tooltip = {
 			text = day_capital_wonder_anhua_tt
-			c:DAY ?= {
-				has_variable = day_huayizhibian_done_var
-				has_technology_researched = identification_documents
-			}
+			owner = { has_technology_researched = identification_documents }
 		}
 	}
 

@@ -3,7 +3,8 @@
 
 day_dingding_decision = {
 	is_shown = {
-		# 透明化：开局即显示，玩家一眼能看到有哪些方向可走。
+		is_player = no # Players use the shared journal buttons in je_day_shanhe.
+		# 玩家从《一统新章》办理。电脑沿用原决议。
 		# 真正的门槛放在 possible 里（不满足时卡片灰显并写明缺什么），
 		# 而不是用 is_shown 把整张卡片藏起来。
 		exists = c:DAY
@@ -15,7 +16,7 @@ day_dingding_decision = {
 	}
 	possible = {
 		custom_tooltip = { text = day_dingding_decision_shown_tt  has_variable = control_north_china_var }
-		any_scope_building = { is_building_type = bianjing_monument }
+		s:STATE_HENAN.region_state:DAY ?= { state_has_building_type_levels = { target = bt:bianjing_monument value >= 1 } }
 				custom_tooltip = {
 			text = day_dingding_henan_tt
 			s:STATE_HENAN.region_state:DAY = {
@@ -37,7 +38,8 @@ day_dingding_decision = {
 
 day_former_dynasty_decision = {
 	is_shown = {
-		# 透明化：开局即显示，玩家一眼能看到有哪些方向可走。
+		is_player = no # Players use the shared journal buttons in je_day_shanhe.
+		# 玩家从《一统新章》办理。电脑沿用原决议。
 		# 真正的门槛放在 possible 里（不满足时卡片灰显并写明缺什么），
 		# 而不是用 is_shown 把整张卡片藏起来。
 		exists = c:DAY
@@ -63,9 +65,10 @@ day_former_dynasty_decision = {
 }
 
 # 一统西藏：中原既定之后，雪域来归。
-# 开局即显示（与其它决议一致，保持透明），possible 不满足时灰显。
+# 与日志共用原有条件。
 day_integrate_tibet_decision = {
 	is_shown = {
+		is_player = no # Players use the shared journal buttons in je_day_shanhe.
 		exists = c:DAY
 		c:DAY ?= ROOT
 
@@ -84,14 +87,6 @@ day_integrate_tibet_decision = {
 			text = day_integrate_tibet_need_subject_tt
 			c:TIB ?= {
 				is_subject_of = c:DAY
-			}
-		}
-		custom_tooltip = {
-			text = day_integrate_tibet_need_no_truce_tt
-			c:TIB ?= {
-				NOT = {
-					has_truce_with = c:DAY
-				}
 			}
 		}
 	}

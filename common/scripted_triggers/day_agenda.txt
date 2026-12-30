@@ -1,6 +1,0 @@
-﻿fa_choice_due = {
-	is_player = yes
-	has_variable = db_docket
-	NOR = { has_variable = db_ruling has_variable = db_report }
-	OR = { AND = { db_crown = yes db_public = yes } AND = { db_crown = yes has_law_or_variant = law_type:law_laissez_faire } AND = { db_crown = yes OR = { has_law_or_variant = law_type:law_autocracy ig:ig_armed_forces ?= { is_in_government = yes } } } AND = { db_crown = yes country_has_voting_franchise = yes } AND = { db_public = yes has_law_or_variant = law_type:law_laissez_faire } AND = { db_public = yes OR = { has_law_or_variant = law_type:law_autocracy ig:ig_armed_forces ?= { is_in_government = yes } } } AND = { db_public = yes country_has_voting_franchise = yes } AND = { has_law_or_variant = law_type:law_laissez_faire OR = { has_law_or_variant = law_type:law_autocracy ig:ig_armed_forces ?= { is_in_government = yes } } } AND = { has_law_or_variant = law_type:law_laissez_faire country_has_voting_franchise = yes } AND = { OR = { has_law_or_variant = law_type:law_autocracy ig:ig_armed_forces ?= { is_in_government = yes } } country_has_voting_franchise = yes } }
-}

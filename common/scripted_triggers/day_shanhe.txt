@@ -1,0 +1,23 @@
+﻿dr_held_north = {
+	OR = { s:STATE_BEIJING = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_ZHILI = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_SHANDONG = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_SHANXI = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } }
+}
+
+dr_held_central = {
+	OR = { s:STATE_HENAN = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_XIAN = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_GANSU = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_NINGXIA = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } }
+}
+
+dr_held_east = {
+	OR = { s:STATE_JIANGSU = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_NANJING = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_SUZHOU = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_NORTHERN_ANHUI = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_SOUTHERN_ANHUI = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_ZHEJIANG = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } }
+}
+
+dr_held_lake = {
+	OR = { s:STATE_EASTERN_HUBEI = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_WESTERN_HUBEI = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_HUNAN = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_JIANGXI = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } }
+}
+
+dr_held_west = {
+	OR = { s:STATE_SICHUAN = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_CHONGQING = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_YUNNAN = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_GUIZHOU = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } }
+}
+
+dr_held_south = {
+	OR = { s:STATE_GUANGDONG = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_SHAOZHOU = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_FUJIAN = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_FORMOSA = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } s:STATE_GUANGXI = { any_scope_state = { is_treaty_port = no c:DAY ?= owner  } } }
+}

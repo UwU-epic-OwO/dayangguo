@@ -18,10 +18,19 @@ je_day_reclaim_china = {
 	icon = "gfx/interface/icons/day_journal/day_je_seal.dds"
 
 	# 推进战争的三个按钮直接摆在这条日志上，玩家不必去决策菜单找
+	scripted_button = day_ports_reclaim_button
 	scripted_button = day_reclaim_advance_south_button
 	scripted_button = day_reclaim_advance_north_button
 	scripted_button = day_reclaim_eradicate_qing_button
 	scripted_button = day_reclaim_launch_war_button
+
+	# 仅在主日志激活且发生变局时显示。
+	scripted_button = rc_stop_button
+	scripted_button = rc_cliques_button
+	scripted_button = rc_order_1_button
+	scripted_button = rc_order_2_button
+	scripted_button = rc_order_3_button
+	scripted_button = rc_order_4_button
 
 	is_shown_when_inactive = { c:DAY ?= this NOT = { has_variable = china_unified_var } }
 	possible = {
@@ -68,6 +77,7 @@ je_day_reclaim_china = {
 			custom_tooltip = {
 				text = je_day_reclaim_china_complete_tt
 				day_china_state_count >= 27
+				rc_territory_settled = yes
 			}
 
 		}

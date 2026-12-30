@@ -1,7 +1,52 @@
-﻿dj_locked = { day_manageable = yes has_law_or_variant = law_type:law_debt_slavery has_variable = day_lock }
-
-dj_case_1 = { has_journal_entry = je_db_debates NOT = { has_variable = dj_case_1_done } game_date >= 1868.1.1 OR = { has_variable = da_council game_date >= 1880.1.1 } }
-
-dj_case_2 = { has_journal_entry = je_db_debates NOT = { has_variable = dj_case_2_done } game_date >= 1874.1.1 any_scope_state = { any_scope_pop = { is_pop_type = laborers } } }
-
-dj_case_3 = { has_journal_entry = je_db_debates NOT = { has_variable = dj_case_3_done } game_date >= 1860.1.1 has_law_or_variant = law_type:law_slavery_banned any_subject_or_below = { dj_locked = yes } NOR = { has_variable = dym_contract_pending has_variable = dj_wait } }
+﻿dj_locked = {
+	day_manageable = yes
+	has_law_or_variant = law_type:law_debt_slavery
+	has_variable = day_lock
+}
+dj_may_abolish = {
+	dj_locked = yes
+	NOR = {
+		has_law_commitment = law_type:law_debt_slavery
+		has_law_commitment = law_type:law_day_zhanqi
+		has_law_commitment = law_type:law_legacy_slavery
+		has_law_commitment = law_type:law_slave_trade
+		has_law_commitment = law_type:law_colonial_slavery
+	}
+}
+dj_case_3 = {
+	NOR = { has_variable = dj_case_3_done has_variable = dym_contract_pending has_variable = dj_wait }
+	has_law_or_variant = law_type:law_slavery_banned
+	any_subject_or_below = { dj_locked = yes }
+}
+dj_case_1 = {
+	NOT = { has_variable = dj_case_1_done }
+	has_variable = da_settlement
+	game_date >= 1868.1.1
+	s:STATE_XUNXI.region_state:DAY ?= { any_scope_pop = { is_pop_type = laborers } }
+	any_scope_state = { NOT = { state_region = s:STATE_XUNXI } has_building = building_port any_scope_pop = { is_pop_type = laborers } }
+}
+dj_case_2 = {
+	has_variable = dj_case_1_done
+	NOT = { has_variable = dj_case_2_done }
+	s:STATE_XUNXI.region_state:DAY ?= {
+		any_scope_pop = { OR = { is_pop_type = farmers is_pop_type = peasants } }
+		any_scope_pop = { is_pop_type = laborers total_size >= 10000 }
+		any_scope_building = { OR = { is_building_group = bg_light_industry is_building_group = bg_heavy_industry is_building_group = bg_manufacturing } occupancy >= 0.5 }
+	}
+}
+dj_port_open = {
+	is_treaty_port = no
+	region = sr:region_indonesia
+	OR = { owner = c:DAY owner = { is_subject_of = c:DAY } }
+	any_scope_building = { is_building_type = building_port occupancy > 0 }
+	any_scope_pop = { is_pop_type = laborers }
+}
+dj_case_4 = {
+	has_variable = dj_case_2_done
+	NOT = { has_variable = dj_case_4_done }
+	exists = s:STATE_XUNXI.region_state:DAY
+	OR = {
+		any_scope_state = { dj_port_open = yes }
+		any_subject_or_below = { any_scope_state = { dj_port_open = yes } }
+	}
+}

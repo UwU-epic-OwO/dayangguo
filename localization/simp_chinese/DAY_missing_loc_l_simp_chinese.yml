@@ -4,28 +4,28 @@
 
  je_populate_frontiers_desc: "在舆图上点选州名，指定移民目的地。可从直辖中原或清辖中原招募，每人支出25英镑。移民与列为汉文化本土分开办理。"
 
- je_huayizhibian_integrate_desc: "民族主义思潮既兴，汉洲须处置境内诸族之地位。或是授其传统之礼、纳为一家，使周饶诸族共成汉洲之民；或是任其疏离，终成域内异类。此项抉择将决定汉洲日后之族群格局。"
+ je_huayizhibian_integrate_desc: "汉洲既许各族求同存异，便须议定，哪些人可以同为一国之民。凭彼此相通的文化，还是凭一部不问族属的公民权法？"
 
- je_reclaim_luzon_desc: "吕宋旧为西班牙东印度之枢，然其国势日衰，马尼拉当局已难号令群岛。汉洲当扶植[concept_state_region]#bold 吕宋#!反西之力、扶危济困，待时机成熟，取西班牙人而代之。"
+ je_reclaim_luzon_desc: "吕宋扼周饶北上闽粤之路，岛上又有与我先人同舟南渡的故旧。今其子孙联名来请，汉洲当接应诸岛，重开往来之路。"
 
- je_influence_east_india_desc: "东印度群岛香料之利甲于天下，荷兰商馆盘踞其间已逾两百年。汉洲当以商路、船队与炮舰并进，逐步取荷兰人而代之，使[concept_strategic_region]#bold 南洋诸岛#!归入汉洲势力范围。"
+ je_influence_east_india_desc: "东印度群岛扼汉洲西出印度洋的水道。先取东印度，继而议定各岛军政归属，汉洲商船方能长保西行之利。"
 
- je_day_political_crisis_desc: "共和初立，朝野纷争。各派角力于议会，激进与保守相持不下，地方与中央各执一词。政争若不能化解，轻则政令不行，重则酿成[concept_civil_war]#bold 内乱#!。"
+ je_day_political_crisis_desc: "土地与选票之争已从国会蔓延到各省。倘若双方不肯相让，汉洲恐有[concept_civil_war]之祸。"
 
- je_day_civil_war_desc: "政争既烈，终于兵戎相见，爆发[concept_civil_war]#bold 内战#!。汉洲南北分裂，骨肉相残。当以最快之速平定叛乱、收服失地，使汉洲重归一统——此战关乎国本，不可久拖。"
+ je_day_civil_war_desc: "江南农会另立政府，双方已兵戎相见。此战将决定日后全汉洲由谁执政，田法与选举法又将由谁来定。"
 
- je_day_civil_war_rebuild_desc: "内战既平，疮痍满目。城池残破、田亩荒芜、流民载道。当抚辑流亡、恢复生产、重建秩序，使战火所及之地重归汉洲治下，并使各州重新[concept_incorporated_state]#bold 并入#!。"
+ je_day_civil_war_rebuild_desc: "内战既平，流民载道，田亩荒芜。须使周饶各州悉归治下，安顿流亡的百姓，平息地方动乱。"
 
- je_collaborate_with_gbr_desc: "英吉利东来，欲与汉洲共商琼州之事。缔约则可得强援与商路，然亦须让出部分利权；拒之则失外援，然可自专其政。天下大势，正在此处。"
+ je_collaborate_with_gbr_desc: "英人志在通商，汉洲志在琼州。英使肯替汉洲开口，先要汉洲开出价来。"
 
- je_prepare_army_desc: "欲北向争衡，先须练兵。整编行伍、储备军资、修造舰船、统一[concept_law]#bold 军制#!——师出有名，方能一战而定。军备未备而轻启战端，恐蹈崖山覆辙。"
+ je_prepare_army_desc: "师出数千里，胜负在未出海之先。陆军须整编营伍，水师须备远洋之舰，两军粮械皆须接济无缺。"
 
- je_rebuild_qiongzhou_desc: "琼州既下，城郭残破。当兴工业、开学堂、安流民、平动乱，使琼州自军镇之地渐成汉洲南向之根基。此地若治，则[concept_strategic_region]#bold 南洋之路#!畅通。"
+ je_rebuild_qiongzhou_desc: "琼州归汉，粤省士民皆拭目以待。今日治琼之得失，他日岭南人心之向背系焉。"
 
  # ---- 既有决策的工具提示（原先缺失；名称与描述已存在于 DAY_je_events 中）----
  release_special_subjects_decision_on_tooltip: "向新释放的合资格附庸颁行现选模板。"
  release_special_subjects_decision_off_tooltip: "今后仅新设特许藩署采用现选模板。"
  add_han_primary_culture_decision_tooltip: "将汉文化加入汉洲的[concept_primary_cultures]#bold 主流文化#!。"
- launch_war_guangdong_decision_tooltip: "向清廷宣战，索取[concept_state_region]#bold 广东西部#!（广州）与#bold 广东东部#!（韶州）。"
+ launch_war_guangdong_decision_tooltip: "向清廷宣战，索取#bold 广州#!、#bold 韶州#!两处[concept_state_region]。"
  conquer_southern_china_decision_tooltip: "发起[concept_war]#bold 北伐#!，进取长江流域。"
  conquer_northern_china_decision_tooltip: "挥师北上，直捣黄龙，收复中原故都。"

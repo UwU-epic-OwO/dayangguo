@@ -1,0 +1,671 @@
+﻿namespace = day_nanjiao
+
+day_nanjiao.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.1.t
+	desc = day_nanjiao.1.d
+	flavor = day_nanjiao.1.f
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.1.a
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_peace = yes }
+		custom_tooltip = nj_protectorate_tt
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_peace = yes } nj_clear_pending = yes nj_v_admit = yes } }
+	}
+	option = {
+		name = day_nanjiao.1.c
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.21 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.1.t
+	desc = day_nanjiao.1.d
+	flavor = day_nanjiao.1.f
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.1.b
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_independent = yes }
+		custom_tooltip = nj_attack_tt
+		if = { limit = { has_truce_with = c:DAI } custom_tooltip = nj_end_truce_tt }
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_independent = yes } nj_clear_pending = yes c:DAI = { save_scope_as = nj_foe } nj_launch_v = yes } }
+	}
+	option = {
+		name = day_nanjiao.1.c
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.2 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.2.t
+	desc = day_nanjiao.2.d
+	flavor = day_nanjiao.2.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.2.a
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_peace = yes }
+		custom_tooltip = nj_protectorate_tt
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_peace = yes } nj_clear_pending = yes nj_s_admit = yes } }
+	}
+	option = {
+		name = day_nanjiao.2.defer
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.22 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.2.t
+	desc = day_nanjiao.2.d
+	flavor = day_nanjiao.2.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.2.b
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_independent = yes }
+		custom_tooltip = nj_attack_tt
+		if = { limit = { has_truce_with = c:SIA } custom_tooltip = nj_end_truce_tt }
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_independent = yes } nj_clear_pending = yes c:SIA = { save_scope_as = nj_foe } nj_launch_s = yes } }
+	}
+	option = {
+		name = day_nanjiao.2.defer
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.3 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.3.t
+	desc = day_nanjiao.3.d
+	flavor = day_nanjiao.3.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.3.a
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_sold = yes c:DAI ?= { nj_free = yes is_direct_subject_of = scope:nj_seller } day_expansion_funds >= nj_v_price }
+		custom_tooltip = nj_buy_v_tt
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_sold = yes c:DAI ?= { nj_free = yes is_direct_subject_of = scope:nj_seller } day_expansion_funds >= nj_v_price } nj_clear_pending = yes nj_v_buy = yes } }
+	}
+	option = {
+		name = day_nanjiao.3.c
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.23 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.3.t
+	desc = day_nanjiao.3.d
+	flavor = day_nanjiao.3.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.3.b
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_under_overlord = yes c:DAI ?= { is_direct_subject_of = scope:nj_seller } c:DAI.top_overlord ?= { nj_safe = yes } }
+		custom_tooltip = nj_attack_tt
+		if = { limit = { has_truce_with = c:DAI.top_overlord } custom_tooltip = nj_end_truce_tt }
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_under_overlord = yes c:DAI ?= { is_direct_subject_of = scope:nj_seller } c:DAI.top_overlord ?= { nj_safe = yes } } nj_clear_pending = yes c:DAI.top_overlord = { save_scope_as = nj_foe } nj_launch_v = yes } }
+	}
+	option = {
+		name = day_nanjiao.3.c
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.4 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.4.t
+	desc = day_nanjiao.4.d
+	flavor = day_nanjiao.4.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.4.a
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_sold = yes c:SIA ?= { nj_free = yes is_direct_subject_of = scope:nj_seller } day_expansion_funds >= nj_s_price }
+		custom_tooltip = nj_buy_s_tt
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_sold = yes c:SIA ?= { nj_free = yes is_direct_subject_of = scope:nj_seller } day_expansion_funds >= nj_s_price } nj_clear_pending = yes nj_s_buy = yes } }
+	}
+	option = {
+		name = day_nanjiao.4.c
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.24 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.4.t
+	desc = day_nanjiao.4.d
+	flavor = day_nanjiao.4.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.4.b
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_under_overlord = yes c:SIA ?= { is_direct_subject_of = scope:nj_seller } c:SIA.top_overlord ?= { nj_safe = yes } }
+		custom_tooltip = nj_attack_tt
+		if = { limit = { has_truce_with = c:SIA.top_overlord } custom_tooltip = nj_end_truce_tt }
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_under_overlord = yes c:SIA ?= { is_direct_subject_of = scope:nj_seller } c:SIA.top_overlord ?= { nj_safe = yes } } nj_clear_pending = yes c:SIA.top_overlord = { save_scope_as = nj_foe } nj_launch_s = yes } }
+	}
+	option = {
+		name = day_nanjiao.4.c
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.5 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.5.t
+	desc = day_nanjiao.5.d
+	flavor = day_nanjiao.5.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.5.a
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_known = no nj_v_settled = no NOT = { any_state = { nj_v_outside = yes } } }
+		custom_tooltip = nj_sweep_tt
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_known = no nj_v_settled = no NOT = { any_state = { nj_v_outside = yes } } } nj_clear_pending = yes nj_v_vacant = yes } }
+	}
+	option = {
+		name = day_nanjiao.5.b
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.6 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.6.t
+	desc = day_nanjiao.6.d
+	flavor = day_nanjiao.6.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.6.a
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = no nj_s_settled = no NOT = { any_state = { nj_s_outside = yes } } }
+		custom_tooltip = nj_sweep_tt
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = no nj_s_settled = no NOT = { any_state = { nj_s_outside = yes } } } nj_clear_pending = yes nj_s_vacant = yes } }
+	}
+	option = {
+		name = day_nanjiao.6.b
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.7 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.7.t
+	desc = day_nanjiao.7.d
+	flavor = day_nanjiao.7.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.7.a
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_settled = yes }
+		custom_tooltip = nj_tidy_tt
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_settled = yes } nj_clear_pending = yes nj_v_accept = yes } }
+	}
+	option = {
+		name = day_nanjiao.7.b
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.8 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.8.t
+	desc = day_nanjiao.8.d
+	flavor = day_nanjiao.8.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.8.a
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_settled = yes }
+		custom_tooltip = nj_tidy_tt
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_settled = yes } nj_clear_pending = yes nj_s_accept = yes } }
+	}
+	option = {
+		name = day_nanjiao.8.b
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.9 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.9.t
+	desc = day_nanjiao.9.d
+	flavor = day_nanjiao.9.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.9.a
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_talk = yes day_expansion_funds >= nj_v_land_price }
+		custom_tooltip = nj_deed_v_tt
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_talk = yes day_expansion_funds >= nj_v_land_price } nj_clear_pending = yes nj_v_deal = yes } }
+	}
+	option = {
+		name = day_nanjiao.9.c
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.29 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.9.t
+	desc = day_nanjiao.9.d
+	flavor = day_nanjiao.9.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.9.b
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_counterparty = yes }
+		custom_tooltip = nj_claim_tt
+		if = { limit = { has_truce_with = scope:nj_foreign } custom_tooltip = nj_end_truce_tt }
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } NOT = { has_variable = nj_v_done } nj_v_counterparty = yes } nj_clear_pending = yes scope:nj_foreign = { save_scope_as = nj_foe } nj_launch_v = yes if = { limit = { has_variable = nj_stage } set_variable = nj_outsider } } }
+	}
+	option = {
+		name = day_nanjiao.9.c
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.10 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.10.t
+	desc = day_nanjiao.10.d
+	flavor = day_nanjiao.10.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.10.a
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_talk = yes day_expansion_funds >= nj_s_land_price }
+		custom_tooltip = nj_deed_s_tt
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_talk = yes day_expansion_funds >= nj_s_land_price } nj_clear_pending = yes nj_s_deal = yes } }
+	}
+	option = {
+		name = day_nanjiao.10.c
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.30 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.10.t
+	desc = day_nanjiao.10.d
+	flavor = day_nanjiao.10.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.10.b
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_counterparty = yes }
+		custom_tooltip = nj_claim_tt
+		if = { limit = { has_truce_with = scope:nj_foreign } custom_tooltip = nj_end_truce_tt }
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_counterparty = yes } nj_clear_pending = yes scope:nj_foreign = { save_scope_as = nj_foe } nj_launch_s = yes if = { limit = { has_variable = nj_stage } set_variable = nj_outsider } } }
+	}
+	option = {
+		name = day_nanjiao.10.c
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.11 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.11.t
+	desc = { first_valid = { triggered_desc = { trigger = { OR = { nj_raj = yes nj_uk_india_land = yes } } desc = day_nanjiao.11.d } desc = nj_alt_11 } }
+	flavor = day_nanjiao.11.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this has_variable = nj_review NOR = { has_variable = nj_done has_variable = nj_rupture } }
+	option = {
+		name = day_nanjiao.11.a
+		default_option = yes
+		custom_tooltip = nj_partition_tt
+		hidden_effect = {
+			if = {
+				limit = { has_variable = nj_review NOR = { has_variable = nj_done has_variable = nj_rupture } }
+				nj_clear_pending = yes
+				if = { limit = { nj_uk = yes } nj_partition = yes }
+				else = { nj_absent = yes }
+			}
+		}
+	}
+	option = {
+		name = day_nanjiao.11.b
+		custom_tooltip = nj_break_tt
+		hidden_effect = {
+			if = {
+				limit = { has_variable = nj_review NOR = { has_variable = nj_done has_variable = nj_rupture } }
+				nj_clear_pending = yes
+				if = { limit = { nj_uk = yes } nj_break = yes }
+				else = { nj_absent = yes }
+			}
+		}
+	}
+}
+
+day_nanjiao.31 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.11.t
+	desc = { first_valid = { triggered_desc = { trigger = { OR = { nj_raj = yes nj_uk_india_land = yes } } desc = day_nanjiao.11.d } desc = nj_alt_11 } }
+	flavor = day_nanjiao.11.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this has_variable = nj_review NOR = { has_variable = nj_done has_variable = nj_rupture } }
+	option = {
+		name = day_nanjiao.11.a
+		default_option = yes
+		custom_tooltip = nj_partition_tt
+		hidden_effect = {
+			if = {
+				limit = { has_variable = nj_review NOR = { has_variable = nj_done has_variable = nj_rupture } }
+				nj_clear_pending = yes
+				if = { limit = { nj_uk = yes } nj_partition = yes }
+				else = { nj_absent = yes }
+			}
+		}
+	}
+	option = {
+		name = day_nanjiao.11.b
+		custom_tooltip = nj_break_tt
+		hidden_effect = {
+			if = {
+				limit = { has_variable = nj_review NOR = { has_variable = nj_done has_variable = nj_rupture } }
+				nj_clear_pending = yes
+				if = { limit = { nj_uk = yes } nj_break = yes }
+				else = { nj_absent = yes }
+			}
+		}
+	}
+}
+
+day_nanjiao.12 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.12.t
+	desc = day_nanjiao.12.d
+	flavor = day_nanjiao.12.f
+	event_image = { video = "day_hz_guild" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.12.a
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_can_buffer = yes }
+		custom_tooltip = nj_trade_tt
+		custom_tooltip = nj_buffer_land_tt
+		if = { limit = { nj_can_trade = yes } custom_tooltip = nj_trade_grant_tt }
+		else = { custom_tooltip = nj_trade_cash_tt }
+		if = { limit = { nj_can_invest_india = yes } custom_tooltip = nj_invest_india_tt }
+		else_if = { limit = { nj_can_invest_britain = yes } custom_tooltip = nj_invest_britain_tt }
+		else = { custom_tooltip = nj_invest_cash_tt }
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_can_buffer = yes } nj_clear_pending = yes nj_trade = yes } }
+	}
+	option = {
+		name = day_nanjiao.12.c
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.32 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.12.t
+	desc = day_nanjiao.12.d
+	flavor = day_nanjiao.12.f
+	event_image = { video = "day_hz_guild" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.12.b
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_can_buffer = yes nj_uk_sumatra = yes }
+		custom_tooltip = nj_sumatra_tt
+		custom_tooltip = nj_buffer_land_tt
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_can_buffer = yes nj_uk_sumatra = yes } nj_clear_pending = yes nj_sumatra = yes nj_buffer = yes } }
+	}
+	option = {
+		name = day_nanjiao.12.c
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.13 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.13.t
+	desc = { first_valid = { triggered_desc = { trigger = { nj_uk_malaya = yes } desc = day_nanjiao.13.d } desc = nj_alt_13 } }
+	flavor = day_nanjiao.13.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.13.a
+		trigger = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_rupture nj_uk = yes c:GBR ?= { nj_ui_safe = yes } has_variable = nj_rupture }
+		custom_tooltip = nj_raid_tt
+		if = { limit = { has_truce_with = c:GBR } custom_tooltip = nj_end_truce_tt }
+		if = { limit = { nj_uk_malaya = yes } custom_tooltip = nj_request_ports_tt }
+		if = { limit = { nj_uk_burma = yes } custom_tooltip = nj_request_b_tt }
+		if = { limit = { nj_uk_sumatra = yes } custom_tooltip = nj_request_u_tt }
+		if = { limit = { OR = { nj_raj = yes nj_uk_india_land = yes } } custom_tooltip = nj_request_i_tt }
+		hidden_effect = { if = { limit = { nj_free = yes is_subject = no NOR = { has_variable = nj_stage has_variable = nj_done } has_variable = nj_rupture nj_uk = yes c:GBR ?= { nj_ui_safe = yes } has_variable = nj_rupture } nj_clear_pending = yes c:GBR = { save_scope_as = nj_foe } nj_launch_uk = yes } }
+	}
+	option = {
+		name = day_nanjiao.13.b
+		default_option = yes
+		hidden_effect = { nj_clear_pending = yes }
+	}
+}
+
+day_nanjiao.14 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_nanjiao.14.t
+	desc = day_nanjiao.14.d
+	flavor = day_nanjiao.14.f
+	event_image = { video = "day_hz_press" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.14.a
+		default_option = yes
+	}
+}
+
+day_nanjiao.15 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_nanjiao.15.t
+	desc = day_nanjiao.15.d
+	flavor = day_nanjiao.15.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.15.a
+		default_option = yes
+	}
+}
+
+day_nanjiao.16 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_nanjiao.16.t
+	desc = day_nanjiao.16.d
+	flavor = day_nanjiao.16.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_nanjiao.16.a
+		default_option = yes
+	}
+}
+
+day_nanjiao.17 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_2
+	title = day_nanjiao.17.t
+	desc = day_nanjiao.17.d
+	flavor = day_nanjiao.17.f
+	event_image = { video = "day_hz_treaty" }
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { nj_pegu_offer = yes NOT = { has_variable = nj_pegu_seen } }
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { set_variable = nj_pegu_seen }
+	option = {
+		name = day_nanjiao.17.a
+		default_option = yes
+		trigger = { hidden_trigger = { nj_pegu_offer = yes } }
+		if = {
+			limit = { nj_pegu_offer = yes }
+			s:STATE_PEGU.region_state:DEN = {
+				if = {
+					limit = { s:STATE_PEGU.region_state:BUR ?= { nj_pegu_main = yes } }
+					set_state_owner = c:BUR
+				}
+				else_if = {
+					limit = { s:STATE_PEGU.region_state:HZA ?= { nj_pegu_main = yes } }
+					set_state_owner = c:HZA
+				}
+				else = { set_state_owner = c:DAY }
+			}
+		}
+	}
+	option = {
+		name = day_nanjiao.17.b
+	}
+}
+
+day_nanjiao.90 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this has_variable = nj_stage }
+	immediate = { nj_resolve = yes }
+}

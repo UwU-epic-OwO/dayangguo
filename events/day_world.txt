@@ -58,14 +58,14 @@ day_world.4 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_edict
+	gui_window = dw_ww_dominion
 	title = day_world.4.t
 	desc = day_world.4.d
 	flavor = day_world.4.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_edict }
+	immediate = { play_music_cue = mx_day_world_dominion }
 	option = {
 		name = day_world.4.a
 		default_option = yes
@@ -76,14 +76,14 @@ day_world.5 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_edict
+	gui_window = dw_ww_oath
 	title = day_world.5.t
 	desc = day_world.5.d
 	flavor = day_world.5.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_edict }
+	immediate = { play_music_cue = mx_day_world_oath }
 	option = {
 		name = day_world.5.a
 		default_option = yes
@@ -94,14 +94,14 @@ day_world.6 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_liberation
+	gui_window = dw_ww_congress
 	title = day_world.6.t
 	desc = day_world.6.d
 	flavor = day_world.6.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_warsaw }
+	immediate = { play_music_cue = mx_day_world_mandate }
 	option = {
 		name = day_world.6.a
 		default_option = yes
@@ -112,14 +112,14 @@ day_world.7 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_workers
+	gui_window = dw_ww_charter_pop
 	title = day_world.7.t
 	desc = day_world.7.d
 	flavor = day_world.7.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_internationale }
+	immediate = { play_music_cue = mx_day_world_newworld }
 	option = {
 		name = day_world.7.a
 		default_option = yes
@@ -130,14 +130,20 @@ day_world.8 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_thunder
+	gui_window = dw_ww_coalition
 	title = day_world.8.t
 	desc = day_world.8.d
 	flavor = day_world.8.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_salvo }
+	immediate = {
+		if = {
+			limit = { c:DAY ?= { var:daw_route ?= 2 } }
+			play_music_cue = mx_day_world_court_league
+		}
+		else = { play_music_cue = mx_day_world_coalition }
+	}
 	option = {
 		name = day_world.8.a
 		default_option = yes
@@ -148,14 +154,14 @@ day_world.9 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_lastflag
+	gui_window = dw_ww_thunder
 	title = day_world.9.t
 	desc = day_world.9.d
 	flavor = day_world.9.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_requiem }
+	immediate = { play_music_cue = mx_day_world_salvo }
 	option = {
 		name = day_world.9.a
 		default_option = yes
@@ -166,14 +172,14 @@ day_world.10 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_charter_pop
-	title = day_world.10.t
+	gui_window = dw_ww_edict
+	title = daw_war_crown_title
 	desc = day_world.10.d
 	flavor = day_world.10.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_newworld }
+	immediate = { play_music_cue = mx_day_world_edict }
 	option = {
 		name = day_world.10.a
 		default_option = yes
@@ -184,14 +190,14 @@ day_world.11 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_alarm_pop
+	gui_window = dw_ww_edict
 	title = day_world.11.t
 	desc = day_world.11.d
 	flavor = day_world.11.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_marseillaise }
+	immediate = { play_music_cue = mx_day_world_edict }
 	option = {
 		name = day_world.11.a
 		default_option = yes
@@ -202,14 +208,14 @@ day_world.12 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_assembly_pop
+	gui_window = dw_ww_liberation
 	title = day_world.12.t
 	desc = day_world.12.d
 	flavor = day_world.12.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_joy }
+	immediate = { play_music_cue = mx_day_world_warsaw }
 	option = {
 		name = day_world.12.a
 		default_option = yes
@@ -220,14 +226,14 @@ day_world.13 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_coalition
+	gui_window = dw_ww_alarm_pop
 	title = day_world.13.t
 	desc = day_world.13.d
 	flavor = day_world.13.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_coalition }
+	immediate = { play_music_cue = mx_day_world_marseillaise }
 	option = {
 		name = day_world.13.a
 		default_option = yes
@@ -238,16 +244,16 @@ day_world.14 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_dispatch
-	title = day_world.14.t
-	desc = day_world.14.d
-	flavor = day_world.14.f
+	gui_window = dw_ww_last_surrender
+	title = daw_victory_t
+	desc = daw_victory_d
+	flavor = daw_victory_f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_dispatch }
+	immediate = { play_music_cue = mx_day_world_bells }
 	option = {
-		name = day_world.14.a
+		name = daw_victory_a
 		default_option = yes
 	}
 }
@@ -256,14 +262,14 @@ day_world.15 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_oath
+	gui_window = dw_ww_lastflag
 	title = day_world.15.t
 	desc = day_world.15.d
 	flavor = day_world.15.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_oath }
+	immediate = { play_music_cue = mx_day_world_requiem }
 	option = {
 		name = day_world.15.a
 		default_option = yes
@@ -292,14 +298,14 @@ day_world.17 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_congress
+	gui_window = dw_ww_diadem
 	title = day_world.17.t
 	desc = day_world.17.d
 	flavor = day_world.17.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_congress }
+	immediate = { play_music_cue = mx_day_world_diadem }
 	option = {
 		name = day_world.17.a
 		default_option = yes
@@ -310,14 +316,14 @@ day_world.18 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_dominion
+	gui_window = dw_ww_workers
 	title = day_world.18.t
 	desc = day_world.18.d
 	flavor = day_world.18.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_dominion }
+	immediate = { play_music_cue = mx_day_world_internationale }
 	option = {
 		name = day_world.18.a
 		default_option = yes
@@ -328,14 +334,14 @@ day_world.19 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_dispatch
+	gui_window = dw_ww_assembly_pop
 	title = day_world.19.t
 	desc = day_world.19.d
 	flavor = day_world.19.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_dispatch }
+	immediate = { play_music_cue = mx_day_world_joy }
 	option = {
 		name = day_world.19.a
 		default_option = yes
@@ -346,14 +352,14 @@ day_world.20 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_dispatch
+	gui_window = dw_ww_assembly
 	title = day_world.20.t
 	desc = day_world.20.d
 	flavor = day_world.20.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_dispatch }
+	immediate = { play_music_cue = mx_day_world_citizens }
 	option = {
 		name = day_world.20.a
 		default_option = yes
@@ -364,16 +370,130 @@ day_world.21 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = dw_ww_diadem
+	gui_window = dw_ww_after_yashan
 	title = day_world.21.t
 	desc = day_world.21.d
 	flavor = day_world.21.f
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	trigger = { is_player = yes }
 	cooldown = { days = never_fire_again_modifier_time }
-	immediate = { play_music_cue = mx_day_world_diadem }
+	immediate = { play_music_cue = mx_day_world_incense }
 	option = {
 		name = day_world.21.a
+		default_option = yes
+	}
+}
+
+day_world.22 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = dw_ww_court_league
+	title = day_world.8.t
+	desc = day_world.8.d
+	flavor = day_world.8.f
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { is_player = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = {
+		if = {
+			limit = { c:DAY ?= { var:daw_route ?= 2 } }
+			play_music_cue = mx_day_world_court_league
+		}
+		else = { play_music_cue = mx_day_world_coalition }
+	}
+	option = {
+		name = day_world.8.a
+		default_option = yes
+	}
+}
+
+day_world.23 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = dw_ww_last_surrender
+	title = day_world.14.t
+	desc = day_world.14.d
+	flavor = day_world.14.f
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { is_player = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { play_music_cue = mx_day_world_court_peace }
+	option = {
+		name = day_world.14.a
+		default_option = yes
+	}
+}
+
+day_world.24 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = dw_ww_collapse
+	title = daw_victory_t_v0
+	desc = daw_victory_d_v0
+	flavor = daw_victory_f_v0
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { is_player = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { play_music_cue = mx_day_world_congress }
+	option = {
+		name = daw_victory_a_v0
+		default_option = yes
+	}
+}
+
+day_world.25 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = dw_ww_warrant
+	title = daw_war_crown_title_v0
+	desc = day_world.10.d
+	flavor = day_world.10.f
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { is_player = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { play_music_cue = mx_day_world_edict }
+	option = {
+		name = day_world.10.a
+		default_option = yes
+	}
+}
+
+day_world.26 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = dw_ww_uprising
+	title = day_world.26.t
+	desc = day_world.26.d
+	flavor = day_world.26.f
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { is_player = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { play_music_cue = mx_day_world_young }
+	option = {
+		name = day_world.26.a
+		default_option = yes
+	}
+}
+
+day_world.27 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = dw_ww_rising
+	title = day_world.27.t
+	desc = day_world.27.d
+	flavor = day_world.27.f
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { is_player = yes }
+	cooldown = { days = never_fire_again_modifier_time }
+	immediate = { play_music_cue = mx_day_world_young }
+	option = {
+		name = day_world.27.a
 		default_option = yes
 	}
 }
