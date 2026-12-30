@@ -22,3 +22,5 @@
  day_ui_unlock_frontier_tt: "解锁日志《#v $je_populate_frontiers$#!》。"
  day_ui_unlock_nanjiao_tt: "解锁日志《#v $je_day_nanjiao$#!》。"
  day_ui_unlock_world_tt: "解锁日志《#v $je_dx_horizon$#!》和《#v $je_daw_first$#!》。"
+ day_shanhe_resolved_tt: "六项国事均已议定。"
+ day_dawn_defeat_tt: "汉洲在最后的对决中落败。"

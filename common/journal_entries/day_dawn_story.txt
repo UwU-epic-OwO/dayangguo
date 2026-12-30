@@ -57,7 +57,7 @@ je_daw_clock_black = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = { custom_tooltip = { text = dmd_break var:daw_phase >= 6 var:daw_phase <= 9 } }
 	}
-	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { var:daw_phase ?= 10 } }
+	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = day_dawn_defeat_tt var:daw_phase ?= 10 } } }
 }
 je_daw_clock_crown = {
 	group = je_group_day_court
@@ -73,7 +73,7 @@ je_daw_clock_crown = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = { custom_tooltip = { text = dmd_break var:daw_phase >= 6 var:daw_phase <= 9 } }
 	}
-	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { var:daw_phase ?= 10 } }
+	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = day_dawn_defeat_tt var:daw_phase ?= 10 } } }
 }
 je_daw_clock_red = {
 	group = je_group_day_court
@@ -89,7 +89,7 @@ je_daw_clock_red = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = { custom_tooltip = { text = dmd_break var:daw_phase >= 6 var:daw_phase <= 9 } }
 	}
-	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { var:daw_phase ?= 10 } }
+	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = day_dawn_defeat_tt var:daw_phase ?= 10 } } }
 }
 je_daw_clock_civic = {
 	group = je_group_day_court
@@ -105,7 +105,7 @@ je_daw_clock_civic = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = { custom_tooltip = { text = dmd_break var:daw_phase >= 6 var:daw_phase <= 9 } }
 	}
-	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { var:daw_phase ?= 10 } }
+	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = day_dawn_defeat_tt var:daw_phase ?= 10 } } }
 }
 je_daw_war = {
 	group = je_group_day_court
@@ -121,5 +121,5 @@ je_daw_war = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = { custom_tooltip = { text = daw_all_done var:daw_phase >= 7 var:daw_phase <= 9 } }
 	}
-	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { var:daw_phase ?= 10 } }
+	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = day_dawn_defeat_tt var:daw_phase ?= 10 } } }
 }

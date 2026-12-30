@@ -65,7 +65,7 @@
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = je_standard_completion_conclusion_desc
-		trigger = { has_variable = db_heard has_variable = day_dingding_done_var has_variable = day_former_dynasty_done_var has_variable = db_demobilized has_variable = day_han_culture_var has_variable = day_integrate_tibet_done_var }
+		trigger = { custom_tooltip = { text = day_shanhe_resolved_tt has_variable = db_heard has_variable = day_dingding_done_var has_variable = day_former_dynasty_done_var has_variable = db_demobilized has_variable = day_han_culture_var has_variable = day_integrate_tibet_done_var } }
 	}
 	scripted_button = shanhe_hearing_button
 	scripted_button = shanhe_day_dingding_decision_button

@@ -6,7 +6,7 @@
 	NOT = { exists = c:LZH }
 	c:PHI ?= { is_player = no NOT = { is_subject_of = c:DAY } }
 	exists = s:STATE_LUZON.region_state:PHI
-	NOT = { is_template_used = day_chen_shouxin_template }
+	hidden_trigger = { NOT = { is_template_used = day_chen_shouxin_template } }
 }
 
 day_luzon_launchable = {
