@@ -53,6 +53,7 @@
 				OR = {
 					is_subject_type = subject_type_colony
 					is_subject_type = subject_type_puppet
+					custom_tooltip = { text = dt_governor_eligible_tt OR = { dt_custom_low = yes dt_custom_high = yes } }
 					is_subject_type = subject_type_dominion
 					is_subject_type = subject_type_vassal
 					is_subject_type = subject_type_crown_land
@@ -69,6 +70,7 @@
 				OR = {
 					is_subject_type = subject_type_colony
 					is_subject_type = subject_type_puppet
+					custom_tooltip = { text = dt_governor_eligible_tt OR = { dt_custom_low = yes dt_custom_high = yes } }
 					is_subject_type = subject_type_dominion
 					is_subject_type = subject_type_vassal
 					is_subject_type = subject_type_crown_land

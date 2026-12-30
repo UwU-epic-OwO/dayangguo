@@ -23,8 +23,8 @@
  je_rebuild_qiongzhou_desc: "琼州归汉，粤省士民皆拭目以待。今日治琼之得失，他日岭南人心之向背系焉。"
 
  # ---- 既有决策的工具提示（原先缺失；名称与描述已存在于 DAY_je_events 中）----
- release_special_subjects_decision_on_tooltip: "向新释放的合资格附庸颁行现选模板。"
- release_special_subjects_decision_off_tooltip: "今后仅新设特许藩署采用现选模板。"
+ release_special_subjects_decision_on_tooltip: "立即同步现有及今后符合条件的直属电脑属国，保留自治等级和主体文化。"
+ release_special_subjects_decision_off_tooltip: "今后仅特设属国跟随改革。其余属国保留现行法律。"
  add_han_primary_culture_decision_tooltip: "将汉文化加入汉洲的[concept_primary_cultures]#bold 主流文化#!。"
  launch_war_guangdong_decision_tooltip: "向清廷宣战，索取#bold 广州#!、#bold 韶州#!两处[concept_state_region]。"
  conquer_southern_china_decision_tooltip: "发起[concept_war]#bold 北伐#!，进取长江流域。"

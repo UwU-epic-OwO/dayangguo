@@ -147,7 +147,7 @@ nj_restore_u = {
 		create_country = {
 			origin = c:DAY tag = XJF state = scope:nj_seat
 			on_created = {
-				c:DAY = { create_diplomatic_pact = { country = prev type = colony } }
+				c:DAY = { dt_found = { WARD = c:XJF TIER = low } }
 			}
 		}
 		c:XJF ?= { if = { limit = { day_manageable = yes } DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes } }

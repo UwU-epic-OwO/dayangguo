@@ -12,9 +12,8 @@
 
 DAY_apply_laws = {
 	if = {
-		limit = { dt_eligible = yes }
+		limit = { dt_managed = yes }
 		DAY_subject_laws_effect = yes
 		DAY_subject_strategy_effect = yes
-		DAY_subject_government_effect = yes
 	}
 }

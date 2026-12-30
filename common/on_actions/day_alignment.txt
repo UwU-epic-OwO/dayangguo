@@ -1,0 +1,24 @@
+﻿# on_law_activated also covers scripted reforms. A monthly audit catches old saves,
+# newly acquired subjects and changes to autonomy made by diplomacy.
+on_law_activated = { on_actions = { dt_reform } }
+dt_reform = {
+	# Franchise modifiers still reflect the old law on the activation tick.
+	trigger = { c:DAY ?= owner owner ?= { NOT = { has_variable = dt_reform_pending } } }
+	effect = {
+		owner = {
+			set_variable = { name = dt_reform_pending days = 3 }
+			trigger_event = { id = day_charter.11 days = 1 }
+		}
+	}
+}
+# Wait until the pact and any release/transfer effects have finished.
+on_become_subject = { on_actions = { dt_acquired } }
+dt_acquired = {
+	trigger = { dt_managed = yes NOT = { has_variable = dt_syncing } }
+	effect = { trigger_event = { id = day_charter.10 days = 1 } }
+}
+on_monthly_pulse_country = { on_actions = { dt_realign } }
+dt_realign = {
+	trigger = { c:DAY ?= this }
+	effect = { dt_sync_all = yes }
+}

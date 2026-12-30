@@ -21,73 +21,13 @@
 	}
 }
 
-DAY_subject_laws_effect = {
-	if = { limit = { dt_modern = yes }
-		if = { limit = { c:DAY ?= { dt_labor = yes } } dt_laws_labor = yes }
-		else = { dt_laws_civic = yes }
-	}
-	else = { dt_laws_old = yes }
-}
+DAY_subject_laws_effect = { dt_sync = yes }
 
+# Do not strip cultures or permanently rewrite IG ideologies on an automatic reform.
 DAY_subject_strategy_effect = {
-	if = { limit = { NOT = { has_variable = dt_autonomous } }
+	if = {
+		limit = { dt_managed = yes dt_designated = yes has_law = law_type:law_jiangjunfu }
 		set_strategy = ai_strategy_colonial_extraction
-		ig:ig_industrialists ?= {
-			if = {
-				limit = {
-					has_ideology = ideology:ideology_laissez_faire
-				}
-				remove_ideology = ideology_laissez_faire
-				add_ideology = ideology_colonialist
-			}
-		}
-		ig:ig_armed_forces ?= {
-			add_ideology = ideology_oligarchic
-		}
-		ig:ig_landowners ?= {
-			if = {
-				limit = {
-					NOT = {
-						has_ideology = ideology:ideology_pro_slavery
-					}
-				}
-				add_ideology = ideology_pro_slavery
-			}
-			if = {
-				limit = {
-					has_ideology = ideology:ideology_paternalistic
-				}
-				remove_ideology = ideology_paternalistic
-			}
-			add_ideology = ideology_colonialist
-		}
-		ig:ig_intelligentsia ?= {
-			if = {
-				limit = {
-					has_ideology = ideology:ideology_anti_slavery
-				}
-				remove_ideology = ideology_anti_slavery
-			}
-		}
-	}
-}
-
-DAY_subject_government_effect = {
-	if = { limit = { NOT = { has_variable = dt_autonomous } }
-		set_variable = day_is_special_subject_var
-		if = {
-			limit = {
-				NOT = {
-					country_has_primary_culture = cu:hua
-				}
-			}
-			every_primary_culture = {
-				prev = {
-					remove_primary_culture = prev
-				}
-			}
-			add_primary_culture = cu:hua
-		}
 	}
 }
 

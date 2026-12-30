@@ -1,71 +1,62 @@
-﻿dt_eligible = { day_manageable = yes NOR = { is_subject_type = subject_type_personal_union is_subject_type = subject_type_crown_land is_subject_type = subject_type_chartered_company } }
-
-dt_modern = { dt_eligible = yes c:DAY ?= { has_variable = dt_template } }
-
-dt_old = { NOT = { has_variable = dt_template } }
-
-dt_changes_old = {
+﻿# Direct AI subjects only. Special treaties and companies keep their constitutions.
+dt_eligible = {
+	day_manageable = yes
+	is_revolutionary = no
+	OR = { is_country_type = recognized is_country_type = unrecognized is_country_type = colonial }
+	OR = { dt_high = yes dt_low = yes }
+}
+dt_designated = {
+	OR = { c:LZH ?= this c:XJA ?= this c:XJB ?= this c:XJC ?= this c:XJD ?= this c:XJE ?= this c:XJF ?= this c:XJS ?= this c:HZA ?= this c:HZN ?= this c:HZY ?= this c:TZA ?= this c:TZB ?= this c:TZC ?= this c:TZD ?= this c:TZE ?= this c:TZF ?= this }
+}
+dt_managed = {
+	dt_eligible = yes
+	OR = { dt_designated = yes has_variable = dt_founded c:DAY ?= { has_variable = day_special_subject_var } }
+}
+dt_council = { has_law_or_variant = law_type:law_council_republic }
+dt_traditional = { OR = { day_id_crown = yes day_id_song = yes day_id_military = yes } }
+dt_custom_high = {
 	OR = {
-		AND = { NOT = { has_law = law_type:law_jiangjunfu } }
-		AND = { NOT = { has_law = law_type:law_keju } }
-		AND = { NOT = { has_law = law_type:law_panbo } }
-		AND = { NOT = { has_law = law_type:law_jiupin } }
-		AND = { NOT = { has_law = law_type:law_baojia } }
-		AND = { NOT = { has_law = law_type:law_tusi } }
-		AND = { NOT = { has_law = law_type:law_jiashu } }
-		AND = { NOT = { has_law = law_type:law_no_health_system } }
-		AND = { NOT = { has_law = law_type:law_censorship } }
-		AND = { NOT = { has_law = law_type:law_no_workers_rights } }
-		AND = { NOT = { has_law = law_type:law_child_labor_allowed } }
-		AND = { NOT = { has_law = law_type:law_no_social_security } }
-		AND = { NOT = { has_law = law_type:law_migration_controls } }
-		AND = { NOT = { has_law = law_type:law_colonial_exploitation } }
-		AND = { NOT = { has_law = law_type:law_commercialized_agriculture } }
-		AND = { NOT = { has_law = law_type:law_peasant_levies } }
-		AND = { NOT = { has_law = law_type:law_per_capita_based_taxation } }
-		AND = { c:DAY ?= { has_variable = british_sumatra_deal_var } NOT = { has_law = law_type:law_slavery_banned } }
-		AND = { NOT = { c:DAY ?= { has_variable = british_sumatra_deal_var } } NOT = { has_law = law_type:law_day_zhanqi } }
+		is_subject_type = subject_type_day_imperial_high
+		is_subject_type = subject_type_day_crown_high
+		is_subject_type = subject_type_day_military_high
+		is_subject_type = subject_type_day_federal_high
+		is_subject_type = subject_type_day_directorate_high
+		is_subject_type = subject_type_day_council_high
+		is_subject_type = subject_type_day_commune_high
+		is_subject_type = subject_type_day_company_high
+		is_subject_type = subject_type_day_faith_high
 	}
 }
-
-dt_civic = { has_variable = dt_template var:dt_template = 2 }
-
-dt_changes_civic = {
+dt_high = { OR = { dt_custom_high = yes is_subject_type = subject_type_protectorate is_subject_type = subject_type_tributary is_subject_type = subject_type_dominion } }
+dt_custom_low = {
 	OR = {
-		AND = { has_law_or_variant = law_type:law_serfdom NOT = { has_law = law_type:law_tenant_farmers } }
-		AND = { has_law = law_type:law_women_in_the_fields NOT = { has_law = law_type:law_women_own_property } }
-		AND = { NOT = { has_law = law_type:law_slavery_banned } }
-		AND = { NOT = { has_law = law_type:law_right_of_assembly } }
-		AND = { NOT = { has_law = law_type:law_right_to_associate } }
-		AND = { NOT = { has_law = law_type:law_appointed_bureaucrats } }
-		AND = { NOT = { has_law = law_type:law_dedicated_police } }
-		AND = { NOT = { has_law = law_type:law_cultural_exclusion } }
-		AND = { NOT = { has_law = law_type:law_total_separation } }
-		AND = { NOT = { has_law = law_type:law_public_schools } }
-		AND = { NOT = { has_law = law_type:law_census_voting } }
-		AND = { NOT = { has_law = law_type:law_parliamentary_republic } }
-		AND = { NOT = { has_law = law_type:law_interventionism } }
-		AND = { NOT = { has_law = law_type:law_regulatory_bodies } }
+		is_subject_type = subject_type_day_imperial_low
+		is_subject_type = subject_type_day_crown_low
+		is_subject_type = subject_type_day_military_low
+		is_subject_type = subject_type_day_federal_low
+		is_subject_type = subject_type_day_directorate_low
+		is_subject_type = subject_type_day_council_low
+		is_subject_type = subject_type_day_commune_low
+		is_subject_type = subject_type_day_company_low
+		is_subject_type = subject_type_day_faith_low
 	}
 }
+dt_low = { OR = { dt_custom_low = yes is_subject_type = subject_type_puppet is_subject_type = subject_type_vassal is_subject_type = subject_type_colony } }
+dt_family_imperial = { OR = { day_id_song = yes day_id_crown = yes } }
+dt_family_crown = { OR = { day_id_social = yes day_id_charter = yes } }
+dt_family_military = { OR = { day_id_military = yes } }
+dt_family_federal = { OR = { day_id_parliament = yes day_id_president = yes } }
+dt_family_directorate = { OR = { day_id_directorate = yes day_id_technate = yes day_id_autocrat = yes day_id_oligarchy = yes } }
+dt_family_council = { OR = { day_id_party = yes day_id_syndicate = yes day_id_council = yes } }
+dt_family_commune = { OR = { day_id_free = yes } }
+dt_family_company = { OR = { day_id_company = yes } }
+dt_family_faith = { OR = { day_id_faith = yes } }
 
-dt_labor = { has_variable = dt_template var:dt_template = 3 }
-
-dt_changes_labor = {
+# Custom pacts survive a scope change. Once reforms stop, use local laws for the title.
+dt_title_identity = {
+	dt_eligible = yes
 	OR = {
-		AND = { has_law_or_variant = law_type:law_serfdom NOT = { has_law = law_type:law_tenant_farmers } }
-		AND = { has_law = law_type:law_women_in_the_fields NOT = { has_law = law_type:law_women_own_property } }
-		AND = { NOT = { has_law = law_type:law_slavery_banned } }
-		AND = { NOT = { has_law = law_type:law_right_of_assembly } }
-		AND = { NOT = { has_law = law_type:law_right_to_associate } }
-		AND = { NOT = { has_law = law_type:law_appointed_bureaucrats } }
-		AND = { NOT = { has_law = law_type:law_dedicated_police } }
-		AND = { NOT = { has_law = law_type:law_cultural_exclusion } }
-		AND = { NOT = { has_law = law_type:law_total_separation } }
-		AND = { NOT = { has_law = law_type:law_public_schools } }
-		AND = { NOT = { has_law = law_type:law_council_republic } }
-		AND = { NOT = { has_law = law_type:law_universal_suffrage } }
-		AND = { NOT = { has_law = law_type:law_cooperative_ownership } }
-		AND = { NOT = { has_law = law_type:law_worker_protections } }
+		AND = { dt_managed = yes c:DAY ?= { $IDENTITY$ = yes } }
+		AND = { dt_managed = no $IDENTITY$ = yes }
 	}
 }

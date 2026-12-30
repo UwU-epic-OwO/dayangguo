@@ -216,10 +216,7 @@ nanyangxinju.12 = {
 				tag = XJC
 				state = scope:luzon_scope
 			}
-			create_diplomatic_pact = {
-				country = c:XJC
-				type = colony
-			}
+			dt_found = { WARD = c:XJC TIER = low }
 		}
 		c:XJC ?= {
 			DAY_subject_laws_effect = yes
@@ -283,6 +280,7 @@ nanyangxinju.12 = {
 				}
 				set_variable = day_luzon_civil
 				activate_law = law_type:law_census_voting
+				dt_sync = yes
 			}
 			else = { copy_laws = c:DAY }
 		}
@@ -476,10 +474,7 @@ nanyangxinju.14 = {
 					activate_law = law_type:law_slavery_banned
 					save_scope_as = hua_uprising_country_scope
 					c:DAY = {
-						create_diplomatic_pact = {
-							country = scope:hua_uprising_country_scope
-							type = protectorate
-						}
+						dt_found = { WARD = scope:hua_uprising_country_scope TIER = high }
 					}
 					s:STATE_LUZON = {
 						set_owner_of_provinces = {
@@ -826,10 +821,7 @@ nanyangxinju.25 = {
 				}
 			}
 		}
-		create_diplomatic_pact = {
-			country = c:LAN
-			type = puppet
-		}
+		c:LAN ?= { if = { limit = { day_manageable = yes dt_high = yes } decrease_autonomy = yes } }
 	}
 	option = {
 		name = nanyangxinju.25.c
@@ -855,10 +847,7 @@ nanyangxinju.25 = {
 				set_state_owner = c:LAN
 			}
 		}
-		remove_diplomatic_pact = {
-			country = c:LAN
-			type = protectorate
-		}
+		c:LAN ?= { if = { limit = { is_direct_subject_of = c:DAY } make_independent = yes } }
 		create_treaty = {
 			name = treaty_name_day_lanfang
 			first_country = c:DAY

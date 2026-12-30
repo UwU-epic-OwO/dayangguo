@@ -141,11 +141,6 @@ day_ui_receive = {
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_receive = yes } } }
 }
 
-day_template_eligible = {
-	scope = country
-	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward ?= { dt_eligible = yes } }
-}
 
 day_ui_refresh = {
 	scope = country
@@ -381,6 +376,7 @@ day_policy_toggle = {
 				remove_variable = day_special_subject_var
 			}
 			else = { set_variable = day_special_subject_var }
+			dt_sync_all = yes
 		}
 	}
 }
@@ -1580,3 +1576,8 @@ day_list_other = {
 	}
 }
 
+dt_policy_applies = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward ?= { dt_managed = yes } }
+}

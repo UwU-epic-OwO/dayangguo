@@ -610,13 +610,13 @@
  claims_after_nanyang_tt: "#v 获得对印度支那、印度、印度洋领地、也门、西奈及东非的宣称。#!"
  claims_after_china_tt: "#v 获得对东北亚、西伯利亚、中亚和喜马拉雅地区的领土宣称。#!"
 
- release_special_subjects_decision_on: "藩政 · 所有合资格新藩采用默认制度"
- release_special_subjects_decision_on_desc: "今后释放的合资格附庸也采用现选模板。既有附庸不变。日志开启后在《经略藩属》中办理。"
+ release_special_subjects_decision_on: "同步全部适用属国"
+ release_special_subjects_decision_on_desc: "立即同步现有及今后符合条件的直属电脑属国，保留自治等级和主体文化。"
 
- release_special_subject_tt: "扩大范围后，新释放的合资格直属非玩家属国也采用当前模板。都护旧制会改主流文化并可能拆除工厂。两套自治法保留当地文化。苏门答腊协定优先。"
+ release_special_subject_tt: "立即同步现有及今后符合条件的直属电脑属国，保留自治等级和主体文化。"
 
- release_special_subjects_decision_off: "藩政 · 仅新设特许藩署采用默认制度"
- release_special_subjects_decision_off_desc: "仅对新设特许藩署使用当前模板。既有藩属法律不变。"
+ release_special_subjects_decision_off: "仅同步特设属国"
+ release_special_subjects_decision_off_desc: "今后仅特设属国跟随改革。其余属国保留现行法律。"
  nanyangxinju.25.e: "将兰芳并入当地都护府。未设府，则归汉洲直辖。"
  hzn_takes_luzon_tt: "汉洲在吕宋的直辖地一并交南洋大都护府管辖，首都与条约港除外。"
 

@@ -347,7 +347,7 @@ day_breach_effect = {
 		remove_variable = british_sumatra_deal_var
 		if = { limit = { exists = c:GBR } change_relations = { country = c:GBR value = -80 } }
 		every_subject_or_below = {
-			limit = { day_manageable = yes day_chartered = yes NOT = { has_variable = dt_autonomous } }
+			limit = { day_manageable = yes day_chartered = yes has_law = law_type:law_jiangjunfu }
 			activate_law = law_type:law_day_zhanqi
 		}
 	}

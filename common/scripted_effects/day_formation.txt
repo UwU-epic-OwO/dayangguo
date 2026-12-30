@@ -34,7 +34,7 @@
 		create_country = { origin = scope:day_origin tag = XJA state = scope:day_seat }
 		if = {
 			limit = { exists = c:XJA }
-			create_diplomatic_pact = { country = c:XJA type = colony }
+			dt_found = { WARD = c:XJA TIER = low }
 			if = {
 				limit = { c:XJA = { day_manageable = yes } }
 				s:STATE_WEST_BORNEO = {
@@ -111,7 +111,7 @@ day_found_xjc = {
 		create_country = { origin = scope:day_origin tag = XJC state = scope:day_seat }
 		if = {
 			limit = { exists = c:XJC }
-			create_diplomatic_pact = { country = c:XJC type = colony }
+			dt_found = { WARD = c:XJC TIER = low }
 			if = {
 				limit = { c:XJC = { day_manageable = yes } }
 				s:STATE_LUZON = {
@@ -188,7 +188,7 @@ day_found_xjd = {
 		create_country = { origin = scope:day_origin tag = XJD state = scope:day_seat }
 		if = {
 			limit = { exists = c:XJD }
-			create_diplomatic_pact = { country = c:XJD type = colony }
+			dt_found = { WARD = c:XJD TIER = low }
 			if = {
 				limit = { c:XJD = { day_manageable = yes } }
 				s:STATE_CELEBES = {
@@ -265,7 +265,7 @@ day_found_xje = {
 		create_country = { origin = scope:day_origin tag = XJE state = scope:day_seat }
 		if = {
 			limit = { exists = c:XJE }
-			create_diplomatic_pact = { country = c:XJE type = colony }
+			dt_found = { WARD = c:XJE TIER = low }
 			if = {
 				limit = { c:XJE = { day_manageable = yes } }
 				s:STATE_WEST_JAVA = {
@@ -342,7 +342,7 @@ day_found_xjf = {
 		create_country = { origin = scope:day_origin tag = XJF state = scope:day_seat }
 		if = {
 			limit = { exists = c:XJF }
-			create_diplomatic_pact = { country = c:XJF type = colony }
+			dt_found = { WARD = c:XJF TIER = low }
 			if = {
 				limit = { c:XJF = { day_manageable = yes } }
 				s:STATE_NORTH_SUMATRA = {
@@ -539,7 +539,7 @@ day_found_hzn = {
 		create_country = { origin = scope:day_origin tag = HZN state = scope:day_seat }
 		if = {
 			limit = { exists = c:HZN }
-			create_diplomatic_pact = { country = c:HZN type = dominion }
+			dt_found = { WARD = c:HZN TIER = high }
 			if = {
 				limit = { c:HZN = { day_manageable = yes } }
 				s:STATE_WEST_BORNEO = {
@@ -868,7 +868,7 @@ day_found_hza = {
 		create_country = { origin = scope:day_origin tag = HZA state = scope:day_seat }
 		if = {
 			limit = { exists = c:HZA }
-			create_diplomatic_pact = { country = c:HZA type = dominion }
+			dt_found = { WARD = c:HZA TIER = high }
 			if = {
 				limit = { c:HZA = { day_manageable = yes } }
 				s:STATE_CAMBODIA = {
@@ -1157,7 +1157,7 @@ day_found_xjs = {
 		create_country = { origin = scope:day_origin tag = XJS state = scope:day_seat }
 		if = {
 			limit = { exists = c:XJS }
-			create_diplomatic_pact = { country = c:XJS type = colony }
+			dt_found = { WARD = c:XJS TIER = low }
 			if = {
 				limit = { c:XJS = { day_manageable = yes } }
 				s:STATE_HAWAIIAN_ISLANDS = {
@@ -1342,7 +1342,7 @@ day_found_xjb = {
 		create_country = { origin = scope:day_origin tag = XJB state = scope:day_seat }
 		if = {
 			limit = { exists = c:XJB }
-			create_diplomatic_pact = { country = c:XJB type = colony }
+			dt_found = { WARD = c:XJB TIER = low }
 			if = {
 				limit = { c:XJB = { day_manageable = yes } }
 				s:STATE_CEYLON = {
@@ -1431,7 +1431,7 @@ day_found_tza = {
 		create_country = { origin = scope:day_origin tag = TZA state = scope:day_seat }
 		if = {
 			limit = { exists = c:TZA }
-			create_diplomatic_pact = { country = c:TZA type = colony }
+			dt_found = { WARD = c:TZA TIER = low }
 			if = {
 				limit = { c:TZA = { day_manageable = yes } }
 				s:STATE_MADRAS = {
@@ -1517,7 +1517,7 @@ day_found_tzb = {
 		create_country = { origin = scope:day_origin tag = TZB state = scope:day_seat }
 		if = {
 			limit = { exists = c:TZB }
-			create_diplomatic_pact = { country = c:TZB type = colony }
+			dt_found = { WARD = c:TZB TIER = low }
 			if = {
 				limit = { c:TZB = { day_manageable = yes } }
 				s:STATE_WEST_BENGAL = {
@@ -1616,7 +1616,7 @@ day_found_tzc = {
 		create_country = { origin = scope:day_origin tag = TZC state = scope:day_seat }
 		if = {
 			limit = { exists = c:TZC }
-			create_diplomatic_pact = { country = c:TZC type = colony }
+			dt_found = { WARD = c:TZC TIER = low }
 			if = {
 				limit = { c:TZC = { day_manageable = yes } }
 				s:STATE_RAJPUTANA = {
@@ -1723,7 +1723,7 @@ day_found_tzd = {
 		create_country = { origin = scope:day_origin tag = TZD state = scope:day_seat }
 		if = {
 			limit = { exists = c:TZD }
-			create_diplomatic_pact = { country = c:TZD type = colony }
+			dt_found = { WARD = c:TZD TIER = low }
 			if = {
 				limit = { c:TZD = { day_manageable = yes } }
 				s:STATE_CENTRAL_PROVINCES = {
@@ -1863,7 +1863,7 @@ day_found_tze = {
 		create_country = { origin = scope:day_origin tag = TZE state = scope:day_seat }
 		if = {
 			limit = { exists = c:TZE }
-			create_diplomatic_pact = { country = c:TZE type = colony }
+			dt_found = { WARD = c:TZE TIER = low }
 			if = {
 				limit = { c:TZE = { day_manageable = yes } }
 				s:STATE_SINDH = {
@@ -1983,7 +1983,7 @@ day_found_tzf = {
 		create_country = { origin = scope:day_origin tag = TZF state = scope:day_seat }
 		if = {
 			limit = { exists = c:TZF }
-			create_diplomatic_pact = { country = c:TZF type = colony }
+			dt_found = { WARD = c:TZF TIER = low }
 			if = {
 				limit = { c:TZF = { day_manageable = yes } }
 				s:STATE_DELHI = {
@@ -2301,7 +2301,7 @@ day_found_hzy = {
 		create_country = { origin = scope:day_origin tag = HZY state = scope:day_seat }
 		if = {
 			limit = { exists = c:HZY }
-			create_diplomatic_pact = { country = c:HZY type = dominion }
+			dt_found = { WARD = c:HZY TIER = high }
 			if = {
 				limit = { c:HZY = { day_manageable = yes } }
 				s:STATE_MADRAS = {

@@ -106,7 +106,7 @@ day_indies_xja = {
 		create_country = { origin = root tag = XJA state = scope:indies_seat_xja }
 		if = {
 			limit = { exists = c:XJA }
-			create_diplomatic_pact = { country = c:XJA type = colony }
+			dt_found = { WARD = c:XJA TIER = low }
 			c:XJA ?= {
 				if = {
 					limit = { day_manageable = yes }
@@ -136,7 +136,7 @@ day_indies_xjd = {
 		create_country = { origin = root tag = XJD state = scope:indies_seat_xjd }
 		if = {
 			limit = { exists = c:XJD }
-			create_diplomatic_pact = { country = c:XJD type = colony }
+			dt_found = { WARD = c:XJD TIER = low }
 			c:XJD ?= {
 				if = {
 					limit = { day_manageable = yes }
@@ -166,7 +166,7 @@ day_indies_xje = {
 		create_country = { origin = root tag = XJE state = scope:indies_seat_xje }
 		if = {
 			limit = { exists = c:XJE }
-			create_diplomatic_pact = { country = c:XJE type = colony }
+			dt_found = { WARD = c:XJE TIER = low }
 			c:XJE ?= {
 				if = {
 					limit = { day_manageable = yes }
@@ -196,7 +196,7 @@ day_indies_xjf = {
 		create_country = { origin = root tag = XJF state = scope:indies_seat_xjf }
 		if = {
 			limit = { exists = c:XJF }
-			create_diplomatic_pact = { country = c:XJF type = colony }
+			dt_found = { WARD = c:XJF TIER = low }
 			c:XJF ?= {
 				if = {
 					limit = { day_manageable = yes }
@@ -226,7 +226,7 @@ day_indies_hzn = {
 		create_country = { origin = root tag = HZN state = scope:indies_seat_hzn }
 		if = {
 			limit = { exists = c:HZN }
-			create_diplomatic_pact = { country = c:HZN type = dominion }
+			dt_found = { WARD = c:HZN TIER = high }
 			c:HZN ?= {
 				if = {
 					limit = { day_manageable = yes }
