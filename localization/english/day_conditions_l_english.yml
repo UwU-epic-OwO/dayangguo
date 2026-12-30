@@ -22,3 +22,5 @@
  day_ui_unlock_frontier_tt: "Unlock the journal entry #v $je_populate_frontiers$#!."
  day_ui_unlock_nanjiao_tt: "Unlock the journal entry #v $je_day_nanjiao$#!."
  day_ui_unlock_world_tt: "Unlock the journal entries #v $je_dx_horizon$#! and #v $je_daw_first$#!."
+ day_shanhe_resolved_tt: "All six questions of state have been settled."
+ day_dawn_defeat_tt: "Hanzhou has lost the final confrontation."
