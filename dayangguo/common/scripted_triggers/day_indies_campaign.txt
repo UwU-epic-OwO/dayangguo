@@ -1,0 +1,25 @@
+﻿day_indies_can_launch = {
+	c:DAY ?= this
+	custom_tooltip = { text = day_ui_indies_open_tt NOT = { has_variable = completed_east_india_var }
+	NOT = { has_variable = made_a_choice_var }
+	day_indies_success = no }
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+	c:DEI ?= { is_player = no NOT = { is_subject_of = c:DAY } NOT = { any_subject_or_below = { is_player = yes } } }
+}
+day_indies_british = {
+	day_indies_can_launch = yes
+	c:DEI ?= { is_direct_subject_of = c:NET }
+	c:NET ?= { is_player = no NOT = { is_subject_of = c:DAY } }
+	c:GBR ?= {
+		is_player = no
+		relations:ROOT >= 50
+		NOT = { is_diplomatic_play_ally_of = c:NET }
+		NOT = { is_diplomatic_play_ally_of = c:DEI }
+	}
+}
+day_indies_unassisted = {
+	day_indies_can_launch = yes
+	army_power_projection > c:DEI.army_power_projection
+	naval_power_projection > c:DEI.naval_power_projection
+}

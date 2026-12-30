@@ -1,0 +1,330 @@
+﻿nj_v_tribute_button = {
+	name = nj_v_tribute_button
+	desc = nj_v_tribute_button_desc
+	visible = { NOT = { has_variable = nj_v_done } nj_v_known = yes c:DAI ?= { is_subject = no } NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes nj_v_peace = yes }
+	effect = {
+		if = {
+			limit = { nj_ready = yes NOT = { has_variable = nj_v_done } nj_v_known = yes c:DAI ?= { is_subject = no } nj_v_peace = yes }
+			set_variable = { name = nj_pending days = 125 }
+
+			trigger_event = { id = day_nanjiao.1 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_v_attack_button = {
+	name = nj_v_attack_button
+	desc = nj_v_attack_button_desc
+	visible = { NOT = { has_variable = nj_v_done } nj_v_known = yes c:DAI ?= { is_subject = no } NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes nj_v_independent = yes }
+	effect = {
+		if = {
+			limit = { nj_ready = yes NOT = { has_variable = nj_v_done } nj_v_known = yes c:DAI ?= { is_subject = no } nj_v_independent = yes }
+			set_variable = { name = nj_pending days = 125 }
+
+			trigger_event = { id = day_nanjiao.21 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_v_buy_button = {
+	name = nj_v_buy_button
+	desc = nj_v_buy_button_desc
+	visible = { NOT = { has_variable = nj_v_done } nj_v_known = yes c:DAI ?= { is_subject = yes nj_home = no } NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes nj_v_sold = yes c:DAI ?= { nj_free = yes } day_expansion_funds >= nj_v_price }
+	effect = {
+		if = {
+			limit = { nj_ready = yes NOT = { has_variable = nj_v_done } nj_v_known = yes c:DAI ?= { is_subject = yes nj_home = no } nj_v_sold = yes c:DAI ?= { nj_free = yes } day_expansion_funds >= nj_v_price }
+			set_variable = { name = nj_pending days = 125 }
+			c:DAI.overlord = { save_scope_as = nj_seller }
+			trigger_event = { id = day_nanjiao.3 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_v_demand_button = {
+	name = nj_v_demand_button
+	desc = nj_v_demand_button_desc
+	visible = { NOT = { has_variable = nj_v_done } nj_v_known = yes c:DAI ?= { is_subject = yes nj_home = no } NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes nj_v_under_overlord = yes c:DAI.top_overlord ?= { nj_ui_safe = yes } }
+	effect = {
+		if = {
+			limit = { nj_ready = yes NOT = { has_variable = nj_v_done } nj_v_known = yes c:DAI ?= { is_subject = yes nj_home = no } nj_v_under_overlord = yes c:DAI.top_overlord ?= { nj_safe = yes } }
+			set_variable = { name = nj_pending days = 125 }
+			c:DAI.overlord = { save_scope_as = nj_seller }
+			trigger_event = { id = day_nanjiao.23 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_v_restore_button = {
+	name = nj_v_restore_button
+	desc = nj_v_restore_button_desc
+	visible = { NOT = { has_variable = nj_v_done } nj_v_known = no nj_v_settled = no NOT = { any_state = { nj_v_outside = yes } } NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes hidden_trigger = { nj_v_known = no nj_v_settled = no NOT = { any_state = { nj_v_outside = yes } } } }
+	effect = {
+		if = {
+			limit = { nj_ready = yes NOT = { has_variable = nj_v_done } nj_v_known = no nj_v_settled = no NOT = { any_state = { nj_v_outside = yes } } nj_v_known = no nj_v_settled = no NOT = { any_state = { nj_v_outside = yes } } }
+			set_variable = { name = nj_pending days = 125 }
+
+			trigger_event = { id = day_nanjiao.5 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_v_tidy_button = {
+	name = nj_v_tidy_button
+	desc = nj_v_tidy_button_desc
+	visible = { NOT = { has_variable = nj_v_done } nj_v_settled = yes NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes hidden_trigger = { nj_v_settled = yes } }
+	effect = {
+		if = {
+			limit = { nj_ready = yes NOT = { has_variable = nj_v_done } nj_v_settled = yes nj_v_settled = yes }
+			set_variable = { name = nj_pending days = 125 }
+
+			trigger_event = { id = day_nanjiao.7 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_v_deed_button = {
+	name = nj_v_deed_button
+	desc = nj_v_deed_button_desc
+	visible = { NOT = { has_variable = nj_v_done } nj_v_known = no any_state = { nj_v_outside = yes } NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes custom_tooltip = { text = nj_deed_candidate_tt any_state = { nj_v_deed_candidate = yes } } }
+	effect = {
+		if = {
+			limit = { nj_ready = yes NOT = { has_variable = nj_v_done } nj_v_known = no any_state = { nj_v_outside = yes } custom_tooltip = { text = nj_deed_candidate_tt any_state = { nj_v_deed_candidate = yes } } }
+			set_variable = { name = nj_pending days = 125 }
+			ordered_state = {
+				limit = { nj_v_deed_candidate = yes }
+				order_by = state_population position = 0
+				owner = {
+					if = { limit = { is_subject = yes } top_overlord = { save_scope_as = nj_foreign } }
+					else = { save_scope_as = nj_foreign }
+				}
+			}
+			set_variable = { name = nj_counterparty value = scope:nj_foreign days = 125 }
+			trigger_event = { id = day_nanjiao.9 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_v_claim_button = {
+	name = nj_v_claim_button
+	desc = nj_v_claim_button_desc
+	visible = { NOT = { has_variable = nj_v_done } nj_v_known = no any_state = { nj_v_outside = yes } NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes custom_tooltip = { text = nj_claim_candidate_tt any_state = { nj_v_claim_candidate = yes } } }
+	effect = {
+		if = {
+			limit = { nj_ready = yes NOT = { has_variable = nj_v_done } nj_v_known = no any_state = { nj_v_outside = yes } custom_tooltip = { text = nj_claim_candidate_tt any_state = { nj_v_claim_candidate = yes } } }
+			set_variable = { name = nj_pending days = 125 }
+			ordered_state = {
+				limit = { nj_v_claim_candidate = yes }
+				order_by = state_population position = 0
+				owner = {
+					if = { limit = { is_subject = yes } top_overlord = { save_scope_as = nj_foreign } }
+					else = { save_scope_as = nj_foreign }
+				}
+			}
+			set_variable = { name = nj_counterparty value = scope:nj_foreign days = 125 }
+			trigger_event = { id = day_nanjiao.29 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_s_tribute_button = {
+	name = nj_s_tribute_button
+	desc = nj_s_tribute_button_desc
+	visible = { has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = yes c:SIA ?= { is_subject = no } NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes nj_s_peace = yes }
+	effect = {
+		if = {
+			limit = { nj_ready = yes has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = yes c:SIA ?= { is_subject = no } nj_s_peace = yes }
+			set_variable = { name = nj_pending days = 125 }
+
+			trigger_event = { id = day_nanjiao.2 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_s_attack_button = {
+	name = nj_s_attack_button
+	desc = nj_s_attack_button_desc
+	visible = { has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = yes c:SIA ?= { is_subject = no } NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes nj_s_independent = yes }
+	effect = {
+		if = {
+			limit = { nj_ready = yes has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = yes c:SIA ?= { is_subject = no } nj_s_independent = yes }
+			set_variable = { name = nj_pending days = 125 }
+
+			trigger_event = { id = day_nanjiao.22 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_s_buy_button = {
+	name = nj_s_buy_button
+	desc = nj_s_buy_button_desc
+	visible = { has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = yes c:SIA ?= { is_subject = yes nj_home = no } NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes nj_s_sold = yes c:SIA ?= { nj_free = yes } day_expansion_funds >= nj_s_price }
+	effect = {
+		if = {
+			limit = { nj_ready = yes has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = yes c:SIA ?= { is_subject = yes nj_home = no } nj_s_sold = yes c:SIA ?= { nj_free = yes } day_expansion_funds >= nj_s_price }
+			set_variable = { name = nj_pending days = 125 }
+			c:SIA.overlord = { save_scope_as = nj_seller }
+			trigger_event = { id = day_nanjiao.4 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_s_demand_button = {
+	name = nj_s_demand_button
+	desc = nj_s_demand_button_desc
+	visible = { has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = yes c:SIA ?= { is_subject = yes nj_home = no } NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes nj_s_under_overlord = yes c:SIA.top_overlord ?= { nj_ui_safe = yes } }
+	effect = {
+		if = {
+			limit = { nj_ready = yes has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = yes c:SIA ?= { is_subject = yes nj_home = no } nj_s_under_overlord = yes c:SIA.top_overlord ?= { nj_safe = yes } }
+			set_variable = { name = nj_pending days = 125 }
+			c:SIA.overlord = { save_scope_as = nj_seller }
+			trigger_event = { id = day_nanjiao.24 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_s_restore_button = {
+	name = nj_s_restore_button
+	desc = nj_s_restore_button_desc
+	visible = { has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = no nj_s_settled = no NOT = { any_state = { nj_s_outside = yes } } NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes hidden_trigger = { nj_s_known = no nj_s_settled = no NOT = { any_state = { nj_s_outside = yes } } } }
+	effect = {
+		if = {
+			limit = { nj_ready = yes has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = no nj_s_settled = no NOT = { any_state = { nj_s_outside = yes } } nj_s_known = no nj_s_settled = no NOT = { any_state = { nj_s_outside = yes } } }
+			set_variable = { name = nj_pending days = 125 }
+
+			trigger_event = { id = day_nanjiao.6 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_s_tidy_button = {
+	name = nj_s_tidy_button
+	desc = nj_s_tidy_button_desc
+	visible = { has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_settled = yes NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes hidden_trigger = { nj_s_settled = yes } }
+	effect = {
+		if = {
+			limit = { nj_ready = yes has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_settled = yes nj_s_settled = yes }
+			set_variable = { name = nj_pending days = 125 }
+
+			trigger_event = { id = day_nanjiao.8 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_s_deed_button = {
+	name = nj_s_deed_button
+	desc = nj_s_deed_button_desc
+	visible = { has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = no any_state = { nj_s_outside = yes } NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes custom_tooltip = { text = nj_deed_candidate_tt any_state = { nj_s_deed_candidate = yes } } }
+	effect = {
+		if = {
+			limit = { nj_ready = yes has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = no any_state = { nj_s_outside = yes } custom_tooltip = { text = nj_deed_candidate_tt any_state = { nj_s_deed_candidate = yes } } }
+			set_variable = { name = nj_pending days = 125 }
+			ordered_state = {
+				limit = { nj_s_deed_candidate = yes }
+				order_by = state_population position = 0
+				owner = {
+					if = { limit = { is_subject = yes } top_overlord = { save_scope_as = nj_foreign } }
+					else = { save_scope_as = nj_foreign }
+				}
+			}
+			set_variable = { name = nj_counterparty value = scope:nj_foreign days = 125 }
+			trigger_event = { id = day_nanjiao.10 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_s_claim_button = {
+	name = nj_s_claim_button
+	desc = nj_s_claim_button_desc
+	visible = { has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = no any_state = { nj_s_outside = yes } NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes custom_tooltip = { text = nj_claim_candidate_tt any_state = { nj_s_claim_candidate = yes } } }
+	effect = {
+		if = {
+			limit = { nj_ready = yes has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_known = no any_state = { nj_s_outside = yes } custom_tooltip = { text = nj_claim_candidate_tt any_state = { nj_s_claim_candidate = yes } } }
+			set_variable = { name = nj_pending days = 125 }
+			ordered_state = {
+				limit = { nj_s_claim_candidate = yes }
+				order_by = state_population position = 0
+				owner = {
+					if = { limit = { is_subject = yes } top_overlord = { save_scope_as = nj_foreign } }
+					else = { save_scope_as = nj_foreign }
+				}
+			}
+			set_variable = { name = nj_counterparty value = scope:nj_foreign days = 125 }
+			trigger_event = { id = day_nanjiao.30 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_trade_button = {
+	name = nj_trade_button
+	desc = nj_trade_button_desc
+	visible = { has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_independent = yes nj_uk = yes NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes nj_can_buffer = yes }
+	effect = {
+		if = {
+			limit = { nj_ready = yes has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_independent = yes nj_uk = yes nj_can_buffer = yes }
+			set_variable = { name = nj_pending days = 125 }
+
+			trigger_event = { id = day_nanjiao.12 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_sumatra_button = {
+	name = nj_sumatra_button
+	desc = nj_sumatra_button_desc
+	visible = { has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_independent = yes nj_uk = yes NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes nj_can_buffer = yes custom_tooltip = { text = nj_sumatra_held_tt nj_uk_sumatra = yes } }
+	effect = {
+		if = {
+			limit = { nj_ready = yes has_variable = nj_v_done NOT = { has_variable = nj_s_done } nj_s_independent = yes nj_uk = yes nj_can_buffer = yes nj_uk_sumatra = yes }
+			set_variable = { name = nj_pending days = 125 }
+
+			trigger_event = { id = day_nanjiao.32 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_strait_button = {
+	name = nj_strait_button
+	desc = nj_strait_button_desc
+	visible = { has_variable = nj_rupture nj_uk = yes NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes hidden_trigger = { nj_uk = yes } c:GBR ?= { nj_ui_safe = yes } }
+	effect = {
+		if = {
+			limit = { nj_ready = yes has_variable = nj_rupture nj_uk = yes nj_uk = yes c:GBR ?= { nj_ui_safe = yes } }
+			set_variable = { name = nj_pending days = 125 }
+
+			trigger_event = { id = day_nanjiao.13 popup = yes }
+		}
+	}
+	ai_chance = { value = 0 }
+}
+nj_absent_button = {
+	name = nj_absent_button
+	desc = nj_absent_button_desc
+	visible = { nj_uk = no has_variable = nj_rupture NOT = { has_variable = nj_done } }
+	possible = { nj_ready = yes  }
+	effect = {
+		if = {
+			limit = { nj_ready = yes nj_uk = no has_variable = nj_rupture  }
+			nj_absent = yes
+		}
+	}
+	ai_chance = { value = 0 }
+}

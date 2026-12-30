@@ -1,0 +1,125 @@
+﻿je_daw_first = {
+	group = je_group_day_court
+	icon = "gfx/interface/icons/day_journal/day_je_atlas.dds"
+	weight = 10000
+	activation_description = { always = yes }
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = { custom_tooltip = { text = daw_first_tt dc_power = yes } }
+		effect = { if = { limit = { var:daw_phase ?= 1 NOT = { has_variable = daw_summoned } } set_variable = daw_summoned trigger_event = { id = day_dawn.90 popup = yes days = 7 } } }
+	}
+}
+je_daw_choose = {
+	group = je_group_day_court
+	icon = "gfx/interface/icons/day_journal/day_je_atlas.dds"
+	weight = 10000
+	activation_description = { always = yes }
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	widget = { gui = "gui/journal_entry_widgets/day_dawn_choice.gui" name = "widget_daw_choice" container = "custom_widget_container_2" }
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = { custom_tooltip = { text = daw_signed_tt has_variable = daw_route } }
+	}
+}
+je_dmd_talks = {
+	group = je_group_day_court
+	icon = "gfx/interface/icons/day_journal/day_je_cannon.dds"
+	weight = 10000
+	activation_description = { always = yes }
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	widget = { gui = "gui/journal_entry_widgets/day_dawn_roll.gui" name = "widget_daw_roll" container = "custom_widget_container_2" }
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = { custom_tooltip = { text = dmd_talks_done var:daw_phase >= 4 } }
+	}
+}
+je_daw_clock_black = {
+	group = je_group_day_court
+	icon = "gfx/interface/icons/day_journal/day_je_cannon.dds"
+	weight = 10000
+	activation_description = { always = yes }
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	widget = { gui = "gui/journal_entry_widgets/day_dawn_roll.gui" name = "widget_daw_roll" container = "custom_widget_container_2" }
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = { custom_tooltip = { text = dmd_break var:daw_phase >= 6 var:daw_phase <= 9 } }
+	}
+	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = day_dawn_defeat_tt var:daw_phase ?= 10 } } }
+}
+je_daw_clock_crown = {
+	group = je_group_day_court
+	icon = "gfx/interface/icons/day_journal/day_je_cannon.dds"
+	weight = 10000
+	activation_description = { always = yes }
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	widget = { gui = "gui/journal_entry_widgets/day_dawn_roll.gui" name = "widget_daw_roll" container = "custom_widget_container_2" }
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = { custom_tooltip = { text = dmd_break var:daw_phase >= 6 var:daw_phase <= 9 } }
+	}
+	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = day_dawn_defeat_tt var:daw_phase ?= 10 } } }
+}
+je_daw_clock_red = {
+	group = je_group_day_court
+	icon = "gfx/interface/icons/day_journal/day_je_cannon.dds"
+	weight = 10000
+	activation_description = { always = yes }
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	widget = { gui = "gui/journal_entry_widgets/day_dawn_roll.gui" name = "widget_daw_roll" container = "custom_widget_container_2" }
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = { custom_tooltip = { text = dmd_break var:daw_phase >= 6 var:daw_phase <= 9 } }
+	}
+	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = day_dawn_defeat_tt var:daw_phase ?= 10 } } }
+}
+je_daw_clock_civic = {
+	group = je_group_day_court
+	icon = "gfx/interface/icons/day_journal/day_je_cannon.dds"
+	weight = 10000
+	activation_description = { always = yes }
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	widget = { gui = "gui/journal_entry_widgets/day_dawn_roll.gui" name = "widget_daw_roll" container = "custom_widget_container_2" }
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = { custom_tooltip = { text = dmd_break var:daw_phase >= 6 var:daw_phase <= 9 } }
+	}
+	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = day_dawn_defeat_tt var:daw_phase ?= 10 } } }
+}
+je_daw_war = {
+	group = je_group_day_court
+	icon = "gfx/interface/icons/day_journal/day_je_cannon.dds"
+	weight = 10000
+	activation_description = { always = yes }
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	widget = { gui = "gui/journal_entry_widgets/day_dawn_roll.gui" name = "widget_daw_roll" container = "custom_widget_container_2" }
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = { custom_tooltip = { text = daw_all_done var:daw_phase >= 7 var:daw_phase <= 9 } }
+	}
+	outcome = { flags = { hidden invalid_outcome } conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = day_dawn_defeat_tt var:daw_phase ?= 10 } } }
+}

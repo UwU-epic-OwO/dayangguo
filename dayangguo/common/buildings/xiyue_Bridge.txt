@@ -1,6 +1,4 @@
-﻿# 承天布政司：布政总揽全局，须待版图粗定、财赋有源。
-# 解锁＝任务 + 版图：中原线或南洋线任一有成，且实际控制州数达四十五。
-building_xiyue = {
+﻿building_xiyue = {
 	building_group = bg_monuments
 	icon = "gfx/interface/icons/building_icons/buzhengsi.png"
 	expandable = no
@@ -26,16 +24,7 @@ building_xiyue = {
 	}
 
 	can_build_government = {
-		custom_tooltip = {
-			text = day_capital_wonder_buzheng_tt
-			c:DAY ?= {
-				num_states >= 45
-				OR = {
-					has_variable = china_unified_var
-					has_variable = completed_east_india_var
-				}
-			}
-		}
+		always = yes
 	}
 
 	# 与原版奇观一致：让 AI 积极争取建造

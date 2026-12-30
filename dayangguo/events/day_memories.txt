@@ -26,13 +26,24 @@ day_memories.1 = {
 	trigger = {
 		c:DAY ?= this
 		NOT = { has_variable = da_read_1 }
-		has_variable = da_petition is_at_war = no
+		has_variable = da_petition exists = s:STATE_XUNXI.region_state:DAY
 	}
 	cooldown = { days = never_fire_again_modifier_time }
 	immediate = { set_variable = da_read_1 }
 	option = {
 		name = day_memories.1.a
 		default_option = yes
+		if = {
+			limit = { var:da_petition ?= 1 }
+			s:STATE_XUNXI.region_state:DAY ?= { add_loyalists_in_state = { value = 0.02 } }
+		}
+		else_if = {
+			limit = { var:da_petition ?= 2 }
+			s:STATE_XUNXI.region_state:DAY ?= { add_radicals_in_state = { value = 0.01 } }
+		}
+		else = {
+			s:STATE_XUNXI.region_state:DAY ?= { add_loyalists_in_state = { value = 0.01 } }
+		}
 	}
 }
 
@@ -50,13 +61,17 @@ day_memories.2 = {
 	trigger = {
 		c:DAY ?= this
 		NOT = { has_variable = da_read_2 }
-		has_journal_entry = je_day_political_crisis any_political_movement = { is_political_movement_type = movement_taoyuan } is_at_war = no
+		has_journal_entry = je_day_political_crisis any_political_movement = { is_political_movement_type = movement_taoyuan }
 	}
 	cooldown = { days = never_fire_again_modifier_time }
 	immediate = { set_variable = da_read_2 }
 	option = {
 		name = day_memories.2.a
 		default_option = yes
+		random_political_movement = {
+			limit = { is_political_movement_type = movement_taoyuan }
+			add_modifier = { name = da_village_press months = 12 }
+		}
 	}
 }
 
@@ -86,13 +101,24 @@ day_memories.3 = {
 	trigger = {
 		c:DAY ?= this
 		NOT = { has_variable = da_read_3 }
-		has_variable = da_scandal is_at_war = no
+		has_variable = da_scandal exists = s:STATE_XUNXI.region_state:DAY
 	}
 	cooldown = { days = never_fire_again_modifier_time }
 	immediate = { set_variable = da_read_3 }
 	option = {
 		name = day_memories.3.a
 		default_option = yes
+		if = {
+			limit = { var:da_scandal ?= 1 }
+			s:STATE_XUNXI.region_state:DAY ?= { add_modifier = { name = da_open_accounts months = 24 } }
+		}
+		else_if = {
+			limit = { var:da_scandal ?= 2 }
+			s:STATE_XUNXI.region_state:DAY ?= { add_modifier = { name = da_local_receipts months = 24 } }
+		}
+		else = {
+			s:STATE_XUNXI.region_state:DAY ?= { add_radicals_in_state = { value = 0.02 } }
+		}
 	}
 }
 
@@ -110,13 +136,14 @@ day_memories.4 = {
 	trigger = {
 		c:DAY ?= this
 		NOT = { has_variable = da_read_4 }
-		has_variable = da_brothers var:da_brothers = 3 owns_entire_state_region = STATE_XUNXI is_at_war = no
+		has_variable = da_brothers var:da_brothers = 3 exists = s:STATE_XUNXI.region_state:DAY
 	}
 	cooldown = { days = never_fire_again_modifier_time }
 	immediate = { set_variable = da_read_4 }
 	option = {
 		name = day_memories.4.a
 		default_option = yes
+		s:STATE_XUNXI.region_state:DAY ?= { add_radicals_in_state = { value = 0.02 } }
 	}
 }
 
@@ -141,6 +168,7 @@ day_memories.5 = {
 	option = {
 		name = day_memories.5.a
 		default_option = yes
+		add_modifier = { name = da_ballots months = 12 }
 	}
 }
 
@@ -165,6 +193,7 @@ day_memories.6 = {
 	option = {
 		name = day_memories.6.a
 		default_option = yes
+		add_modifier = { name = da_pilots months = 36 }
 	}
 }
 
@@ -189,6 +218,7 @@ day_memories.7 = {
 	option = {
 		name = day_memories.7.a
 		default_option = yes
+		add_modifier = { name = da_guides months = 36 }
 	}
 }
 
@@ -213,5 +243,6 @@ day_memories.8 = {
 	option = {
 		name = day_memories.8.a
 		default_option = yes
+		add_modifier = { name = da_two_flags months = 36 }
 	}
 }

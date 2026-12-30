@@ -1,0 +1,21 @@
+﻿# Only governments created in the last week can appear in the eve edition.
+on_revolution_start = { on_actions = { dw_note_uprising } }
+dw_note_uprising = {
+	trigger = {
+		c:DAY ?= {
+			var:daw_route ?= 3 var:daw_phase ?= 4
+			var:daw_days <= 8 var:daw_days >= 1
+		}
+		daw_w_pending = yes
+		scope:target ?= {
+			is_revolutionary = yes is_secessionist = no
+			civil_war_origin_country ?= root num_states > 0
+			OR = {
+				var:civil_war_type_var ?= movement_type:movement_socialist
+				var:civil_war_type_var ?= movement_type:movement_communist
+				var:civil_war_type_var ?= movement_type:movement_anarchist
+			}
+		}
+	}
+	effect = { scope:target = { set_variable = { name = dw_new_uprising days = 10 } } }
+}

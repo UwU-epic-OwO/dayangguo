@@ -1,0 +1,17 @@
+﻿# Country scope. Recheck at settlement in case sovereignty changed while the event was open.
+day_place_can_confirm = {
+	exists = s:STATE_HENAN.region_state:DAY
+	s:STATE_HENAN.region_state:DAY ?= {
+		is_incorporated = yes
+		state_has_building_type_levels = { target = bt:bianjing_monument value >= 1 }
+	}
+}
+
+day_place_resident = {
+	has_modifier = modifier_bianjing_secondary_capital
+	capital = { state_region = s:STATE_HUIJING }
+	exists = s:STATE_HENAN.region_state:DAY
+	s:STATE_HENAN.region_state:DAY ?= {
+		state_has_building_type_levels = { target = bt:bianjing_monument value >= 1 }
+	}
+}

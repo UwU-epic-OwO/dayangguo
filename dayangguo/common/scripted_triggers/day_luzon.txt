@@ -1,0 +1,23 @@
+﻿day_luzon_available = {
+	c:DAY ?= this
+	custom_tooltip = { text = day_ui_luzon_support_tt NOT = { has_variable = supported_hua_var } }
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+	NOT = { exists = c:LZH }
+	c:PHI ?= { is_player = no NOT = { is_subject_of = c:DAY } }
+	exists = s:STATE_LUZON.region_state:PHI
+	hidden_trigger = { NOT = { is_template_used = day_chen_shouxin_template } }
+}
+
+day_luzon_launchable = {
+	c:DAY ?= this
+	custom_tooltip = { text = day_ui_luzon_ready_tt has_variable = day_luzon_muster NOT = { has_variable = completed_luzon_var } }
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+	c:LZH ?= {
+		day_manageable = yes
+		is_at_war = no
+		is_diplomatic_play_committed_participant = no
+	}
+	c:PHI ?= { is_player = no NOT = { is_subject_of = c:DAY } }
+}

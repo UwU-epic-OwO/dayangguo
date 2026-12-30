@@ -16,7 +16,7 @@ day_panel = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes  }
+		scope:ward ?= { day_manageable = yes  }
 	}
 
 }
@@ -26,7 +26,7 @@ day_lock_on = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes has_variable = day_lock }
+		scope:ward ?= { day_manageable = yes has_variable = day_lock }
 	}
 
 }
@@ -36,7 +36,7 @@ day_ui_lock = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes  }
+		scope:ward ?= { day_manageable = yes  }
 	}
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_lock = yes } } }
 }
@@ -46,7 +46,7 @@ day_prod_on = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes has_variable = day_prod }
+		scope:ward ?= { day_manageable = yes has_variable = day_prod }
 	}
 
 }
@@ -56,7 +56,7 @@ day_ui_prod = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes  }
+		scope:ward ?= { day_manageable = yes  }
 	}
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_prod = yes } } }
 }
@@ -66,7 +66,7 @@ day_rail_on = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes has_variable = day_rail }
+		scope:ward ?= { day_manageable = yes has_variable = day_rail }
 	}
 
 }
@@ -76,7 +76,7 @@ day_ui_rail = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes  }
+		scope:ward ?= { day_manageable = yes  }
 	}
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_rail = yes } } }
 }
@@ -86,7 +86,7 @@ day_trade_on = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes has_variable = day_trade }
+		scope:ward ?= { day_manageable = yes has_variable = day_trade }
 	}
 
 }
@@ -96,7 +96,7 @@ day_ui_trade = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes  }
+		scope:ward ?= { day_manageable = yes  }
 	}
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_trade = yes } } }
 }
@@ -106,7 +106,7 @@ day_send_on = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes has_variable = day_send }
+		scope:ward ?= { day_manageable = yes has_variable = day_send }
 	}
 
 }
@@ -116,7 +116,7 @@ day_ui_send = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_area_nanyang = yes NOT = { c:HZN ?= this } OR = { has_variable = day_send any_scope_state = { day_java = yes } } }
+		scope:ward ?= { day_manageable = yes custom_tooltip = { text = day_ui_is_nanyang_tt day_area_nanyang = yes } NOT = { c:HZN ?= this } OR = { custom_tooltip = { text = day_ui_active_send_tt has_variable = day_send } any_scope_state = { day_java = yes } } }
 	}
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_send = yes } } }
 }
@@ -126,7 +126,7 @@ day_receive_on = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes has_variable = day_receive }
+		scope:ward ?= { day_manageable = yes has_variable = day_receive }
 	}
 
 }
@@ -136,28 +136,18 @@ day_ui_receive = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_area_nanyang = yes OR = { has_variable = day_receive any_scope_state = { day_java_target = yes } } }
+		scope:ward ?= { day_manageable = yes custom_tooltip = { text = day_ui_is_nanyang_tt day_area_nanyang = yes } OR = { custom_tooltip = { text = day_ui_active_receive_tt has_variable = day_receive } any_scope_state = { day_java_target = yes } } }
 	}
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_receive = yes } } }
 }
 
-day_ui_restore = {
-	scope = country
-	saved_scopes = { ward }
-	is_valid = {
-		c:DAY ?= this
-		NOT = { has_variable = dt_pending }
-		scope:ward = { dt_eligible = yes day_can_restore = yes }
-	}
-	effect = { dt_review = yes }
-}
 
 day_ui_refresh = {
 	scope = country
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes  }
+		scope:ward ?= { day_manageable = yes  }
 	}
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_refresh = yes } } }
 }
@@ -167,7 +157,7 @@ day_ui_release = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes has_variable = day_admin }
+		scope:ward ?= { day_manageable = yes custom_tooltip = { text = day_ui_active_admin_tt has_variable = day_admin } }
 	}
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_release = yes } } }
 }
@@ -177,7 +167,7 @@ day_ui_han = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_area_india = no day_can_han = yes }
+		scope:ward ?= { day_manageable = yes custom_tooltip = { text = day_ui_is_non_india_tt day_area_india = no } custom_tooltip = { text = day_ui_han_missing day_can_han = yes } }
 	}
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_han = yes } } }
 }
@@ -187,7 +177,7 @@ day_ui_hua = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_area_india = no day_can_hua = yes }
+		scope:ward ?= { day_manageable = yes custom_tooltip = { text = day_ui_is_non_india_tt day_area_india = no } custom_tooltip = { text = day_ui_hua_missing day_can_hua = yes } }
 	}
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_hua = yes } } }
 }
@@ -197,7 +187,7 @@ day_ui_other = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_area_india = no day_can_other = yes }
+		scope:ward ?= { day_manageable = yes custom_tooltip = { text = day_ui_is_non_india_tt day_area_india = no } custom_tooltip = { text = day_ui_other_missing day_can_other = yes } }
 	}
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_other = yes } } }
 }
@@ -207,7 +197,7 @@ day_ui_size = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes }
+		scope:ward ?= { day_manageable = yes }
 	}
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_size = yes } } }
 }
@@ -226,7 +216,7 @@ day_ui_auto = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_area_nanyang = yes OR = { has_variable = day_receive any_scope_state = { day_java_target = yes } } }
+		scope:ward ?= { day_manageable = yes custom_tooltip = { text = day_ui_is_nanyang_tt day_area_nanyang = yes } OR = { custom_tooltip = { text = day_ui_active_receive_tt has_variable = day_receive } any_scope_state = { day_java_target = yes } } }
 	}
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_order_auto = yes } } }
 }
@@ -236,7 +226,7 @@ day_auto_large_on = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes has_variable = day_auto_large }
+		scope:ward ?= { day_manageable = yes has_variable = day_auto_large }
 	}
 }
 
@@ -245,127 +235,127 @@ day_auto_medium_on = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes has_variable = day_auto_medium }
+		scope:ward ?= { day_manageable = yes has_variable = day_auto_medium }
 	}
 }
 
 day_reg_rubber = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_plantation_area = yes } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes day_plantation_area = yes } }
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_rubber = yes } } }
 }
 day_reg_rubber_on = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes has_modifier = day_plantation_office } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes has_modifier = day_plantation_office } }
 }
 day_reg_plant = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_plantation_area = yes } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes day_plantation_area = yes } }
 }
 day_reg_ports = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_ocean = yes } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes day_area_ocean = yes } }
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_ports = yes } } }
 }
 day_reg_ports_on = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes has_modifier = day_charter_ports } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes has_modifier = day_charter_ports } }
 }
 day_reg_embassy = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_can_embassy = yes } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes day_can_embassy = yes } }
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_embassy = yes } } }
 }
 day_reg_ocean = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_ocean = yes } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes day_area_ocean = yes } }
 }
 day_reg_guano = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_pacific = yes } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes day_area_pacific = yes } }
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_guano = yes } } }
 }
 day_reg_guano_on = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes has_modifier = day_guano } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes has_modifier = day_guano } }
 }
 day_reg_pacific = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_pacific = yes } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes day_area_pacific = yes } }
 }
 day_reg_recruit = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_india = yes } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes day_area_india = yes } }
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_recruit = yes } } }
 }
 day_reg_recruit_on = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes has_variable = day_recruit } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes has_variable = day_recruit } }
 }
 day_reg_india = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_india = yes } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes day_area_india = yes } }
 }
 day_reg_hire = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_indian_target = yes } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes day_indian_target = yes } }
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_hire = yes } } }
 }
 day_reg_destination = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_india = no c:DAY ?= { day_has_india = yes } } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes custom_tooltip = { text = day_ui_is_non_india_tt day_area_india = no } c:DAY ?= { day_has_india = yes } } }
 }
 day_reg_council = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_can_integrate = yes } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes day_can_integrate = yes } }
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_council = yes } } }
 }
 day_reg_council_on = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes has_variable = day_integration } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes has_variable = day_integration } }
 }
 day_reg_east = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_eastern_dependency = yes } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes day_eastern_dependency = yes } }
 }
 day_reg_absorb = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_can_absorb = yes } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes day_can_absorb = yes } }
 	effect = { if = { limit = { c:DAY ?= this } scope:ward ?= { day_reg_absorb = yes } } }
 }
 day_reg_preparing = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes has_variable = day_preparation } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes has_variable = day_preparation } }
 }
 day_reg_confirm = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_can_absorb = yes } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes day_can_absorb = yes } }
 }
 day_reg_inbound = {
 	scope = country
 	saved_scopes = { ward }
-	is_valid = { c:DAY ?= this scope:ward = { day_manageable = yes day_area_india = no } }
+	is_valid = { c:DAY ?= this scope:ward ?= { day_manageable = yes custom_tooltip = { text = day_ui_is_non_india_tt day_area_india = no } } }
 }
 day_policy_host = {
 	scope = country
@@ -386,6 +376,7 @@ day_policy_toggle = {
 				remove_variable = day_special_subject_var
 			}
 			else = { set_variable = day_special_subject_var }
+			dt_sync_all = yes
 		}
 	}
 }
@@ -410,7 +401,7 @@ day_off_chart = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_atlas_pinned = no }
+		scope:ward ?= { day_manageable = yes day_atlas_pinned = no }
 	}
 }
 
@@ -1219,7 +1210,7 @@ day_pin_xja = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:XJA ?= this }
+		scope:ward ?= { day_manageable = yes c:XJA ?= this }
 	}
 }
 
@@ -1228,7 +1219,7 @@ day_pin_xjc = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:XJC ?= this }
+		scope:ward ?= { day_manageable = yes c:XJC ?= this }
 	}
 }
 
@@ -1237,7 +1228,7 @@ day_pin_xjd = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:XJD ?= this }
+		scope:ward ?= { day_manageable = yes c:XJD ?= this }
 	}
 }
 
@@ -1246,7 +1237,7 @@ day_pin_xje = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:XJE ?= this }
+		scope:ward ?= { day_manageable = yes c:XJE ?= this }
 	}
 }
 
@@ -1255,7 +1246,7 @@ day_pin_xjf = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:XJF ?= this }
+		scope:ward ?= { day_manageable = yes c:XJF ?= this }
 	}
 }
 
@@ -1264,7 +1255,25 @@ day_pin_hzn = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:HZN ?= this }
+		scope:ward ?= { day_manageable = yes c:HZN ?= this }
+	}
+}
+
+day_pin_lzh = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward ?= { day_manageable = yes c:LZH ?= this }
+	}
+}
+
+day_pin_lan = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = {
+		c:DAY ?= this
+		scope:ward ?= { day_manageable = yes c:LAN ?= this }
 	}
 }
 
@@ -1281,7 +1290,7 @@ day_list_nanyang = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_area_nanyang = yes }
+		scope:ward ?= { day_manageable = yes day_area_nanyang = yes }
 	}
 }
 
@@ -1290,7 +1299,7 @@ day_pin_hza = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:HZA ?= this }
+		scope:ward ?= { day_manageable = yes c:HZA ?= this }
 	}
 }
 
@@ -1299,7 +1308,7 @@ day_pin_bur = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:BUR ?= this }
+		scope:ward ?= { day_manageable = yes c:BUR ?= this }
 	}
 }
 
@@ -1308,7 +1317,7 @@ day_pin_sia = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:SIA ?= this }
+		scope:ward ?= { day_manageable = yes c:SIA ?= this }
 	}
 }
 
@@ -1317,7 +1326,7 @@ day_pin_cam = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:CAM ?= this }
+		scope:ward ?= { day_manageable = yes c:CAM ?= this }
 	}
 }
 
@@ -1326,7 +1335,7 @@ day_pin_dai = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:DAI ?= this }
+		scope:ward ?= { day_manageable = yes c:DAI ?= this }
 	}
 }
 
@@ -1343,7 +1352,7 @@ day_list_mainland = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_area_mainland = yes }
+		scope:ward ?= { day_manageable = yes day_area_mainland = yes }
 	}
 }
 
@@ -1352,7 +1361,7 @@ day_pin_xjs = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:XJS ?= this }
+		scope:ward ?= { day_manageable = yes c:XJS ?= this }
 	}
 }
 
@@ -1361,7 +1370,7 @@ day_pin_haw = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:HAW ?= this }
+		scope:ward ?= { day_manageable = yes c:HAW ?= this }
 	}
 }
 
@@ -1370,7 +1379,7 @@ day_pin_fji = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:FJI ?= this }
+		scope:ward ?= { day_manageable = yes c:FJI ?= this }
 	}
 }
 
@@ -1379,7 +1388,7 @@ day_pin_ply = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:PLY ?= this }
+		scope:ward ?= { day_manageable = yes c:PLY ?= this }
 	}
 }
 
@@ -1396,7 +1405,7 @@ day_list_pacific = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_area_pacific = yes }
+		scope:ward ?= { day_manageable = yes day_area_pacific = yes }
 	}
 }
 
@@ -1405,7 +1414,7 @@ day_pin_xjb = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:XJB ?= this }
+		scope:ward ?= { day_manageable = yes c:XJB ?= this }
 	}
 }
 
@@ -1414,7 +1423,7 @@ day_pin_mad = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:MAD ?= this }
+		scope:ward ?= { day_manageable = yes c:MAD ?= this }
 	}
 }
 
@@ -1431,7 +1440,7 @@ day_list_ocean = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_area_ocean = yes }
+		scope:ward ?= { day_manageable = yes day_area_ocean = yes }
 	}
 }
 
@@ -1440,7 +1449,7 @@ day_pin_tza = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:TZA ?= this }
+		scope:ward ?= { day_manageable = yes c:TZA ?= this }
 	}
 }
 
@@ -1449,7 +1458,7 @@ day_pin_tzb = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:TZB ?= this }
+		scope:ward ?= { day_manageable = yes c:TZB ?= this }
 	}
 }
 
@@ -1458,7 +1467,7 @@ day_pin_tzc = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:TZC ?= this }
+		scope:ward ?= { day_manageable = yes c:TZC ?= this }
 	}
 }
 
@@ -1467,7 +1476,7 @@ day_pin_tzd = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:TZD ?= this }
+		scope:ward ?= { day_manageable = yes c:TZD ?= this }
 	}
 }
 
@@ -1476,7 +1485,7 @@ day_pin_tze = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:TZE ?= this }
+		scope:ward ?= { day_manageable = yes c:TZE ?= this }
 	}
 }
 
@@ -1485,7 +1494,7 @@ day_pin_tzf = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:TZF ?= this }
+		scope:ward ?= { day_manageable = yes c:TZF ?= this }
 	}
 }
 
@@ -1494,7 +1503,7 @@ day_pin_hzy = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:HZY ?= this }
+		scope:ward ?= { day_manageable = yes c:HZY ?= this }
 	}
 }
 
@@ -1511,7 +1520,7 @@ day_list_india = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_area_india = yes }
+		scope:ward ?= { day_manageable = yes day_area_india = yes }
 	}
 }
 
@@ -1520,7 +1529,7 @@ day_pin_jap = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:JAP ?= this }
+		scope:ward ?= { day_manageable = yes c:JAP ?= this }
 	}
 }
 
@@ -1529,7 +1538,7 @@ day_pin_kor = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes c:KOR ?= this }
+		scope:ward ?= { day_manageable = yes c:KOR ?= this }
 	}
 }
 
@@ -1546,7 +1555,7 @@ day_list_northeast = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_area_northeast = yes }
+		scope:ward ?= { day_manageable = yes day_area_northeast = yes }
 	}
 }
 
@@ -1563,7 +1572,12 @@ day_list_other = {
 	saved_scopes = { ward }
 	is_valid = {
 		c:DAY ?= this
-		scope:ward = { day_manageable = yes day_area_other = yes }
+		scope:ward ?= { day_manageable = yes day_area_other = yes }
 	}
 }
 
+dt_policy_applies = {
+	scope = country
+	saved_scopes = { ward }
+	is_valid = { c:DAY ?= this scope:ward ?= { dt_managed = yes } }
+}

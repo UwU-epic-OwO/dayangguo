@@ -1,0 +1,14 @@
+﻿day_migrant_destination = {
+	state_unemployment_rate < 0.05
+	NOT = {
+		OR = {
+			is_mass_migration_target_for_culture = cu:han
+			state_region = { is_homeland = cu:han }
+		}
+	}
+}
+day_migrant_crossing = {
+	exists = c:CHI
+	exists = scope:migration_target_scope
+	scope:migration_target_scope ?= { owner = root day_migrant_destination = yes }
+}

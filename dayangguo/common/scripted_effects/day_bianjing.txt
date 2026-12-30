@@ -1,0 +1,48 @@
+﻿# Country scope. The state modifier belongs to pre-palace saves only.
+day_bianjing_inaugurate = {
+	if = {
+		limit = { NOT = { has_technology_researched = day_bianjing_seat } }
+		add_technology_researched = day_bianjing_seat
+	}
+	s:STATE_HENAN.region_state:DAY ?= {
+		if = {
+			limit = {
+				state_has_building_type_levels = { target = bt:bianjing_monument value >= 1 }
+				NOT = { is_production_method_active = { building_type = bianjing_monument production_method = pm_day_bianjing_capital } }
+				can_activate_production_method = { building_type = bianjing_monument production_method = pm_day_bianjing_capital }
+			}
+			activate_production_method = { building_type = bianjing_monument production_method = pm_day_bianjing_capital }
+		}
+		if = {
+			limit = {
+				has_modifier = modifier_capital_of_ten_dynasties
+				is_production_method_active = { building_type = bianjing_monument production_method = pm_day_bianjing_capital }
+			}
+			remove_modifier = modifier_capital_of_ten_dynasties
+		}
+	}
+}
+
+# State scope. Use the former state's dated modifier as the old-save marker.
+# A secondary capital or a manual capital move alone must never grant the method.
+day_bianjing_sync = {
+	if = {
+		limit = {
+			owner = { c:DAY ?= this }
+			is_capital = yes
+			has_modifier = modifier_capital_of_ten_dynasties
+			state_has_building_type_levels = { target = bt:bianjing_monument value >= 1 }
+		}
+		owner = { day_bianjing_inaugurate = yes }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				is_capital = no
+				NOT = { c:DAY ?= owner }
+			}
+			is_production_method_active = { building_type = bianjing_monument production_method = pm_day_bianjing_capital }
+		}
+		activate_production_method = { building_type = bianjing_monument production_method = pm_default_building_bianjing }
+	}
+}

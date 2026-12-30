@@ -34,49 +34,40 @@
 		create_country = { origin = scope:day_origin tag = XJA state = scope:day_seat }
 		if = {
 			limit = { exists = c:XJA }
-			create_diplomatic_pact = { country = c:XJA type = colony }
+			dt_found = { WARD = c:XJA TIER = low }
 			if = {
 				limit = { c:XJA = { day_manageable = yes } }
 				s:STATE_WEST_BORNEO = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJA }
 					}
 				}
 				s:STATE_EAST_BORNEO = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJA }
 					}
 				}
 				s:STATE_NORTH_BORNEO = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJA }
 					}
 				}
 				c:XJA = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -120,49 +111,40 @@ day_found_xjc = {
 		create_country = { origin = scope:day_origin tag = XJC state = scope:day_seat }
 		if = {
 			limit = { exists = c:XJC }
-			create_diplomatic_pact = { country = c:XJC type = colony }
+			dt_found = { WARD = c:XJC TIER = low }
 			if = {
 				limit = { c:XJC = { day_manageable = yes } }
 				s:STATE_LUZON = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJC ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJC = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJC }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJC } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJC = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJC }
 					}
 				}
 				s:STATE_VISAYAS = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJC ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJC = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJC }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJC } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJC = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJC }
 					}
 				}
 				s:STATE_MINDANAO = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJC ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJC = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJC }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJC } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJC = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJC }
 					}
 				}
 				c:XJC = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -206,49 +188,40 @@ day_found_xjd = {
 		create_country = { origin = scope:day_origin tag = XJD state = scope:day_seat }
 		if = {
 			limit = { exists = c:XJD }
-			create_diplomatic_pact = { country = c:XJD type = colony }
+			dt_found = { WARD = c:XJD TIER = low }
 			if = {
 				limit = { c:XJD = { day_manageable = yes } }
 				s:STATE_CELEBES = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJD ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJD = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJD }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJD } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJD = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJD }
 					}
 				}
 				s:STATE_MOLUCCAS = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJD ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJD = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJD }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJD } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJD = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJD }
 					}
 				}
 				s:STATE_SUNDA_ISLANDS = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJD ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJD = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJD }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJD } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJD = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJD }
 					}
 				}
 				c:XJD = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -292,49 +265,40 @@ day_found_xje = {
 		create_country = { origin = scope:day_origin tag = XJE state = scope:day_seat }
 		if = {
 			limit = { exists = c:XJE }
-			create_diplomatic_pact = { country = c:XJE type = colony }
+			dt_found = { WARD = c:XJE TIER = low }
 			if = {
 				limit = { c:XJE = { day_manageable = yes } }
 				s:STATE_WEST_JAVA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJE ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJE = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJE }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJE } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJE = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJE }
 					}
 				}
 				s:STATE_EAST_JAVA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJE ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJE = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJE }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJE } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJE = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJE }
 					}
 				}
 				s:STATE_CENTRAL_JAVA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJE ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJE = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJE }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJE } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJE = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJE }
 					}
 				}
 				c:XJE = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -378,49 +342,40 @@ day_found_xjf = {
 		create_country = { origin = scope:day_origin tag = XJF state = scope:day_seat }
 		if = {
 			limit = { exists = c:XJF }
-			create_diplomatic_pact = { country = c:XJF type = colony }
+			dt_found = { WARD = c:XJF TIER = low }
 			if = {
 				limit = { c:XJF = { day_manageable = yes } }
 				s:STATE_NORTH_SUMATRA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJF ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJF = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJF }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJF } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJF = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJF }
 					}
 				}
 				s:STATE_SOUTH_SUMATRA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJF ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJF = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJF }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJF } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJF = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJF }
 					}
 				}
 				s:STATE_ACEH = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJF ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJF = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJF }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJF } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJF = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJF }
 					}
 				}
 				c:XJF = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -584,217 +539,172 @@ day_found_hzn = {
 		create_country = { origin = scope:day_origin tag = HZN state = scope:day_seat }
 		if = {
 			limit = { exists = c:HZN }
-			create_diplomatic_pact = { country = c:HZN type = dominion }
+			dt_found = { WARD = c:HZN TIER = high }
 			if = {
 				limit = { c:HZN = { day_manageable = yes } }
 				s:STATE_WEST_BORNEO = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				s:STATE_EAST_BORNEO = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				s:STATE_NORTH_BORNEO = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				s:STATE_LUZON = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				s:STATE_VISAYAS = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				s:STATE_MINDANAO = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				s:STATE_CELEBES = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				s:STATE_MOLUCCAS = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				s:STATE_SUNDA_ISLANDS = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				s:STATE_WEST_JAVA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				s:STATE_EAST_JAVA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				s:STATE_CENTRAL_JAVA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				s:STATE_NORTH_SUMATRA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				s:STATE_SOUTH_SUMATRA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				s:STATE_ACEH = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZN ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZN = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZN }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZN } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZN = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZN }
 					}
 				}
 				c:HZN = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -958,217 +868,172 @@ day_found_hza = {
 		create_country = { origin = scope:day_origin tag = HZA state = scope:day_seat }
 		if = {
 			limit = { exists = c:HZA }
-			create_diplomatic_pact = { country = c:HZA type = dominion }
+			dt_found = { WARD = c:HZA TIER = high }
 			if = {
 				limit = { c:HZA = { day_manageable = yes } }
 				s:STATE_CAMBODIA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				s:STATE_MEKONG = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				s:STATE_TONKIN = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				s:STATE_ANNAM = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				s:STATE_LAOS = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				s:STATE_CHIANG_MAI = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				s:STATE_NAKHON_RATCHASIMA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				s:STATE_MALAYA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				s:STATE_TENASSERIM = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				s:STATE_BANGKOK = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				s:STATE_KACHIN = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				s:STATE_SHAN_STATES = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				s:STATE_MANDALAY = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				s:STATE_PEGU = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				s:STATE_ARAKAN = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZA }
 					}
 				}
 				c:HZA = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -1292,161 +1157,128 @@ day_found_xjs = {
 		create_country = { origin = scope:day_origin tag = XJS state = scope:day_seat }
 		if = {
 			limit = { exists = c:XJS }
-			create_diplomatic_pact = { country = c:XJS type = colony }
+			dt_found = { WARD = c:XJS TIER = low }
 			if = {
 				limit = { c:XJS = { day_manageable = yes } }
 				s:STATE_HAWAIIAN_ISLANDS = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJS = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJS }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJS } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJS = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJS }
 					}
 				}
 				s:STATE_WEST_MICRONESIA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJS = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJS }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJS } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJS = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJS }
 					}
 				}
 				s:STATE_EAST_MICRONESIA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJS = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJS }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJS } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJS = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJS }
 					}
 				}
 				s:STATE_SOLOMON_ISLANDS = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJS = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJS }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJS } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJS = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJS }
 					}
 				}
 				s:STATE_BOUGAINVILLE = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJS = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJS }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJS } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJS = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJS }
 					}
 				}
 				s:STATE_TONGA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJS = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJS }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJS } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJS = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJS }
 					}
 				}
 				s:STATE_TAHITI = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJS = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJS }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJS } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJS = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJS }
 					}
 				}
 				s:STATE_KANAK = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJS = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJS }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJS } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJS = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJS }
 					}
 				}
 				s:STATE_FIJI = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJS = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJS }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJS } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJS = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJS }
 					}
 				}
 				s:STATE_VANUATU = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJS = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJS }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJS } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJS = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJS }
 					}
 				}
 				s:STATE_NAURU = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJS ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJS = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJS }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJS } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJS = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJS }
 					}
 				}
 				c:XJS = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -1510,77 +1342,62 @@ day_found_xjb = {
 		create_country = { origin = scope:day_origin tag = XJB state = scope:day_seat }
 		if = {
 			limit = { exists = c:XJB }
-			create_diplomatic_pact = { country = c:XJB type = colony }
+			dt_found = { WARD = c:XJB TIER = low }
 			if = {
 				limit = { c:XJB = { day_manageable = yes } }
 				s:STATE_CEYLON = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJB ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJB = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJB }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJB } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJB = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJB }
 					}
 				}
 				s:STATE_SOUTH_MADAGASCAR = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJB ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJB = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJB }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJB } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJB = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJB }
 					}
 				}
 				s:STATE_NORTH_MADAGASCAR = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJB ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJB = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJB }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJB } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJB = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJB }
 					}
 				}
 				s:STATE_INDIAN_OCEAN_TERRITORY = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJB ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJB = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJB }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJB } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJB = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJB }
 					}
 				}
 				s:STATE_SINAI = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:XJB ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:XJB = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:XJB }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:XJB } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:XJB = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:XJB }
 					}
 				}
 				c:XJB = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -1614,35 +1431,29 @@ day_found_tza = {
 		create_country = { origin = scope:day_origin tag = TZA state = scope:day_seat }
 		if = {
 			limit = { exists = c:TZA }
-			create_diplomatic_pact = { country = c:TZA type = colony }
+			dt_found = { WARD = c:TZA TIER = low }
 			if = {
 				limit = { c:TZA = { day_manageable = yes } }
 				s:STATE_MADRAS = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZA }
 					}
 				}
 				s:STATE_TRAVANCORE = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZA ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZA = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZA }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZA } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZA = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZA }
 					}
 				}
 				c:TZA = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -1706,77 +1517,62 @@ day_found_tzb = {
 		create_country = { origin = scope:day_origin tag = TZB state = scope:day_seat }
 		if = {
 			limit = { exists = c:TZB }
-			create_diplomatic_pact = { country = c:TZB type = colony }
+			dt_found = { WARD = c:TZB TIER = low }
 			if = {
 				limit = { c:TZB = { day_manageable = yes } }
 				s:STATE_WEST_BENGAL = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZB ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZB = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZB }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZB } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZB = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZB }
 					}
 				}
 				s:STATE_EAST_BENGAL = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZB ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZB = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZB }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZB } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZB = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZB }
 					}
 				}
 				s:STATE_BIHAR = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZB ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZB = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZB }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZB } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZB = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZB }
 					}
 				}
 				s:STATE_ORISSA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZB ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZB = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZB }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZB } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZB = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZB }
 					}
 				}
 				s:STATE_ASSAM = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZB ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZB = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZB }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZB } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZB = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZB }
 					}
 				}
 				c:TZB = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -1820,49 +1616,40 @@ day_found_tzc = {
 		create_country = { origin = scope:day_origin tag = TZC state = scope:day_seat }
 		if = {
 			limit = { exists = c:TZC }
-			create_diplomatic_pact = { country = c:TZC type = colony }
+			dt_found = { WARD = c:TZC TIER = low }
 			if = {
 				limit = { c:TZC = { day_manageable = yes } }
 				s:STATE_RAJPUTANA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZC ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZC = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZC }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZC } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZC = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZC }
 					}
 				}
 				s:STATE_GUJARAT = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZC ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZC = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZC }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZC } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZC = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZC }
 					}
 				}
 				s:STATE_MALWA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZC ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZC = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZC }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZC } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZC = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZC }
 					}
 				}
 				c:TZC = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -1936,91 +1723,73 @@ day_found_tzd = {
 		create_country = { origin = scope:day_origin tag = TZD state = scope:day_seat }
 		if = {
 			limit = { exists = c:TZD }
-			create_diplomatic_pact = { country = c:TZD type = colony }
+			dt_found = { WARD = c:TZD TIER = low }
 			if = {
 				limit = { c:TZD = { day_manageable = yes } }
 				s:STATE_CENTRAL_PROVINCES = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZD ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZD = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZD }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZD } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZD = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZD }
 					}
 				}
 				s:STATE_BOMBAY = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZD ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZD = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZD }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZD } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZD = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZD }
 					}
 				}
 				s:STATE_HYDERABAD = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZD ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZD = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZD }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZD } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZD = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZD }
 					}
 				}
 				s:STATE_MYSORE = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZD ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZD = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZD }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZD } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZD = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZD }
 					}
 				}
 				s:STATE_KURNOOL = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZD ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZD = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZD }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZD } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZD = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZD }
 					}
 				}
 				s:STATE_CIRCARS = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZD ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZD = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZD }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZD } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZD = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZD }
 					}
 				}
 				c:TZD = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -2094,91 +1863,73 @@ day_found_tze = {
 		create_country = { origin = scope:day_origin tag = TZE state = scope:day_seat }
 		if = {
 			limit = { exists = c:TZE }
-			create_diplomatic_pact = { country = c:TZE type = colony }
+			dt_found = { WARD = c:TZE TIER = low }
 			if = {
 				limit = { c:TZE = { day_manageable = yes } }
 				s:STATE_SINDH = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZE ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZE = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZE }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZE } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZE = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZE }
 					}
 				}
 				s:STATE_PUNJAB = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZE ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZE = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZE }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZE } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZE = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZE }
 					}
 				}
 				s:STATE_HILL_PUNJAB = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZE ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZE = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZE }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZE } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZE = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZE }
 					}
 				}
 				s:STATE_PASHTUNISTAN = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZE ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZE = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZE }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZE } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZE = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZE }
 					}
 				}
 				s:STATE_QUETTA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZE ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZE = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZE }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZE } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZE = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZE }
 					}
 				}
 				s:STATE_BALUCHISTAN = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZE ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZE = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZE }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZE } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZE = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZE }
 					}
 				}
 				c:TZE = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -2232,63 +1983,51 @@ day_found_tzf = {
 		create_country = { origin = scope:day_origin tag = TZF state = scope:day_seat }
 		if = {
 			limit = { exists = c:TZF }
-			create_diplomatic_pact = { country = c:TZF type = colony }
+			dt_found = { WARD = c:TZF TIER = low }
 			if = {
 				limit = { c:TZF = { day_manageable = yes } }
 				s:STATE_DELHI = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZF ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZF = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZF }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZF } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZF = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZF }
 					}
 				}
 				s:STATE_AGRA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZF ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZF = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZF }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZF } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZF = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZF }
 					}
 				}
 				s:STATE_AWADH = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZF ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZF = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZF }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZF } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZF = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZF }
 					}
 				}
 				s:STATE_BUNDELKHAND = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:TZF ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:TZF = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:TZF }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:TZF } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:TZF = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:TZF }
 					}
 				}
 				c:TZF = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }
@@ -2562,371 +2301,293 @@ day_found_hzy = {
 		create_country = { origin = scope:day_origin tag = HZY state = scope:day_seat }
 		if = {
 			limit = { exists = c:HZY }
-			create_diplomatic_pact = { country = c:HZY type = dominion }
+			dt_found = { WARD = c:HZY TIER = high }
 			if = {
 				limit = { c:HZY = { day_manageable = yes } }
 				s:STATE_MADRAS = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_TRAVANCORE = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_WEST_BENGAL = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_EAST_BENGAL = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_BIHAR = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_ORISSA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_ASSAM = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_RAJPUTANA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_GUJARAT = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_MALWA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_CENTRAL_PROVINCES = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_BOMBAY = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_HYDERABAD = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_MYSORE = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_KURNOOL = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_CIRCARS = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_SINDH = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_PUNJAB = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_HILL_PUNJAB = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_PASHTUNISTAN = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_QUETTA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_BALUCHISTAN = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_DELHI = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_AGRA = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_AWADH = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				s:STATE_BUNDELKHAND = {
-					if = {
-						limit = { day_found_region = yes }
-						every_scope_state = {
-							limit = { NOT = { c:HZY ?= owner } day_found_land = yes }
-							if = {
-								limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
-								owner = { save_scope_as = day_last_donor }
-								c:HZY = { annex = scope:day_last_donor }
-							}
-							else = { set_state_owner = c:HZY }
+					every_scope_state = {
+						limit = { day_handover_land = { TO = c:HZY } }
+						if = {
+							limit = { owner = { day_manageable = yes any_scope_state = { count = 1 } } }
+							owner = { save_scope_as = day_last_donor }
+							c:HZY = { annex = scope:day_last_donor }
 						}
+						else = { set_state_owner = c:HZY }
 					}
 				}
 				c:HZY = { DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes }

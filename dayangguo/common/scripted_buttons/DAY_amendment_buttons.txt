@@ -72,7 +72,7 @@ je_amendment_juntianzhi_button = {
 	desc = je_amendment_juntianzhi_button_desc
 	visible = { active_law:lawgroup_land_reform ?= { NOT = { has_amendment = amendment_type:amendment_juntianzhi } } }
 	possible = {
-		NOT = { has_variable = day_jt_pending }
+		custom_tooltip = { text = day_ui_jt_tt NOT = { has_variable = day_jt_pending } }
 		OR = {
 			has_law = law_type:law_peasant_proprietorship
 			has_law = law_type:law_homesteading

@@ -8,48 +8,35 @@ day_debates.1 = {
 	title = day_debates.1.t
 	desc = { first_valid = {
 		triggered_desc = { trigger = { ig:ig_trade_unions ?= { has_modifier = modifier_ditched_marx } } desc = day_debates.1.d0 }
-		triggered_desc = { trigger = { ig:ig_trade_unions ?= { has_modifier = modifier_promoted_marx } } desc = day_debates.1.d1 }
-		triggered_desc = { trigger = { ig:ig_trade_unions ?= { has_modifier = modifier_supported_marx } } desc = day_debates.1.d2 }
-		triggered_desc = { trigger = { has_variable = db_abroad } desc = day_debates.1.d3 }
+		triggered_desc = { trigger = { ig:ig_trade_unions ?= { has_modifier = modifier_supported_marx } } desc = day_debates.1.d1 }
+		triggered_desc = { trigger = { ig:ig_trade_unions ?= { has_modifier = modifier_promoted_marx } } desc = day_debates.1.d2 }
 		triggered_desc = { desc = day_debates.1.d }
 	} }
-	flavor = day_debates.1.f
+	flavor = { first_valid = {
+		triggered_desc = { trigger = { active_law:lawgroup_land_reform ?= { has_amendment = amendment_type:amendment_juntianzhi } } desc = day_debates.1.f0 }
+		triggered_desc = { desc = day_debates.1.f }
+	} }
 	event_image = { video = "day_hz_press" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this NOT = { has_variable = db_book } has_global_variable = marx_happened }
-	cooldown = { days = never_fire_again_modifier_time }
+	trigger = { c:DAY ?= this NOT = { has_variable = db_book } db_printable = yes }
 	option = {
 		name = day_debates.1.a
 		default_option = yes
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_book value = 1 } set_variable = { name = db_type_wait days = 90 }
-		}
-		ig:ig_rural_folk ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
-		ig:ig_rural_folk ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+		ig:ig_rural_folk ?= { add_modifier = { name = db_power months = 36 } } ig:ig_trade_unions ?= { add_modifier = { name = db_dissent months = 36 } }
+		hidden_effect = { set_variable = { name = db_book value = 1 } post_notification = db_note_day_debates_1_a }
 	}
 	option = {
 		name = day_debates.1.b
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_book value = 2 } set_variable = { name = db_type_wait days = 90 }
-		}
-		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } }
-		ig:ig_trade_unions ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+		ig:ig_rural_folk ?= { add_modifier = { name = db_favor months = 24 } } ig:ig_trade_unions ?= { add_modifier = { name = db_favor months = 24 } } add_treasury = { value = tax_income multiply = -0.5 }
+		hidden_effect = { set_variable = { name = db_book value = 2 } post_notification = db_note_day_debates_1_b }
 	}
 	option = {
 		name = day_debates.1.c
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_book value = 3 } set_variable = { name = db_type_wait days = 90 }
-		}
-		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
-		ig:ig_intelligentsia ?= { add_modifier = { name = rf_outreach months = 24 } }
+		s:STATE_XUNXI.region_state:DAY ?= { add_modifier = { name = db_school months = 36 } } ig:ig_intelligentsia ?= { add_modifier = { name = db_favor months = 24 } }
+		hidden_effect = { set_variable = { name = db_book value = 3 } post_notification = db_note_day_debates_1_c }
 	}
+	after = { if = { limit = { has_variable = db_busy } remove_variable = db_busy } set_variable = { name = db_gap days = 120 } }
 }
 
 day_debates.2 = {
@@ -67,17 +54,13 @@ day_debates.2 = {
 	event_image = { video = "day_hz_guild" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this NOT = { has_variable = db_edition }  }
-	cooldown = { days = never_fire_again_modifier_time }
+	trigger = { c:DAY ?= this NOT = { has_variable = db_edition } has_variable = db_book }
 	option = {
 		name = day_debates.2.a
 		default_option = yes
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = db_edition
-		}
+		hidden_effect = { set_variable = { name = db_edition value = 1 } post_notification = db_note_day_debates_2_a }
 	}
+	after = { if = { limit = { has_variable = db_busy } remove_variable = db_busy } set_variable = { name = db_gap days = 120 } }
 }
 
 day_debates.3 = {
@@ -94,29 +77,19 @@ day_debates.3 = {
 	event_image = { video = "day_hz_press" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this NOT = { has_variable = db_editor }  }
-	cooldown = { days = never_fire_again_modifier_time }
+	trigger = { c:DAY ?= this NOT = { has_variable = db_editor } db_newspaper = yes }
 	option = {
 		name = day_debates.3.a
 		default_option = yes
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_editor value = 1 } set_variable = { name = db_strike_wait days = 365 }
-		}
-		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } }
-		ig:ig_trade_unions ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_power months = 36 } } custom_tooltip = db_correspondents_tt
+		hidden_effect = { set_variable = { name = db_editor value = 1 } post_notification = db_note_day_debates_3_a }
 	}
 	option = {
 		name = day_debates.3.b
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_editor value = 2 } set_variable = { name = db_strike_wait days = 365 }
-		}
-		custom_tooltip = db_mandate_tt
-		ig:ig_intelligentsia ?= { add_modifier = { name = rf_outreach months = 24 } }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } } custom_tooltip = db_mandate_tt
+		hidden_effect = { set_variable = { name = db_editor value = 2 } post_notification = db_note_day_debates_3_b }
 	}
+	after = { if = { limit = { has_variable = db_busy } remove_variable = db_busy } set_variable = { name = db_gap days = 120 } }
 }
 
 day_debates.4 = {
@@ -133,29 +106,19 @@ day_debates.4 = {
 	event_image = { video = "asia_union_leader" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this NOT = { has_variable = db_strike }  }
-	cooldown = { days = never_fire_again_modifier_time }
+	trigger = { c:DAY ?= this NOT = { has_variable = db_strike } db_night_shift = yes }
 	option = {
 		name = day_debates.4.a
 		default_option = yes
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = db_strike
-		}
-		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } }
-		ig:ig_trade_unions ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+		s:STATE_XUNXI.region_state:DAY ?= { add_loyalists_in_state = { value = 0.05 pop_type = laborers } } ig:ig_trade_unions ?= { add_modifier = { name = db_favor months = 24 } } add_treasury = { value = tax_income multiply = -0.5 }
+		hidden_effect = { set_variable = { name = db_strike value = 1 } post_notification = db_note_day_debates_4_a }
 	}
 	option = {
 		name = day_debates.4.b
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = db_strike
-		}
-		ig:ig_industrialists ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } }
-		ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
+		if = { limit = { any_political_movement = { is_political_movement_type = movement_labor } } random_political_movement = { limit = { is_political_movement_type = movement_labor } add_modifier = { name = db_night months = 24 } } } else_if = { limit = { any_political_movement = { OR = { is_political_movement_type = movement_labor is_political_movement_type = movement_socialist is_political_movement_type = movement_communist is_political_movement_type = movement_anarchist } } } random_political_movement = { limit = { OR = { is_political_movement_type = movement_labor is_political_movement_type = movement_socialist is_political_movement_type = movement_communist is_political_movement_type = movement_anarchist } } add_modifier = { name = db_night months = 24 } } }
+		hidden_effect = { set_variable = { name = db_strike value = 2 } post_notification = db_note_day_debates_4_b }
 	}
+	after = { if = { limit = { has_variable = db_busy } remove_variable = db_busy } set_variable = { name = db_gap days = 120 } }
 }
 
 day_debates.5 = {
@@ -169,78 +132,49 @@ day_debates.5 = {
 	event_image = { video = "day_hz_guild" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this NOT = { has_variable = db_speaker } has_variable = db_editor var:db_editor = 2 }
-	cooldown = { days = never_fire_again_modifier_time }
+	trigger = { c:DAY ?= this NOT = { has_variable = db_speaker } db_rostrum = yes }
 	option = {
 		name = day_debates.5.a
 		trigger = { db_rostrum = yes }
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = db_speaker
+		if = {
+			limit = { db_rostrum = yes }
+			create_character = { template = day_shen_yan_qiu_character_template }
+			hidden_effect = { set_variable = { name = db_speaker value = 1 } post_notification = db_note_day_debates_5_a }
 		}
-		create_character = { template = day_shen_yan_qiu_character_template }
-		ig:ig_trade_unions ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } }
 	}
 	option = {
 		name = day_debates.5.b
 		default_option = yes
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = db_speaker
-		}
-		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } }
-		ig:ig_intelligentsia ?= { add_modifier = { name = rf_outreach months = 24 } }
+		ig:ig_trade_unions ?= { add_modifier = { name = db_press months = 36 } } ig:ig_intelligentsia ?= { add_modifier = { name = db_favor months = 36 } }
+		hidden_effect = { set_variable = { name = db_speaker value = 2 } post_notification = db_note_day_debates_5_b }
 	}
+	after = { if = { limit = { has_variable = db_busy } remove_variable = db_busy } set_variable = { name = db_gap days = 120 } }
 }
 
-day_debates.9 = {
+day_debates.6 = {
 	type = country_event
 	placement = root.capital
 	duration = 3
-	gui_window = day_act_1
-	title = day_debates.9.t
-	desc = day_debates.9.d
-	flavor = day_debates.9.f
-	event_image = { video = "day_hz_assembly" }
+	gui_window = day_act_2
+	title = day_debates.6.t
+	desc = day_debates.6.d
+	flavor = day_debates.6.f
+	event_image = { video = "day_hz_press" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this NOT = { has_variable = db_refuge }  }
-	cooldown = { days = never_fire_again_modifier_time }
+	trigger = { c:DAY ?= this NOT = { has_variable = db_speaker } db_correspondence = yes }
 	option = {
-		name = day_debates.9.a
+		name = day_debates.6.a
 		default_option = yes
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = db_refuge
-		}
+		ig:ig_trade_unions ?= { add_modifier = { name = db_news months = 60 } } s:STATE_XUNXI.region_state:DAY ?= { add_modifier = { name = db_postage months = 60 } }
+		hidden_effect = { set_variable = { name = db_speaker value = 1 } post_notification = db_note_day_debates_6_a }
 	}
-}
-
-day_debates.10 = {
-	type = country_event
-	placement = root.capital
-	duration = 3
-	gui_window = day_act_1
-	title = day_debates.10.t
-	desc = day_debates.10.d
-	flavor = day_debates.10.f
-	event_image = { video = "day_hz_registry" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this NOT = { has_variable = db_docket } db_can_hear = yes }
-	cooldown = { days = never_fire_again_modifier_time }
 	option = {
-		name = day_debates.10.a
-		default_option = yes
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = db_docket
-		}
+		name = day_debates.6.b
+		s:STATE_XUNXI.region_state:DAY ?= { add_loyalists_in_state = { value = 0.05 pop_type = laborers } } ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 36 } }
+		hidden_effect = { set_variable = { name = db_speaker value = 2 } post_notification = db_note_day_debates_6_b }
 	}
+	after = { if = { limit = { has_variable = db_busy } remove_variable = db_busy } set_variable = { name = db_gap days = 120 } }
 }
 
 day_debates.11 = {
@@ -250,40 +184,32 @@ day_debates.11 = {
 	gui_window = day_act_3
 	title = day_debates.11.t
 	desc = day_debates.11.d
-	flavor = day_debates.11.f
+	flavor = { first_valid = {
+		triggered_desc = { trigger = { capital = { state_region = s:STATE_HENAN } } desc = day_debates.11.f0 }
+		triggered_desc = { trigger = { day_place_resident = yes } desc = day_debates.11.f1 }
+		triggered_desc = { desc = day_debates.11.f }
+	} }
 	event_image = { video = "day_hz_assembly" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this has_variable = db_docket db_can_hear = yes }
-	cooldown = { days = never_fire_again_modifier_time }
+	trigger = { c:DAY ?= this NOT = { has_variable = db_heard } db_two_shores = yes country_has_voting_franchise = yes }
 	option = {
 		name = day_debates.11.a
 		default_option = yes
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_ruling value = 11 } set_variable = { name = db_return_wait days = 180 }
-		}
-		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_landowners ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
+		add_modifier = { name = db_roll months = 60 } every_scope_state = { limit = { is_treaty_port = no is_in_geographic_region = geographic_region_zhourao_region } add_modifier = { name = db_levy months = 60 } }
+		hidden_effect = { set_variable = { name = db_heard value = 1 } set_variable = { name = db_heard_case value = 11 } post_notification = db_note_day_debates_11_a }
 	}
 	option = {
 		name = day_debates.11.b
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_ruling value = 12 } set_variable = { name = db_return_wait days = 180 }
-		}
-		ig:ig_landowners ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_landowners ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
+		every_scope_state = { limit = { is_treaty_port = no is_in_geographic_region = geographic_region_zhourao_region } add_loyalists_in_state = { value = 0.05 pop_type = farmers } } every_scope_state = { limit = { is_treaty_port = no is_in_geographic_region = geographic_region_day_zhongguo is_incorporated = yes } add_radicals_in_state = { value = 0.03  } }
+		hidden_effect = { set_variable = { name = db_heard value = 2 } set_variable = { name = db_heard_case value = 11 } post_notification = db_note_day_debates_11_b }
 	}
 	option = {
 		name = day_debates.11.c
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_ruling value = 13 } set_variable = { name = db_return_wait days = 180 }
-		}
-		ig:ig_rural_folk ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_rural_folk ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
+		add_modifier = { name = db_houses months = 60 }
+		hidden_effect = { set_variable = { name = db_heard value = 3 } set_variable = { name = db_heard_case value = 11 } post_notification = db_note_day_debates_11_c }
 	}
+	after = { if = { limit = { has_variable = db_hearing_pending } remove_variable = db_hearing_pending } }
 }
 
 day_debates.12 = {
@@ -292,32 +218,28 @@ day_debates.12 = {
 	duration = 3
 	gui_window = day_act_2
 	title = day_debates.12.t
-	desc = day_debates.12.d
+	desc = { first_valid = {
+		triggered_desc = { trigger = { capital = { state_region = s:STATE_HENAN } } desc = day_debates.12.d0 }
+		triggered_desc = { trigger = { day_place_resident = yes } desc = day_debates.12.d1 }
+		triggered_desc = { desc = day_debates.12.d }
+	} }
 	flavor = day_debates.12.f
 	event_image = { video = "day_hz_court" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this has_variable = db_docket db_can_hear = yes }
-	cooldown = { days = never_fire_again_modifier_time }
+	trigger = { c:DAY ?= this NOT = { has_variable = db_heard } db_two_shores = yes country_has_voting_franchise = no db_crown = yes }
 	option = {
 		name = day_debates.12.a
 		default_option = yes
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_ruling value = 21 } set_variable = { name = db_return_wait days = 180 }
-		}
-		ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
+		if = { limit = { capital = { state_region = s:STATE_HENAN } } every_scope_state = { limit = { is_treaty_port = no is_in_geographic_region = geographic_region_zhourao_region } add_modifier = { name = db_seal months = 120 } } } else = { every_scope_state = { limit = { is_treaty_port = no is_in_geographic_region = geographic_region_day_zhongguo } add_modifier = { name = db_seal months = 120 } } }
+		hidden_effect = { set_variable = { name = db_heard value = 1 } set_variable = { name = db_heard_case value = 12 } post_notification = db_note_day_debates_12_a }
 	}
 	option = {
 		name = day_debates.12.b
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_ruling value = 22 } set_variable = { name = db_return_wait days = 180 }
-		}
-		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
+		if = { limit = { capital = { state_region = s:STATE_HENAN } } every_scope_state = { limit = { is_treaty_port = no is_in_geographic_region = geographic_region_zhourao_region } add_modifier = { name = db_sign months = 120 } } } else = { every_scope_state = { limit = { is_treaty_port = no is_in_geographic_region = geographic_region_day_zhongguo } add_modifier = { name = db_sign months = 120 } } } add_modifier = { name = db_review months = 120 }
+		hidden_effect = { set_variable = { name = db_heard value = 2 } set_variable = { name = db_heard_case value = 12 } post_notification = db_note_day_debates_12_b }
 	}
+	after = { if = { limit = { has_variable = db_hearing_pending } remove_variable = db_hearing_pending } }
 }
 
 day_debates.13 = {
@@ -329,29 +251,21 @@ day_debates.13 = {
 	desc = day_debates.13.d
 	flavor = day_debates.13.f
 	event_image = { video = "day_hz_quay" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this has_variable = db_docket db_can_hear = yes }
-	cooldown = { days = never_fire_again_modifier_time }
+	trigger = { c:DAY ?= this NOT = { has_variable = db_demobilized } db_military_case = yes }
 	option = {
 		name = day_debates.13.a
 		default_option = yes
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_ruling value = 31 } set_variable = { name = db_return_wait days = 180 }
-		}
-		ig:ig_rural_folk ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_rural_folk ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
+		add_modifier = { name = db_civil months = 60 } every_scope_state = { limit = { is_treaty_port = no is_in_geographic_region = geographic_region_day_zhongguo is_coastal = yes } add_modifier = { name = db_road months = 60 } }
+		hidden_effect = { set_variable = { name = db_demobilized value = 1 } post_notification = db_note_day_debates_13_a }
 	}
 	option = {
 		name = day_debates.13.b
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_ruling value = 32 } set_variable = { name = db_return_wait days = 180 }
-		}
-		ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_rural_folk ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
+		add_modifier = { name = db_zone months = 60 } every_scope_state = { limit = { is_treaty_port = no is_in_geographic_region = geographic_region_day_zhongguo is_coastal = yes } add_modifier = { name = db_port months = 60 } }
+		hidden_effect = { set_variable = { name = db_demobilized value = 2 } post_notification = db_note_day_debates_13_b }
 	}
+	after = { if = { limit = { has_variable = db_garrison_pending } remove_variable = db_garrison_pending } }
 }
 
 day_debates.14 = {
@@ -360,142 +274,26 @@ day_debates.14 = {
 	duration = 3
 	gui_window = day_act_2
 	title = day_debates.14.t
-	desc = day_debates.14.d
+	desc = { first_valid = {
+		triggered_desc = { trigger = { capital = { state_region = s:STATE_HENAN } } desc = day_debates.14.d0 }
+		triggered_desc = { trigger = { day_place_resident = yes } desc = day_debates.14.d1 }
+		triggered_desc = { desc = day_debates.14.d }
+	} }
 	flavor = day_debates.14.f
-	event_image = { video = "day_hz_guild" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this has_variable = db_docket db_can_hear = yes }
-	cooldown = { days = never_fire_again_modifier_time }
+	trigger = { c:DAY ?= this NOT = { has_variable = db_heard } db_two_shores = yes country_has_voting_franchise = no db_crown = no }
 	option = {
 		name = day_debates.14.a
 		default_option = yes
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_ruling value = 41 } set_variable = { name = db_return_wait days = 180 }
-		}
-		ig:ig_trade_unions ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_trade_unions ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
+		if = { limit = { capital = { state_region = s:STATE_HENAN } } every_scope_state = { limit = { is_treaty_port = no is_in_geographic_region = geographic_region_zhourao_region } add_modifier = { name = db_seal months = 120 } } } else = { every_scope_state = { limit = { is_treaty_port = no is_in_geographic_region = geographic_region_day_zhongguo } add_modifier = { name = db_seal months = 120 } } }
+		hidden_effect = { set_variable = { name = db_heard value = 1 } set_variable = { name = db_heard_case value = 14 } post_notification = db_note_day_debates_14_a }
 	}
 	option = {
 		name = day_debates.14.b
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_ruling value = 42 } set_variable = { name = db_return_wait days = 180 }
-		}
-		ig:ig_rural_folk ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_trade_unions ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_rural_folk ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
+		if = { limit = { capital = { state_region = s:STATE_HENAN } } every_scope_state = { limit = { is_treaty_port = no is_in_geographic_region = geographic_region_zhourao_region } add_modifier = { name = db_sign months = 120 } } } else = { every_scope_state = { limit = { is_treaty_port = no is_in_geographic_region = geographic_region_day_zhongguo } add_modifier = { name = db_sign months = 120 } } } add_modifier = { name = db_review months = 120 }
+		hidden_effect = { set_variable = { name = db_heard value = 2 } set_variable = { name = db_heard_case value = 14 } post_notification = db_note_day_debates_14_b }
 	}
-}
-
-day_debates.15 = {
-	type = country_event
-	placement = root.capital
-	duration = 3
-	gui_window = day_act_2
-	title = day_debates.15.t
-	desc = day_debates.15.d
-	flavor = day_debates.15.f
-	event_image = { video = "day_hz_council" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this has_variable = db_docket db_can_hear = yes }
-	cooldown = { days = never_fire_again_modifier_time }
-	option = {
-		name = day_debates.15.a
-		default_option = yes
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_ruling value = 51 } set_variable = { name = db_return_wait days = 180 }
-		}
-		ig:ig_industrialists ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
-	}
-	option = {
-		name = day_debates.15.b
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_ruling value = 52 } set_variable = { name = db_return_wait days = 180 }
-		}
-		ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_industrialists ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
-	}
-}
-
-day_debates.16 = {
-	type = country_event
-	placement = root.capital
-	duration = 3
-	gui_window = day_act_2
-	title = day_debates.16.t
-	desc = day_debates.16.d
-	flavor = day_debates.16.f
-	event_image = { video = "day_hz_quay" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this has_variable = db_docket db_can_hear = yes }
-	cooldown = { days = never_fire_again_modifier_time }
-	option = {
-		name = day_debates.16.a
-		default_option = yes
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_ruling value = 61 } set_variable = { name = db_return_wait days = 180 }
-		}
-		ig:ig_intelligentsia ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
-	}
-	option = {
-		name = day_debates.16.b
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = { name = db_ruling value = 62 } set_variable = { name = db_return_wait days = 180 }
-		}
-		ig:ig_armed_forces ?= { add_modifier = { name = db_voice months = 24 } } ig:ig_intelligentsia ?= { add_modifier = { name = db_rebuff months = 24 } } ig:ig_armed_forces ?= { add_modifier = { name = rf_organize months = 24 is_decaying = yes } } custom_tooltip = rf_reply
-	}
-}
-
-day_debates.20 = {
-	type = country_event
-	placement = root.capital
-	duration = 3
-	gui_window = day_act_1
-	title = day_debates.20.t
-	desc = { first_valid = {
-		triggered_desc = { trigger = { OR = { has_variable = db_returned AND = { NOT = { has_variable = db_delivered } db_two_shores = no } } } desc = day_debates.20.d0 }
-		triggered_desc = { trigger = { has_variable = db_ruling var:db_ruling = 11 } desc = day_debates.20.d1 }
-		triggered_desc = { trigger = { has_variable = db_ruling var:db_ruling = 12 } desc = day_debates.20.d2 }
-		triggered_desc = { trigger = { has_variable = db_ruling var:db_ruling = 13 } desc = day_debates.20.d3 }
-		triggered_desc = { trigger = { has_variable = db_ruling var:db_ruling = 21 } desc = day_debates.20.d4 }
-		triggered_desc = { trigger = { has_variable = db_ruling var:db_ruling = 22 } desc = day_debates.20.d5 }
-		triggered_desc = { trigger = { has_variable = db_ruling var:db_ruling = 31 } desc = day_debates.20.d6 }
-		triggered_desc = { trigger = { has_variable = db_ruling var:db_ruling = 32 } desc = day_debates.20.d7 }
-		triggered_desc = { trigger = { has_variable = db_ruling var:db_ruling = 41 } desc = day_debates.20.d8 }
-		triggered_desc = { trigger = { has_variable = db_ruling var:db_ruling = 42 } desc = day_debates.20.d9 }
-		triggered_desc = { trigger = { has_variable = db_ruling var:db_ruling = 51 } desc = day_debates.20.d10 }
-		triggered_desc = { trigger = { has_variable = db_ruling var:db_ruling = 52 } desc = day_debates.20.d11 }
-		triggered_desc = { trigger = { has_variable = db_ruling var:db_ruling = 61 } desc = day_debates.20.d12 }
-		triggered_desc = { trigger = { has_variable = db_ruling var:db_ruling = 62 } desc = day_debates.20.d13 }
-		triggered_desc = { desc = day_debates.20.d }
-	} }
-	flavor = day_debates.20.f
-	event_image = { video = "day_hz_registry" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
-	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
-	trigger = { c:DAY ?= this has_variable = db_ruling NOT = { has_variable = db_report }  }
-	cooldown = { days = never_fire_again_modifier_time }
-	immediate = {
-		if = { limit = { db_two_shores = yes } set_variable = db_delivered }
-		else = { set_variable = db_returned }
-	}
-	option = {
-		name = day_debates.20.a
-		default_option = yes
-		hidden_effect = {
-			if = { limit = { has_variable = db_busy } remove_variable = db_busy }
-			set_variable = { name = db_gap days = 42 }
-			set_variable = db_report remove_variable = db_ruling
-		}
-	}
+	after = { if = { limit = { has_variable = db_hearing_pending } remove_variable = db_hearing_pending } }
 }

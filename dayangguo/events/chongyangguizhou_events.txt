@@ -3,6 +3,7 @@ chongyangguizhou.1 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = chongyangguizhou.1.t
 	desc = chongyangguizhou.1.d
 	flavor = chongyangguizhou.1.f
@@ -31,6 +32,10 @@ chongyangguizhou.1 = {
 			target = root
 		}
 		custom_tooltip = no_more_illegal_migration_tt
+		if = {
+			limit = { has_variable = control_all_of_china_var NOT = { has_journal_entry = je_populate_frontiers } }
+			custom_tooltip = day_ui_unlock_frontier_tt
+		}
 		set_variable = official_migration_var
 		sr:region_oceania = {
 			every_scope_state = {
@@ -52,6 +57,7 @@ chongyangguizhou.2 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = chongyangguizhou.2.t
 	desc = chongyangguizhou.2.d
 	flavor = chongyangguizhou.2.f
@@ -76,28 +82,23 @@ chongyangguizhou.2 = {
 	}
 	immediate = {
 		random_scope_state = {
-			limit = {
-				state_unemployment_rate < 0.05
-				NOT = {
-					OR = {
-						is_mass_migration_target_for_culture = cu:han
-						state_region = {
-							is_homeland = cu:han
-						}
-					}
-				}
-			}
+			limit = { day_migrant_destination = yes }
 			save_scope_as = migration_target_scope
 		}
 	}
 	option = {
-		name = chongyangguizhou.2.a
-		default_option = yes
-		scope:migration_target_scope = {
-			create_mass_migration = {
-				origin = c:CHI
-				culture = cu:han
+		name = chongyangguizhou.2.target
+		trigger = { day_migrant_crossing = yes }
+		if = {
+			limit = { day_migrant_crossing = yes }
+			scope:migration_target_scope ?= {
+				create_mass_migration = { origin = c:CHI culture = cu:han }
 			}
 		}
+	}
+	option = {
+		name = chongyangguizhou.2.a
+		trigger = { day_migrant_crossing = no }
+		default_option = yes
 	}
 }

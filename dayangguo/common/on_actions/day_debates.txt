@@ -1,11 +1,4 @@
 ﻿on_monthly_pulse = { on_actions = { db_watch } }
 db_watch = {
-	effect = {
-		c:DAY ?= {
-			if = {
-				limit = { has_journal_entry = je_db_debates }
-				db_tick = yes
-			}
-		}
-	}
+	effect = { c:DAY ?= { db_tick = yes } }
 }

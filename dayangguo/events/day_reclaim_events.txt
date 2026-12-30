@@ -10,8 +10,14 @@ day_reclaim.1 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_3
 	title = day_reclaim.1.t
-	desc = day_reclaim.1.d
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { exists = c:CHI } desc = day_reclaim.1.d }
+			triggered_desc = { desc = day_reclaim.1.united }
+		}
+	}
 	flavor = day_reclaim.1.f
 	event_image = {
 		video = "day_hz_assembly"
@@ -26,56 +32,57 @@ day_reclaim.1 = {
 	option = {
 		name = day_reclaim.1.a
 		default_option = yes
-		# 附庸一并归汉。清室若被吞并，其附庸会直接独立。
-		# transfer_subject 不在官方 effect 列表里，实测不生效，改用三步：
-		#   1. 先给清廷的附庸打标记
-		#   2. 正常吞并清廷（它们此时会独立）
-		#   3. 独立后按标记把它们收为汉洲附庸
-		every_country = {
-			limit = {
-				is_subject_of = c:CHI
-				NOT = { is_subject_of = c:DAY }
+		if = {
+			limit = { exists = c:CHI }
+			# Mark former dependencies before the last Qing state changes hands.
+			every_country = {
+				limit = {
+					is_subject_of = c:CHI
+					NOT = { is_subject_of = c:DAY }
+				}
+				set_variable = day_former_chi_subject_var
 			}
-			set_variable = day_former_chi_subject_var
-		}
-		# 清室残部領土（滿洲、蒙古、西域、藏地）一併歸漢
-		every_state = {
-			limit = {
-				owner = c:CHI
+			# 只接收清廷仍持有的领土。
+			every_state = {
+				limit = {
+					owner = c:CHI
+				}
+				set_state_owner = c:DAY
 			}
-			set_state_owner = c:DAY
-		}
-		# 清廷已亡，其旧附庸此时是独立国——按标记收为汉洲附庸
-		every_country = {
-			limit = {
-				has_variable = day_former_chi_subject_var
-				NOT = { is_subject_of = c:DAY }
-				NOT = { c:CHI ?= this }
-			}
-			save_scope_as = former_subject_scope
-			remove_variable = day_former_chi_subject_var
-			ROOT = {
-				create_diplomatic_pact = {
-					country = scope:former_subject_scope
-					# vassal 要求「宗主」是未受认可国家；汉洲是受认可国，
-					# 因此对它建 vassal 会在一两周内自动解除。这里要抓紧，
-					# 用 puppet（常规国家形态，无自主外交权）。
-					type = puppet
+			# 清廷已亡，其旧附庸此时是独立国——按标记收为汉洲附庸
+			every_country = {
+				limit = {
+					has_variable = day_former_chi_subject_var
+					NOT = { is_subject_of = c:DAY }
+					NOT = { c:CHI ?= this }
+				}
+				save_scope_as = former_subject_scope
+				remove_variable = day_former_chi_subject_var
+				ROOT = {
+					# 清廷旧藩也可能是殖民政权，按现有国家类型承接。
+					if = {
+						limit = { scope:former_subject_scope = { is_country_type = colonial } }
+						create_diplomatic_pact = { country = scope:former_subject_scope type = colony }
+					}
+					else = {
+						create_diplomatic_pact = { country = scope:former_subject_scope type = puppet }
+					}
 				}
 			}
+			set_variable = day_aftermath_annex_var
+			hidden_effect = { trigger_event = { id = day_reclaim.2 days = 1 popup = yes } }
 		}
 		add_modifier = {
 			name = modifier_hegemon_of_china
 			days = never_fire_again_modifier_time
 		}
-		# 记录「天下定时选了尽收其地」，作为三个选项的分化标记，供日后其它判定使用。
-		set_variable = day_aftermath_annex_var
 		set_variable = china_unified_var
 		set_variable = control_all_of_china_var
 		day_reclaim_finale_rewards = yes
 	}
 	option = {
 		name = day_reclaim.1.b
+		trigger = { exists = c:CHI }
 		if = {
 			limit = {
 				exists = c:CHI
@@ -97,6 +104,7 @@ day_reclaim.1 = {
 	}
 	option = {
 		name = day_reclaim.1.c
+		trigger = { exists = c:CHI }
 		add_modifier = {
 			name = modifier_hegemon_of_china
 			days = never_fire_again_modifier_time
@@ -104,5 +112,24 @@ day_reclaim.1 = {
 		set_variable = china_unified_var
 		set_variable = control_all_of_china_var
 		day_reclaim_finale_rewards = yes
+	}
+}
+
+# All transfers and the common victory rewards have already been applied.
+day_reclaim.2 = {
+	type = country_event
+	placement = root.owner.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_reclaim.2.t
+	desc = day_reclaim.2.d
+	flavor = day_reclaim.2.f
+	event_image = { video = "day_hz_muster" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+	trigger = { has_variable = day_aftermath_annex_var }
+	option = {
+		name = day_reclaim.2.a
+		default_option = yes
 	}
 }

@@ -1,34 +1,25 @@
 ﻿db_two_shores = {
-	OR = { dr_held_north = yes dr_held_central = yes dr_held_east = yes dr_held_lake = yes dr_held_west = yes dr_held_south = yes }
-	any_scope_state = { is_treaty_port = no state_region = s:STATE_HUIJING }
-	OR = {
-		any_scope_state = { is_treaty_port = no region = sr:region_indonesia }
-		any_subject_or_below = { any_scope_state = { is_treaty_port = no region = sr:region_indonesia } }
-	}
-}
-db_victories = {
 	has_variable = china_unified_var
-	has_variable = day_nanyang_pillar_done_var
+	OR = { dr_held_north = yes dr_held_central = yes dr_held_east = yes dr_held_lake = yes dr_held_west = yes dr_held_south = yes }
+	any_scope_state = { is_treaty_port = no is_in_geographic_region = geographic_region_zhourao_region }
+}
+db_military_case = {
+	has_variable = china_unified_var
+	is_at_war = no
+	OR = {
+		AND = { has_variable = da_settlement var:da_settlement = 3 }
+		has_law_or_variant = law_type:law_autocracy
+		ig:ig_armed_forces ?= { is_in_government = yes }
+	}
 }
 db_crown = {
 	OR = { has_law_or_variant = law_type:law_monarchy has_law_or_variant = law_type:law_social_monarchy }
 }
-db_press_ban = {
-	OR = { has_law_or_variant = law_type:law_censorship has_law_or_variant = law_type:law_outlawed_dissent }
-}
-db_debt = {
-	any_subject_or_below = {
-		day_area_nanyang = yes
-		has_law_or_variant = law_type:law_debt_slavery
-	}
-}
 db_public = {
 	OR = { has_law_or_variant = law_type:law_cooperative_ownership has_law_or_variant = law_type:law_command_economy }
 }
-db_print_trace = {
-	ig:ig_trade_unions ?= {
-		OR = { has_modifier = modifier_supported_marx has_modifier = modifier_promoted_marx has_modifier = modifier_ditched_marx }
-	}
+db_press_ban = {
+	OR = { has_law_or_variant = law_type:law_censorship has_law_or_variant = law_type:law_outlawed_dissent }
 }
 db_rostrum = {
 	has_variable = db_editor var:db_editor = 2
@@ -39,13 +30,32 @@ db_rostrum = {
 	empty_agitator_slots >= 1 db_press_ban = no
 	NOT = { any_scope_character = { has_template = day_shen_yan_qiu_character_template } }
 }
-db_can_hear = {
-	NOR = { has_variable = db_ruling has_variable = db_report }
+db_printable = {
+	has_global_variable = marx_happened
+	NOT = { has_variable = db_book }
+	exists = s:STATE_XUNXI.region_state:DAY
+	any_scope_building = { is_building_type = building_textile_mill occupancy > 0 }
+	any_scope_building = { is_building_type = building_paper_mill occupancy > 0 }
+}
+db_newspaper = {
+	NOT = { has_variable = db_editor }
+	game_date >= 1859.1.1
+	s:STATE_XUNXI.region_state:DAY ?= { any_scope_pop = { is_pop_type = laborers } }
 	OR = {
-		has_variable = fa_writ
-		AND = { has_variable = db_recess_started NOT = { has_variable = db_recess } is_at_war = no }
+		has_variable = db_edition
+		AND = { NOT = { has_variable = db_book } has_technology_researched = socialism any_political_movement = { OR = { is_political_movement_type = movement_labor is_political_movement_type = movement_socialist is_political_movement_type = movement_communist is_political_movement_type = movement_anarchist } } }
 	}
-	NOT = { has_variable = dr_meet }
-	NOT = { has_variable = dr_pending }
-	db_victories = yes db_two_shores = yes
+}
+db_correspondence = {
+	has_variable = db_editor var:db_editor = 1
+	NOT = { has_variable = db_speaker }
+	exists = s:STATE_XUNXI.region_state:DAY
+	any_scope_state = { has_building = building_port count >= 2 }
+	any_political_movement = { OR = { is_political_movement_type = movement_labor is_political_movement_type = movement_socialist is_political_movement_type = movement_communist is_political_movement_type = movement_anarchist } }
+}
+db_night_shift = {
+	has_variable = db_editor
+	NOT = { has_variable = db_strike }
+	s:STATE_XUNXI.region_state:DAY ?= { any_scope_pop = { is_pop_type = laborers total_size >= 1000 } }
+	OR = { has_law_or_variant = law_type:law_cooperative_ownership any_political_movement = { OR = { is_political_movement_type = movement_labor is_political_movement_type = movement_socialist is_political_movement_type = movement_communist is_political_movement_type = movement_anarchist } } }
 }

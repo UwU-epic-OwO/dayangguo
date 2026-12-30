@@ -13,6 +13,11 @@ day_mig_direct = {
 	is_valid = { day_mig_has_port = yes var:day_port = { c:DAY ?= owner } }
 }
 
+day_place_ct_active = {
+	scope = country
+	is_valid = { NOR = { has_game_rule = no_dynamic_naming capital = { state_region = s:STATE_HUIJING } } }
+}
+
 day_map_australia_on = {
 	scope = country
 	is_valid = { OR = { NOT = { has_variable = day_map_index } has_journal_entry = je_chongyangguizhou } }

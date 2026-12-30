@@ -2,6 +2,11 @@
 	s:STATE_BEIJING.region_state:DAY ?= { owner = c:DAY }
 	day_china_state_count >= 27
 }
+day_id_swr = {
+	has_variable = sozialistische_weltrepublik_var
+	has_law_or_variant = law_type:law_council_republic
+	daw_republic = no
+}
 day_id_dependency = {
 	exists = c:DAY
 	is_direct_subject_of = c:DAY
@@ -50,19 +55,19 @@ day_id_council = {
 	NOR = { day_id_free = yes day_id_party = yes day_id_syndicate = yes }
 }
 day_id_directorate = {
-	OR = { has_law = law_type:law_presidential_republic has_law = law_type:law_parliamentary_republic } has_law = law_type:law_single_party_state
+	OR = { has_law_or_variant = law_type:law_presidential_republic has_law = law_type:law_parliamentary_republic } has_law = law_type:law_single_party_state
 	NOR = { day_id_free = yes }
 }
 day_id_technate = {
-	OR = { has_law = law_type:law_presidential_republic has_law = law_type:law_parliamentary_republic } has_law = law_type:law_technocracy
+	OR = { has_law_or_variant = law_type:law_presidential_republic has_law = law_type:law_parliamentary_republic } has_law = law_type:law_technocracy
 	NOR = { day_id_free = yes }
 }
 day_id_autocrat = {
-	OR = { has_law = law_type:law_presidential_republic has_law = law_type:law_parliamentary_republic } OR = { has_law = law_type:law_autocracy has_law = law_type:law_neo_absolutism }
+	OR = { has_law_or_variant = law_type:law_presidential_republic has_law = law_type:law_parliamentary_republic } OR = { has_law = law_type:law_autocracy has_law = law_type:law_neo_absolutism }
 	NOR = { day_id_free = yes }
 }
 day_id_oligarchy = {
-	OR = { has_law = law_type:law_presidential_republic has_law = law_type:law_parliamentary_republic } OR = { has_law = law_type:law_oligarchy has_law = law_type:law_keju }
+	OR = { has_law_or_variant = law_type:law_presidential_republic has_law = law_type:law_parliamentary_republic } OR = { has_law = law_type:law_oligarchy has_law = law_type:law_keju }
 	NOR = { day_id_free = yes }
 }
 day_id_parliament = {
@@ -70,7 +75,7 @@ day_id_parliament = {
 	NOR = { day_id_free = yes day_id_directorate = yes day_id_technate = yes day_id_autocrat = yes day_id_oligarchy = yes }
 }
 day_id_president = {
-	has_law = law_type:law_presidential_republic
+	has_law_or_variant = law_type:law_presidential_republic
 	NOR = { day_id_free = yes day_id_directorate = yes day_id_technate = yes day_id_autocrat = yes day_id_oligarchy = yes }
 }
 day_id_colonial = {

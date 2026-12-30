@@ -1,0 +1,19 @@
+﻿# Country scope. Include decentralized polities and overseas administrations.
+daw_o_landed = {
+	NOT = { c:DAY ?= this }
+	any_scope_state = { always = yes }
+}
+daw_o_shared = {
+	is_direct_subject_of = c:DAY
+	is_subject_type = subject_type_personal_union
+	country_has_monarchy_law = yes
+	NOT = { has_law = law_type:law_bakufu }
+	ruler ?= c:DAY.ruler
+}
+# The republican vote to merge never applies to an earlier wartime surrender.
+daw_o_merge = {
+	OR = {
+		var:daw_route ?= 1
+		AND = { var:daw_route ?= 4 var:daw_phase >= 8 has_variable = daw_union }
+	}
+}

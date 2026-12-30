@@ -19,7 +19,7 @@ types war_panel
 		
 		blockoverride "window_header_name"
 		{
-			raw_text = "#BOLD [WarPanel.GetWar.GetName]#!"
+			raw_text = "#BOLD [Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)1'),Localize('day_war_taoyuan'),Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)2'),Localize('day_war_north_1'),Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)3'),Localize('day_war_north_2'),Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)4'),Localize('day_war_north_3'),Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)5'),Localize('day_war_north_4'),Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)6'),Localize('day_war_luzon'),Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)7'),Localize('day_war_indies'),Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)8'),Localize('day_war_indies_allied'),Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)13'),Localize('day_war_world_federate'),Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)14'),Localize('day_war_world_crown'),Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)15'),Localize('day_war_world_workers'),Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)16'),Localize('day_war_world_subdue'),Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)17'),Localize('day_war_nj_v'),Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)18'),Localize('day_war_nj_s'),Select_CString(EqualTo_CFixedPoint(WarPanel.GetWar.GetDiplomaticPlay.MakeScope.Var('day_title_id').GetValue,'(CFixedPoint)19'),Localize('day_war_nj_uk'),WarPanel.GetWar.GetName)))))))))))))))]#!"
 		}
 		
 		blockoverride "window_header_name_line_two"
@@ -1700,7 +1700,6 @@ types war_panel
 					}	
 				}
 				
-				day_surrender_list = {} # DAY named capitulation
 				### NEGOTIATORS
 				container = {
 					parentanchor = hcenter

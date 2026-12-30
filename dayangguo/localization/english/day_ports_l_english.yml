@@ -1,0 +1,9 @@
+﻿l_english:
+ day_ports_button: "Demand the Return of Treaty Ports"
+ day_ports_button_desc: "Recover all foreign treaty ports in Chinese regions controlled by Hanzhou. Great Powers pay nothing. Otherwise the holders must accept payment. Include single-province coastal enclaves. Exclude entire regions."
+ day_ports_present_tt: "Hanzhou holds the main part of a region with a foreign treaty port."
+ day_ports_funds_tt: "Cash and unused credit £[GetPlayer.MakeScope.ScriptValue('day_expansion_funds')|0], purchase price £[GetPlayer.MakeScope.ScriptValue('day_ports_total')|0]."
+ day_ports_result_tt: "The ports rejoin their regions. Total payment is £[GetPlayer.MakeScope.ScriptValue('day_ports_total')|0]."
+ day_ports_sunda_d: "A Portuguese sailing ship enters the harbour. The plenipotentiary offers congratulations and a treaty ceding Portugal’s remaining possessions in the Sunda Islands, together with garrison and taxation rights.\n\nThe price is the assumption of Portugal’s debts and reciprocal trade. Why maintain isolated garrisons across half the world, he asks, when a treaty can secure the trade?"
+ day_ports_macau_d: "A Portuguese sailing ship enters the harbour. The plenipotentiary offers congratulations and a treaty ceding Portugal’s remaining possessions in the Guangzhou region, together with garrison and taxation rights.\n\nThe price is the assumption of Portugal’s debts and reciprocal trade. Why maintain isolated garrisons across half the world, he asks, when a treaty can secure the trade?"
+ day_ports_treaty: "Sino-Portuguese Commercial Treaty"

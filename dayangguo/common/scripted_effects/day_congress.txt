@@ -1,7 +1,0 @@
-﻿dc_retire = {
-	if = { limit = { has_modifier = dc_charge_31 } remove_modifier = dc_charge_31 }
-	if = { limit = { has_modifier = dc_charge_33 } remove_modifier = dc_charge_33 }
-	if = { limit = { has_modifier = dc_charge_35 } remove_modifier = dc_charge_35 }
-	if = { limit = { has_modifier = dc_charge_37 } remove_modifier = dc_charge_37 }
-	if = { limit = { has_modifier = dc_charge_39 } remove_modifier = dc_charge_39 }
-}

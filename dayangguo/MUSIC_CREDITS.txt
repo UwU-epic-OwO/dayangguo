@@ -1,0 +1,102 @@
+《崖山之后》 · 万国公报音乐署名
+After Yashan · Music credits
+
+《汉洲内战》 / 江南兵燹
+《中原归汉》 / 山河合卷
+两段器乐均由本项目使用 OpenAI Sound 生成并在本地剪辑、混音。
+
+下列五曲由本项目据历史旋律重新编配，使用采样乐器及合成音色演奏。
+
+《反汉洲同盟成立》 / 萨拉班德舞曲
+George Frideric Handel · Suite in D minor, HWV 437, Sarabande
+取第二个八小节乐句。
+
+《中华至伟之战》 / 齐射
+Ludwig van Beethoven · Symphony No. 5 in C minor, Op. 67, I
+取第一乐章开头二十四小节。
+
+《红旗插满世界》 / 国际歌
+Pierre Degeyter · L'Internationale
+取副歌，无词器乐编配。
+
+《世界宪章》 / 自新大陆
+Antonín Dvořák · Symphony No. 9 in E minor, Op. 95, II. Largo
+取第二乐章广板主题。
+
+《联合地球政府》 / 欢乐颂
+Ludwig van Beethoven · Symphony No. 9 in D minor, Op. 125, IV
+取终乐章主题，使用无词合唱音色。
+
+FluidR3 GM · Frank Wen
+Copyright © 2000–2002, 2008 Frank Wen
+https://sources.debian.org/src/fluid-soundfont/3.1-5.2/README/
+音色仅用于本地演奏。模组提供混音成品。
+
+《普天之下》 / 火星，战争使者 · 9 秒剪辑
+Gustav Holst · The Planets, Op. 32, I. Mars, the Bringer of War
+TMO Orchestra · Gyeonggi Arts Center Grand Theater · Incheon, 2023
+https://www.youtube.com/watch?v=losG9W_PUHc
+https://commons.wikimedia.org/wiki/File:Holst_-_The_Planets_-_Mars,_The_Bringer_of_War_(TMO_Orchestra,_Incheon,_2023).opus
+Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+取原文件 07:04.00–07:12.92，首尾渐变，调整电平，含首尾留量全长 9.00 秒。
+Changes by the mod team include excerpting, short fades, filtering and level adjustment.
+
+国风器乐 / Original instrumental music
+
+《汉洲北征》 / 北望
+《御前双誓》 / 金石为信
+《反汉洲同盟成立》君主线 / 列国缄书
+《天子征万国》《天后征万国》《宋征万国》 / 六师发
+《最后一封降书》君主线 / 罢兵
+《四海同冠》 / 一冠万誓
+《崖山之后》 / 潮生东方
+以上七曲由本项目使用 OpenAI Sound 创作，在本地剪辑、编排和混音。
+北望由两段鼓号与唢呐录音编排，六师发使用同批生成的低鼓并保调提速。
+Original cues generated with OpenAI Sound, edited and mixed by the mod team.
+
+本地采样重奏 / Sample-based performances
+
+《世界解放战争打响了》 / 华沙工人进行曲
+Warszawianka 1905 · Józef Pławiński
+https://bibliotekapiosenki.pl/utwory/Warszawianka_%28Smialo_podniesmy_sztandar_nasz_w_gore%29
+《为共和而战》 / 马赛曲
+La Marseillaise · Claude Joseph Rouget de Lisle
+本项目重配管弦乐与打击乐，采用短版，两曲均无歌词。
+Samples from Versilian Studios Chamber Orchestra 2 Community Edition, CC0 1.0
+https://versilian-studios.com/vsco-community/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+捷克国家交响乐团 / Czech National Symphony Orchestra
+Musopen Kickstarter Project · Musopen Collection as FLAC
+https://archive.org/details/MusopenCollectionAsFlac
+Public Domain Mark 1.0 · https://creativecommons.org/publicdomain/mark/1.0/
+下列四段均经本项目节选、渐入渐出和电平处理。所列秒数为原曲起止位置。
+Excerpts, fades and level adjustments by the mod team. Timecodes in seconds.
+
+《推翻旧世界的宣言》 / 埃格蒙特序曲
+Ludwig van Beethoven · Egmont Overture, Op. 84 · 0.19–18.28 s · tempo ×1.08
+《世界正年轻！》 / 悲怆交响曲·第一乐章
+Pyotr Ilyich Tchaikovsky · Symphony No. 6 in B minor, Op. 74, I · 539.98–548.07 s · tempo ×1.16
+《最后一封降书》非君主线 / 英雄交响曲·葬礼进行曲
+Ludwig van Beethoven · Symphony No. 3 in E-flat major, Op. 55, II · 911.00–925.72 s
+《万国的终结》 / 悲怆交响曲·终乐章
+Pyotr Ilyich Tchaikovsky · Symphony No. 6 in B minor, Op. 74, IV · 457.68–480.22 s
+
+《旧世界的末日》 / 震怒之日
+Giuseppe Verdi · Messa da requiem, Dies irae
+Orchestra and Choir of Teatro Reale dell'Opera di Roma
+Recorded by La voce del padrone · Istituto centrale per i beni sonori ed audiovisivi (ICBSA), IT-DDS0000041655000000
+https://commons.wikimedia.org/wiki/File:ICBSA_Verdi_-_Messa_da_requiem_parte_03,_Dies_irae.ogg
+取 3.36–14.76 秒，保调提速至 1.2 倍，增加打击乐和低音声部，调整首尾和电平。
+新增声部使用上列 VSCO 2 CE 采样。改编录音与原录音采用相同许可。
+Edited by the mod team, excerpted from 3.36 to 14.76 s, tempo ×1.2, bass and percussion added with VSCO 2 CE samples, fades and level adjustment.
+The recording and this adaptation (music/day_world/day_world_congress.ogg) are licensed under Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+《地球联省共和国》 / 木星·颂歌
+Gustav Holst · The Planets, Op. 32, IV. Jupiter, the Bringer of Jollity
+United States Air Force Band · Frontiers
+https://commons.wikimedia.org/wiki/File:Holst_The_Planets_Jupiter.ogg
+PD-USGov-Military-Air Force · Public domain in the United States
+Excerpted by the mod team from 273.16 to 295.51 s, fades and level adjustment.

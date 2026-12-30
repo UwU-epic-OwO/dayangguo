@@ -1,0 +1,49 @@
+﻿on_diplomatic_play_started = { on_actions = { daw_w_open } }
+daw_w_open = {
+	trigger = {
+		initiator ?= { daw_w_in_campaign = yes has_variable = daw_w_arming NOT = { has_variable = daw_w_play } }
+		target ?= { c:DAY.var:daw_w_chief ?= this daw_w_pending = yes }
+		OR = { is_diplomatic_play_type = dp_daw_w_subdue is_diplomatic_play_type = dp_daw_w_crown is_diplomatic_play_type = dp_daw_w_workers is_diplomatic_play_type = dp_daw_w_federate is_diplomatic_play_type = dp_daw_r_recognize }
+	}
+	effect = { daw_w_bind = yes }
+}
+on_diplo_play_war_start = { on_actions = { daw_w_started } }
+daw_w_started = {
+	trigger = { c:DAY.var:daw_w_play ?= this c:DAY ?= { daw_w_in_campaign = yes var:daw_phase ?= 5 } }
+	effect = {
+		c:DAY = {
+			if = {
+				limit = { NOT = { has_variable = daw_w_fought } }
+				set_variable = daw_w_fought
+				daw_war_started = yes
+			}
+			else = { set_variable = { name = daw_phase value = 6 } }
+		}
+	}
+}
+on_diplo_play_back_down = { on_actions = { daw_w_concession } }
+daw_w_concession = {
+	trigger = { c:DAY.var:daw_w_play ?= this }
+	effect = {
+		c:DAY = {
+			if = { limit = { scope:actor ?= { c:DAY ?= this } } set_variable = daw_w_failed }
+			daw_w_schedule = yes
+		}
+	}
+}
+on_war_end = { on_actions = { daw_w_end } }
+daw_w_end = {
+	trigger = { c:DAY.var:daw_w_play ?= this }
+	effect = { c:DAY = { set_variable = daw_w_closed daw_w_schedule = yes } }
+}
+on_lost_war = { on_actions = { daw_w_defeat } }
+daw_w_defeat = {
+	trigger = { daw_w_in_campaign = yes var:daw_w_play ?= scope:diplomatic_play }
+	effect = { set_variable = daw_w_failed daw_w_schedule = yes }
+}
+# Separate exits and country destruction need not emit a play-end hook.
+on_monthly_pulse = { on_actions = { daw_w_check } }
+daw_w_check = {
+	trigger = { c:DAY ?= { daw_w_in_campaign = yes } }
+	effect = { c:DAY = { daw_w_review = yes } }
+}

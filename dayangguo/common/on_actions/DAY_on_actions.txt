@@ -55,37 +55,7 @@ on_building_built = {
 DAY_on_action = {
 	effect = {
 		scope:target ?= {
-			if = {
-				limit = {
-					ROOT = {
-						has_variable = day_special_subject_var
-					}
-				}
-				DAY_apply_laws = yes
-			}
-			else_if = {
-				limit = {
-					OR = {
-						c:HZA ?= this
-						c:HZN ?= this
-						c:HZY ?= this
-						c:XJA ?= this
-						c:XJB ?= this
-						c:XJC ?= this
-						c:XJD ?= this
-						c:XJE ?= this
-						c:XJF ?= this
-						c:XJS ?= this
-						c:TZA ?= this
-						c:TZB ?= this
-						c:TZC ?= this
-						c:TZD ?= this
-						c:TZE ?= this
-						c:TZF ?= this
-					}
-				}
-				DAY_apply_laws = yes
-			}
+			DAY_apply_laws = yes
 			DAY_apply_traits = yes
 		}
 	}

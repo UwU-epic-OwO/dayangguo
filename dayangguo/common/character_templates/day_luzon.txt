@@ -1,0 +1,16 @@
+﻿day_chen_shouxin_template = {
+	first_name = day_luzon_shouxin
+	last_name = HX015
+	historical = yes
+	culture = cu:hua
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_LUZON
+	age = 39
+	female = no
+	ruler = yes
+	is_general = yes
+	ig_leader = yes
+	traits = { charismatic meticulous }
+}

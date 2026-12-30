@@ -266,7 +266,7 @@ je_sign_treaty_of_qiongzhou_button = {
 			months = 60
 		}
 		create_treaty = {
-			name = treaty_of_qiongzhou
+			name = treaty_name_day_qiongzhou
 			first_country = c:DAY
 			second_country = c:GBR
 			is_draft = no
@@ -299,8 +299,8 @@ je_sign_treaty_of_qiongzhou_button = {
 		hidden_effect = {
 			s:STATE_GUANGDONG = {
 				region_state:DAY ?= {
-					set_state_name = split_state_qiongzhou
 					set_state_type = incorporated
+					day_place_update = yes
 				}
 			}
 		}
@@ -314,6 +314,8 @@ je_rush_the_war_button = {
 	name = je_rush_the_war_button
 	desc = je_rush_the_war_button_desc
 	visible = {
+		rc_split = no
+		rc_war = no
 		NOT = {
 			has_variable = rush_the_war_var
 		}
@@ -393,10 +395,9 @@ je_support_hua_uprising_button = {
 		}
 	}
 	possible = {
-		exists = c:PHI
+		day_luzon_available = yes
 	}
 	effect = {
-		set_variable = supported_hua_var
 		trigger_event = {
 			id = nanyangxinju.14
 			popup = yes
@@ -405,6 +406,15 @@ je_support_hua_uprising_button = {
 	ai_chance = {
 		value = 1
 	}
+}
+
+je_day_luzon_launch_button = {
+	name = je_day_luzon_launch_button
+	desc = je_day_luzon_launch_button_desc
+	visible = { c:DAY ?= this has_variable = day_luzon_muster c:LZH ?= { is_subject_of = c:DAY } }
+	possible = { day_luzon_launchable = yes }
+	effect = { day_luzon_launch = yes }
+	ai_chance = { value = 1 }
 }
 
 je_reachout_to_lanfang_button = {
@@ -440,21 +450,12 @@ je_contact_the_british_button = {
 		}
 	}
 	possible = {
-		c:DEI ?= { is_direct_subject_of = c:NET is_player = no }
-		c:NET ?= { is_player = no }
-		is_at_war = no
-		is_diplomatic_play_committed_participant = no
-		c:GBR ?= {
-			is_player = no
-			relations:ROOT >= 50
-		}
+		day_indies_british = yes
+		custom_tooltip = { text = day_ui_indies_pending_tt NOT = { has_variable = day_indies_pending } }
 	}
 	effect = {
-		set_variable = made_a_choice_var
-		trigger_event = {
-			id = nanyangxinju.26
-			popup = yes
-		}
+		set_variable = { name = day_indies_pending days = 7 }
+		trigger_event = { id = nanyangxinju.26 popup = yes }
 	}
 	ai_chance = {
 		value = 1
@@ -472,46 +473,12 @@ je_use_force_button = {
 		}
 	}
 	possible = {
-		exists = c:DEI
-		army_power_projection > c:DEI.army_power_projection
-		naval_power_projection > c:DEI.naval_power_projection
+		day_indies_unassisted = yes
+		custom_tooltip = { text = day_ui_indies_pending_tt NOT = { has_variable = day_indies_pending } }
 	}
 	effect = {
-		set_variable = made_a_choice_var
-		set_variable = { name = day_indies_demand days = 1 }
-		create_diplomatic_play = {
-			target_country = c:DEI
-			escalation = 80
-			type = dp_annex_war
-			add_war_goal = {
-				holder = c:DEI
-				type = humiliation
-				target_country = c:DAY
-			}
-			add_war_goal = {
-				holder = c:DEI
-				type = conquer_state
-				target_state = s:STATE_HUAIBEI.region_state:DAY
-			}
-			add_war_goal = {
-				holder = c:DEI
-				type = conquer_state
-				target_state = s:STATE_HUAIXI.region_state:DAY
-			}
-			add_war_goal = {
-				holder = c:DEI
-				type = conquer_state
-				target_state = s:STATE_HUAINAN.region_state:DAY
-			}
-			add_war_goal = {
-				holder = c:DEI
-				type = conquer_state
-				target_state = s:STATE_HUAIDONG.region_state:DAY
-			}
-		}
-		hidden_effect = {
-			change_infamy = -80
-		}
+		set_variable = { name = day_indies_pending days = 7 }
+		trigger_event = { id = nanyangxinju.27 popup = yes }
 	}
 	ai_chance = {
 		value = 1

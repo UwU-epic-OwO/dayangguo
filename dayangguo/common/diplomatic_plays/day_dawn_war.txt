@@ -1,0 +1,119 @@
+﻿dp_daw_w_subdue = {
+	war_goal = daw_w_subdue
+	texture = "gfx/interface/icons/war_goals/annex_country.dds"
+	requires_interest_marker = no
+	enable_switch_sides = no
+	allow_negotiated_peace = yes
+	backing_down_always_ends_play = no
+	initiator_can_add_war_goals = no
+	target_can_add_war_goals = no
+	add_infamy_for_starting_initiator_wargoals = no
+	selectable_in_lens = { always = no }
+	possible = {
+		c:DAY ?= this
+		var:daw_route ?= 1
+		has_variable = daw_w_arming
+		scope:target_country ?= { daw_w_pending = yes }
+		var:daw_w_chief ?= scope:target_country
+	}
+	ai_acceptance_max = 0
+	on_weekly_pulse = {}
+	on_war_begins = {}
+	on_war_end = {}
+}
+
+dp_daw_w_crown = {
+	war_goal = daw_w_crown
+	texture = "gfx/interface/icons/war_goals/make_dominion.dds"
+	requires_interest_marker = no
+	enable_switch_sides = no
+	allow_negotiated_peace = yes
+	backing_down_always_ends_play = no
+	initiator_can_add_war_goals = no
+	target_can_add_war_goals = no
+	add_infamy_for_starting_initiator_wargoals = no
+	selectable_in_lens = { always = no }
+	possible = {
+		c:DAY ?= this
+		var:daw_route ?= 2
+		has_variable = daw_w_arming
+		scope:target_country ?= { daw_w_pending = yes }
+		var:daw_w_chief ?= scope:target_country
+	}
+	ai_acceptance_max = 0
+	on_weekly_pulse = {}
+	on_war_begins = {}
+	on_war_end = {}
+}
+
+dp_daw_w_workers = {
+	war_goal = daw_w_workers
+	texture = "gfx/interface/icons/war_goals/regime_change.dds"
+	requires_interest_marker = no
+	enable_switch_sides = no
+	allow_negotiated_peace = yes
+	backing_down_always_ends_play = no
+	initiator_can_add_war_goals = no
+	target_can_add_war_goals = no
+	add_infamy_for_starting_initiator_wargoals = no
+	selectable_in_lens = { always = no }
+	possible = {
+		c:DAY ?= this
+		var:daw_route ?= 3
+		has_variable = daw_w_arming
+		scope:target_country ?= { daw_w_pending = yes }
+		var:daw_w_chief ?= scope:target_country
+	}
+	ai_acceptance_max = 0
+	on_weekly_pulse = {}
+	on_war_begins = {}
+	on_war_end = {}
+}
+
+dp_daw_w_federate = {
+	war_goal = daw_w_federate
+	texture = "gfx/interface/icons/war_goals/join_power_bloc.dds"
+	requires_interest_marker = no
+	enable_switch_sides = no
+	allow_negotiated_peace = yes
+	backing_down_always_ends_play = no
+	initiator_can_add_war_goals = no
+	target_can_add_war_goals = no
+	add_infamy_for_starting_initiator_wargoals = no
+	selectable_in_lens = { always = no }
+	possible = {
+		c:DAY ?= this
+		var:daw_route ?= 4
+		has_variable = daw_w_arming
+		scope:target_country ?= { daw_w_pending = yes }
+		var:daw_w_chief ?= scope:target_country
+	}
+	ai_acceptance_max = 0
+	on_weekly_pulse = {}
+	on_war_begins = {}
+	on_war_end = {}
+}
+
+dp_daw_r_recognize = {
+	war_goal = daw_r_recognize
+	texture = "gfx/interface/icons/war_goals/regime_change.dds"
+	requires_interest_marker = no
+	enable_switch_sides = no
+	allow_negotiated_peace = yes
+	backing_down_always_ends_play = no
+	initiator_can_add_war_goals = no
+	target_can_add_war_goals = no
+	add_infamy_for_starting_initiator_wargoals = no
+	selectable_in_lens = { always = no }
+	possible = {
+		c:DAY ?= this
+		var:daw_route ?= 3
+		has_variable = daw_w_arming
+		scope:target_country ?= { daw_w_pending = yes }
+		var:daw_w_chief ?= scope:target_country
+	}
+	ai_acceptance_max = 0
+	on_weekly_pulse = {}
+	on_war_begins = {}
+	on_war_end = {}
+}

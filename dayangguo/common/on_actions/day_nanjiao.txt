@@ -1,0 +1,118 @@
+﻿on_diplomatic_play_started = { on_actions = { nj_bind } }
+nj_bind = {
+	trigger = {
+		initiator ?= { c:DAY ?= this has_variable = nj_launch }
+		target ?= { c:DAY.var:nj_target ?= this }
+		OR = { is_diplomatic_play_type = dp_nj_v is_diplomatic_play_type = dp_nj_s is_diplomatic_play_type = dp_nj_uk }
+	}
+	effect = {
+		save_scope_as = nj_match
+		c:DAY = { set_variable = { name = nj_play value = scope:nj_match } }
+		if = {
+			limit = { is_diplomatic_play_type = dp_nj_uk }
+			if = { limit = { c:DAY ?= { has_variable = nj_ports } } add_war_goal = { holder = c:GBR type = nj_r primary_demand = yes target_country = c:DAY } }
+			if = { limit = { c:DAY ?= { has_variable = nj_ask_b } } nj_front_article = { KEY = b } }
+			if = { limit = { c:DAY ?= { has_variable = nj_ask_i } } nj_front_article = { KEY = i } }
+			# Sumatra is a separate front only when there is no mainland objective.
+			if = {
+				limit = { c:DAY ?= { has_variable = nj_ask_u } }
+				if = {
+					limit = { OR = { exists = scope:nj_b_front exists = scope:nj_i_front } }
+					add_war_goal = { holder = c:DAY type = nj_u primary_demand = yes target_country = c:GBR }
+				}
+				else = { nj_front_article = { KEY = u } }
+			}
+		}
+	}
+}
+on_diplo_play_war_start = { on_actions = { nj_fight } }
+nj_fight = {
+	trigger = { c:DAY.var:nj_play ?= this }
+	effect = { c:DAY = { set_variable = nj_fought } }
+}
+on_diplo_play_back_down = { on_actions = { nj_concede } }
+nj_concede = {
+	trigger = { c:DAY.var:nj_play ?= this }
+	effect = {
+		c:DAY = {
+			if = { limit = { var:nj_target ?= scope:actor } set_variable = nj_yield }
+			else_if = { limit = { c:DAY ?= scope:actor } set_variable = nj_lost }
+			set_variable = nj_closed
+			nj_schedule = yes
+		}
+	}
+}
+on_war_end = { on_actions = { nj_end } }
+nj_end = {
+	trigger = { c:DAY.var:nj_play ?= this }
+	effect = { c:DAY = { set_variable = nj_closed nj_schedule = yes } }
+}
+on_lost_war = { on_actions = { nj_loss } }
+nj_loss = {
+	trigger = { c:DAY ?= this var:nj_play ?= scope:diplomatic_play }
+	effect = { set_variable = nj_lost nj_schedule = yes }
+}
+on_monthly_pulse = { on_actions = { nj_watch nj_v_legacy nj_review_watch nj_malaya_legacy nj_pegu_watch } }
+nj_pegu_watch = {
+	trigger = {
+		c:DAY ?= {
+			has_variable = nj_done has_variable = nj_rupture
+			NOR = { has_variable = nj_pegu_seen has_variable = nj_pegu_wait }
+			nj_pegu_offer = yes
+		}
+	}
+	effect = { c:DAY = { trigger_event = { id = day_nanjiao.17 popup = yes } } }
+}
+nj_malaya_legacy = {
+	trigger = {
+		c:DAY ?= {
+			has_variable = nj_rupture
+			NOR = { has_variable = nj_malaya_placed has_variable = nj_stage has_variable = nj_ports has_variable = nj_done }
+			nj_free = yes
+		}
+	}
+	effect = { c:DAY = { nj_place_malaya = yes } }
+}
+nj_review_watch = {
+	trigger = {
+		c:DAY ?= {
+			has_variable = nj_review
+			NOR = { has_variable = nj_pending has_variable = nj_done has_variable = nj_rupture }
+		}
+	}
+	effect = { c:DAY = { nj_dispatch = yes } }
+}
+nj_v_legacy = {
+	trigger = {
+		c:DAY ?= {
+			has_variable = nj_v_done
+			NOR = { has_variable = nj_v_checked has_variable = nj_done has_variable = nj_s_done }
+			nj_ready = yes
+		}
+	}
+	effect = {
+		c:DAY = {
+			if = {
+				limit = {
+					OR = {
+						c:DAI ?= { day_manageable = yes nj_free = yes }
+						AND = {
+							NOT = { exists = c:DAI }
+							any_scope_state = { state_region = s:STATE_TONKIN is_treaty_port = no }
+							any_scope_state = { state_region = s:STATE_ANNAM is_treaty_port = no }
+							any_scope_state = { state_region = s:STATE_MEKONG is_treaty_port = no }
+						}
+					}
+				}
+				save_scope_as = nj_dest
+				c:DAI ?= { save_scope_as = nj_dest }
+				nj_native_v = yes
+				set_variable = nj_v_checked
+			}
+		}
+	}
+}
+nj_watch = {
+	trigger = { c:DAY ?= { has_variable = nj_stage } }
+	effect = { c:DAY = { trigger_event = { id = day_nanjiao.90 days = 6 } } }
+}

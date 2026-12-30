@@ -1,22 +1,22 @@
 ﻿l_simp_chinese:
  je_day_law_amendments: "律例馆"
- je_day_law_amendments_desc: "在政治界面发起立法后，可在初议或复议时#bold 推进一阶段#!。终审照常表决。每十二个月限一次，合法性 −5，持续十二个月。\n\n勾选表示条款正在施行。国统只裁定一次。均田制仅在改行自耕农制或集体化农业时自动续行，其余田法须另议。"
+ je_day_law_amendments_desc: "当年宋室南渡，朝廷缺粮，须与各路士绅议征调之法。今日汉洲要养多少兵、造多少船，钱粮从谁家征来，仍须逐条议定，载入律例。\n\n在政治界面发起立法后，初议或复议时可提请加议，#bold 推进一阶段#!。终审照常表决。全国每五年限加议一次。合法性立即降低 10 点，惩罚在五年内逐渐消退。\n\n勾选表示条款正在施行。国统只定一次。改行宅地法或集体化农业时，原有均田制自动续行。其余田法须另议。"
  je_day_law_amendments_complete_tt: "五条#bold [concept_amendment]#!皆已有定论——或已采纳，或已被相关[concept_interest_group]#bold 阶层#!否决\n\n#italic 「正统」与「新朝」二者只择其一，非君主国体可不论。#!"
 
  je_amendment_yuejiajun_button: "整肃军纪"
- je_amendment_yuejiajun_button_desc: "依岳武穆军规整训新军。采纳「新岳家军」后，陆军攻防各提高 10%，军需品开支和军饷各增加 20%。\n\n#italic 适用于职业军队或大规模征兵。#!"
+ je_amendment_yuejiajun_button_desc: "依岳武穆军规整训新军。陆军进攻、防御各提高10%，训练加快，士气损失减少，恢复加快。军需品开支和军饷各增加20%。\n\n#italic 适用于职业军队或大规模征兵。#!"
 
  je_amendment_liangshuifa_button: "推行两税法"
  je_amendment_liangshuifa_button_desc: "仿唐两税法，减征所得税，增征分红税，征税能力提高 25%。按中等税率、未计其他修正，比例税制下所得税为 5%、分红税为 20%，累进税制下分别为 0% 和 30%。\n\n#italic 初次通过时，小资产阶级与工会支持，实业家反对。#!"
 
  je_amendment_nanyangshuishi_button: "筹建南洋水师"
- je_amendment_nanyangshuishi_button_desc: "以福船护商路、固海疆，增进舰船火力与运力。海军军需品和造舰物资开支各增加 20%。\n\n#italic 适用于绿水学派、主力舰队或外交舰队。#!"
+ je_amendment_nanyangshuishi_button_desc: "增造战舰，整训水师。舰船火力、装甲与运力提高，造舰加快。海军军需品和造舰物资开支各增加20%。\n\n#italic 适用于绿水学派、主力舰队或外交舰队。#!"
 
  je_amendment_zhengtong_button: "议定国体正统"
- je_amendment_zhengtong_button_desc: "[GetPlayer.GetCustom('da_dynasty')]\n\n国统只定一次。奉还赵宋则改立赵璟澜，另立新朝则沿用今上。君主与储君均从开国之姓，改行共和时保留王朝记录。保留均田时，赵宋正统可直接平息乡争，另立新朝仍须让乡民参政。"
+ je_amendment_zhengtong_button_desc: "[GetPlayer.GetCustom('da_dynasty')]\n\n#bold 国统只定一次。#!奉还赵宋，赵璟澜即位，废去原有储位。另立新朝，今上留任。嗣君与储君均从开国之姓，改行共和仍保留王朝记录。\n\n政治危机尚未平息时，奉赵宋正统并保留均田制，即可平息乡争。另立新朝则须兼顾均田和乡民参政。"
 
  je_amendment_margaret_button: "检视女工权益"
- je_amendment_margaret_button_desc: "玛格丽特想进厂，厂方却只收刚出生的女工。「统计学魔法」让人口更快更替，#bold 出生率与死亡率修正各增加 100%#!。可随时撤销，撤销后须手动恢复。\n\n#italic 适用于女性工作或妇女选举权。#!"
+ je_amendment_margaret_button_desc: "玛格丽特已经上工半年，调查所推算她还须十九年才能进厂。「统计学魔法」加快人口更替，#bold 出生率与死亡率修正各增加 100%#!。可随时撤销，撤销后须手动恢复。\n\n#italic 适用于女性工作或妇女选举权。#!"
  je_amendment_juntianzhi_button: "恢复均田制"
  je_amendment_juntianzhi_button_desc: "将均田制重新写入现行土地法。"
  je_amendment_crown_restore_button: "补订国统条款"
@@ -25,7 +25,7 @@
  je_amendment_citizenship_button_desc: "将《华夷之辩》议定的「五族共和」或「普天之下」补入现行公民权法。原议不变。\n\n#italic 适用于文化排斥或文化多元。#!"
  day_am_hua_wait_a: "议定「五族共和」。现行公民权法无法增订此条。施行文化排斥或文化多元后自动生效，届时共享传统特质的接纳度增加 30。"
  day_am_hua_wait_b: "议定「普天之下」。现行公民权法无法增订此条。施行文化排斥或文化多元后自动生效，届时本土接纳度增加 30。"
- day_am_hua_both_tt: "两项同时达成时，任选一种方案。若现行公民权法不容增订，议定的条款将在施行文化排斥或文化多元后生效。"
+ day_am_hua_both_tt: "两项同时达成，将在#v $huayizhibian.5.t$#!中择一。若选择修订公民权法，而现法不容增订，议定条款将在施行文化排斥或文化多元后生效。"
  day_am_house_file: "王朝记录　·　补录皇姓「[GetPlayer.GetRuler.GetLastNameNoFormatting]」"
  day_am_house_file_tt: "旧谱缺失。以今上之姓登记本朝，此后君主与储君均沿用此姓。登记后不可更改。若名册无此姓，可另选汉姓。"
  day_am_house_foreign: "皇姓未载，择姓入谱"

@@ -1,8 +1,0 @@
-﻿je_day_gold = {
-	group = je_group_day_court
-	icon = "gfx/interface/icons/day_journal/day_je_letter.dds"
-	activation_description = { always = yes }
-	is_shown_when_inactive = { c:DAY ?= this }
-	possible = { custom_tooltip = { text = day_preview_gold_tt dj_access = yes } }
-	widget = { gui = "gui/journal_entry_widgets/day_gold.gui" name = "widget_day_gold" container = "custom_widget_container_3" }
-}

@@ -1,0 +1,233 @@
+﻿dt_show_cancel_bill = {
+	type = country
+	text = { trigger = { enacting_any_law = yes } localization_key = dt_cancel_bill }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_jiangjunfu = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_jiangjunfu } } localization_key = dt_change_jiangjunfu }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_keju = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_keju } } localization_key = dt_change_keju }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_panbo = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_panbo } } localization_key = dt_change_panbo }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_jiupin = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_jiupin } } localization_key = dt_change_jiupin }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_baojia = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_baojia } } localization_key = dt_change_baojia }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_tusi = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_tusi } } localization_key = dt_change_tusi }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_jiashu = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_jiashu } } localization_key = dt_change_jiashu }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_no_health_system = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_no_health_system } } localization_key = dt_change_no_health_system }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_censorship = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_censorship } } localization_key = dt_change_censorship }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_no_workers_rights = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_no_workers_rights } } localization_key = dt_change_no_workers_rights }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_child_labor_allowed = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_child_labor_allowed } } localization_key = dt_change_child_labor_allowed }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_no_social_security = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_no_social_security } } localization_key = dt_change_no_social_security }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_migration_controls = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_migration_controls } } localization_key = dt_change_migration_controls }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_colonial_exploitation = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_colonial_exploitation } } localization_key = dt_change_colonial_exploitation }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_commercialized_agriculture = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_commercialized_agriculture } } localization_key = dt_change_commercialized_agriculture }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_peasant_levies = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_peasant_levies } } localization_key = dt_change_peasant_levies }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_per_capita_based_taxation = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_per_capita_based_taxation } } localization_key = dt_change_per_capita_based_taxation }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_slavery_banned_treaty = {
+	type = country
+	text = { trigger = { c:DAY ?= { has_variable = british_sumatra_deal_var } NOT = { has_law = law_type:law_slavery_banned } } localization_key = dt_change_slavery_banned_treaty }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_day_zhanqi = {
+	type = country
+	text = { trigger = { NOT = { c:DAY ?= { has_variable = british_sumatra_deal_var } } NOT = { has_law = law_type:law_day_zhanqi } } localization_key = dt_change_day_zhanqi }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_factory_warning = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_panbo } } localization_key = dt_factory_warning }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_tenant_farmers = {
+	type = country
+	text = { trigger = { has_law_or_variant = law_type:law_serfdom NOT = { has_law = law_type:law_tenant_farmers } } localization_key = dt_change_tenant_farmers }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_women_own_property = {
+	type = country
+	text = { trigger = { has_law = law_type:law_women_in_the_fields NOT = { has_law = law_type:law_women_own_property } } localization_key = dt_change_women_own_property }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_slavery_banned = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_slavery_banned } } localization_key = dt_change_slavery_banned }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_right_of_assembly = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_right_of_assembly } } localization_key = dt_change_right_of_assembly }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_right_to_associate = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_right_to_associate } } localization_key = dt_change_right_to_associate }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_appointed_bureaucrats = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_appointed_bureaucrats } } localization_key = dt_change_appointed_bureaucrats }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_dedicated_police = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_dedicated_police } } localization_key = dt_change_dedicated_police }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_cultural_exclusion = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_cultural_exclusion } } localization_key = dt_change_cultural_exclusion }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_total_separation = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_total_separation } } localization_key = dt_change_total_separation }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_public_schools = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_public_schools } } localization_key = dt_change_public_schools }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_census_voting = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_census_voting } } localization_key = dt_change_census_voting }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_parliamentary_republic = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_parliamentary_republic } } localization_key = dt_change_parliamentary_republic }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_interventionism = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_interventionism } } localization_key = dt_change_interventionism }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_regulatory_bodies = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_regulatory_bodies } } localization_key = dt_change_regulatory_bodies }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_council_republic = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_council_republic } } localization_key = dt_change_council_republic }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_universal_suffrage = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_universal_suffrage } } localization_key = dt_change_universal_suffrage }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_cooperative_ownership = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_cooperative_ownership } } localization_key = dt_change_cooperative_ownership }
+	text = { localization_key = EMPTY_STRING }
+}
+
+dt_show_change_worker_protections = {
+	type = country
+	text = { trigger = { NOT = { has_law = law_type:law_worker_protections } } localization_key = dt_change_worker_protections }
+	text = { localization_key = EMPTY_STRING }
+}

@@ -1,8 +1,8 @@
 ﻿l_simp_chinese:
  day_dingding_decision: "朝议　·　定鼎之议"
- day_dingding_decision_desc: "#bold 召集廷议，商定国都#!\n周饶为立国之本，汴梁乃故宋旧京。待北方归汉、河南并入版图并修复汴梁故都遗址，再请百官议定迁都之事。"
+ day_dingding_decision_desc: "#bold 召集廷议，商定国都#!\n周饶为立国之本，汴京乃故宋旧都。待幽州归汉，汉洲在[GetPlayer.GetCustom('day_current_henan')]的辖地完成整合，汴京宫城落成，便可请百官议定，是以汴京为陪都，还是迁都于此。"
  day_dingding_decision_tooltip: "召开迁都廷议，决定汉洲[concept_capital_state]#bold 国都#!所在。"
- day_dingding_henan_tt: "[GetStateRegion('STATE_HENAN').GetName]全境须已并入汉洲版籍，即[concept_state]#bold 河南#!已整合"
+ day_dingding_henan_tt: "汉洲在[GetPlayer.GetCustom('day_current_henan')]的辖地已完成整合。"
 
  day_former_dynasty_decision: "史馆　·　前朝论定"
  day_former_dynasty_decision_desc: "#bold 裁定元、明、清三朝名分#!\n中原全境归汉后，史馆将呈上三案。自崖山至今五百余年的兴亡，当以何种正朔载入国史？"
@@ -16,7 +16,7 @@
 
 
  je_nanyang_pillar: "南洋砥柱"
- je_nanyang_pillar_desc: "从苏门答腊的锡矿到吕宋的山谷稻田，从马尼拉的港区到爪哇的香料市场——汉洲的旗帜正在这片被西洋人瓜分数百年的海域上扎下根来。待东印度与吕宋两块拼图皆备，汉洲便不再是南洋的过客，而是坐镇一方的区域强权。"
+ je_nanyang_pillar_desc: "吕宋扼北上闽粤之路，东印度当西出印度洋之冲。两地俱定，汉洲方能凭此控扼南洋，护商远航。"
 
  je_return_home: "重洋归舟"
- je_return_home_desc: "汉洲之本终在周饶大陆，然今既在大陆取得立足之地，当鼓励新附之民渡海迁居本土，以实边陲、厚国力。户部拟设「归舟司」专理其事：凡愿迁者赐耕具、免船票、划地百亩、五年免赋。"
+ je_return_home_desc: "中原既有立足之地，往来商船渐多。周饶各埠请在故土招募愿往南洋谋生的乡民，由官府备办船资，择地安置。"

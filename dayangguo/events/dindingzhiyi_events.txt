@@ -3,8 +3,13 @@ dindingzhiyi.1 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_2
 	title = dindingzhiyi.1.t
-	desc = dindingzhiyi.1.d
+	desc = { first_valid = {
+		triggered_desc = { trigger = { capital = { state_region = s:STATE_HENAN } } desc = day_place_already_d }
+		triggered_desc = { trigger = { capital = { state_region = s:STATE_HUIJING } } desc = dindingzhiyi.1.d }
+		triggered_desc = { desc = day_place_third_d }
+	} }
 	flavor = dindingzhiyi.1.f
 	event_image = {
 		video = "day_hz_assembly"
@@ -15,51 +20,54 @@ dindingzhiyi.1 = {
 		exists = c:DAY
 		c:DAY ?= this
 		has_variable = control_north_china_var
-		any_scope_building = {
-			is_building_type = bianjing_monument
-		}
-		s:STATE_HENAN.region_state:DAY = {
+		s:STATE_HENAN.region_state:DAY ?= {
+			state_has_building_type_levels = { target = bt:bianjing_monument value >= 1 }
 			is_incorporated = yes
 		}
 	}
-	cooldown = {
-		days = never_fire_again_modifier_time
-	}
-	immediate = {
-	}
+	# The button and AI decision reserve day_dingding_done_var. Release it on a
+	# failed settlement so the player can petition again after recovering Henan.
 	option = {
-		name = dindingzhiyi.1.a
+		name = { trigger = { day_place_can_confirm = no } text = day_place_defer }
+		name = {
+			trigger = { day_place_can_confirm = yes capital = { state_region = s:STATE_HUIJING } }
+			text = dindingzhiyi.1.a
+		}
+		name = {
+			trigger = { day_place_can_confirm = yes NOT = { capital = { state_region = s:STATE_HUIJING } } }
+			text = day_place_stay
+		}
+		trigger = { OR = { day_place_can_confirm = no NOT = { capital = { state_region = s:STATE_HENAN } } } }
 		default_option = yes
-		root = {
-			add_modifier = {
-				name = modifier_bianjing_secondary_capital
-				days = never_fire_again_modifier_time
+		if = {
+			limit = { day_place_can_confirm = yes NOT = { capital = { state_region = s:STATE_HENAN } } }
+			if = {
+				limit = { capital = { state_region = s:STATE_HUIJING } NOT = { has_game_rule = no_dynamic_naming } }
+				custom_tooltip = day_place_stay_tt
 			}
+			add_modifier = { name = modifier_bianjing_secondary_capital days = never_fire_again_modifier_time }
+			add_loyalists = { value = 0.1 culture = cu:hua }
 		}
-		add_loyalists = {
-			value = 0.1
-			culture = cu:hua
-		}
+		else = { hidden_effect = { remove_variable = day_dingding_done_var } }
+		hidden_effect = { day_place_seats = yes }
 	}
 	option = {
-		name = dindingzhiyi.1.b
-		set_capital = STATE_HENAN
-		s:STATE_HENAN.region_state:DAY = {
-			add_modifier = {
-				name = modifier_capital_of_ten_dynasties
-				days = never_fire_again_modifier_time
+		name = { trigger = { capital = { state_region = s:STATE_HENAN } } text = day_place_confirm }
+		name = { trigger = { NOT = { capital = { state_region = s:STATE_HENAN } } } text = dindingzhiyi.1.b }
+		trigger = { day_place_can_confirm = yes }
+		if = {
+			limit = { day_place_can_confirm = yes }
+			if = {
+				limit = { NOT = { capital = { state_region = s:STATE_HENAN } } }
+				set_capital = STATE_HENAN
 			}
+			custom_tooltip = day_bianjing_capital_tt
+			hidden_effect = { day_bianjing_inaugurate = yes }
+			add_modifier = { name = modifier_moving_capital days = 1825 }
+			add_loyalists = { value = 0.1 culture = cu:han }
 		}
-		root = {
-			add_modifier = {
-				name = modifier_moving_capital
-				days = 1825
-			}
-		}
-		add_loyalists = {
-			value = 0.1
-			culture = cu:han
-		}
+		else = { hidden_effect = { remove_variable = day_dingding_done_var } }
+		hidden_effect = { day_place_seats = yes }
 	}
 }
 
@@ -67,6 +75,7 @@ dindingzhiyi.2 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_3
 	title = dindingzhiyi.2.t
 	desc = dindingzhiyi.2.d
 	flavor = dindingzhiyi.2.f

@@ -1,0 +1,244 @@
+﻿# Enter once, even if two campaign timers expire on the same day.
+daw_begin_play = {
+	if = {
+		limit = { c:DAY ?= this var:daw_phase ?= 5 NOT = { has_variable = daw_w_running } }
+		set_variable = daw_w_running
+		daw_w_launch = yes
+	}
+}
+
+daw_w_launch = {
+	if = {
+		limit = { any_country = { daw_w_pending = yes } }
+		ordered_country = {
+			limit = {
+				daw_w_pending = yes
+				OR = {
+					NOT = { c:DAY ?= { var:daw_route ?= 3 } }
+					NOT = { var:daw_r_rebels ?= { num_states > 0 } }
+					NOT = { any_country = { daw_w_pending = yes NOT = { var:daw_r_rebels ?= { num_states > 0 } } } }
+				}
+			}
+			order_by = prestige
+			position = 0
+			check_range_bounds = no
+			save_scope_as = daw_w_target
+		}
+		set_variable = { name = daw_w_chief value = scope:daw_w_target }
+		set_variable = daw_w_arming
+		if = { limit = { var:daw_route = 1 }
+			day_open_bulletin = { TITLE = day_war_world_subdue }
+			create_diplomatic_play = {
+				target_country = scope:daw_w_target
+				name = day_war_world_subdue
+				type = dp_daw_w_subdue
+				escalation = 80
+				add_war_goal = { holder = scope:daw_w_target type = humiliation primary_demand = yes target_country = c:DAY }
+			}
+			day_close_bulletin = yes
+		}
+		else_if = { limit = { var:daw_route = 2 }
+			day_open_bulletin = { TITLE = day_war_world_crown }
+			create_diplomatic_play = {
+				target_country = scope:daw_w_target
+				name = day_war_world_crown
+				type = dp_daw_w_crown
+				escalation = 80
+				add_war_goal = { holder = scope:daw_w_target type = humiliation primary_demand = yes target_country = c:DAY }
+			}
+			day_close_bulletin = yes
+		}
+		else_if = { limit = { var:daw_route = 3 }
+			day_open_bulletin = { TITLE = day_war_world_workers }
+			if = {
+				limit = { scope:daw_w_target ?= { var:daw_r_rebels ?= { num_states > 0 } } }
+				create_diplomatic_play = {
+					target_country = scope:daw_w_target
+					name = day_war_world_workers
+					type = dp_daw_r_recognize
+					war = yes
+					add_war_goal = { holder = scope:daw_w_target type = daw_r_regime primary_demand = yes target_country = c:DAY }
+				}
+			}
+			else = {
+				create_diplomatic_play = {
+					target_country = scope:daw_w_target
+					name = day_war_world_workers
+					type = dp_daw_w_workers
+					war = yes
+					add_war_goal = { holder = scope:daw_w_target type = daw_r_regime primary_demand = yes target_country = c:DAY }
+				}
+			}
+			day_close_bulletin = yes
+		}
+		else_if = { limit = { var:daw_route = 4 }
+			day_open_bulletin = { TITLE = day_war_world_federate }
+			create_diplomatic_play = {
+				target_country = scope:daw_w_target
+				name = day_war_world_federate
+				type = dp_daw_w_federate
+				escalation = 80
+				add_war_goal = { holder = scope:daw_w_target type = humiliation primary_demand = yes target_country = c:DAY }
+			}
+			day_close_bulletin = yes
+		}
+		remove_variable = daw_w_arming
+	}
+	daw_w_schedule = yes
+}
+
+# Diplomatic play. The native play already carries the primary demand on the chief.
+# Bind before adding any further war goal; on_wargoal_added may run synchronously.
+daw_w_bind = {
+	save_scope_as = daw_w_match
+	c:DAY = {
+		set_variable = { name = daw_w_play value = scope:daw_w_match }
+		every_country = {
+			limit = { daw_w_pending = yes NOT = { c:DAY.var:daw_w_chief ?= this } }
+			save_scope_as = daw_w_foe
+			if = {
+				limit = { NOT = { scope:daw_w_match = { any_scope_play_involved = { scope:daw_w_foe ?= this } } } }
+				scope:daw_w_match = { add_target_backers = { scope:daw_w_foe } }
+			}
+		}
+		every_country = {
+			limit = { has_variable = daw_ally NOR = { c:DAY ?= this has_variable = daw_enemy } }
+			save_scope_as = daw_w_friend
+			if = {
+				limit = { NOT = { scope:daw_w_match = { any_scope_play_involved = { scope:daw_w_friend ?= this } } } }
+				scope:daw_w_match = { add_initiator_backers = { scope:daw_w_friend } }
+			}
+		}
+		every_country = {
+			limit = { daw_w_pending = yes NOT = { c:DAY.var:daw_w_chief ?= this } }
+			save_scope_as = daw_w_foe
+			c:DAY = {
+				if = { limit = { var:daw_route = 1 }
+					scope:daw_w_match = {
+						add_war_goal = { holder = c:DAY type = daw_w_subdue primary_demand = yes target_country = scope:daw_w_foe }
+					}
+				}
+				else_if = { limit = { var:daw_route = 2 }
+					scope:daw_w_match = {
+						add_war_goal = { holder = c:DAY type = daw_w_crown primary_demand = yes target_country = scope:daw_w_foe }
+					}
+				}
+				else_if = { limit = { var:daw_route = 3 }
+
+					if = {
+						limit = { scope:daw_w_foe ?= { var:daw_r_rebels ?= { num_states > 0 } } }
+						scope:daw_w_match = {
+							add_war_goal = { holder = c:DAY type = daw_r_recognize primary_demand = yes target_country = scope:daw_w_foe }
+						}
+					}
+					else = {
+						scope:daw_w_match = {
+							add_war_goal = { holder = c:DAY type = daw_w_workers primary_demand = yes target_country = scope:daw_w_foe }
+						}
+					}
+				}
+				else_if = { limit = { var:daw_route = 4 }
+					scope:daw_w_match = {
+						add_war_goal = { holder = c:DAY type = daw_w_federate primary_demand = yes target_country = scope:daw_w_foe }
+					}
+				}
+			}
+		}
+		if = { limit = { var:daw_route ?= 3 } daw_r_counter = yes }
+		if = { limit = { has_variable = dmd_active } dmd_telegram = yes }
+	}
+}
+
+# Country (DAY), called only by on_enforced. Consume the marker before changing
+# sovereignty. The final command may delete the target and its entire subject tree.
+daw_w_deliver = {
+	# Capture the signatory before this goal changes country or ruler.
+	daw_record_delivery = yes
+	if = { limit = { has_variable = dmd_active var:daw_phase ?= 6 } dmd_note_surrender = yes }
+	if = {
+		limit = { var:daw_w_chief ?= scope:target_country }
+		set_variable = daw_w_chief_paid
+	}
+	daw_w_schedule = yes
+	scope:target_country = {
+		remove_variable = daw_enemy
+		daw_settle_enemy = yes
+	}
+}
+
+# Defer evaluation until every enforcement and departure callback has finished.
+daw_w_schedule = {
+	if = {
+		limit = { daw_w_in_campaign = yes NOT = { has_variable = daw_w_queued } }
+		set_variable = daw_w_queued
+		trigger_event = { id = day_dawn_war.1 days = 1 }
+	}
+}
+daw_w_release = {
+	if = { limit = { has_variable = daw_w_chief } remove_variable = daw_w_chief }
+	if = { limit = { has_variable = daw_w_chief_paid } remove_variable = daw_w_chief_paid }
+	if = { limit = { has_variable = daw_w_play } remove_variable = daw_w_play }
+	if = { limit = { has_variable = daw_w_closed } remove_variable = daw_w_closed }
+}
+daw_w_clear = {
+	daw_w_release = yes
+	if = { limit = { has_variable = daw_w_arming } remove_variable = daw_w_arming }
+	if = { limit = { has_variable = daw_w_running } remove_variable = daw_w_running }
+	if = { limit = { has_variable = daw_w_fought } remove_variable = daw_w_fought }
+	if = { limit = { has_variable = daw_w_failed } remove_variable = daw_w_failed }
+	if = { limit = { has_variable = daw_w_queued } remove_variable = daw_w_queued }
+	if = { limit = { has_variable = daw_w_retried } remove_variable = daw_w_retried }
+}
+
+daw_w_review = {
+	if = {
+		limit = { daw_w_in_campaign = yes }
+		if = { limit = { var:daw_route ?= 3 has_variable = daw_revised } daw_r_departures = yes }
+		if = {
+			limit = { has_variable = daw_w_failed }
+			daw_w_clear = yes
+			daw_lose = yes
+		}
+		else_if = {
+			limit = { NOT = { any_country = { daw_w_pending = yes } } }
+			# With no opposition left, end only this play. Do not strand the player
+			# at war with a minor backer after every principal has capitulated.
+			if = {
+				limit = { daw_w_live = yes NOT = { has_variable = daw_w_closed } }
+				var:daw_w_play ?= { resolve_play_for = c:DAY }
+			}
+			if = {
+				limit = { has_variable = daw_w_fought }
+				daw_w_clear = yes
+				daw_win = yes
+			}
+			else = {
+				daw_w_clear = yes
+				daw_unopposed = yes
+			}
+		}
+		else_if = {
+			limit = { OR = { has_variable = daw_w_closed daw_w_live = no } }
+			if = {
+				# A capitulated chief is not a proxy for the other powers.
+				# Each such handoff consumes a country and cannot replay the bulletin.
+				limit = { has_variable = daw_w_chief_paid NOT = { var:daw_route ?= 3 } }
+				daw_w_release = yes
+				set_variable = { name = daw_phase value = 5 }
+				daw_w_launch = yes
+			}
+			else_if = {
+				# At most one retry if no play was created at all.
+				limit = { NOR = { has_variable = daw_w_play has_variable = daw_w_retried has_variable = daw_w_closed } }
+				daw_w_release = yes
+				set_variable = daw_w_retried
+				daw_w_launch = yes
+			}
+			else = {
+				daw_w_clear = yes
+				daw_lose = yes
+			}
+		}
+		if = { limit = { has_variable = dmd_active daw_w_in_campaign = yes has_variable = daw_w_fought } dmd_reports = yes }
+	}
+}

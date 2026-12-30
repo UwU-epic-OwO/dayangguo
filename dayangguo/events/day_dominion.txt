@@ -1,0 +1,903 @@
+﻿namespace = day_dominion
+
+day_dominion.80 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 3 }
+	immediate = {
+		dmd_prune = yes
+		if = {
+			limit = { any_country = { daw_w_pending = yes } }
+			dmd_speaker = yes
+
+			trigger_event = { id = day_dominion.2 popup = yes }
+		}
+		else = { daw_unopposed = yes }
+	}
+}
+
+day_dominion.81 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 3 }
+	immediate = {
+		dmd_prune = yes
+		if = {
+			limit = { any_country = { daw_w_pending = yes } }
+			dmd_speaker = yes
+			if = { limit = { var:dmd_face ?= { NOT = { any_scope_state = { is_coastal = yes } } } } set_variable = dmd_land }
+			trigger_event = { id = day_dominion.3 popup = yes }
+		}
+		else = { daw_unopposed = yes }
+	}
+}
+
+day_dominion.82 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 3 }
+	immediate = {
+		dmd_prune = yes
+		if = {
+			limit = { any_country = { daw_w_pending = yes } }
+			dmd_speaker = yes
+
+			trigger_event = { id = day_dominion.4 popup = yes }
+		}
+		else = { daw_unopposed = yes }
+	}
+}
+
+day_dominion.83 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 3 }
+	immediate = {
+		dmd_prune = yes
+		if = {
+			limit = { any_country = { daw_w_pending = yes } }
+			dmd_speaker = yes
+
+			trigger_event = { id = day_dominion.5 popup = yes }
+		}
+		else = { daw_unopposed = yes }
+	}
+}
+
+day_dominion.84 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 3 }
+	immediate = {
+		dmd_prune = yes
+		if = {
+			limit = { any_country = { daw_w_pending = yes } }
+			dmd_speaker = yes
+
+			trigger_event = { id = day_dominion.6 popup = yes }
+		}
+		else = { daw_unopposed = yes }
+	}
+}
+
+day_dominion.85 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 7 }
+	immediate = {
+		set_variable = dmd_ready
+		dmd_reports = yes
+	}
+}
+
+day_dominion.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_2
+	title = day_dominion.1.t
+	desc = day_dominion.1.d
+	flavor = day_dominion.1.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_confirm var:daw_phase ?= 2 }
+	option = {
+		name = day_dominion.1.a0
+		trigger = { dmd_can_sign = yes }
+		custom_tooltip = day_dominion.1.tip0
+		if = { limit = { has_variable = dmd_confirm var:daw_phase ?= 2 dmd_can_sign = yes any_country = { dmd_candidate = yes } }
+			show_as_tooltip = { add_journal_entry = { type = je_dmd_talks target = c:DAY } }
+		}
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_confirm var:daw_phase ?= 2 }
+				if = { limit = { dmd_can_sign = yes } remove_variable = dmd_confirm
+					set_variable = dmd_active
+					set_variable = { name = daw_route value = 1 }
+					set_variable = { name = daw_phase value = 3 }
+					daw_muster = yes } else = { remove_variable = dmd_confirm }
+			}
+		}
+	}
+	option = {
+		name = day_dominion.1.a1
+		default_option = yes
+		custom_tooltip = day_dominion.1.tip1
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_confirm var:daw_phase ?= 2 }
+				remove_variable = dmd_confirm
+			}
+		}
+	}
+}
+
+day_dominion.2 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.2.t
+	desc = day_dominion.2.d
+	flavor = day_dominion.2.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 3 }
+	option = {
+		name = day_dominion.2.a0
+		default_option = yes
+		custom_tooltip = day_dominion.2.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 3 }
+				trigger_event = { id = day_dominion.81 days = 24 }
+			}
+		}
+	}
+}
+
+day_dominion.3 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_2
+	title = day_dominion.3.t
+	desc = day_dominion.3.d
+	flavor = day_dominion.3.f
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 3 }
+	option = {
+		name = day_dominion.3.a0
+		default_option = yes
+		custom_tooltip = day_dominion.3.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 3 }
+				set_variable = { name = daw_echo value = 1 }
+				trigger_event = { id = day_dominion.82 days = 14 }
+			}
+		}
+	}
+	option = {
+		name = day_dominion.3.a1
+		custom_tooltip = day_dominion.3.tip1
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 3 }
+				set_variable = { name = daw_echo value = 2 }
+				trigger_event = { id = day_dominion.82 days = 14 }
+			}
+		}
+	}
+}
+
+day_dominion.4 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.4.t
+	desc = day_dominion.4.d
+	flavor = day_dominion.4.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 3 }
+	option = {
+		name = day_dominion.4.a0
+		default_option = yes
+		custom_tooltip = day_dominion.4.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 3 }
+				trigger_event = { id = day_dominion.83 days = 21 }
+			}
+		}
+	}
+}
+
+day_dominion.5 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.5.t
+	desc = day_dominion.5.d
+	flavor = day_dominion.5.f
+	event_image = { video = "day_hz_treaty" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 3 }
+	option = {
+		name = day_dominion.5.a0
+		default_option = yes
+		custom_tooltip = day_dominion.5.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 3 }
+				trigger_event = { id = day_dominion.84 days = 14 }
+			}
+		}
+	}
+}
+
+day_dominion.6 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.6.t
+	desc = day_dominion.6.d
+	flavor = day_dominion.6.f
+	event_image = { video = "day_hz_council" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 3 }
+	option = {
+		name = day_dominion.6.a0
+		default_option = yes
+		if = { limit = { has_variable = dmd_active var:daw_phase ?= 3 }
+			if = { limit = { any_country = { daw_w_pending = yes daw_foreign = yes } }
+				custom_tooltip = day_dominion.6.tip0
+				show_as_tooltip = { add_journal_entry = { type = je_daw_clock_black target = c:DAY } }
+			}
+			else = { custom_tooltip = daw_no_clock_tt }
+		}
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 3 }
+				dmd_prune = yes
+				if = { limit = { dmd_multiple = yes } set_variable = dmd_treaty }
+				daw_league = yes
+			}
+		}
+	}
+}
+
+day_dominion.7 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 4 }
+	immediate = {
+
+	}
+}
+
+day_dominion.8 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 4 }
+	immediate = {
+
+	}
+}
+
+day_dominion.9 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.9.t
+	desc = day_dominion.9.d
+	flavor = day_dominion.9.f
+	event_image = { video = "day_hz_press" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 5 }
+	option = {
+		name = day_dominion.9.a0
+		default_option = yes
+		custom_tooltip = day_dominion.9.tip0
+	}
+}
+
+day_dominion.10 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.10.t
+	desc = day_dominion.10.d
+	flavor = day_dominion.10.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 7 }
+	option = {
+		name = day_dominion.10.a0
+		default_option = yes
+		custom_tooltip = day_dominion.10.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 7 }
+				if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dominion.21 popup = yes days = 1 } } else = { trigger_event = { id = day_dominion.30 popup = yes days = 1 } }
+			}
+		}
+	}
+}
+
+day_dominion.11 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.11.t
+	desc = day_dominion.11.d
+	flavor = day_dominion.11.f
+	event_image = { video = "day_hz_council" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 10 }
+	option = {
+		name = day_dominion.11.a0
+		default_option = yes
+		custom_tooltip = day_dominion.11.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 10 }
+				trigger_event = { id = day_dominion.26 popup = yes days = 4 }
+			}
+		}
+	}
+}
+
+day_dominion.12 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.12.t
+	desc = day_dominion.12.d
+	flavor = day_dominion.12.f
+	event_image = { video = "day_hz_muster" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this dmd_wartime_story = yes }
+	option = {
+		name = day_dominion.12.a0
+		default_option = yes
+		custom_tooltip = day_dominion.12.tip0
+		hidden_effect = {
+			if = { limit = { dmd_wartime_story = yes }
+				daw_paper_war = yes
+				set_variable = dmd_ready
+				dmd_reports = yes
+			}
+		}
+	}
+}
+
+day_dominion.13 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this dmd_wartime_story = yes }
+	immediate = {
+		set_variable = dmd_ready
+		dmd_reports = yes
+	}
+}
+
+day_dominion.14 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.14.t
+	desc = day_dominion.14.d
+	flavor = day_dominion.14.f
+	event_image = { video = "day_hz_treaty" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this dmd_wartime_story = yes }
+	option = {
+		name = day_dominion.14.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { dmd_wartime_story = yes }
+				trigger_event = { id = day_dominion.15 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dominion.15 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_2
+	title = day_dominion.15.t
+	desc = day_dominion.15.d
+	flavor = day_dominion.15.f
+	event_image = { video = "day_hz_council" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this dmd_wartime_story = yes }
+	option = {
+		name = day_dominion.15.a0
+		default_option = yes
+		custom_tooltip = day_dominion.15.tip0
+		hidden_effect = {
+			if = { limit = { dmd_wartime_story = yes }
+				set_variable = dmd_keys
+				set_variable = dmd_civil
+				trigger_event = { id = day_dominion.17 popup = yes days = 1 }
+			}
+		}
+	}
+	option = {
+		name = day_dominion.15.a1
+		custom_tooltip = day_dominion.15.tip1
+		hidden_effect = {
+			if = { limit = { dmd_wartime_story = yes }
+				set_variable = dmd_keys
+				trigger_event = { id = day_dominion.16 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dominion.16 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.16.t
+	desc = day_dominion.16.d
+	flavor = day_dominion.16.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this dmd_wartime_story = yes }
+	option = {
+		name = day_dominion.16.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { dmd_wartime_story = yes }
+				set_variable = dmd_ready
+				dmd_reports = yes
+			}
+		}
+	}
+}
+
+day_dominion.17 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.17.t
+	desc = day_dominion.17.d
+	flavor = day_dominion.17.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this dmd_wartime_story = yes }
+	option = {
+		name = day_dominion.17.a0
+		default_option = yes
+		custom_tooltip = day_dominion.17.tip0
+		hidden_effect = {
+			if = { limit = { dmd_wartime_story = yes }
+				set_variable = dmd_ready
+				dmd_reports = yes
+			}
+		}
+	}
+}
+
+day_dominion.18 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.18.t
+	desc = day_dominion.18.d
+	flavor = day_dominion.18.f
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this dmd_wartime_story = yes }
+	option = {
+		name = day_dominion.18.a0
+		default_option = yes
+		custom_tooltip = day_dominion.18.tip0
+		hidden_effect = {
+			if = { limit = { dmd_wartime_story = yes }
+				set_variable = dmd_ready
+				dmd_reports = yes
+			}
+		}
+	}
+}
+
+day_dominion.19 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.19.t
+	desc = day_dominion.19.d
+	flavor = day_dominion.19.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 7 }
+	option = {
+		name = day_dominion.19.a0
+		default_option = yes
+		custom_tooltip = day_dominion.19.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 7 }
+				set_variable = dmd_lit
+				if = { limit = { has_variable = dmd_fallen } daw_paper_victory = yes }
+				trigger_event = { id = day_dominion.85 days = 4 }
+			}
+		}
+	}
+}
+
+day_dominion.20 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.20.t
+	desc = day_dominion.20.d
+	flavor = day_dominion.20.f
+	event_image = { video = "day_hz_quay" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 7 }
+	option = {
+		name = day_dominion.20.a0
+		default_option = yes
+		custom_tooltip = day_dominion.20.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 7 }
+				if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } trigger_event = { id = day_dominion.21 popup = yes days = 1 } } else = { trigger_event = { id = day_dominion.30 popup = yes days = 1 } }
+			}
+		}
+	}
+}
+
+day_dominion.21 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.21.t
+	desc = day_dominion.21.d
+	flavor = day_dominion.21.f
+	event_image = { video = "day_hz_court" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 7 }
+	option = {
+		name = day_dominion.21.a0
+		default_option = yes
+		custom_tooltip = day_dominion.21.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 7 }
+				daw_seal = yes
+			}
+		}
+	}
+}
+
+day_dominion.22 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.22.t
+	desc = day_dominion.22.d
+	flavor = day_dominion.22.f
+	event_image = { video = "day_hz_council" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 8 }
+	option = {
+		name = day_dominion.22.a0
+		default_option = yes
+		custom_tooltip = day_dominion.22.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 8 }
+				trigger_event = { id = day_dominion.23 popup = yes days = 21 }
+			}
+		}
+	}
+}
+
+day_dominion.23 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.23.t
+	desc = day_dominion.23.d
+	flavor = day_dominion.23.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 8 }
+	option = {
+		name = day_dominion.23.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 8 }
+				if = { limit = { has_variable = dmd_exiles_spared } trigger_event = { id = day_dominion.31 popup = yes days = 14 } } else = { trigger_event = { id = day_dominion.24 popup = yes days = 14 } }
+			}
+		}
+	}
+}
+
+day_dominion.24 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.24.t
+	desc = day_dominion.24.d
+	flavor = day_dominion.24.f
+	event_image = { video = "day_hz_shrine" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 8 }
+	option = {
+		name = day_dominion.24.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 8 }
+				trigger_event = { id = day_dawn.85 days = 7 }
+			}
+		}
+	}
+}
+
+day_dominion.25 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.25.t
+	desc = day_dominion.25.d
+	flavor = day_dominion.25.f
+	event_image = { video = "day_hz_shrine" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 9 }
+	option = {
+		name = day_dominion.25.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 9 }
+				trigger_event = { id = day_dominion.32 popup = yes days = 4 }
+			}
+		}
+	}
+}
+
+day_dominion.26 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.26.t
+	desc = day_dominion.26.d
+	flavor = day_dominion.26.f
+	event_image = { video = "day_hz_migration" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active OR = { var:daw_phase ?= 9 var:daw_phase ?= 10 } }
+	option = {
+		name = day_dominion.26.a0
+		default_option = yes
+		custom_tooltip = day_dominion.26.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active OR = { var:daw_phase ?= 9 var:daw_phase ?= 10 } }
+				if = { limit = { has_variable = dmd_active } remove_variable = dmd_active }
+				if = { limit = { has_variable = dmd_opposed } remove_variable = dmd_opposed }
+				if = { limit = { has_variable = dmd_face } remove_variable = dmd_face }
+				if = { limit = { has_variable = dmd_treaty } remove_variable = dmd_treaty }
+				if = { limit = { has_variable = dmd_conceded } remove_variable = dmd_conceded }
+				if = { limit = { has_variable = dmd_play_seen } remove_variable = dmd_play_seen }
+				if = { limit = { has_variable = dmd_at_front } remove_variable = dmd_at_front }
+				if = { limit = { has_variable = dmd_group } remove_variable = dmd_group }
+				if = { limit = { has_variable = dmd_fallen } remove_variable = dmd_fallen }
+				if = { limit = { has_variable = dmd_first_chief } remove_variable = dmd_first_chief }
+				if = { limit = { has_variable = dmd_ready } remove_variable = dmd_ready }
+				if = { limit = { has_variable = dmd_lit } remove_variable = dmd_lit }
+				if = { limit = { has_variable = dmd_keys } remove_variable = dmd_keys }
+				if = { limit = { has_variable = dmd_last_seen } remove_variable = dmd_last_seen }
+				if = { limit = { has_variable = dmd_second } remove_variable = dmd_second }
+				if = { limit = { has_variable = dmd_third } remove_variable = dmd_third }
+				if = { limit = { has_variable = dmd_alone } remove_variable = dmd_alone }
+				if = { limit = { has_variable = dmd_land } remove_variable = dmd_land }
+				if = { limit = { has_variable = dmd_civil } remove_variable = dmd_civil }
+				if = { limit = { has_variable = dmd_deadline } remove_variable = dmd_deadline }
+				if = { limit = { has_variable = dmd_yielded } remove_variable = dmd_yielded }
+				if = { limit = { has_variable = dmd_first_land } remove_variable = dmd_first_land }
+				if = { limit = { has_variable = dmd_last_land } remove_variable = dmd_last_land }
+				if = { limit = { has_variable = dmd_exiles_spared } remove_variable = dmd_exiles_spared }
+				if = { limit = { has_variable = daw_yielded_guest } remove_variable = daw_yielded_guest }
+				if = { limit = { has_variable = daw_defeated_guest } remove_variable = daw_defeated_guest }
+				if = { limit = { has_variable = daw_sea_done } remove_variable = daw_sea_done }
+				if = { limit = { has_variable = daw_sea_british } remove_variable = daw_sea_british }
+				if = { limit = { has_variable = daw_sea_country } remove_variable = daw_sea_country }
+				if = { limit = { has_variable = daw_sea_ruler } remove_variable = daw_sea_ruler }
+				if = { limit = { has_variable = daw_sea_female } remove_variable = daw_sea_female }
+				if = { limit = { has_variable = daw_sea_day } remove_variable = daw_sea_day }
+				if = { limit = { has_variable = daw_sea_power } remove_variable = daw_sea_power }
+				if = { limit = { has_variable = daw_echo } remove_variable = daw_echo }
+				if = { limit = { has_variable = daw_guest } remove_variable = daw_guest }
+				if = { limit = { has_variable = daw_certain } remove_variable = daw_certain }
+				if = { limit = { has_variable = daw_peace } remove_variable = daw_peace }
+			}
+		}
+	}
+}
+
+day_dominion.27 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.27.t
+	desc = day_dominion.27.d
+	flavor = day_dominion.27.f
+	event_image = { video = "day_hz_last_watch" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this dmd_wartime_story = yes }
+	option = {
+		name = day_dominion.27.a0
+		default_option = yes
+		custom_tooltip = day_dominion.27.tip0
+		hidden_effect = {
+			if = { limit = { dmd_wartime_story = yes }
+				if = { limit = { has_variable = daw_sea_british } trigger_event = { id = day_dominion.28 popup = yes days = 7 } } else = { trigger_event = { id = day_dominion.29 popup = yes days = 32 } }
+			}
+		}
+	}
+}
+
+day_dominion.28 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.28.t
+	desc = day_dominion.28.d
+	flavor = day_dominion.28.f
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this dmd_wartime_story = yes }
+	option = {
+		name = day_dominion.28.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { dmd_wartime_story = yes }
+				trigger_event = { id = day_dominion.29 popup = yes days = 25 }
+			}
+		}
+	}
+}
+
+day_dominion.29 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.29.t
+	desc = day_dominion.29.d
+	flavor = day_dominion.29.f
+	event_image = { video = "day_hz_migration" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this dmd_wartime_story = yes }
+	option = {
+		name = day_dominion.29.a0
+		default_option = yes
+		custom_tooltip = day_dominion.29.tip0
+		hidden_effect = {
+			if = { limit = { dmd_wartime_story = yes }
+				set_variable = dmd_exiles_spared
+				set_variable = dmd_ready
+				dmd_reports = yes
+			}
+		}
+	}
+}
+
+day_dominion.30 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.30.t
+	desc = day_dominion.30.d
+	flavor = day_dominion.30.f
+	event_image = { video = "day_hz_assembly" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 7 }
+	option = {
+		name = day_dominion.30.a0
+		default_option = yes
+		custom_tooltip = day_dominion.30.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 7 }
+				trigger_event = { id = day_dominion.21 popup = yes days = 1 }
+			}
+		}
+	}
+}
+
+day_dominion.31 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.31.t
+	desc = day_dominion.31.d
+	flavor = day_dominion.31.f
+	event_image = { video = "day_hz_registry" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 8 }
+	option = {
+		name = day_dominion.31.a0
+		default_option = yes
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 8 }
+				trigger_event = { id = day_dominion.24 popup = yes days = 14 }
+			}
+		}
+	}
+}
+
+day_dominion.32 = {
+	type = country_event
+	placement = root.capital
+	duration = 90
+	gui_window = day_act_1
+	title = day_dominion.32.t
+	desc = day_dominion.32.d
+	flavor = day_dominion.32.f
+	event_image = { video = "day_hz_shrine" }
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	trigger = { c:DAY ?= this has_variable = dmd_active var:daw_phase ?= 9 }
+	option = {
+		name = day_dominion.32.a0
+		default_option = yes
+		custom_tooltip = day_dominion.32.tip0
+		hidden_effect = {
+			if = { limit = { has_variable = dmd_active var:daw_phase ?= 9 }
+				if = { limit = { has_variable = dmd_active } remove_variable = dmd_active }
+				if = { limit = { has_variable = dmd_opposed } remove_variable = dmd_opposed }
+				if = { limit = { has_variable = dmd_face } remove_variable = dmd_face }
+				if = { limit = { has_variable = dmd_treaty } remove_variable = dmd_treaty }
+				if = { limit = { has_variable = dmd_conceded } remove_variable = dmd_conceded }
+				if = { limit = { has_variable = dmd_play_seen } remove_variable = dmd_play_seen }
+				if = { limit = { has_variable = dmd_at_front } remove_variable = dmd_at_front }
+				if = { limit = { has_variable = dmd_group } remove_variable = dmd_group }
+				if = { limit = { has_variable = dmd_fallen } remove_variable = dmd_fallen }
+				if = { limit = { has_variable = dmd_first_chief } remove_variable = dmd_first_chief }
+				if = { limit = { has_variable = dmd_ready } remove_variable = dmd_ready }
+				if = { limit = { has_variable = dmd_lit } remove_variable = dmd_lit }
+				if = { limit = { has_variable = dmd_keys } remove_variable = dmd_keys }
+				if = { limit = { has_variable = dmd_last_seen } remove_variable = dmd_last_seen }
+				if = { limit = { has_variable = dmd_second } remove_variable = dmd_second }
+				if = { limit = { has_variable = dmd_third } remove_variable = dmd_third }
+				if = { limit = { has_variable = dmd_alone } remove_variable = dmd_alone }
+				if = { limit = { has_variable = dmd_land } remove_variable = dmd_land }
+				if = { limit = { has_variable = dmd_civil } remove_variable = dmd_civil }
+				if = { limit = { has_variable = dmd_deadline } remove_variable = dmd_deadline }
+				if = { limit = { has_variable = dmd_yielded } remove_variable = dmd_yielded }
+				if = { limit = { has_variable = dmd_first_land } remove_variable = dmd_first_land }
+				if = { limit = { has_variable = dmd_last_land } remove_variable = dmd_last_land }
+				if = { limit = { has_variable = dmd_exiles_spared } remove_variable = dmd_exiles_spared }
+				if = { limit = { has_variable = daw_yielded_guest } remove_variable = daw_yielded_guest }
+				if = { limit = { has_variable = daw_defeated_guest } remove_variable = daw_defeated_guest }
+				if = { limit = { has_variable = daw_sea_done } remove_variable = daw_sea_done }
+				if = { limit = { has_variable = daw_sea_british } remove_variable = daw_sea_british }
+				if = { limit = { has_variable = daw_sea_country } remove_variable = daw_sea_country }
+				if = { limit = { has_variable = daw_sea_ruler } remove_variable = daw_sea_ruler }
+				if = { limit = { has_variable = daw_sea_female } remove_variable = daw_sea_female }
+				if = { limit = { has_variable = daw_sea_day } remove_variable = daw_sea_day }
+				if = { limit = { has_variable = daw_sea_power } remove_variable = daw_sea_power }
+				if = { limit = { has_variable = daw_echo } remove_variable = daw_echo }
+				if = { limit = { has_variable = daw_guest } remove_variable = daw_guest }
+				if = { limit = { has_variable = daw_certain } remove_variable = daw_certain }
+				if = { limit = { has_variable = daw_peace } remove_variable = daw_peace }
+			}
+		}
+	}
+}

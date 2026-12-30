@@ -8,6 +8,7 @@ day_monuments.9 = {
 	type = country_event
 	placement = root.owner.capital
 	duration = 3
+	gui_window = day_act_1
 	title = day_monuments.9.t
 	desc = day_monuments.9.d
 	flavor = day_monuments.9.f

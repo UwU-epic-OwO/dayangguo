@@ -1,0 +1,54 @@
+﻿daw_sign_black = {
+	scope = country
+	is_valid = { daw_ready = yes has_journal_entry = je_daw_choose daw_black = yes NOT = { has_variable = dmd_confirm } }
+	effect = {
+		if = {
+			limit = { daw_ready = yes has_journal_entry = je_daw_choose daw_black = yes NOT = { has_variable = dmd_confirm } }
+			set_variable = { name = dmd_confirm days = 95 }
+			trigger_event = { id = day_dominion.1 popup = yes }
+		}
+	}
+}
+daw_sign_crown = {
+	scope = country
+	is_valid = { daw_ready = yes has_journal_entry = je_daw_choose daw_crown = yes }
+	effect = {
+		if = {
+			limit = { daw_ready = yes has_journal_entry = je_daw_choose daw_crown = yes }
+			daw_find_crown = yes set_variable = { name = daw_route value = 2 }
+			set_variable = { name = daw_phase value = 3 }
+			daw_muster = yes
+		}
+	}
+}
+daw_no_king = { scope = country is_valid = { NOT = { exists = var:daw_guest } } }
+daw_king_maybe = { scope = country is_valid = { exists = var:daw_guest NOT = { has_variable = daw_certain } } }
+daw_king_certain = { scope = country is_valid = { exists = var:daw_guest has_variable = daw_certain } }
+daw_sign_red = {
+	scope = country
+	is_valid = { daw_ready = yes has_journal_entry = je_daw_choose daw_red = yes }
+	effect = {
+		if = {
+			limit = { daw_ready = yes has_journal_entry = je_daw_choose daw_red = yes }
+			set_variable = { name = daw_route value = 3 }
+			set_variable = { name = daw_phase value = 3 }
+			daw_muster = yes
+		}
+	}
+}
+daw_sign_civic = {
+	scope = country
+	is_valid = { daw_ready = yes has_journal_entry = je_daw_choose daw_civic = yes }
+	effect = {
+		if = {
+			limit = { daw_ready = yes has_journal_entry = je_daw_choose daw_civic = yes }
+			set_variable = { name = daw_route value = 4 }
+			set_variable = { name = daw_phase value = 3 }
+			daw_muster = yes
+		}
+	}
+}
+daw_show_clock = { scope = country is_valid = { var:daw_phase ?= 4 } }
+daw_show_play = { scope = country is_valid = { var:daw_phase ?= 5 } }
+daw_show_opponent = { scope = country is_valid = { daw_w_pending = yes } }
+dmd_negotiating = { scope = country is_valid = { has_variable = dmd_active var:daw_phase ?= 3 } }

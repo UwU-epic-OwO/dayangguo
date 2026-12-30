@@ -1,0 +1,7 @@
+﻿# Only the play created inside this call may receive the title.
+day_open_bulletin = {
+	c:DAY ?= { set_variable = { name = day_pending_title value = flag:$TITLE$ } }
+}
+day_close_bulletin = {
+	c:DAY ?= { remove_variable = day_pending_title }
+}

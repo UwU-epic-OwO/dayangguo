@@ -1,0 +1,1 @@
+﻿db_redemption = { value = tax_income multiply = 4 }

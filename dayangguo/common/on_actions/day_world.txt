@@ -9,8 +9,8 @@ dw_dispatch_north = {
 				c:DAY ?= { NOT = { has_variable = china_unified_var } }
 				OR = {
 					AND = {
-						initiator ?= { c:CHI ?= this }
-						target ?= {
+						target ?= { c:CHI ?= this }
+						initiator ?= {
 							c:DAY ?= this
 							OR = {
 								has_variable = china_war_1_fired
@@ -19,7 +19,7 @@ dw_dispatch_north = {
 								has_variable = china_war_4_fired
 							}
 						}
-						is_diplomatic_play_type = dp_humiliation
+						OR = { is_diplomatic_play_type = dp_return_state is_diplomatic_play_type = dp_annex_war }
 					}
 					AND = {
 						initiator ?= { c:DAY ?= this has_journal_entry = je_day_reclaim_china }

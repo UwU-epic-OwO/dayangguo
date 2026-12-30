@@ -161,3 +161,30 @@ pm_default_building_bianjing = {
 		}
 	}
 }
+
+pm_day_bianjing_capital = {
+	texture = "gfx/interface/icons/production_method_icons/skyscraper_bureaucratic_nexus.dds"
+	# Only the move approved in 定鼎之议 unlocks this method.
+	unlocking_technologies = { day_bianjing_seat }
+	is_hidden_when_unavailable = yes
+	state_modifiers = {
+		unscaled = {
+			state_migration_pull_mult = 1
+			state_infrastructure_mult = 1
+			building_government_administration_throughput_add = 0.5
+			state_tax_capacity_mult = 1
+		}
+	}
+	building_modifiers = {
+
+		level_scaled = {
+			building_employment_clergymen_add = 200
+			building_employment_bureaucrats_add = 800
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			country_bureaucracy_mult = 0.2
+		}
+	}
+}

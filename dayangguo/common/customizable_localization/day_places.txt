@@ -1,0 +1,265 @@
+﻿# State titles follow the actual naming effect. For a handover ROOT is the recipient.
+# Receipt names are frozen on dispatch. Old records only know the original region.
+day_current_henan = {
+	type = country
+	text = { trigger = { s:STATE_HENAN = { any_scope_state = { c:DAY ?= owner var:day_place_region_mark ?= flag:day_place_zhili } } } localization_key = day_place_zhili }
+	text = { trigger = { s:STATE_HENAN = { any_scope_state = { c:DAY ?= owner var:day_place_region_mark ?= flag:day_place_bianjing } } } localization_key = day_place_bianjing }
+	text = { trigger = { s:STATE_HENAN = { any_scope_state = { c:DAY ?= owner var:day_place_region_mark ?= flag:day_place_henan } } } localization_key = day_place_henan }
+	text = { localization_key = STATE_HENAN }
+}
+
+day_current_beijing = {
+	type = country
+	text = { trigger = { s:STATE_BEIJING = { any_scope_state = { c:DAY ?= owner var:day_place_region_mark ?= flag:day_place_youzhou } } } localization_key = day_place_youzhou }
+	text = { localization_key = STATE_BEIJING }
+}
+
+day_current_guangdong = {
+	type = country
+	text = { trigger = { s:STATE_GUANGDONG = { any_scope_state = { c:DAY ?= owner var:day_place_region_mark ?= flag:day_place_guangfu } } } localization_key = day_place_guangfu }
+	text = { trigger = { s:STATE_GUANGDONG = { any_scope_state = { c:DAY ?= owner var:day_place_region_mark ?= flag:split_state_qiongzhou } } } localization_key = split_state_qiongzhou }
+	text = { localization_key = STATE_GUANGDONG }
+}
+
+day_current_shengjing = {
+	type = country
+	text = { trigger = { s:STATE_SHENGJING = { any_scope_state = { c:DAY ?= owner var:day_place_region_mark ?= flag:day_place_liaodong } } } localization_key = day_place_liaodong }
+	text = { localization_key = STATE_SHENGJING }
+}
+
+day_current_west_java = {
+	type = country
+	text = { trigger = { s:STATE_WEST_JAVA = { any_scope_state = { c:DAY ?= owner var:day_place_region_mark ?= flag:day_place_java } } } localization_key = day_place_java }
+	text = {
+		trigger = {
+			s:STATE_WEST_JAVA = {
+				NOT = { any_scope_state = { c:DAY ?= owner } }
+				any_scope_state = { var:day_place_region_mark ?= flag:day_place_java }
+			}
+		}
+		localization_key = day_place_java
+	}
+	text = { localization_key = STATE_WEST_JAVA }
+}
+
+day_found_west_java = {
+	type = country
+	text = { trigger = { s:STATE_WEST_JAVA = { any_scope_state = { day_found_land = yes var:day_place_region_mark ?= flag:day_place_java } } } localization_key = day_place_java }
+	text = { localization_key = STATE_WEST_JAVA }
+}
+
+day_outgoing_west_java = {
+	type = country
+	text = { trigger = { s:STATE_WEST_JAVA = { any_scope_state = { day_handover_land = { TO = root } var:day_place_region_mark ?= flag:day_place_java } } } localization_key = day_place_java }
+	text = { localization_key = day_give_west_java_name }
+}
+
+day_found_west_borneo = {
+	type = country
+	text = { trigger = { s:STATE_WEST_BORNEO = { any_scope_state = { day_found_land = yes var:day_place_region_mark ?= flag:day_place_lanfang } } } localization_key = day_place_lanfang }
+	text = { localization_key = STATE_WEST_BORNEO }
+}
+
+day_outgoing_west_borneo = {
+	type = country
+	text = { trigger = { s:STATE_WEST_BORNEO = { any_scope_state = { day_handover_land = { TO = root } var:day_place_region_mark ?= flag:day_place_lanfang } } } localization_key = day_place_lanfang }
+	text = { localization_key = day_give_west_borneo_name }
+}
+
+day_found_south_sumatra = {
+	type = country
+	text = { trigger = { s:STATE_SOUTH_SUMATRA = { any_scope_state = { day_found_land = yes var:day_place_region_mark ?= flag:day_place_jiugang } } } localization_key = day_place_jiugang }
+	text = { localization_key = STATE_SOUTH_SUMATRA }
+}
+
+day_outgoing_south_sumatra = {
+	type = country
+	text = { trigger = { s:STATE_SOUTH_SUMATRA = { any_scope_state = { day_handover_land = { TO = root } var:day_place_region_mark ?= flag:day_place_jiugang } } } localization_key = day_place_jiugang }
+	text = { localization_key = day_give_south_sumatra_name }
+}
+
+day_found_tonkin = {
+	type = country
+	text = { trigger = { s:STATE_TONKIN = { any_scope_state = { day_found_land = yes var:day_place_region_mark ?= flag:day_place_bac_ky } } } localization_key = day_place_bac_ky }
+	text = { localization_key = STATE_TONKIN }
+}
+
+day_outgoing_tonkin = {
+	type = country
+	text = { trigger = { s:STATE_TONKIN = { any_scope_state = { day_handover_land = { TO = root } var:day_place_region_mark ?= flag:day_place_bac_ky } } } localization_key = day_place_bac_ky }
+	text = { localization_key = day_give_tonkin_name }
+}
+
+day_found_hawaiian_islands = {
+	type = country
+	text = { trigger = { s:STATE_HAWAIIAN_ISLANDS = { any_scope_state = { day_found_land = yes var:day_place_region_mark ?= flag:day_place_tanxiang } } } localization_key = day_place_tanxiang }
+	text = { localization_key = STATE_HAWAIIAN_ISLANDS }
+}
+
+day_outgoing_hawaiian_islands = {
+	type = country
+	text = { trigger = { s:STATE_HAWAIIAN_ISLANDS = { any_scope_state = { day_handover_land = { TO = root } var:day_place_region_mark ?= flag:day_place_tanxiang } } } localization_key = day_place_tanxiang }
+	text = { localization_key = day_give_hawaiian_islands_name }
+}
+
+day_shengjing_pin = {
+	type = country
+	text = { trigger = { s:STATE_SHENGJING = { any_scope_state = { c:DAY ?= owner var:day_place_region_mark ?= flag:day_place_liaodong } } } localization_key = day_place_liao_pin }
+	text = { localization_key = day_place_sheng_pin }
+}
+
+day_sakhalin_pin = {
+	type = country
+	text = { trigger = { NOT = { has_game_rule = no_dynamic_naming } s:STATE_SAKHALIN = { OR = { any_scope_state = { c:DAY ?= owner owner = { any_primary_culture = { has_discrimination_trait_group = language_group_sinitic } } } AND = { NOT = { any_scope_state = { c:DAY ?= owner } } any_scope_state = { day_frontier_owner = yes owner = { any_primary_culture = { has_discrimination_trait_group = language_group_sinitic } } } } } } } localization_key = day_place_kuye_pin }
+	text = { localization_key = day_place_sak_pin }
+}
+
+day_current_sakhalin = {
+	type = country
+	text = { trigger = { NOT = { has_game_rule = no_dynamic_naming } s:STATE_SAKHALIN = { OR = { any_scope_state = { c:DAY ?= owner owner = { any_primary_culture = { has_discrimination_trait_group = language_group_sinitic } } } AND = { NOT = { any_scope_state = { c:DAY ?= owner } } any_scope_state = { day_frontier_owner = yes owner = { any_primary_culture = { has_discrimination_trait_group = language_group_sinitic } } } } } } } localization_key = day_place_kuye }
+	text = { localization_key = STATE_SAKHALIN }
+}
+
+day_selected_place = {
+	type = country
+	text = { trigger = { day_mig_has_port = yes } localization_key = day_place_selected_name }
+	text = { localization_key = day_place_unselected }
+}
+
+day_receipt_1_origin = {
+	type = country
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_bac_ky } localization_key = day_place_bac_ky }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_bianjing } localization_key = day_place_bianjing }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_chengtian } localization_key = day_place_chengtian }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_guangfu } localization_key = day_place_guangfu }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_henan } localization_key = day_place_henan }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_java } localization_key = day_place_java }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_jiangning } localization_key = day_place_jiangning }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_jiugang } localization_key = day_place_jiugang }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_lanfang } localization_key = day_place_lanfang }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_liaodong } localization_key = day_place_liaodong }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_tanxiang } localization_key = day_place_tanxiang }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_youzhou } localization_key = day_place_youzhou }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_yuedong } localization_key = day_place_yuedong }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_zhili } localization_key = day_place_zhili }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:split_state_qiongzhou } localization_key = split_state_qiongzhou }
+	text = { trigger = { var:day_log_1_origin_name ?= flag:day_place_kuye } localization_key = day_place_kuye }
+	text = { trigger = { NOT = { has_variable = day_log_1_origin_name } var:day_log_1_origin ?= s:STATE_HUIJING } localization_key = HUB_NAME_STATE_HUIJING_city }
+	text = { trigger = { exists = var:day_log_1_origin } localization_key = day_place_day_log_1_origin_base }
+	text = { localization_key = day_place_unselected }
+}
+
+day_receipt_1_target = {
+	type = country
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_bac_ky } localization_key = day_place_bac_ky }
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_bianjing } localization_key = day_place_bianjing }
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_chengtian } localization_key = day_place_chengtian }
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_guangfu } localization_key = day_place_guangfu }
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_henan } localization_key = day_place_henan }
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_java } localization_key = day_place_java }
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_jiangning } localization_key = day_place_jiangning }
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_jiugang } localization_key = day_place_jiugang }
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_lanfang } localization_key = day_place_lanfang }
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_liaodong } localization_key = day_place_liaodong }
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_tanxiang } localization_key = day_place_tanxiang }
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_youzhou } localization_key = day_place_youzhou }
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_yuedong } localization_key = day_place_yuedong }
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_zhili } localization_key = day_place_zhili }
+	text = { trigger = { var:day_log_1_target_name ?= flag:split_state_qiongzhou } localization_key = split_state_qiongzhou }
+	text = { trigger = { var:day_log_1_target_name ?= flag:day_place_kuye } localization_key = day_place_kuye }
+	text = { trigger = { NOT = { has_variable = day_log_1_target_name } var:day_log_1_target ?= s:STATE_HUIJING } localization_key = HUB_NAME_STATE_HUIJING_city }
+	text = { trigger = { exists = var:day_log_1_target } localization_key = day_place_day_log_1_target_base }
+	text = { localization_key = day_place_unselected }
+}
+
+day_receipt_2_origin = {
+	type = country
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_bac_ky } localization_key = day_place_bac_ky }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_bianjing } localization_key = day_place_bianjing }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_chengtian } localization_key = day_place_chengtian }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_guangfu } localization_key = day_place_guangfu }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_henan } localization_key = day_place_henan }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_java } localization_key = day_place_java }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_jiangning } localization_key = day_place_jiangning }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_jiugang } localization_key = day_place_jiugang }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_lanfang } localization_key = day_place_lanfang }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_liaodong } localization_key = day_place_liaodong }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_tanxiang } localization_key = day_place_tanxiang }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_youzhou } localization_key = day_place_youzhou }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_yuedong } localization_key = day_place_yuedong }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_zhili } localization_key = day_place_zhili }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:split_state_qiongzhou } localization_key = split_state_qiongzhou }
+	text = { trigger = { var:day_log_2_origin_name ?= flag:day_place_kuye } localization_key = day_place_kuye }
+	text = { trigger = { NOT = { has_variable = day_log_2_origin_name } var:day_log_2_origin ?= s:STATE_HUIJING } localization_key = HUB_NAME_STATE_HUIJING_city }
+	text = { trigger = { exists = var:day_log_2_origin } localization_key = day_place_day_log_2_origin_base }
+	text = { localization_key = day_place_unselected }
+}
+
+day_receipt_2_target = {
+	type = country
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_bac_ky } localization_key = day_place_bac_ky }
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_bianjing } localization_key = day_place_bianjing }
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_chengtian } localization_key = day_place_chengtian }
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_guangfu } localization_key = day_place_guangfu }
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_henan } localization_key = day_place_henan }
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_java } localization_key = day_place_java }
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_jiangning } localization_key = day_place_jiangning }
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_jiugang } localization_key = day_place_jiugang }
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_lanfang } localization_key = day_place_lanfang }
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_liaodong } localization_key = day_place_liaodong }
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_tanxiang } localization_key = day_place_tanxiang }
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_youzhou } localization_key = day_place_youzhou }
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_yuedong } localization_key = day_place_yuedong }
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_zhili } localization_key = day_place_zhili }
+	text = { trigger = { var:day_log_2_target_name ?= flag:split_state_qiongzhou } localization_key = split_state_qiongzhou }
+	text = { trigger = { var:day_log_2_target_name ?= flag:day_place_kuye } localization_key = day_place_kuye }
+	text = { trigger = { NOT = { has_variable = day_log_2_target_name } var:day_log_2_target ?= s:STATE_HUIJING } localization_key = HUB_NAME_STATE_HUIJING_city }
+	text = { trigger = { exists = var:day_log_2_target } localization_key = day_place_day_log_2_target_base }
+	text = { localization_key = day_place_unselected }
+}
+
+day_receipt_3_origin = {
+	type = country
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_bac_ky } localization_key = day_place_bac_ky }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_bianjing } localization_key = day_place_bianjing }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_chengtian } localization_key = day_place_chengtian }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_guangfu } localization_key = day_place_guangfu }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_henan } localization_key = day_place_henan }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_java } localization_key = day_place_java }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_jiangning } localization_key = day_place_jiangning }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_jiugang } localization_key = day_place_jiugang }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_lanfang } localization_key = day_place_lanfang }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_liaodong } localization_key = day_place_liaodong }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_tanxiang } localization_key = day_place_tanxiang }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_youzhou } localization_key = day_place_youzhou }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_yuedong } localization_key = day_place_yuedong }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_zhili } localization_key = day_place_zhili }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:split_state_qiongzhou } localization_key = split_state_qiongzhou }
+	text = { trigger = { var:day_log_3_origin_name ?= flag:day_place_kuye } localization_key = day_place_kuye }
+	text = { trigger = { NOT = { has_variable = day_log_3_origin_name } var:day_log_3_origin ?= s:STATE_HUIJING } localization_key = HUB_NAME_STATE_HUIJING_city }
+	text = { trigger = { exists = var:day_log_3_origin } localization_key = day_place_day_log_3_origin_base }
+	text = { localization_key = day_place_unselected }
+}
+
+day_receipt_3_target = {
+	type = country
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_bac_ky } localization_key = day_place_bac_ky }
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_bianjing } localization_key = day_place_bianjing }
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_chengtian } localization_key = day_place_chengtian }
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_guangfu } localization_key = day_place_guangfu }
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_henan } localization_key = day_place_henan }
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_java } localization_key = day_place_java }
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_jiangning } localization_key = day_place_jiangning }
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_jiugang } localization_key = day_place_jiugang }
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_lanfang } localization_key = day_place_lanfang }
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_liaodong } localization_key = day_place_liaodong }
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_tanxiang } localization_key = day_place_tanxiang }
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_youzhou } localization_key = day_place_youzhou }
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_yuedong } localization_key = day_place_yuedong }
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_zhili } localization_key = day_place_zhili }
+	text = { trigger = { var:day_log_3_target_name ?= flag:split_state_qiongzhou } localization_key = split_state_qiongzhou }
+	text = { trigger = { var:day_log_3_target_name ?= flag:day_place_kuye } localization_key = day_place_kuye }
+	text = { trigger = { NOT = { has_variable = day_log_3_target_name } var:day_log_3_target ?= s:STATE_HUIJING } localization_key = HUB_NAME_STATE_HUIJING_city }
+	text = { trigger = { exists = var:day_log_3_target } localization_key = day_place_day_log_3_target_base }
+	text = { localization_key = day_place_unselected }
+}

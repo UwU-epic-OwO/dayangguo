@@ -1,0 +1,166 @@
+﻿# Play scope. The native play supplies the first objective. Bind the other
+# demands during creation, before the final countdown.
+on_diplomatic_play_started = { on_actions = { da_reclaim_assign_1 da_reclaim_assign_2 da_reclaim_assign_3 da_reclaim_assign_4 } }
+
+da_reclaim_assign_1 = {
+	trigger = {
+		initiator ?= { c:DAY ?= this var:da_reclaim_arming ?= 1 }
+		target ?= { c:CHI ?= this }
+		is_diplomatic_play_type = dp_return_state
+	}
+	effect = {
+		if = {
+			limit = { exists = s:STATE_GUANGDONG.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_GUANGDONG.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUANGDONG.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_SHAOZHOU.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_SHAOZHOU.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHAOZHOU.region_state:CHI primary_demand = yes }
+		}
+		c:DAY = { remove_variable = da_reclaim_arming }
+	}
+}
+
+da_reclaim_assign_2 = {
+	trigger = {
+		initiator ?= { c:DAY ?= this var:da_reclaim_arming ?= 2 }
+		target ?= { c:CHI ?= this }
+		is_diplomatic_play_type = dp_return_state
+	}
+	effect = {
+		if = {
+			limit = { exists = s:STATE_GUANGXI.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_GUANGXI.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUANGXI.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_FUJIAN.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_FUJIAN.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_FUJIAN.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_FORMOSA.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_FORMOSA.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_FORMOSA.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_ZHEJIANG.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_ZHEJIANG.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_ZHEJIANG.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_SOUTHERN_ANHUI.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_SOUTHERN_ANHUI.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SOUTHERN_ANHUI.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_SUZHOU.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_SUZHOU.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SUZHOU.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_NANJING.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_NANJING.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NANJING.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_EASTERN_HUBEI.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_EASTERN_HUBEI.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_EASTERN_HUBEI.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_WESTERN_HUBEI.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_WESTERN_HUBEI.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_WESTERN_HUBEI.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_JIANGXI.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_JIANGXI.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_JIANGXI.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_CHONGQING.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_CHONGQING.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_CHONGQING.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_SICHUAN.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_SICHUAN.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SICHUAN.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_YUNNAN.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_YUNNAN.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_YUNNAN.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_GUIZHOU.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_GUIZHOU.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUIZHOU.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_HUNAN.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_HUNAN.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_HUNAN.region_state:CHI primary_demand = yes }
+		}
+		c:DAY = { remove_variable = da_reclaim_arming }
+	}
+}
+
+da_reclaim_assign_3 = {
+	trigger = {
+		initiator ?= { c:DAY ?= this var:da_reclaim_arming ?= 3 }
+		target ?= { c:CHI ?= this }
+		is_diplomatic_play_type = dp_return_state
+	}
+	effect = {
+		if = {
+			limit = { exists = s:STATE_XIAN.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_XIAN.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_XIAN.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_SHANXI.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_SHANXI.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHANXI.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_GANSU.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_GANSU.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GANSU.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_NINGXIA.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_NINGXIA.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NINGXIA.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_NORTHERN_ANHUI.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_NORTHERN_ANHUI.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NORTHERN_ANHUI.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_JIANGSU.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_JIANGSU.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_JIANGSU.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_BEIJING.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_BEIJING.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_BEIJING.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_ZHILI.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_ZHILI.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_ZHILI.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_SHANDONG.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_SHANDONG.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHANDONG.region_state:CHI primary_demand = yes }
+		}
+		if = {
+			limit = { exists = s:STATE_HENAN.region_state:CHI NOT = { c:DAY.var:da_reclaim_lead ?= s:STATE_HENAN.region_state:CHI } }
+			add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_HENAN.region_state:CHI primary_demand = yes }
+		}
+		c:DAY = { remove_variable = da_reclaim_arming }
+	}
+}
+
+da_reclaim_assign_4 = {
+	trigger = {
+		initiator ?= { c:DAY ?= this var:da_reclaim_arming ?= 4 }
+		target ?= { c:CHI ?= this }
+		is_diplomatic_play_type = dp_annex_war
+	}
+	effect = {
+		if = {
+			limit = { c:TIB ?= { is_subject_of = c:CHI NOT = { is_diplomatic_play_ally_of = c:DAY } } }
+			if = {
+				limit = { NOT = { any_scope_play_involved = { c:TIB ?= this } } }
+				add_target_backers = { c:TIB }
+			}
+			if = {
+				limit = { any_scope_play_involved = { c:TIB ?= this } }
+				add_war_goal = { holder = c:DAY type = annex_country target_country = c:TIB primary_demand = yes }
+			}
+		}
+		c:DAY = { remove_variable = da_reclaim_arming }
+	}
+}

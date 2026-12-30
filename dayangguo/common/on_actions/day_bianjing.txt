@@ -1,0 +1,24 @@
+﻿# A single region per month, including divided Henan and pre-update saves.
+on_monthly_pulse = { on_actions = { day_bianjing_review } }
+day_bianjing_review = {
+	effect = {
+		s:STATE_HENAN = {
+			every_scope_state = {
+				limit = { has_building = bianjing_monument }
+				day_bianjing_sync = yes
+			}
+		}
+	}
+}
+
+on_state_owner_change = { on_actions = { day_bianjing_handover } }
+day_bianjing_handover = {
+	trigger = { state_region = s:STATE_HENAN has_building = bianjing_monument }
+	effect = { day_bianjing_sync = yes }
+}
+
+on_production_method_changed = { on_actions = { day_bianjing_method_change } }
+day_bianjing_method_change = {
+	trigger = { is_building_type = bianjing_monument }
+	effect = { state = { day_bianjing_sync = yes } }
+}

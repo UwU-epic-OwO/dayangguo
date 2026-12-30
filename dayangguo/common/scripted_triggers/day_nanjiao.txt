@@ -1,0 +1,365 @@
+﻿nj_free = { is_at_war = no is_diplomatic_play_committed_participant = no }
+nj_safe = {
+	is_player = no
+	NOT = { any_subject_or_below = { is_player = yes } }
+	NOT = { top_overlord ?= { is_player = yes NOT = { c:DAY ?= this } } }
+}
+nj_ui_safe = {
+	trigger_if = {
+		limit = { nj_safe = no }
+		custom_tooltip = { text = nj_player_block_tt always = no }
+	}
+}
+nj_home = { OR = { c:DAY ?= this is_subject_of = c:DAY } }
+nj_british = { exists = c:GBR OR = { c:GBR ?= this c:GBR ?= top_overlord } }
+nj_small = {
+	nj_safe = yes
+	NOT = { c:GBR ?= this }
+	OR = { is_country_type = decentralized AND = { country_rank < rank_value:major_power NOT = { country_rank = rank_value:unrecognized_major_power } } }
+}
+nj_ready = {
+	hidden_trigger = {
+		c:DAY ?= this has_variable = day_nanyang_pillar_done_var
+		NOT = { has_variable = nj_done }
+	}
+	is_subject = no
+	nj_free = yes
+	trigger_if = {
+		limit = { has_variable = nj_pending }
+		custom_tooltip = { text = nj_pending_tt always = no }
+	}
+	trigger_if = {
+		limit = { has_variable = nj_stage }
+		custom_tooltip = { text = nj_stage_tt always = no }
+	}
+}
+nj_india = {
+	is_player = no is_subject = yes c:GBR ?= top_overlord
+	OR = { c:BIC ?= this capital ?= { is_in_geographic_region = geographic_region_india } }
+}
+nj_raj = { any_country = { nj_india = yes } }
+nj_uk = {
+	c:GBR ?= {
+		is_player = no is_subject = no
+		OR = {
+			any_scope_state = { nj_interest = yes }
+			any_subject_or_below = { OR = { nj_india = yes any_scope_state = { nj_interest = yes } } }
+		}
+	}
+}
+nj_interest = {
+	OR = { nj_m = yes nj_b = yes nj_u = yes is_in_geographic_region = geographic_region_india }
+}
+nj_uk_sumatra = { c:GBR ?= { OR = { any_scope_state = { nj_u = yes } any_subject_or_below = { is_player = no any_scope_state = { nj_u = yes } } } } }
+nj_uk_malaya = { s:STATE_MALAYA = { any_scope_state = { owner = { nj_british = yes is_player = no } } } }
+nj_uk_burma = { c:GBR ?= { OR = { any_scope_state = { nj_b = yes } any_subject_or_below = { is_player = no any_scope_state = { nj_b = yes } } } } }
+nj_uk_india_land = { c:GBR ?= { any_scope_state = { is_in_geographic_region = geographic_region_india } } }
+nj_can_buffer = {
+	hidden_trigger = { nj_s_known = yes nj_uk = yes c:SIA ?= { nj_safe = yes is_subject = no } }
+	c:GBR ?= { nj_free = yes }
+	c:SIA ?= { nj_free = yes }
+}
+
+nj_pegu_main = {
+	is_largest_state_in_region = yes
+	is_treaty_port = no
+	owner = {
+		OR = {
+			c:DAY ?= this
+			AND = { day_manageable = yes OR = { c:BUR ?= this c:HZA ?= this } }
+		}
+	}
+}
+nj_pegu_offer = {
+	c:DAY ?= this
+	has_variable = nj_done
+	has_variable = nj_rupture
+	c:DEN ?= { is_subject = no nj_safe = yes nj_free = yes }
+	c:DEN ?= p:xB030A0.state.owner
+	s:STATE_PEGU.region_state:DEN ?= { num_provinces = 1 is_capital = no }
+	s:STATE_PEGU = { any_scope_state = { nj_pegu_main = yes } }
+}
+nj_trade_given = {
+	any_scope_treaty = { binds = c:DAY any_scope_article = { has_type = trade_privilege source_country = c:GBR } }
+}
+nj_invest_given = {
+	any_scope_treaty = { binds = c:DAY any_scope_article = { has_type = foreign_investment_rights source_country = $DONOR$ } }
+}
+nj_invest_held = {
+	OR = {
+		c:GBR ?= { nj_invest_given = { DONOR = c:GBR } }
+		c:BIC ?= { nj_india = yes nj_invest_given = { DONOR = c:BIC } }
+	}
+}
+nj_can_trade = {
+	c:GBR ?= { nj_trade_given = no }
+	can_create_treaty = {
+			first_country = c:DAY
+			second_country = c:GBR
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = trade_privilege source_country = c:GBR target_country = c:DAY }
+			}
+		}
+}
+nj_can_invest_india = {
+	nj_invest_held = no
+	OR = { has_dlc_feature = foreign_investment has_dlc_feature = mp1_treaties }
+	aggressive_diplomatic_plays_permitted = yes
+	c:BIC ?= { nj_india = yes nj_free = yes is_revolutionary = no aggressive_diplomatic_plays_permitted = yes }
+	can_create_treaty = {
+			first_country = c:DAY
+			second_country = c:BIC
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = foreign_investment_rights source_country = c:BIC target_country = c:DAY }
+			}
+		}
+}
+nj_can_invest_britain = {
+	nj_invest_held = no
+	OR = { has_dlc_feature = foreign_investment has_dlc_feature = mp1_treaties }
+	aggressive_diplomatic_plays_permitted = yes
+	c:GBR ?= { is_revolutionary = no aggressive_diplomatic_plays_permitted = yes }
+	can_create_treaty = {
+			first_country = c:DAY
+			second_country = c:GBR
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = foreign_investment_rights source_country = c:GBR target_country = c:DAY }
+			}
+		}
+}
+nj_s_donor = {
+	nj_s_local = yes
+	trigger_if = {
+		limit = { scope:nj_dest ?= { c:SIA ?= this is_subject = no } }
+		nj_home = no
+		nj_british = no
+		OR = { is_subject = no c:SIA ?= top_overlord }
+	}
+}
+nj_m_native = {
+	nj_british = no
+	OR = {
+		c:DAY ?= this
+		AND = { nj_safe = yes OR = { c:SIA ?= this nj_s_local = yes nj_home = yes } }
+	}
+}
+nj_b_native = {
+	nj_safe = yes
+	NOT = { c:BUR ?= this }
+	OR = {
+		nj_british = yes
+		AND = {
+			nj_small = yes
+			OR = { is_country_type = decentralized capital ?= { nj_b = yes } }
+			OR = { is_subject = no c:BUR ?= overlord c:DAY ?= overlord top_overlord ?= { nj_small = yes capital ?= { nj_b = yes } } }
+		}
+	}
+}
+nj_u_native = {
+	nj_safe = yes NOT = { c:XJF ?= this }
+	OR = {
+		nj_british = yes
+		AND = {
+			nj_small = yes
+			OR = { is_country_type = decentralized capital ?= { nj_u = yes } }
+			OR = { is_subject = no top_overlord ?= { nj_small = yes capital ?= { nj_u = yes } } }
+		}
+	}
+}
+nj_v = { OR = { state_region = s:STATE_TONKIN state_region = s:STATE_ANNAM state_region = s:STATE_MEKONG state_region = s:STATE_CAMBODIA state_region = s:STATE_LAOS } }
+nj_s = { OR = { state_region = s:STATE_BANGKOK state_region = s:STATE_NAKHON_RATCHASIMA state_region = s:STATE_CHIANG_MAI state_region = s:STATE_LAOS state_region = s:STATE_CAMBODIA state_region = s:STATE_TENASSERIM state_region = s:STATE_MALAYA } }
+nj_b = { OR = { state_region = s:STATE_MANDALAY state_region = s:STATE_SHAN_STATES state_region = s:STATE_KACHIN state_region = s:STATE_PEGU state_region = s:STATE_ARAKAN state_region = s:STATE_TENASSERIM } }
+nj_m = { OR = { state_region = s:STATE_MALAYA } }
+nj_u = { OR = { state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } }
+
+nj_v_known = { c:DAI ?= { any_scope_state = { nj_v = yes } } }
+nj_v_independent = {
+	hidden_trigger = { nj_v_known = yes c:DAI ?= { is_subject = no } }
+	c:DAI ?= { nj_ui_safe = yes }
+}
+nj_v_under_overlord = {
+	hidden_trigger = { nj_v_known = yes c:DAI ?= { is_subject = yes nj_home = no } }
+	c:DAI ?= { nj_ui_safe = yes overlord ?= { is_player = no } }
+}
+nj_v_sold = {
+	nj_v_under_overlord = yes
+	c:DAI.overlord ?= { nj_free = yes }
+}
+nj_v_peace = {
+	nj_v_independent = yes
+	c:DAI ?= { nj_free = yes }
+	OR = {
+		army_power_projection > { value = nj_v_army multiply = 2 }
+		AND = {
+			naval_power_projection > { value = nj_v_fleet multiply = 1.5 }
+			army_power_projection > nj_v_army
+		}
+		c:DAI ?= { in_default = yes }
+		c:DAI ?= { has_modifier = declared_bankruptcy }
+	}
+	OR = { country_rank = rank_value:great_power global_country_ranking < c:DAI.global_country_ranking }
+}
+nj_v_local = {
+	NOR = { c:SIA ?= this c:SIA ?= overlord c:SIA ?= top_overlord }
+	nj_small = yes
+	OR = { is_country_type = decentralized capital ?= { nj_v = yes } }
+	OR = { is_subject = no c:DAI ?= top_overlord c:DAI ?= overlord top_overlord ?= { nj_small = yes capital ?= { nj_v = yes } } }
+}
+nj_v_foreign = {
+	nj_home = no nj_v_local = no
+	NOT = { is_country_type = decentralized }
+}
+nj_v_blocker = {
+	nj_v = yes is_treaty_port = no
+	owner = { nj_v_foreign = yes }
+}
+
+nj_v_outside = {
+	nj_v_blocker = yes OR = { state_region = s:STATE_TONKIN state_region = s:STATE_ANNAM state_region = s:STATE_MEKONG }
+}
+nj_v_settled = {
+	OR = {
+		AND = { nj_v_known = yes c:DAI ?= { nj_home = yes } }
+		AND = {
+			nj_v_known = no
+			OR = {
+				any_scope_state = { OR = { state_region = s:STATE_TONKIN state_region = s:STATE_ANNAM state_region = s:STATE_MEKONG } is_treaty_port = no }
+				any_subject_or_below = { is_player = no any_scope_state = { OR = { state_region = s:STATE_TONKIN state_region = s:STATE_ANNAM state_region = s:STATE_MEKONG } is_treaty_port = no } }
+			}
+			NOT = { any_state = { nj_v_outside = yes } }
+		}
+	}
+}
+nj_v_deed = {
+	OR = { state_region = s:STATE_TONKIN state_region = s:STATE_ANNAM state_region = s:STATE_MEKONG } is_treaty_port = no
+	owner = { nj_safe = yes OR = { c:DAY.var:nj_counterparty ?= this c:DAY.var:nj_counterparty ?= top_overlord } }
+}
+nj_v_counterparty = {
+	nj_v_known = no var:nj_counterparty ?= scope:nj_foreign scope:nj_foreign ?= { nj_safe = yes is_subject = no }
+	any_state = { nj_v_deed = yes }
+}
+nj_v_talk = {
+	nj_v_counterparty = yes
+	scope:nj_foreign ?= { nj_free = yes }
+}
+nj_v_deed_candidate = {
+	nj_v_outside = yes
+	owner = {
+		nj_safe = yes
+		OR = {
+			AND = { nj_safe = yes is_subject = no nj_free = yes c:DAY.day_expansion_funds >= nj_v_quote }
+			AND = { is_subject = yes top_overlord ?= { nj_safe = yes is_subject = no nj_free = yes c:DAY.day_expansion_funds >= nj_v_quote } }
+		}
+	}
+}
+nj_v_claim_candidate = {
+	nj_v_outside = yes
+	owner = {
+		nj_safe = yes
+		OR = {
+			AND = { nj_safe = yes is_subject = no }
+			AND = { is_subject = yes top_overlord ?= { nj_safe = yes is_subject = no } }
+		}
+	}
+}
+
+nj_s_known = { c:SIA ?= { any_scope_state = { nj_s = yes } } }
+nj_s_independent = {
+	hidden_trigger = { nj_s_known = yes c:SIA ?= { is_subject = no } }
+	c:SIA ?= { nj_ui_safe = yes }
+}
+nj_s_under_overlord = {
+	hidden_trigger = { nj_s_known = yes c:SIA ?= { is_subject = yes nj_home = no } }
+	c:SIA ?= { nj_ui_safe = yes overlord ?= { is_player = no } }
+}
+nj_s_sold = {
+	nj_s_under_overlord = yes
+	c:SIA.overlord ?= { nj_free = yes }
+}
+nj_s_peace = {
+	nj_s_independent = yes
+	c:SIA ?= { nj_free = yes }
+	OR = {
+		army_power_projection > { value = nj_s_army multiply = 2 }
+		AND = {
+			naval_power_projection > { value = nj_s_fleet multiply = 1.5 }
+			army_power_projection > nj_s_army
+		}
+		c:SIA ?= { in_default = yes }
+		c:SIA ?= { has_modifier = declared_bankruptcy }
+	}
+	OR = { country_rank = rank_value:great_power global_country_ranking < c:SIA.global_country_ranking }
+}
+nj_s_local = {
+	NOR = { c:DAI ?= this c:HZA ?= this c:BUR ?= this c:DAI ?= overlord c:BUR ?= overlord }
+	nj_small = yes
+	OR = { is_country_type = decentralized capital ?= { nj_s = yes } }
+	OR = { is_subject = no c:SIA ?= top_overlord c:SIA ?= overlord top_overlord ?= { nj_small = yes capital ?= { nj_s = yes } } }
+}
+nj_s_foreign = {
+	nj_home = no nj_s_local = no
+	NOT = { is_country_type = decentralized }
+}
+nj_s_blocker = {
+	nj_s = yes is_treaty_port = no
+	owner = { nj_s_foreign = yes }
+}
+
+nj_s_outside = {
+	nj_s_blocker = yes OR = { state_region = s:STATE_BANGKOK state_region = s:STATE_NAKHON_RATCHASIMA state_region = s:STATE_CHIANG_MAI }
+}
+nj_s_settled = {
+	OR = {
+		AND = { nj_s_known = yes c:SIA ?= { nj_home = yes } }
+		AND = {
+			nj_s_known = no
+			OR = {
+				any_scope_state = { OR = { state_region = s:STATE_BANGKOK state_region = s:STATE_NAKHON_RATCHASIMA state_region = s:STATE_CHIANG_MAI } is_treaty_port = no }
+				any_subject_or_below = { is_player = no any_scope_state = { OR = { state_region = s:STATE_BANGKOK state_region = s:STATE_NAKHON_RATCHASIMA state_region = s:STATE_CHIANG_MAI } is_treaty_port = no } }
+			}
+			NOT = { any_state = { nj_s_outside = yes } }
+		}
+	}
+}
+nj_s_deed = {
+	OR = { state_region = s:STATE_BANGKOK state_region = s:STATE_NAKHON_RATCHASIMA state_region = s:STATE_CHIANG_MAI } is_treaty_port = no
+	owner = { nj_safe = yes OR = { c:DAY.var:nj_counterparty ?= this c:DAY.var:nj_counterparty ?= top_overlord } }
+}
+nj_s_counterparty = {
+	nj_s_known = no var:nj_counterparty ?= scope:nj_foreign scope:nj_foreign ?= { nj_safe = yes is_subject = no }
+	any_state = { nj_s_deed = yes }
+}
+nj_s_talk = {
+	nj_s_counterparty = yes
+	scope:nj_foreign ?= { nj_free = yes }
+}
+nj_s_deed_candidate = {
+	nj_s_outside = yes
+	owner = {
+		nj_safe = yes
+		OR = {
+			AND = { nj_safe = yes is_subject = no nj_free = yes c:DAY.day_expansion_funds >= nj_s_quote }
+			AND = { is_subject = yes top_overlord ?= { nj_safe = yes is_subject = no nj_free = yes c:DAY.day_expansion_funds >= nj_s_quote } }
+		}
+	}
+}
+nj_s_claim_candidate = {
+	nj_s_outside = yes
+	owner = {
+		nj_safe = yes
+		OR = {
+			AND = { nj_safe = yes is_subject = no }
+			AND = { is_subject = yes top_overlord ?= { nj_safe = yes is_subject = no } }
+		}
+	}
+}
+
+nj_b_front_state = { nj_b = yes }
+nj_i_front_state = { is_in_geographic_region = geographic_region_india nj_b = no }
+nj_u_front_state = { nj_u = yes }

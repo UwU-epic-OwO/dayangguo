@@ -1,0 +1,274 @@
+﻿# Remember the divided phase even if one court falls after the first half of a campaign.
+on_monthly_pulse = { on_actions = { rc_record } }
+rc_record = {
+	trigger = { c:DAY ?= { rc_special = yes NOT = { has_variable = rc_divided } } }
+	effect = { c:DAY = { set_variable = rc_divided } }
+}
+on_diplomatic_play_started = { on_actions = { rc_attach } }
+rc_attach = {
+	trigger = {
+		initiator ?= { c:DAY ?= this has_variable = rc_arming }
+		target ?= { c:DAY.var:rc_enemy ?= this }
+		OR = { is_diplomatic_play_type = dp_return_state is_diplomatic_play_type = dp_annex_war }
+	}
+	effect = {
+		if = {
+			limit = { c:DAY.var:rc_arming ?= 1 target ?= { c:CHI ?= this } }
+			if = {
+				limit = { s:STATE_GUANGDONG.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUANGDONG.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_SHAOZHOU.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHAOZHOU.region_state:CHI primary_demand = yes }
+			}
+			c:DAY = { set_variable = china_war_1_fired set_variable = rc_divided }
+		}
+		if = {
+			limit = { c:DAY.var:rc_arming ?= 1 target ?= { c:TPG ?= this } }
+			if = {
+				limit = { s:STATE_GUANGDONG.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUANGDONG.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_SHAOZHOU.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHAOZHOU.region_state:TPG primary_demand = yes }
+			}
+			c:DAY = { set_variable = china_war_1_fired set_variable = rc_divided }
+		}
+		if = {
+			limit = { c:DAY.var:rc_arming ?= 2 target ?= { c:CHI ?= this } }
+			if = {
+				limit = { s:STATE_GUANGXI.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUANGXI.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_FUJIAN.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_FUJIAN.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_FORMOSA.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_FORMOSA.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_ZHEJIANG.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_ZHEJIANG.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_SOUTHERN_ANHUI.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SOUTHERN_ANHUI.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_SUZHOU.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SUZHOU.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_NANJING.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NANJING.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_EASTERN_HUBEI.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_EASTERN_HUBEI.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_WESTERN_HUBEI.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_WESTERN_HUBEI.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_JIANGXI.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_JIANGXI.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_CHONGQING.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_CHONGQING.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_SICHUAN.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SICHUAN.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_YUNNAN.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_YUNNAN.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_GUIZHOU.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUIZHOU.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_HUNAN.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_HUNAN.region_state:CHI primary_demand = yes }
+			}
+			c:DAY = { set_variable = china_war_2_fired set_variable = rc_divided }
+		}
+		if = {
+			limit = { c:DAY.var:rc_arming ?= 2 target ?= { c:TPG ?= this } }
+			if = {
+				limit = { s:STATE_GUANGXI.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUANGXI.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_FUJIAN.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_FUJIAN.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_FORMOSA.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_FORMOSA.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_ZHEJIANG.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_ZHEJIANG.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_SOUTHERN_ANHUI.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SOUTHERN_ANHUI.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_SUZHOU.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SUZHOU.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_NANJING.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NANJING.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_EASTERN_HUBEI.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_EASTERN_HUBEI.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_WESTERN_HUBEI.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_WESTERN_HUBEI.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_JIANGXI.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_JIANGXI.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_CHONGQING.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_CHONGQING.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_SICHUAN.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SICHUAN.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_YUNNAN.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_YUNNAN.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_GUIZHOU.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GUIZHOU.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_HUNAN.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_HUNAN.region_state:TPG primary_demand = yes }
+			}
+			c:DAY = { set_variable = china_war_2_fired set_variable = rc_divided }
+		}
+		if = {
+			limit = { c:DAY.var:rc_arming ?= 3 target ?= { c:CHI ?= this } }
+			if = {
+				limit = { s:STATE_XIAN.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_XIAN.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_SHANXI.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHANXI.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_GANSU.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GANSU.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_NINGXIA.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NINGXIA.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_NORTHERN_ANHUI.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NORTHERN_ANHUI.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_JIANGSU.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_JIANGSU.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_BEIJING.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_BEIJING.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_ZHILI.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_ZHILI.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_SHANDONG.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHANDONG.region_state:CHI primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_HENAN.region_state:CHI ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_HENAN.region_state:CHI primary_demand = yes }
+			}
+			c:DAY = { set_variable = china_war_3_fired set_variable = rc_divided }
+		}
+		if = {
+			limit = { c:DAY.var:rc_arming ?= 3 target ?= { c:TPG ?= this } }
+			if = {
+				limit = { s:STATE_XIAN.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_XIAN.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_SHANXI.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHANXI.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_GANSU.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_GANSU.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_NINGXIA.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NINGXIA.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_NORTHERN_ANHUI.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_NORTHERN_ANHUI.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_JIANGSU.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_JIANGSU.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_BEIJING.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_BEIJING.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_ZHILI.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_ZHILI.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_SHANDONG.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_SHANDONG.region_state:TPG primary_demand = yes }
+			}
+			if = {
+				limit = { s:STATE_HENAN.region_state:TPG ?= { is_treaty_port = no NOT = { c:DAY.var:rc_lead ?= this } } }
+				add_war_goal = { holder = c:DAY type = return_state target_state = s:STATE_HENAN.region_state:TPG primary_demand = yes }
+			}
+			c:DAY = { set_variable = china_war_3_fired set_variable = rc_divided }
+		}
+		if = {
+			limit = { c:DAY.var:rc_arming ?= 4 target ?= { c:CHI ?= this } }
+			if = {
+				limit = { c:TIB ?= { is_subject_of = c:CHI NOT = { is_diplomatic_play_ally_of = c:DAY } } }
+				if = { limit = { NOT = { any_scope_play_involved = { c:TIB ?= this } } } add_target_backers = { c:TIB } }
+				if = { limit = { any_scope_play_involved = { c:TIB ?= this } } add_war_goal = { holder = c:DAY type = annex_country target_country = c:TIB primary_demand = yes } }
+			}
+			c:DAY = { set_variable = china_war_4_fired set_variable = rc_divided }
+		}
+		if = {
+			limit = { c:DAY.var:rc_arming ?= 4 target ?= { c:TPG ?= this } }
+			if = {
+				limit = { c:TIB ?= { is_subject_of = c:TPG NOT = { is_diplomatic_play_ally_of = c:DAY } } }
+				if = { limit = { NOT = { any_scope_play_involved = { c:TIB ?= this } } } add_target_backers = { c:TIB } }
+				if = { limit = { any_scope_play_involved = { c:TIB ?= this } } add_war_goal = { holder = c:DAY type = annex_country target_country = c:TIB primary_demand = yes } }
+			}
+			c:DAY = { set_variable = china_war_4_fired set_variable = rc_divided }
+		}
+	}
+}

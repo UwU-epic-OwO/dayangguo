@@ -1194,8 +1194,8 @@
 			        using = glow_button
 			        size = { 34 21 }
 			        using = fontsize_medium
-			        text = "day_pick_huijing"
-			        tooltip = "day_pick_huijing_tt"
+			        text = "[SelectLocalization(GetScriptedGui('day_place_ct_active').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_place_ct_short', 'day_pick_huijing')]"
+			        tooltip = "[SelectLocalization(GetScriptedGui('day_place_ct_active').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_place_ct_tt', 'day_pick_huijing_tt')]"
 			        enabled = "[GetScriptedGui('day_pick_huijing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			        onclick = "[GetScriptedGui('day_pick_huijing').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			    }
@@ -1584,7 +1584,7 @@
 		        using = glow_button
 		        size = { 490 30 }
 		        using = fontsize_large
-		        text = "[SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_huijing_info', 'day_pick_huijing_subject')]"
+		        text = "[SelectLocalization(GetScriptedGui('day_place_ct_active').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_place_ct_info', 'day_place_ct_subject'), SelectLocalization(GetScriptedGui('day_mig_direct').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_pick_huijing_info', 'day_pick_huijing_subject'))]"
 		        tooltip = "day_pick_huijing_info_tt"
 		        onclick = "[GetScriptedGui('day_pick_huijing').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 		    }

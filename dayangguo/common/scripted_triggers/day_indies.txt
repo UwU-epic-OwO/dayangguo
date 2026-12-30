@@ -22,13 +22,15 @@ day_indies_local = {
 			is_subject = no
 			country_rank < rank_value:major_power
 			NOT = { country_rank = rank_value:unrecognized_major_power }
-			capital ?= { OR = { state_region = s:STATE_WEST_BORNEO state_region = s:STATE_EAST_BORNEO state_region = s:STATE_NORTH_BORNEO state_region = s:STATE_CELEBES state_region = s:STATE_MOLUCCAS state_region = s:STATE_SUNDA_ISLANDS state_region = s:STATE_WEST_JAVA state_region = s:STATE_CENTRAL_JAVA state_region = s:STATE_EAST_JAVA state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } }
+			OR = {
+				capital ?= { OR = { state_region = s:STATE_WEST_BORNEO state_region = s:STATE_EAST_BORNEO state_region = s:STATE_NORTH_BORNEO state_region = s:STATE_CELEBES state_region = s:STATE_MOLUCCAS state_region = s:STATE_SUNDA_ISLANDS state_region = s:STATE_WEST_JAVA state_region = s:STATE_CENTRAL_JAVA state_region = s:STATE_EAST_JAVA state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } }
+				AND = { c:SUL ?= this capital ?= { OR = { state_region = s:STATE_LUZON state_region = s:STATE_VISAYAS state_region = s:STATE_MINDANAO } } }
+			}
 		}
 	}
 }
 day_indies_home = {
 	day_indies_island = yes
 	c:DAY ?= owner
-	is_capital = no
-	NOT = { c:DAY ?= { has_variable = british_sumatra_deal_var } OR = { state_region = s:STATE_NORTH_SUMATRA state_region = s:STATE_SOUTH_SUMATRA state_region = s:STATE_ACEH } }
+	day_found_land = yes
 }

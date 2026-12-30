@@ -34,6 +34,43 @@ gov_day_theocracy = {
 	}
 }
 
+gov_day_commonwealth_dictatorship = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_TITLE_DAY_XIANGGUO"
+	female_ruler = "RULER_TITLE_DAY_XIANGGUO"
+	possible = {
+		has_law = law_type:law_day_commonwealth
+		country_has_voting_franchise = no
+		exists = c:DAY
+		c:DAY = ROOT
+	}
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+gov_day_commonwealth_democracy = {
+	transfer_of_power = presidential_elective
+	new_leader_on_reform_government = no
+	male_ruler = "RULER_TITLE_DAY_XIANGGUO"
+	female_ruler = "RULER_TITLE_DAY_XIANGGUO"
+	possible = {
+		has_law = law_type:law_day_commonwealth
+		country_has_voting_franchise = yes
+		exists = c:DAY
+		c:DAY = ROOT
+	}
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
 gov_day_presidential_dictatorship = {
 	transfer_of_power = dictatorial
 	male_ruler = "RULER_TITLE_DAY_PRESIDENT"
@@ -211,9 +248,11 @@ gov_day_duhufu = {
 	male_ruler = "RULER_DAY_XJSA"
 	female_ruler = "RULER_DAY_XJSA"
 	possible = {
+		day_id_dependency = yes
+		has_law = law_type:law_jiangjunfu
 		country_has_voting_franchise = no
 		OR = {
-			has_variable = day_is_special_subject_var
+			AND = { dt_designated = no dt_custom_low = yes }
 			AND = {
 				exists = c:XJS
 				c:XJS = ROOT
@@ -257,9 +296,11 @@ gov_day_xuanweisi = {
 	male_ruler = "RULER_DAY_XJSB"
 	female_ruler = "RULER_DAY_XJSB"
 	possible = {
+		day_id_dependency = yes
+		has_law = law_type:law_jiangjunfu
 		country_has_voting_franchise = yes
 		OR = {
-			has_variable = day_is_special_subject_var
+			AND = { dt_designated = no dt_custom_low = yes }
 			AND = {
 				exists = c:XJS
 				c:XJS = ROOT
@@ -303,6 +344,8 @@ gov_day_daduhu = {
 	male_ruler = "RULER_DAY_DH"
 	female_ruler = "RULER_DAY_DH"
 	possible = {
+		day_id_dependency = yes
+		has_law = law_type:law_jiangjunfu
 		OR = {
 			AND = {
 				exists = c:HZN
@@ -331,6 +374,8 @@ gov_day_zongdu = {
 	male_ruler = "RULER_DAY_ZD"
 	female_ruler = "RULER_DAY_ZD"
 	possible = {
+		day_id_dependency = yes
+		has_law = law_type:law_jiangjunfu
 		OR = {
 			AND = {
 				exists = c:TZA

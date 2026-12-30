@@ -7,13 +7,6 @@
 	}
 }
 
-day_restore_effect = {
-	if = {
-		limit = { day_can_restore = yes }
-		if = { limit = { enacting_any_law = yes } cancel_enactment = yes }
-		DAY_subject_laws_effect = yes
-	}
-}
 day_transport_effect = {
 	every_scope_state = {
 		every_scope_building = {
@@ -257,10 +250,6 @@ day_order_receive = {
 	if = { limit = { day_manageable = yes day_area_nanyang = yes } day_toggle_receive_effect = yes }
 }
 
-day_order_restore = {
-	if = { limit = { dt_eligible = yes day_can_restore = yes } day_restore_effect = yes }
-}
-
 day_order_refresh = {
 	if = { limit = { day_manageable = yes } day_production_effect = yes }
 }
@@ -358,7 +347,7 @@ day_breach_effect = {
 		remove_variable = british_sumatra_deal_var
 		if = { limit = { exists = c:GBR } change_relations = { country = c:GBR value = -80 } }
 		every_subject_or_below = {
-			limit = { day_manageable = yes day_chartered = yes NOT = { has_variable = dt_autonomous } }
+			limit = { day_manageable = yes day_chartered = yes has_law = law_type:law_jiangjunfu }
 			activate_law = law_type:law_day_zhanqi
 		}
 	}

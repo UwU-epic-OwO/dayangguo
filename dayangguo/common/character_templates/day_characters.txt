@@ -248,23 +248,3 @@ day_shen_yan_qiu_character_template = {
 		ambitious
 	}
 }
-
-day_liang_zhen_duo_character_template = {
-	dna = dna_day_liang_zhen_duo
-	first_name = dx_Zhenduo
-	last_name = dx_Liang
-	historical = yes
-	culture = cu:hua
-	religion = rel:confucian
-	female = no
-	birth_date = 1875.1.1
-	home_region = STATE_XUNXI
-	interest_group = ig_petty_bourgeoisie
-	ideology = ideology_fascist
-	is_agitator = yes
-	traits = {
-		demagogue
-		ambitious
-		wrathful
-	}
-}

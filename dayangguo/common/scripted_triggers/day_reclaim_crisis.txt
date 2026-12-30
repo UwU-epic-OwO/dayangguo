@@ -1,0 +1,209 @@
+﻿rc_rebellion = {
+	# No intervention in other wars where one or both courts are merely allies.
+	OR = {
+		AND = { initiator_is = c:TPG target_is = c:CHI }
+		AND = { initiator_is = c:CHI target_is = c:TPG }
+	}
+}
+rc_war = {
+	c:DAY ?= this
+	exists = c:TPG
+	c:CHI ?= { any_scope_war = { diplomatic_play = { rc_rebellion = yes } } }
+}
+rc_active = {
+	c:DAY ?= this
+	has_journal_entry = je_day_reclaim_china
+	NOT = { has_variable = china_unified_var }
+}
+rc_can_stop = {
+	rc_active = yes
+	rc_war = yes
+	NOR = { has_variable = da_reclaim_pending has_variable = rc_stopping }
+}
+
+rc_clique = {
+	OR = { has_variable = warlord_state c:BEI ?= this }
+	NOR = { c:DAY ?= this c:TPG ?= this is_player = yes any_subject_or_below = { is_player = yes } }
+	OR = { is_subject = no is_direct_subject_of = c:DAY }
+}
+rc_candidate = {
+	rc_core = yes
+	is_treaty_port = no
+	owner = { rc_clique = yes }
+}
+rc_split = {
+	has_global_variable = china_shatters
+	any_state = { rc_candidate = yes }
+}
+rc_cliques_visible = { rc_active = yes rc_war = no rc_split = yes }
+rc_can_annex = {
+	rc_cliques_visible = yes
+	NOR = { has_variable = rc_stopping has_variable = da_reclaim_pending has_variable = rc_wait }
+}
+
+rc_disrupted = {
+	OR = { exists = c:TPG has_global_variable = china_shatters has_variable = rc_intervened has_variable = rc_divided }
+}
+rc_special = { rc_active = yes rc_disrupted = yes }
+rc_orders = {
+	rc_special = yes
+	rc_war = no
+	rc_split = no
+	NOT = { has_variable = rc_stopping }
+}
+rc_territory_settled = {
+	OR = {
+		rc_special = no
+		AND = { rc_split = no rc_open_4 = no }
+	}
+}
+rc_free = {
+	NOR = { is_diplomatic_play_enemy_of = c:DAY is_diplomatic_play_ally_of = c:DAY is_subject_of = c:DAY }
+}
+rc_ready_1 = {
+	OR = { has_variable = prepared_for_war_var has_variable = rush_the_war_var has_variable = china_war_1_fired has_variable = guangdong_changed_flag_var }
+}
+rc_ready_2 = {
+	OR = {
+		has_variable = ready_to_conquer_south_china_var
+		AND = { exists = s:STATE_GUANGDONG.region_state:DAY exists = s:STATE_SHAOZHOU.region_state:DAY }
+	}
+}
+rc_ready_3 = { OR = { has_variable = control_south_china_var exists = s:STATE_NANJING.region_state:DAY } }
+rc_ready_4 = { OR = { has_variable = control_north_china_var exists = s:STATE_BEIJING.region_state:DAY } }
+rc_area_1 = { OR = { state_region = s:STATE_GUANGDONG state_region = s:STATE_SHAOZHOU } }
+rc_chi_1 = {
+	c:CHI ?= {
+		NOT = { is_subject_of = c:DAY }
+		any_scope_state = { rc_area_1 = yes is_treaty_port = no }
+	}
+}
+rc_may_chi_1 = {
+	rc_chi_1 = yes
+	c:CHI ?= { rc_free = yes }
+	NOT = { is_subject_of = c:CHI }
+
+}
+rc_tpg_1 = {
+	c:TPG ?= {
+		NOT = { is_subject_of = c:DAY }
+		any_scope_state = { rc_area_1 = yes is_treaty_port = no }
+	}
+}
+rc_may_tpg_1 = {
+	rc_tpg_1 = yes
+	c:TPG ?= { rc_free = yes }
+	NOT = { is_subject_of = c:TPG }
+
+}
+rc_open_1 = { OR = { rc_chi_1 = yes rc_tpg_1 = yes } }
+rc_show_1 = {
+	rc_orders = yes rc_open_1 = yes
+
+}
+rc_can_1 = {
+	rc_show_1 = yes rc_ready_1 = yes
+	OR = { rc_may_chi_1 = yes rc_may_tpg_1 = yes }
+}
+rc_area_2 = { OR = { state_region = s:STATE_GUANGXI state_region = s:STATE_FUJIAN state_region = s:STATE_FORMOSA state_region = s:STATE_ZHEJIANG state_region = s:STATE_SOUTHERN_ANHUI state_region = s:STATE_SUZHOU state_region = s:STATE_NANJING state_region = s:STATE_EASTERN_HUBEI state_region = s:STATE_WESTERN_HUBEI state_region = s:STATE_JIANGXI state_region = s:STATE_CHONGQING state_region = s:STATE_SICHUAN state_region = s:STATE_YUNNAN state_region = s:STATE_GUIZHOU state_region = s:STATE_HUNAN } }
+rc_chi_2 = {
+	c:CHI ?= {
+		NOT = { is_subject_of = c:DAY }
+		any_scope_state = { rc_area_2 = yes is_treaty_port = no }
+	}
+}
+rc_may_chi_2 = {
+	rc_chi_2 = yes
+	c:CHI ?= { rc_free = yes }
+	NOT = { is_subject_of = c:CHI }
+
+}
+rc_tpg_2 = {
+	c:TPG ?= {
+		NOT = { is_subject_of = c:DAY }
+		any_scope_state = { rc_area_2 = yes is_treaty_port = no }
+	}
+}
+rc_may_tpg_2 = {
+	rc_tpg_2 = yes
+	c:TPG ?= { rc_free = yes }
+	NOT = { is_subject_of = c:TPG }
+
+}
+rc_open_2 = { OR = { rc_chi_2 = yes rc_tpg_2 = yes } }
+rc_show_2 = {
+	rc_orders = yes rc_open_2 = yes
+	rc_open_1 = no
+}
+rc_can_2 = {
+	rc_show_2 = yes rc_ready_2 = yes
+	OR = { rc_may_chi_2 = yes rc_may_tpg_2 = yes }
+}
+rc_area_3 = { OR = { state_region = s:STATE_XIAN state_region = s:STATE_SHANXI state_region = s:STATE_GANSU state_region = s:STATE_NINGXIA state_region = s:STATE_NORTHERN_ANHUI state_region = s:STATE_JIANGSU state_region = s:STATE_BEIJING state_region = s:STATE_ZHILI state_region = s:STATE_SHANDONG state_region = s:STATE_HENAN } }
+rc_chi_3 = {
+	c:CHI ?= {
+		NOT = { is_subject_of = c:DAY }
+		any_scope_state = { rc_area_3 = yes is_treaty_port = no }
+	}
+}
+rc_may_chi_3 = {
+	rc_chi_3 = yes
+	c:CHI ?= { rc_free = yes }
+	NOT = { is_subject_of = c:CHI }
+
+}
+rc_tpg_3 = {
+	c:TPG ?= {
+		NOT = { is_subject_of = c:DAY }
+		any_scope_state = { rc_area_3 = yes is_treaty_port = no }
+	}
+}
+rc_may_tpg_3 = {
+	rc_tpg_3 = yes
+	c:TPG ?= { rc_free = yes }
+	NOT = { is_subject_of = c:TPG }
+
+}
+rc_open_3 = { OR = { rc_chi_3 = yes rc_tpg_3 = yes } }
+rc_show_3 = {
+	rc_orders = yes rc_open_3 = yes
+	rc_open_1 = no rc_open_2 = no
+}
+rc_can_3 = {
+	rc_show_3 = yes rc_ready_3 = yes
+	OR = { rc_may_chi_3 = yes rc_may_tpg_3 = yes }
+}
+rc_core = { OR = { state_region = s:STATE_GUANGDONG state_region = s:STATE_SHAOZHOU state_region = s:STATE_GUANGXI state_region = s:STATE_FUJIAN state_region = s:STATE_FORMOSA state_region = s:STATE_ZHEJIANG state_region = s:STATE_SOUTHERN_ANHUI state_region = s:STATE_SUZHOU state_region = s:STATE_NANJING state_region = s:STATE_EASTERN_HUBEI state_region = s:STATE_WESTERN_HUBEI state_region = s:STATE_JIANGXI state_region = s:STATE_CHONGQING state_region = s:STATE_SICHUAN state_region = s:STATE_YUNNAN state_region = s:STATE_GUIZHOU state_region = s:STATE_HUNAN state_region = s:STATE_XIAN state_region = s:STATE_SHANXI state_region = s:STATE_GANSU state_region = s:STATE_NINGXIA state_region = s:STATE_NORTHERN_ANHUI state_region = s:STATE_JIANGSU state_region = s:STATE_BEIJING state_region = s:STATE_ZHILI state_region = s:STATE_SHANDONG state_region = s:STATE_HENAN } }
+rc_chi_4 = {
+	c:CHI ?= {
+		NOT = { is_subject_of = c:DAY }
+		any_scope_state = { rc_core = yes is_treaty_port = no }
+	}
+}
+rc_may_chi_4 = {
+	rc_chi_4 = yes
+	c:CHI ?= { rc_free = yes }
+	NOT = { is_subject_of = c:CHI }
+
+}
+rc_tpg_4 = {
+	c:TPG ?= {
+		NOT = { is_subject_of = c:DAY }
+		any_scope_state = { rc_core = yes is_treaty_port = no }
+	}
+}
+rc_may_tpg_4 = {
+	rc_tpg_4 = yes
+	c:TPG ?= { rc_free = yes }
+	NOT = { is_subject_of = c:TPG }
+
+}
+rc_open_4 = { OR = { rc_chi_4 = yes rc_tpg_4 = yes } }
+rc_show_4 = {
+	rc_orders = yes rc_open_4 = yes
+	rc_open_1 = no rc_open_2 = no rc_ready_4 = yes
+}
+rc_can_4 = {
+	rc_show_4 = yes rc_ready_4 = yes
+	OR = { rc_may_chi_4 = yes rc_may_tpg_4 = yes }
+}

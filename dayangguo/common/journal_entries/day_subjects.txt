@@ -1,19 +1,22 @@
 ﻿je_day_subjects = {
+	should_be_pinned_by_default_uninvolved_or_context = yes
 	group = je_group_day_seas
 	icon = "gfx/interface/icons/day_journal/day_je_tablets.dds"
 	activation_description = { always = yes }
 	is_shown_when_inactive = { c:DAY ?= this }
 	possible = {
 		c:DAY ?= this
-		custom_tooltip = {
-			text = day_subject_access_tt
-			OR = {
-				any_subject_or_below = { day_manageable = yes }
-				day_district_india = yes
-				day_district_mainland = yes
-				day_district_nanyang = yes
-				day_district_ocean = yes
-				day_district_pacific = yes
+		OR = {
+			any_subject_or_below = { day_manageable = yes }
+			custom_tooltip = {
+				text = day_found_access_tt
+				OR = {
+					day_district_india = yes
+					day_district_mainland = yes
+					day_district_nanyang = yes
+					day_district_ocean = yes
+					day_district_pacific = yes
+				}
 			}
 		}
 	}

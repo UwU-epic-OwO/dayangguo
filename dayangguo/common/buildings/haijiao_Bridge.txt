@@ -1,6 +1,4 @@
-﻿# 虹桥：京师胜景非徒土木之工，须待钢构之术与都城气象。
-# 解锁＝科技 + 城市发展：钢框架建筑（era 3）+ 会京城中心达十五级。
-haijiao_Bridge = {
+﻿haijiao_Bridge = {
 	building_group = bg_monuments
 	expandable = no
 	icon = "gfx/interface/icons/building_icons/hongqiao.png"
@@ -28,13 +26,7 @@ haijiao_Bridge = {
 	can_build_government = {
 		custom_tooltip = {
 			text = day_capital_wonder_hongqiao_tt
-			c:DAY ?= {
-				has_technology_researched = steel_frame_buildings
-			}
-			any_scope_building = {
-				is_building_type = building_urban_center
-				level >= 15
-			}
+			owner = { has_technology_researched = steel_frame_buildings }
 		}
 	}
 

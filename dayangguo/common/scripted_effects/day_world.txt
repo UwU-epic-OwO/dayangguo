@@ -33,140 +33,180 @@ dw_issue_3 = {
 	}
 }
 
-# DAY scope. The caller confirms the milestone. Acknowledgements have no effects.
-
-dpf_news_open = {
+daw_paper_opening = {
 	if = {
-		limit = { c:DAY ?= this dw_route_1 = yes NOT = { has_global_variable = dw_sent_open_1 } NOT = { has_global_variable = dw_sent_win_1 } }
-		set_global_variable = { name = dw_sent_open_1 value = yes }
+		limit = { c:DAY ?= this has_variable = daw_route NOT = { has_global_variable = dw_sent_opening } }
+		set_global_variable = { name = dw_sent_opening value = yes }
 		every_country = {
 			limit = { is_player = yes }
-			trigger_event = { id = day_world.10 popup = yes }
-		}
-	}
-	else_if = {
-		limit = { c:DAY ?= this dw_route_2 = yes NOT = { has_global_variable = dw_sent_open_2 } NOT = { has_global_variable = dw_sent_win_2 } any_subject_or_below = { dpc_union = yes } }
-		set_global_variable = { name = dw_sent_open_2 value = yes }
-		every_country = {
-			limit = { is_player = yes }
-			trigger_event = { id = day_world.15 popup = yes }
-		}
-	}
-	else_if = {
-		limit = { c:DAY ?= this dw_route_3 = yes NOT = { has_global_variable = dw_sent_open_3 } NOT = { has_global_variable = dw_sent_win_3 } }
-		set_global_variable = { name = dw_sent_open_3 value = yes }
-		every_country = {
-			limit = { is_player = yes }
-			trigger_event = { id = day_world.17 popup = yes }
-		}
-	}
-	else_if = {
-		limit = { c:DAY ?= this dw_route_4 = yes NOT = { has_global_variable = dw_sent_open_4 } NOT = { has_global_variable = dw_sent_win_4 } }
-		set_global_variable = { name = dw_sent_open_4 value = yes }
-		every_country = {
-			limit = { is_player = yes }
-			trigger_event = { id = day_world.18 popup = yes }
-		}
-	}
-}
-
-dpf_news_win = {
-	if = {
-		limit = { c:DAY ?= this dw_route_1 = yes NOT = { has_global_variable = dw_sent_win_1 } }
-		set_global_variable = { name = dw_sent_win_1 value = yes }
-		every_country = {
-			limit = { is_player = yes }
-			trigger_event = { id = day_world.12 popup = yes }
-		}
-	}
-	else_if = {
-		limit = { c:DAY ?= this dw_route_2 = yes NOT = { has_global_variable = dw_sent_win_2 } }
-		set_global_variable = { name = dw_sent_win_2 value = yes }
-		every_country = {
-			limit = { is_player = yes }
-			if = { limit = { c:DAY ?= { day_id_song = yes } } trigger_event = { id = day_world.21 popup = yes } }
-			else = { trigger_event = { id = day_world.16 popup = yes } }
-		}
-	}
-	else_if = {
-		limit = { c:DAY ?= this dw_route_3 = yes NOT = { has_global_variable = dw_sent_win_3 } }
-		set_global_variable = { name = dw_sent_win_3 value = yes }
-		every_country = {
-			limit = { is_player = yes }
-			trigger_event = { id = day_world.7 popup = yes }
-		}
-	}
-	else_if = {
-		limit = { c:DAY ?= this dw_route_4 = yes NOT = { has_global_variable = dw_sent_win_4 } }
-		set_global_variable = { name = dw_sent_win_4 value = yes }
-		every_country = {
-			limit = { is_player = yes }
-			trigger_event = { id = day_world.9 popup = yes }
-		}
-	}
-}
-
-dpf_news_alliance = {
-	if = {
-		limit = { c:DAY ?= this NOT = { has_global_variable = dw_sent_alliance } }
-		set_global_variable = { name = dw_sent_alliance value = yes }
-		every_country = {
-			limit = { is_player = yes }
-			trigger_event = { id = day_world.13 popup = yes }
-		}
-	}
-}
-
-dpf_news_attack = {
-	if = {
-		limit = { c:DAY ?= this NOT = { has_global_variable = dw_sent_world_war } }
-		if = { limit = { dw_route_1 = yes } set_global_variable = { name = dw_sent_open_1 value = yes } }
-		if = { limit = { dw_route_2 = yes } set_global_variable = { name = dw_sent_open_2 value = yes } }
-		if = { limit = { dw_route_3 = yes } set_global_variable = { name = dw_sent_open_3 value = yes } }
-		if = { limit = { dw_route_4 = yes } set_global_variable = { name = dw_sent_open_4 value = yes } }
-		set_global_variable = { name = dw_sent_world_war value = yes }
-		every_country = {
-			limit = { is_player = yes }
-			if = { limit = { NOT = { c:DAY ?= this } } trigger_event = { id = day_world.14 popup = yes } }
-			else_if = { limit = { dw_route_1 = yes } trigger_event = { id = day_world.11 popup = yes } }
-			else_if = {
-				limit = { dw_route_2 = yes }
-				if = { limit = { c:DAY ?= { day_id_song = yes } } trigger_event = { id = day_world.4 popup = yes } }
-				else = { trigger_event = { id = day_world.5 popup = yes } }
+			if = {
+				limit = { c:DAY ?= { var:daw_route ?= 1 } }
+				trigger_event = { id = day_world.4 popup = yes }
 			}
-			else_if = { limit = { dw_route_3 = yes } trigger_event = { id = day_world.6 popup = yes } }
-			else_if = { limit = { dw_route_4 = yes } trigger_event = { id = day_world.8 popup = yes } }
-			else = { trigger_event = { id = day_world.19 popup = yes } }
+			else_if = {
+				limit = { c:DAY ?= { var:daw_route ?= 2 } }
+				trigger_event = { id = day_world.5 popup = yes }
+			}
+			else_if = {
+				limit = { c:DAY ?= { var:daw_route ?= 3 } }
+				trigger_event = { id = day_world.6 popup = yes }
+			}
+			else_if = {
+				limit = { c:DAY ?= { var:daw_route ?= 4 } }
+				trigger_event = { id = day_world.7 popup = yes }
+			}
 		}
 	}
 }
 
-dpf_news_defend = {
+daw_paper_league = {
 	if = {
-		limit = { c:DAY ?= this NOT = { has_global_variable = dw_sent_world_war } }
-		if = { limit = { dw_route_1 = yes } set_global_variable = { name = dw_sent_open_1 value = yes } }
-		if = { limit = { dw_route_2 = yes } set_global_variable = { name = dw_sent_open_2 value = yes } }
-		if = { limit = { dw_route_3 = yes } set_global_variable = { name = dw_sent_open_3 value = yes } }
-		if = { limit = { dw_route_4 = yes } set_global_variable = { name = dw_sent_open_4 value = yes } }
-		set_global_variable = { name = dw_sent_world_war value = yes }
+		limit = { c:DAY ?= this has_variable = daw_route NOT = { has_global_variable = dw_sent_league } }
+		set_global_variable = { name = dw_sent_league value = yes }
 		every_country = {
 			limit = { is_player = yes }
-			trigger_event = { id = day_world.20 popup = yes }
+			if = {
+				limit = { any_country = { count >= 3 daw_w_pending = yes } }
+				trigger_event = { id = day_world.22 popup = yes }
+			}
+			else = { trigger_event = { id = day_world.8 popup = yes } }
 		}
 	}
 }
 
-dpf_news_neutral = {
+daw_paper_war = {
 	if = {
-		limit = { c:DAY ?= this NOT = { has_global_variable = dw_sent_world_war } }
-		if = { limit = { dw_route_1 = yes } set_global_variable = { name = dw_sent_open_1 value = yes } }
-		if = { limit = { dw_route_2 = yes } set_global_variable = { name = dw_sent_open_2 value = yes } }
-		if = { limit = { dw_route_3 = yes } set_global_variable = { name = dw_sent_open_3 value = yes } }
-		if = { limit = { dw_route_4 = yes } set_global_variable = { name = dw_sent_open_4 value = yes } }
-		set_global_variable = { name = dw_sent_world_war value = yes }
+		limit = { c:DAY ?= this has_variable = daw_route NOT = { has_global_variable = dw_sent_war } }
+		set_global_variable = { name = dw_sent_war value = yes }
 		every_country = {
 			limit = { is_player = yes }
-			trigger_event = { id = day_world.19 popup = yes }
+			if = {
+				limit = { c:DAY ?= { var:daw_route ?= 1 } }
+				trigger_event = { id = day_world.9 popup = yes }
+			}
+			else_if = {
+				limit = { c:DAY ?= { var:daw_route ?= 2 NOT = { day_id_song = yes } } }
+				if = {
+					limit = { c:DAY ?= { ruler ?= { is_female = yes } } }
+					trigger_event = { id = day_world.25 popup = yes }
+				}
+				else = { trigger_event = { id = day_world.10 popup = yes } }
+			}
+			else_if = {
+				limit = { c:DAY ?= { var:daw_route ?= 2 day_id_song = yes } }
+				trigger_event = { id = day_world.11 popup = yes }
+			}
+			else_if = {
+				limit = { c:DAY ?= { var:daw_route ?= 3 } }
+				trigger_event = { id = day_world.12 popup = yes }
+			}
+			else_if = {
+				limit = { c:DAY ?= { var:daw_route ?= 4 } }
+				trigger_event = { id = day_world.13 popup = yes }
+			}
+		}
+	}
+}
+
+daw_paper_victory = {
+	if = {
+		limit = { c:DAY ?= this has_variable = daw_route NOT = { has_global_variable = dw_sent_victory } }
+		set_global_variable = { name = dw_sent_victory value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { c:DAY ?= { var:daw_route ?= 2 } }
+				trigger_event = { id = day_world.23 popup = yes }
+			}
+			else_if = {
+				limit = { c:DAY ?= { var:daw_route ?= 3 } }
+				trigger_event = { id = day_world.24 popup = yes }
+			}
+			else = { trigger_event = { id = day_world.14 popup = yes } }
+		}
+	}
+}
+
+daw_paper_order = {
+	if = {
+		limit = { c:DAY ?= this has_variable = daw_route NOT = { has_global_variable = dw_sent_order } }
+		set_global_variable = { name = dw_sent_order value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			if = {
+				limit = { c:DAY ?= { var:daw_route ?= 1 } }
+				trigger_event = { id = day_world.15 popup = yes }
+			}
+			else_if = {
+				limit = { c:DAY ?= { var:daw_route ?= 2 NOT = { day_id_song = yes } } }
+				trigger_event = { id = day_world.16 popup = yes }
+			}
+			else_if = {
+				limit = { c:DAY ?= { var:daw_route ?= 2 day_id_song = yes } }
+				trigger_event = { id = day_world.17 popup = yes }
+			}
+			else_if = {
+				limit = { c:DAY ?= { var:daw_route ?= 3 } }
+				trigger_event = { id = day_world.18 popup = yes }
+			}
+			else_if = {
+				limit = { c:DAY ?= { var:daw_route ?= 4 NOT = { has_variable = daw_union } } }
+				trigger_event = { id = day_world.19 popup = yes }
+			}
+			else_if = {
+				limit = { c:DAY ?= { var:daw_route ?= 4 has_variable = daw_union } }
+				trigger_event = { id = day_world.20 popup = yes }
+			}
+		}
+	}
+}
+
+daw_paper_end = {
+	if = {
+		limit = { c:DAY ?= this has_variable = daw_route NOT = { has_global_variable = dw_sent_end } }
+		set_global_variable = { name = dw_sent_end value = yes }
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = day_world.21 popup = yes }
+		}
+	}
+}
+
+# The countdown calls this once on the eve. Recheck the living pair at press time.
+dw_watch_new_councils = {
+	if = {
+		limit = { c:DAY ?= this var:daw_route ?= 3 var:daw_phase ?= 4 var:daw_days ?= 1 NOT = { has_global_variable = dw_sent_young } }
+		every_country = {
+			limit = {
+				has_variable = dw_new_uprising
+				num_states > 0 is_revolutionary = yes is_secessionist = no
+				civil_war_origin_country ?= { daw_w_pending = yes }
+			}
+			set_variable = { name = dw_new_council days = 2 }
+		}
+	}
+}
+
+dw_issue_young = {
+	if = {
+		limit = {
+			c:DAY ?= this var:daw_route ?= 3
+			NOT = { has_global_variable = dw_sent_young }
+			any_country = { has_variable = dw_new_council }
+		}
+		set_global_variable = { name = dw_sent_young value = yes }
+		if = {
+			limit = { any_country = { count >= 2 has_variable = dw_new_council } }
+			every_country = {
+				limit = { is_player = yes }
+				trigger_event = { id = day_world.26 popup = yes }
+			}
+		}
+		else = {
+			every_country = {
+				limit = { is_player = yes }
+				trigger_event = { id = day_world.27 popup = yes }
+			}
 		}
 	}
 }

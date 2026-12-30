@@ -1,8 +1,0 @@
-﻿je_db_debates = {
-	group = je_group_day_court
-	icon = "gfx/interface/icons/day_journal/day_je_fan.dds"
-	activation_description = { always = yes }
-	is_shown_when_inactive = { c:DAY ?= this }
-	possible = { day_preview_debates = yes }
-	widget = { gui = "gui/journal_entry_widgets/day_debates.gui" name = "widget_db_debates" container = "custom_widget_container_3" }
-}

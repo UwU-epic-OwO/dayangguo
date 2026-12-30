@@ -1,0 +1,11 @@
+﻿# Country scope. Credit is the full limit. Principal is outstanding debt.
+day_expansion_funds = {
+	value = 0
+	if = {
+		limit = { in_default = no }
+		add = gold_reserves
+		min = 0
+		add = credit
+		subtract = principal
+	}
+}

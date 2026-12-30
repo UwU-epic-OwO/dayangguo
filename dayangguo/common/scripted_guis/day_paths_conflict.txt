@@ -1,6 +1,0 @@
-﻿dpw_open = {
-	scope = country
-	saved_scopes = { ledger_country }
-	is_valid = { dpw_select = yes }
-	effect = { dpw_do_open = yes }
-}

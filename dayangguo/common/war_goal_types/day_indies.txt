@@ -1,0 +1,41 @@
+﻿# DAY's annexation of DEI supplies the offensive objective. The vanilla
+# investment article would also require occupying a NET-owned state.
+day_indies_invest = {
+	icon = "gfx/interface/icons/war_goals/enforce_treaty_article.dds"
+	kind = custom
+	settings = { require_target_be_part_of_war skip_build_list assent_required can_add_for_other_country }
+	execution_priority = 21
+	contestion_type = control_own_capital
+	target_type = country
+	possible = {
+		c:GBR ?= this
+		scope:target_country ?= { c:NET ?= this }
+		c:DAY ?= { has_variable = day_indies_demand }
+		OR = { has_dlc_feature = foreign_investment has_dlc_feature = mp1_treaties }
+		NOT = { any_scope_treaty = { binds = c:NET any_scope_article = { has_type = foreign_investment_rights source_country = c:NET } } }
+	}
+	valid = { c:GBR ?= this scope:target_country ?= { c:NET ?= this } }
+	maneuvers = { value = 0 }
+	infamy = { value = 0 }
+	on_enforced = {
+		c:GBR ?= {
+			if = {
+				limit = {
+					exists = c:NET
+					NOT = { any_scope_treaty = { binds = c:NET any_scope_article = { has_type = foreign_investment_rights source_country = c:NET } } }
+				}
+				create_treaty = {
+					name = day_indies_invest_treaty
+					first_country = c:GBR
+					second_country = c:NET
+					is_draft = no
+					binding_period = { years = 5 }
+					articles_to_create = {
+						{ article = foreign_investment_rights source_country = c:NET target_country = c:GBR }
+					}
+				}
+			}
+		}
+	}
+	ai = { is_significant_demand = no }
+}

@@ -1,7 +1,0 @@
-﻿dc_power = {
-	OR = {
-		global_country_ranking = 1
-		AND = { has_global_highest_gdp = yes country_rank >= rank_value:great_power }
-		AND = { game_date >= 1900.1.1 global_country_ranking <= 3 }
-	}
-}

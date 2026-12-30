@@ -2,7 +2,7 @@
 	OR = { c:XJA ?= this c:XJC ?= this c:XJD ?= this c:XJE ?= this c:XJF ?= this c:HZN ?= this c:HZA ?= this c:BUR ?= this c:SIA ?= this c:CAM ?= this c:DAI ?= this c:XJS ?= this c:HAW ?= this c:FJI ?= this c:PLY ?= this c:XJB ?= this c:MAD ?= this c:TZA ?= this c:TZB ?= this c:TZC ?= this c:TZD ?= this c:TZE ?= this c:TZF ?= this c:HZY ?= this c:JAP ?= this c:KOR ?= this }
 }
 day_area_nanyang = {
-	OR = { c:XJA ?= this c:XJC ?= this c:XJD ?= this c:XJE ?= this c:XJF ?= this c:HZN ?= this AND = { day_atlas_pinned = no capital ?= { region = sr:region_indonesia } } }
+	OR = { c:XJA ?= this c:XJC ?= this c:XJD ?= this c:XJE ?= this c:XJF ?= this c:HZN ?= this c:LZH ?= this c:LAN ?= this AND = { day_atlas_pinned = no capital ?= { region = sr:region_indonesia } } }
 }
 day_has_nanyang = { any_subject_or_below = { day_manageable = yes day_area_nanyang = yes } }
 day_area_mainland = {

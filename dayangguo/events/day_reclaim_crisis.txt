@@ -1,0 +1,199 @@
+﻿namespace = day_reclaim_crisis
+
+day_reclaim_crisis.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_reclaim_crisis.1.t
+	desc = { first_valid = { triggered_desc = { trigger = { rc_chi_1 = yes rc_tpg_1 = yes } desc = day_reclaim_crisis.1.d } triggered_desc = { trigger = { rc_tpg_1 = yes } desc = rc_tpg_only } desc = rc_chi_only } }
+	flavor = day_reclaim_crisis.1.f
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_reclaim_crisis.1.a
+		trigger = { rc_can_1 = yes rc_may_tpg_1 = yes }
+
+		if = { limit = { rc_can_1 = yes rc_may_tpg_1 = yes } trigger_event = { id = day_reclaim_crisis.5 popup = yes } }
+	}
+	option = {
+		name = day_reclaim_crisis.1.b
+		trigger = { rc_can_1 = yes rc_may_chi_1 = yes }
+
+		if = { limit = { rc_can_1 = yes rc_may_chi_1 = yes } trigger_event = { id = day_reclaim_crisis.6 popup = yes } }
+	}
+	option = {
+		name = day_reclaim_crisis.1.c
+		default_option = yes
+		hidden_effect = { remove_variable = da_reclaim_pending }
+	}
+}
+
+day_reclaim_crisis.2 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_reclaim_crisis.2.t
+	desc = { first_valid = { triggered_desc = { trigger = { rc_chi_2 = yes rc_tpg_2 = yes } desc = day_reclaim_crisis.2.d } triggered_desc = { trigger = { rc_tpg_2 = yes } desc = rc_tpg_only } desc = rc_chi_only } }
+	flavor = day_reclaim_crisis.2.f
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_reclaim_crisis.2.a
+		trigger = { rc_can_2 = yes rc_may_tpg_2 = yes }
+		custom_tooltip = rc_territory_tt
+		if = { limit = { rc_can_2 = yes rc_may_tpg_2 = yes } rc_launch_tpg_2 = yes }
+	}
+	option = {
+		name = day_reclaim_crisis.2.b
+		trigger = { rc_can_2 = yes rc_may_chi_2 = yes }
+		custom_tooltip = rc_territory_tt
+		if = { limit = { rc_can_2 = yes rc_may_chi_2 = yes } rc_launch_chi_2 = yes }
+	}
+	option = {
+		name = day_reclaim_crisis.2.c
+		default_option = yes
+		hidden_effect = { remove_variable = da_reclaim_pending }
+	}
+	after = { remove_variable = da_reclaim_pending }
+}
+
+day_reclaim_crisis.3 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_reclaim_crisis.3.t
+	desc = { first_valid = { triggered_desc = { trigger = { rc_chi_3 = yes rc_tpg_3 = yes } desc = day_reclaim_crisis.3.d } triggered_desc = { trigger = { rc_tpg_3 = yes } desc = rc_tpg_only } desc = rc_chi_only } }
+	flavor = day_reclaim_crisis.3.f
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_reclaim_crisis.3.a
+		trigger = { rc_can_3 = yes rc_may_tpg_3 = yes }
+		custom_tooltip = rc_territory_tt
+		if = { limit = { rc_can_3 = yes rc_may_tpg_3 = yes } rc_launch_tpg_3 = yes }
+	}
+	option = {
+		name = day_reclaim_crisis.3.b
+		trigger = { rc_can_3 = yes rc_may_chi_3 = yes }
+		custom_tooltip = rc_territory_tt
+		if = { limit = { rc_can_3 = yes rc_may_chi_3 = yes } rc_launch_chi_3 = yes }
+	}
+	option = {
+		name = day_reclaim_crisis.3.c
+		default_option = yes
+		hidden_effect = { remove_variable = da_reclaim_pending }
+	}
+	after = { remove_variable = da_reclaim_pending }
+}
+
+day_reclaim_crisis.4 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_reclaim_crisis.4.t
+	desc = { first_valid = { triggered_desc = { trigger = { rc_chi_4 = yes rc_tpg_4 = yes } desc = day_reclaim_crisis.4.d } triggered_desc = { trigger = { rc_tpg_4 = yes } desc = rc_tpg_only } desc = rc_chi_only } }
+	flavor = day_reclaim_crisis.4.f
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_reclaim_crisis.4.a
+		trigger = { rc_can_4 = yes rc_may_tpg_4 = yes }
+		custom_tooltip = rc_annex_tt
+		if = { limit = { rc_can_4 = yes rc_may_tpg_4 = yes } rc_launch_tpg_4 = yes }
+	}
+	option = {
+		name = day_reclaim_crisis.4.b
+		trigger = { rc_can_4 = yes rc_may_chi_4 = yes }
+		custom_tooltip = rc_annex_tt
+		if = { limit = { rc_can_4 = yes rc_may_chi_4 = yes } rc_launch_chi_4 = yes }
+	}
+	option = {
+		name = day_reclaim_crisis.4.c
+		default_option = yes
+		hidden_effect = { remove_variable = da_reclaim_pending }
+	}
+	after = { remove_variable = da_reclaim_pending }
+}
+
+day_reclaim_crisis.5 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_reclaim_crisis.5.t
+	desc = day_reclaim_crisis.5.d
+	flavor = day_reclaim_crisis.5.f
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_reclaim_crisis.5.a
+		trigger = { rc_can_1 = yes rc_may_tpg_1 = yes }
+		custom_tooltip = rc_territory_tt
+		if = { limit = { rc_can_1 = yes rc_may_tpg_1 = yes } rc_launch_tpg_1 = { PACE = 80 } }
+	}
+	option = {
+		name = day_reclaim_crisis.5.b
+		trigger = { rc_can_1 = yes rc_may_tpg_1 = yes }
+		custom_tooltip = rc_territory_tt
+		if = { limit = { rc_can_1 = yes rc_may_tpg_1 = yes } rc_launch_tpg_1 = { PACE = 0 } }
+	}
+	option = {
+		name = day_reclaim_crisis.5.c
+		default_option = yes
+		hidden_effect = { remove_variable = da_reclaim_pending }
+	}
+	after = { remove_variable = da_reclaim_pending }
+}
+
+day_reclaim_crisis.6 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_3
+	title = day_reclaim_crisis.6.t
+	desc = day_reclaim_crisis.6.d
+	flavor = day_reclaim_crisis.6.f
+	event_image = { video = "day_hz_chart" }
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	trigger = { c:DAY ?= this }
+	option = {
+		name = day_reclaim_crisis.6.a
+		trigger = { rc_can_1 = yes rc_may_chi_1 = yes }
+		custom_tooltip = rc_territory_tt
+		if = { limit = { rc_can_1 = yes rc_may_chi_1 = yes } rc_launch_chi_1 = { PACE = 80 } }
+	}
+	option = {
+		name = day_reclaim_crisis.6.b
+		trigger = { rc_can_1 = yes rc_may_chi_1 = yes }
+		custom_tooltip = rc_territory_tt
+		if = { limit = { rc_can_1 = yes rc_may_chi_1 = yes } rc_launch_chi_1 = { PACE = 0 } }
+	}
+	option = {
+		name = day_reclaim_crisis.6.c
+		default_option = yes
+		hidden_effect = { remove_variable = da_reclaim_pending }
+	}
+	after = { remove_variable = da_reclaim_pending }
+}
+
+day_reclaim_crisis.90 = {
+	type = country_event
+	hidden = yes
+	trigger = { c:DAY ?= this has_variable = rc_stopping }
+	immediate = { rc_confirm = yes }
+}

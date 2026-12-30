@@ -1,0 +1,5 @@
+﻿day_hz_last_watch = {
+	video = "gfx/event_pictures/day_hz_last_watch.bk2"
+	audio = "event:/SFX/Events/unspecific/steam_ship"
+	fallback = unspecific_steam_ship
+}

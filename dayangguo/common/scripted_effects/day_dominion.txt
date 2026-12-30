@@ -1,0 +1,128 @@
+﻿# The play independently chooses the highest-prestige *surviving* opponent.
+dmd_speaker = {
+	if = { limit = { has_variable = dmd_second } remove_variable = dmd_second }
+	if = { limit = { has_variable = dmd_third } remove_variable = dmd_third }
+	ordered_country = {
+		limit = { daw_w_pending = yes }
+		order_by = prestige
+		position = 0 check_range_bounds = no
+		save_temporary_scope_as = dmd_envoy
+		c:DAY = { set_variable = { name = dmd_face value = scope:dmd_envoy } }
+	}
+	if = {
+		limit = { any_country = { count >= 2 daw_w_pending = yes } }
+		ordered_country = {
+			limit = { daw_w_pending = yes }
+			order_by = prestige position = 1 check_range_bounds = no
+			save_temporary_scope_as = dmd_next
+			c:DAY = { set_variable = { name = dmd_second value = scope:dmd_next } }
+		}
+	}
+	if = {
+		limit = { any_country = { count >= 3 daw_w_pending = yes } }
+		ordered_country = {
+			limit = { daw_w_pending = yes }
+			order_by = prestige position = 2 check_range_bounds = no
+			save_temporary_scope_as = dmd_more
+			c:DAY = { set_variable = { name = dmd_third value = scope:dmd_more } }
+		}
+	}
+}
+dmd_open = {
+	if = { limit = { NOT = { any_country = { NOT = { c:DAY ?= this } dws_eligible = yes } } } set_variable = dmd_alone }
+	if = {
+		limit = { any_country = { daw_w_pending = yes } }
+		set_variable = dmd_opposed
+		dmd_speaker = yes
+		every_country = {
+			limit = { daw_w_pending = yes }
+			save_temporary_scope_as = dmd_row
+			c:DAY = { add_to_variable_list = { name = daw_roll target = scope:dmd_row } }
+		}
+		add_journal_entry = { type = je_dmd_talks target = c:DAY }
+		trigger_event = { id = day_dominion.80 days = 4 }
+	}
+	else = { daw_unopposed = yes }
+}
+# The roster can shrink before the play. A change of rank alone is not a
+# withdrawal. Once a play exists, only the war engine consumes its targets.
+dmd_prune = {
+	every_country = {
+		limit = { has_variable = daw_enemy NOT = { daw_foreign = yes } }
+		remove_variable = daw_enemy
+	}
+}
+dmd_telegram = {
+	if = {
+		limit = { NOT = { has_variable = dmd_play_seen } }
+		set_variable = dmd_play_seen
+		set_variable = { name = dmd_face value = var:daw_w_chief }
+		trigger_event = { id = day_dominion.9 popup = yes }
+	}
+}
+dmd_front = {
+	set_variable = dmd_at_front
+	dmd_speaker = yes
+	if = { limit = { dmd_multiple = yes } set_variable = dmd_group }
+	set_variable = { name = dmd_face value = var:daw_w_chief }
+	trigger_event = { id = day_dominion.12 popup = yes }
+}
+dmd_note_surrender = {
+	set_variable = { name = dmd_last_land value = scope:target_country }
+	if = {
+		limit = { NOT = { has_variable = dmd_fallen } }
+		set_variable = dmd_fallen
+		set_variable = { name = dmd_first_land value = scope:target_country }
+		if = { limit = { var:daw_w_chief ?= scope:target_country } set_variable = dmd_first_chief }
+	}
+}
+# Dispatch only after the enforcement batch. Holding a letter open never
+# delays the native handoff, end of war, roster removal or change of phase.
+# The ready flag serializes letters even if several powers fall on one day.
+dmd_reports = {
+	if = {
+		limit = { dmd_wartime_story = yes has_variable = dmd_ready }
+		if = {
+			limit = { var:daw_phase ?= 7 NOT = { has_variable = dmd_lit } }
+			remove_variable = dmd_ready
+			trigger_event = { id = day_dominion.19 popup = yes }
+		}
+		else_if = {
+			limit = {
+				has_variable = daw_sea_country
+				NOT = { has_variable = daw_sea_done }
+				has_variable = dmd_keys
+			}
+			remove_variable = dmd_ready
+			set_variable = daw_sea_done
+			trigger_event = { id = day_dominion.27 popup = yes }
+		}
+		else_if = {
+			limit = { var:daw_phase ?= 7 has_variable = dmd_lit }
+			remove_variable = dmd_ready
+			if = { limit = { NOT = { has_variable = dmd_fallen } } trigger_event = { id = day_dominion.20 popup = yes days = 7 } }
+			else_if = { limit = { has_variable = dmd_keys } trigger_event = { id = day_dominion.20 popup = yes days = 7 } }
+			else = { trigger_event = { id = day_dominion.15 popup = yes days = 1 } }
+		}
+		else_if = {
+			limit = {
+				has_variable = dmd_group has_variable = dmd_fallen
+				NOT = { has_variable = dmd_keys }
+				any_country = { daw_w_pending = yes }
+			}
+			remove_variable = dmd_ready
+			dmd_speaker = yes
+			trigger_event = { id = day_dominion.14 popup = yes }
+		}
+		else_if = {
+			limit = {
+				has_variable = dmd_group NOT = { has_variable = dmd_last_seen }
+				any_country = { count = 1 daw_w_pending = yes }
+			}
+			remove_variable = dmd_ready
+			set_variable = dmd_last_seen
+			dmd_speaker = yes
+			trigger_event = { id = day_dominion.18 popup = yes }
+		}
+	}
+}

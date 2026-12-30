@@ -1,8 +1,0 @@
-﻿je_dym_ocean = {
-	group = je_group_day_seas
-	icon = "gfx/interface/icons/day_journal/day_je_sextant.dds"
-	activation_description = { always = yes }
-	is_shown_when_inactive = { c:DAY ?= this }
-	possible = { custom_tooltip = { text = day_preview_monsoon_tt dym_access = yes } }
-	widget = { gui = "gui/journal_entry_widgets/day_monsoon.gui" name = "widget_dym_ocean" container = "custom_widget_container_3" }
-}

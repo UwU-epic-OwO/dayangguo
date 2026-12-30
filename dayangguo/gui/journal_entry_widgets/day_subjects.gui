@@ -9,74 +9,63 @@
 		ignoreinvisible = yes
 		spacing = 4
 		visible = "[GetScriptedGui('day_policy_host').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-		# BEGIN CHARTERS
-		flowcontainer = {
-			ignoreinvisible = yes
-			spacing = 4
-			button = {
-				using = default_button
-				size = { 160 32 }
-				text = "[SelectLocalization(GetScriptedGui('dc_dt_mark_old').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dt_mark_old', 'dt_old')]"
-				tooltip = "dt_tip_old"
-				enabled = "[GetScriptedGui('dc_dt_old').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				onclick = "[GetScriptedGui('dc_dt_old').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-			}
-			button = {
-				using = default_button
-				size = { 160 32 }
-				text = "[SelectLocalization(GetScriptedGui('dc_dt_mark_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dt_mark_civic', 'dt_civic')]"
-				tooltip = "dt_tip_civic"
-				enabled = "[GetScriptedGui('dc_dt_civic').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				onclick = "[GetScriptedGui('dc_dt_civic').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-			}
-			button = {
-				using = default_button
-				size = { 160 32 }
-				text = "[SelectLocalization(GetScriptedGui('dc_dt_mark_labor').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dt_mark_labor', 'dt_labor')]"
-				tooltip = "dt_tip_labor"
-				enabled = "[GetScriptedGui('dc_dt_labor').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				onclick = "[GetScriptedGui('dc_dt_labor').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-			}
-		
+		# DAY SUBJECT GUIDE
+		button = {
+			using = glow_button
+			background = { using = entry_bg_fancy_dark }
+			size = { 490 32 }
+			text = "[SelectLocalization(GetVariableSystem.Exists('day_subject_help'), 'day_help_close', 'day_help_open')]"
+			tooltip = "day_help_tip"
+			onclick = "[GetVariableSystem.Toggle('day_subject_help')]"
 		}
 		flowcontainer = {
+			direction = vertical
 			ignoreinvisible = yes
-			spacing = 4
-			button = {
-				using = default_button
-				size = { 119 34 }
-				text = "dt_start_rail_label"
-				tooltip = "dt_start_rail_tip"
-				enabled = "[GetScriptedGui('dc_dt_start_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				onclick = "[GetScriptedGui('dc_dt_start_rail').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			spacing = 5
+			visible = "[GetVariableSystem.Exists('day_subject_help')]"
+			background = { using = dark_area }
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				min_width = 458
+				max_width = 458
+				margin = { 12 3 }
+				fontsize = 16
+				align = left|nobaseline
+				text = "day_help_choose"
 			}
-			button = {
-				using = default_button
-				size = { 119 34 }
-				text = "dt_stop_rail_label"
-				tooltip = "dt_stop_rail_tip"
-				enabled = "[GetScriptedGui('dc_dt_stop_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				onclick = "[GetScriptedGui('dc_dt_stop_rail').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				min_width = 458
+				max_width = 458
+				margin = { 12 3 }
+				fontsize = 16
+				align = left|nobaseline
+				text = "day_help_scope"
 			}
-			button = {
-				using = default_button
-				size = { 119 34 }
-				text = "dt_start_prod_label"
-				tooltip = "dt_start_prod_tip"
-				enabled = "[GetScriptedGui('dc_dt_start_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				onclick = "[GetScriptedGui('dc_dt_start_prod').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				min_width = 458
+				max_width = 458
+				margin = { 12 3 }
+				fontsize = 16
+				align = left|nobaseline
+				text = "day_help_orders"
 			}
-			button = {
-				using = default_button
-				size = { 119 34 }
-				text = "dt_stop_prod_label"
-				tooltip = "dt_stop_prod_tip"
-				enabled = "[GetScriptedGui('dc_dt_stop_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				onclick = "[GetScriptedGui('dc_dt_stop_prod').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				min_width = 458
+				max_width = 458
+				margin = { 12 3 }
+				fontsize = 16
+				align = left|nobaseline
+				text = "day_help_status"
 			}
-		
 		}
-		# END CHARTERS
+		# BEGIN SCOPE ROW
 		flowcontainer = {
 			spacing = 4
 			widget = {
@@ -94,15 +83,174 @@
 			}
 			button = {
 				using = glow_button
-				background = { using = entry_bg }
+				background = { using = entry_bg visible = "[GetScriptedGui('day_policy_toggle').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+				background = { using = dark_area visible = "[Not(GetScriptedGui('day_policy_toggle').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" }
 				size = { 166 38 }
-				text = "[SelectLocalization(GetScriptedGui('day_policy_enabled').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_policy_disable', 'day_policy_enable')]"
+				# DAY affordance
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					max_width = 154
+					fontsize = 17
+					fontsize_min = 12
+					align = center|nobaseline
+					fontcolor = { 0.97 0.89 0.69 1 }
+					visible = "[GetScriptedGui('day_policy_toggle').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "[SelectLocalization(GetScriptedGui('day_policy_enabled').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_policy_disable', 'day_policy_enable')]"
+					alwaystransparent = yes
+				}
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					max_width = 154
+					fontsize = 17
+					fontsize_min = 12
+					align = center|nobaseline
+					fontcolor = { 0.57 0.61 0.63 1 }
+					visible = "[Not(GetScriptedGui('day_policy_toggle').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					text = "[SelectLocalization(GetScriptedGui('day_policy_enabled').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_policy_disable', 'day_policy_enable')]"
+					alwaystransparent = yes
+				}
 				tooltip = "[SelectLocalization(GetScriptedGui('day_policy_enabled').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'release_special_subjects_decision_off_desc', 'release_special_subject_tt')]"
 				enabled = "[GetScriptedGui('day_policy_toggle').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 				onclick = "[GetVariableSystem.Clear('day_review_treaty')]"
 				onclick = "[GetScriptedGui('day_policy_toggle').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			}
 		}
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 4
+			button = {
+				using = default_button
+				size = { 119 34 }
+				# DAY affordance
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					max_width = 107
+					fontsize = 17
+					fontsize_min = 12
+					align = center|nobaseline
+					fontcolor = { 0.97 0.89 0.69 1 }
+					visible = "[GetScriptedGui('dc_dt_start_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dt_start_rail_label"
+					alwaystransparent = yes
+				}
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					max_width = 107
+					fontsize = 17
+					fontsize_min = 12
+					align = center|nobaseline
+					fontcolor = { 0.57 0.61 0.63 1 }
+					visible = "[Not(GetScriptedGui('dc_dt_start_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					text = "dt_start_rail_label"
+					alwaystransparent = yes
+				}
+				tooltip = "[SelectLocalization(GetScriptedGui('dc_dt_start_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dt_start_rail_tip', 'day_help_start')]"
+				enabled = "[GetScriptedGui('dc_dt_start_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dc_dt_start_rail').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 119 34 }
+				# DAY affordance
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					max_width = 107
+					fontsize = 17
+					fontsize_min = 12
+					align = center|nobaseline
+					fontcolor = { 0.97 0.89 0.69 1 }
+					visible = "[GetScriptedGui('dc_dt_stop_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dt_stop_rail_label"
+					alwaystransparent = yes
+				}
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					max_width = 107
+					fontsize = 17
+					fontsize_min = 12
+					align = center|nobaseline
+					fontcolor = { 0.57 0.61 0.63 1 }
+					visible = "[Not(GetScriptedGui('dc_dt_stop_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					text = "dt_stop_rail_label"
+					alwaystransparent = yes
+				}
+				tooltip = "[SelectLocalization(GetScriptedGui('dc_dt_stop_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dt_stop_rail_tip', 'day_help_stop')]"
+				enabled = "[GetScriptedGui('dc_dt_stop_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dc_dt_stop_rail').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 119 34 }
+				# DAY affordance
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					max_width = 107
+					fontsize = 17
+					fontsize_min = 12
+					align = center|nobaseline
+					fontcolor = { 0.97 0.89 0.69 1 }
+					visible = "[GetScriptedGui('dc_dt_start_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dt_start_prod_label"
+					alwaystransparent = yes
+				}
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					max_width = 107
+					fontsize = 17
+					fontsize_min = 12
+					align = center|nobaseline
+					fontcolor = { 0.57 0.61 0.63 1 }
+					visible = "[Not(GetScriptedGui('dc_dt_start_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					text = "dt_start_prod_label"
+					alwaystransparent = yes
+				}
+				tooltip = "[SelectLocalization(GetScriptedGui('dc_dt_start_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dt_start_prod_tip', 'day_help_start')]"
+				enabled = "[GetScriptedGui('dc_dt_start_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dc_dt_start_prod').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+			button = {
+				using = default_button
+				size = { 119 34 }
+				# DAY affordance
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					max_width = 107
+					fontsize = 17
+					fontsize_min = 12
+					align = center|nobaseline
+					fontcolor = { 0.97 0.89 0.69 1 }
+					visible = "[GetScriptedGui('dc_dt_stop_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					text = "dt_stop_prod_label"
+					alwaystransparent = yes
+				}
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					max_width = 107
+					fontsize = 17
+					fontsize_min = 12
+					align = center|nobaseline
+					fontcolor = { 0.57 0.61 0.63 1 }
+					visible = "[Not(GetScriptedGui('dc_dt_stop_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+					text = "dt_stop_prod_label"
+					alwaystransparent = yes
+				}
+				tooltip = "[SelectLocalization(GetScriptedGui('dc_dt_stop_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dt_stop_prod_tip', 'day_help_stop')]"
+				enabled = "[GetScriptedGui('dc_dt_stop_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				onclick = "[GetScriptedGui('dc_dt_stop_prod').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			}
+
+		}
+		# END CHARTERS
 		button = {
 			using = glow_button
 			background = { using = entry_bg }
@@ -809,6 +957,43 @@ flowcontainer = {
 				}
 			}
 		}
+		# BEGIN ISLAND PINS
+		flowcontainer = {
+			spacing = -490
+			datamodel = "[AccessPlayer.GetSubjects]"
+			item = {
+				widget = {
+					size = { 490 304 }
+					button = {
+						using = glow_button
+						background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+						background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('day_chart_selection', Country.GetIDString)]" }
+						position = { 263 20 }
+						size = { 134 34 }
+						visible = "[GetScriptedGui('day_pin_lzh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+						raw_text = "[Country.GetFlagTextIcon] [Localize('day_local_XJC')]"
+						tooltip = "[Country.GetNameNoFlag] · [Localize('day_expand')]"
+						onclick = "[GetVariableSystem.Clear('day_review')]"
+						onclick = "[GetScriptedGui('day_choose_ward').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+						onclick = "[GetVariableSystem.Set('day_chart_selection', Country.GetIDString)]"
+					}
+					button = {
+						using = glow_button
+						background = { texture = "gfx/interface/day_chart/settle_pin_34.dds" }
+						background = { texture = "gfx/interface/day_chart/settle_focus_34.dds" visible = "[GetVariableSystem.HasValue('day_chart_selection', Country.GetIDString)]" }
+						position = { 170 182 }
+						size = { 134 34 }
+						visible = "[GetScriptedGui('day_pin_lan').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+						raw_text = "[Country.GetFlagTextIcon] [Localize('day_local_XJA')]"
+						tooltip = "[Country.GetNameNoFlag] · [Localize('day_expand')]"
+						onclick = "[GetVariableSystem.Clear('day_review')]"
+						onclick = "[GetScriptedGui('day_choose_ward').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+						onclick = "[GetVariableSystem.Set('day_chart_selection', Country.GetIDString)]"
+					}
+				}
+			}
+		}
+		# END ISLAND PINS
 	}
 # END NANYANG
 	widget = {
@@ -824,7 +1009,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_xja_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_xja_title"
-	            tooltip = "day_found_xja_tt"
+	            tooltip = "[GetScriptedGui('day_found_xja').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_xja_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'XJA')]"
 	        }
 	        button = {
@@ -833,7 +1018,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_xjc_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_xjc_title"
-	            tooltip = "day_found_xjc_tt"
+	            tooltip = "[GetScriptedGui('day_found_xjc').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_xjc_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'XJC')]"
 	        }
 	        button = {
@@ -842,7 +1027,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_xjd_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_xjd_title"
-	            tooltip = "day_found_xjd_tt"
+	            tooltip = "[GetScriptedGui('day_found_xjd').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_xjd_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'XJD')]"
 	        }
 		}
@@ -860,7 +1045,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_xje_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_xje_title"
-	            tooltip = "day_found_xje_tt"
+	            tooltip = "[GetScriptedGui('day_found_xje').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_xje_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'XJE')]"
 	        }
 	        button = {
@@ -869,7 +1054,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_xjf_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_xjf_title"
-	            tooltip = "day_found_xjf_tt"
+	            tooltip = "[GetScriptedGui('day_found_xjf').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_xjf_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'XJF')]"
 	        }
 	        button = {
@@ -878,7 +1063,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_hzn_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_hzn_title"
-	            tooltip = "day_found_hzn_tt"
+	            tooltip = "[GetScriptedGui('day_found_hzn').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_hzn_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'HZN')]"
 	        }
 		}
@@ -891,7 +1076,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_xja').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_xja_confirm"
-			tooltip = "day_found_xja_tt"
+			tooltip = "[GetScriptedGui('day_found_xja').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_xja_tt')]"
 			onclick = "[GetScriptedGui('day_found_xja').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -912,7 +1097,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_xjc').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_xjc_confirm"
-			tooltip = "day_found_xjc_tt"
+			tooltip = "[GetScriptedGui('day_found_xjc').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_xjc_tt')]"
 			onclick = "[GetScriptedGui('day_found_xjc').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -933,7 +1118,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_xjd').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_xjd_confirm"
-			tooltip = "day_found_xjd_tt"
+			tooltip = "[GetScriptedGui('day_found_xjd').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_xjd_tt')]"
 			onclick = "[GetScriptedGui('day_found_xjd').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -954,7 +1139,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_xje').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_xje_confirm"
-			tooltip = "day_found_xje_tt"
+			tooltip = "[GetScriptedGui('day_found_xje').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_xje_tt')]"
 			onclick = "[GetScriptedGui('day_found_xje').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -975,7 +1160,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_xjf').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_xjf_confirm"
-			tooltip = "day_found_xjf_tt"
+			tooltip = "[GetScriptedGui('day_found_xjf').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_xjf_tt')]"
 			onclick = "[GetScriptedGui('day_found_xjf').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -996,7 +1181,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_hzn').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_hzn_confirm"
-			tooltip = "day_found_hzn_tt"
+			tooltip = "[GetScriptedGui('day_found_hzn').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_hzn_tt')]"
 			onclick = "[GetScriptedGui('day_found_hzn').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -1021,7 +1206,7 @@ flowcontainer = {
 				size = { 490 34 }
 				visible = "[And(GetScriptedGui('day_off_chart').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), GetScriptedGui('day_list_nanyang').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
 				raw_text = "[Country.GetFlagTextIcon] [Country.GetNameNoFlag]"
-				tooltip = "day_expand"
+				tooltip = "[Country.GetNameNoFlag] · [Localize('day_expand')]"
 				onclick = "[GetVariableSystem.Clear('day_review')]"
 				onclick = "[GetScriptedGui('day_choose_ward').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 				onclick = "[GetVariableSystem.Set('day_chart_selection', Country.GetIDString)]"
@@ -1382,7 +1567,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_hza_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_hza_title"
-	            tooltip = "day_found_hza_tt"
+	            tooltip = "[GetScriptedGui('day_found_hza').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_hza_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'HZA')]"
 	        }
 		}
@@ -1395,7 +1580,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_hza').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_hza_confirm"
-			tooltip = "day_found_hza_tt"
+			tooltip = "[GetScriptedGui('day_found_hza').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_hza_tt')]"
 			onclick = "[GetScriptedGui('day_found_hza').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -1420,7 +1605,7 @@ flowcontainer = {
 				size = { 490 34 }
 				visible = "[And(GetScriptedGui('day_off_chart').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), GetScriptedGui('day_list_mainland').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
 				raw_text = "[Country.GetFlagTextIcon] [Country.GetNameNoFlag]"
-				tooltip = "day_expand"
+				tooltip = "[Country.GetNameNoFlag] · [Localize('day_expand')]"
 				onclick = "[GetVariableSystem.Clear('day_review')]"
 				onclick = "[GetScriptedGui('day_choose_ward').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 				onclick = "[GetVariableSystem.Set('day_chart_selection', Country.GetIDString)]"
@@ -1848,7 +2033,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_xjs_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_xjs_title"
-	            tooltip = "day_found_xjs_tt"
+	            tooltip = "[GetScriptedGui('day_found_xjs').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_xjs_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'XJS')]"
 	        }
 		}
@@ -1861,7 +2046,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_xjs').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_xjs_confirm"
-			tooltip = "day_found_xjs_tt"
+			tooltip = "[GetScriptedGui('day_found_xjs').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_xjs_tt')]"
 			onclick = "[GetScriptedGui('day_found_xjs').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -1886,7 +2071,7 @@ flowcontainer = {
 				size = { 490 34 }
 				visible = "[GetScriptedGui('day_list_pacific').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 				raw_text = "[Country.GetFlagTextIcon] [Country.GetNameNoFlag]"
-				tooltip = "day_expand"
+				tooltip = "[Country.GetNameNoFlag] · [Localize('day_expand')]"
 				onclick = "[GetVariableSystem.Clear('day_review')]"
 				onclick = "[GetScriptedGui('day_choose_ward').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 				onclick = "[GetVariableSystem.Set('day_chart_selection', Country.GetIDString)]"
@@ -2096,7 +2281,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_xjb_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_xjb_title"
-	            tooltip = "day_found_xjb_tt"
+	            tooltip = "[GetScriptedGui('day_found_xjb').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_xjb_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'XJB')]"
 	        }
 		}
@@ -2109,7 +2294,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_xjb').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_xjb_confirm"
-			tooltip = "day_found_xjb_tt"
+			tooltip = "[GetScriptedGui('day_found_xjb').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_xjb_tt')]"
 			onclick = "[GetScriptedGui('day_found_xjb').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -2134,7 +2319,7 @@ flowcontainer = {
 				size = { 490 34 }
 				visible = "[And(GetScriptedGui('day_off_chart').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), GetScriptedGui('day_list_ocean').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
 				raw_text = "[Country.GetFlagTextIcon] [Country.GetNameNoFlag]"
-				tooltip = "day_expand"
+				tooltip = "[Country.GetNameNoFlag] · [Localize('day_expand')]"
 				onclick = "[GetVariableSystem.Clear('day_review')]"
 				onclick = "[GetScriptedGui('day_choose_ward').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 				onclick = "[GetVariableSystem.Set('day_chart_selection', Country.GetIDString)]"
@@ -2713,7 +2898,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_tza_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_tza_title"
-	            tooltip = "day_found_tza_tt"
+	            tooltip = "[GetScriptedGui('day_found_tza').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_tza_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'TZA')]"
 	        }
 	        button = {
@@ -2722,7 +2907,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_tzb_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_tzb_title"
-	            tooltip = "day_found_tzb_tt"
+	            tooltip = "[GetScriptedGui('day_found_tzb').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_tzb_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'TZB')]"
 	        }
 	        button = {
@@ -2731,7 +2916,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_tzc_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_tzc_title"
-	            tooltip = "day_found_tzc_tt"
+	            tooltip = "[GetScriptedGui('day_found_tzc').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_tzc_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'TZC')]"
 	        }
 		}
@@ -2749,7 +2934,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_tzd_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_tzd_title"
-	            tooltip = "day_found_tzd_tt"
+	            tooltip = "[GetScriptedGui('day_found_tzd').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_tzd_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'TZD')]"
 	        }
 	        button = {
@@ -2758,7 +2943,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_tze_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_tze_title"
-	            tooltip = "day_found_tze_tt"
+	            tooltip = "[GetScriptedGui('day_found_tze').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_tze_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'TZE')]"
 	        }
 	        button = {
@@ -2767,7 +2952,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_tzf_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_tzf_title"
-	            tooltip = "day_found_tzf_tt"
+	            tooltip = "[GetScriptedGui('day_found_tzf').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_tzf_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'TZF')]"
 	        }
 		}
@@ -2785,7 +2970,7 @@ flowcontainer = {
 	            size = { 161 34 }
 	            visible = "[GetScriptedGui('day_found_hzy_visible').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 	            text = "day_found_hzy_title"
-	            tooltip = "day_found_hzy_tt"
+	            tooltip = "[GetScriptedGui('day_found_hzy').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_hzy_tt')]"
 	            onclick = "[GetVariableSystem.Set('day_founding', 'HZY')]"
 	        }
 		}
@@ -2798,7 +2983,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_tza').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_tza_confirm"
-			tooltip = "day_found_tza_tt"
+			tooltip = "[GetScriptedGui('day_found_tza').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_tza_tt')]"
 			onclick = "[GetScriptedGui('day_found_tza').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -2819,7 +3004,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_tzb').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_tzb_confirm"
-			tooltip = "day_found_tzb_tt"
+			tooltip = "[GetScriptedGui('day_found_tzb').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_tzb_tt')]"
 			onclick = "[GetScriptedGui('day_found_tzb').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -2840,7 +3025,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_tzc').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_tzc_confirm"
-			tooltip = "day_found_tzc_tt"
+			tooltip = "[GetScriptedGui('day_found_tzc').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_tzc_tt')]"
 			onclick = "[GetScriptedGui('day_found_tzc').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -2861,7 +3046,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_tzd').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_tzd_confirm"
-			tooltip = "day_found_tzd_tt"
+			tooltip = "[GetScriptedGui('day_found_tzd').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_tzd_tt')]"
 			onclick = "[GetScriptedGui('day_found_tzd').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -2882,7 +3067,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_tze').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_tze_confirm"
-			tooltip = "day_found_tze_tt"
+			tooltip = "[GetScriptedGui('day_found_tze').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_tze_tt')]"
 			onclick = "[GetScriptedGui('day_found_tze').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -2903,7 +3088,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_tzf').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_tzf_confirm"
-			tooltip = "day_found_tzf_tt"
+			tooltip = "[GetScriptedGui('day_found_tzf').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_tzf_tt')]"
 			onclick = "[GetScriptedGui('day_found_tzf').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -2924,7 +3109,7 @@ flowcontainer = {
 			size = { 400 36 }
 			enabled = "[GetScriptedGui('day_found_hzy').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			text = "day_found_hzy_confirm"
-			tooltip = "day_found_hzy_tt"
+			tooltip = "[GetScriptedGui('day_found_hzy').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)][Localize('day_found_hzy_tt')]"
 			onclick = "[GetScriptedGui('day_found_hzy').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			onclick = "[GetVariableSystem.Clear('day_founding')]"
 			onclick = "[GetVariableSystem.Clear('day_review')]"
@@ -2949,7 +3134,7 @@ flowcontainer = {
 				size = { 490 34 }
 				visible = "[And(GetScriptedGui('day_off_chart').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), GetScriptedGui('day_list_india').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
 				raw_text = "[Country.GetFlagTextIcon] [Country.GetNameNoFlag]"
-				tooltip = "day_expand"
+				tooltip = "[Country.GetNameNoFlag] · [Localize('day_expand')]"
 				onclick = "[GetVariableSystem.Clear('day_review')]"
 				onclick = "[GetScriptedGui('day_choose_ward').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 				onclick = "[GetVariableSystem.Set('day_chart_selection', Country.GetIDString)]"
@@ -3287,7 +3472,7 @@ flowcontainer = {
 				size = { 490 34 }
 				visible = "[And(GetScriptedGui('day_off_chart').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), GetScriptedGui('day_list_northeast').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
 				raw_text = "[Country.GetFlagTextIcon] [Country.GetNameNoFlag]"
-				tooltip = "day_expand"
+				tooltip = "[Country.GetNameNoFlag] · [Localize('day_expand')]"
 				onclick = "[GetVariableSystem.Clear('day_review')]"
 				onclick = "[GetScriptedGui('day_choose_ward').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 				onclick = "[GetVariableSystem.Set('day_chart_selection', Country.GetIDString)]"
@@ -3332,7 +3517,7 @@ flowcontainer = {
 				size = { 490 34 }
 				visible = "[And(GetScriptedGui('day_off_chart').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), GetScriptedGui('day_list_other').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
 				raw_text = "[Country.GetFlagTextIcon] [Country.GetNameNoFlag]"
-				tooltip = "day_expand"
+				tooltip = "[Country.GetNameNoFlag] · [Localize('day_expand')]"
 				onclick = "[GetVariableSystem.Clear('day_review')]"
 				onclick = "[GetScriptedGui('day_choose_ward').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 				onclick = "[GetVariableSystem.Set('day_chart_selection', Country.GetIDString)]"
@@ -3360,19 +3545,60 @@ flowcontainer = {
 					visible = "[GetVariableSystem.HasValue('day_chart_selection', Country.GetIDString)]"
 					flowcontainer = {
 						spacing = 2
+						textbox = {
+							size = { 326 32 }
+							align = center|nobaseline
+							raw_text = "[Country.GetSubjectType.GetName]"
+							tooltip = "[Country.GetGovernment.GetName]"
+						}
+						textbox = {
+							size = { 162 32 }
+							align = center|nobaseline
+							text = "[SelectLocalization(GetScriptedGui('dt_policy_applies').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'dt_managed_label', 'dt_local_label')]"
+							tooltip = "day_policy_scope_tt"
+						}
+					}
+					flowcontainer = {
+						spacing = 2
 						button = {
 							using = glow_button
 							background = { using = entry_bg_fancy_dark }
 							size = { 326 39 }
 							raw_text = "[Country.GetFlagTextIcon]  [Country.GetNameNoFlag]  ×"
+							tooltip = "[Country.GetNameNoFlag]"
 							onclick = "[GetVariableSystem.Clear('day_review')]"
 							onclick = "[GetVariableSystem.Clear('day_chart_selection')]"
 						}
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_ui_trade').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_ui_trade').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 162 39 }
-							text = "[SelectLocalization(GetScriptedGui('day_trade_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_trade_on', 'day_ui_trade')]"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 150
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_ui_trade').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "[SelectLocalization(GetScriptedGui('day_trade_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_trade_on', 'day_ui_trade')]"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 150
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_ui_trade').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "[SelectLocalization(GetScriptedGui('day_trade_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_trade_on', 'day_ui_trade')]"
+								alwaystransparent = yes
+							}
 							tooltip = "day_ui_trade_tt"
 							enabled = "[GetScriptedGui('day_ui_trade').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_ui_trade').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
@@ -3401,58 +3627,174 @@ flowcontainer = {
 						spacing = 2
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_ui_lock').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_ui_lock').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 162 36 }
-							text = "[SelectLocalization(GetScriptedGui('day_lock_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_lock_on', 'day_ui_lock')]"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 150
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_ui_lock').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "[SelectLocalization(GetScriptedGui('day_lock_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_lock_on', 'day_ui_lock')]"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 150
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_ui_lock').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "[SelectLocalization(GetScriptedGui('day_lock_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_lock_on', 'day_ui_lock')]"
+								alwaystransparent = yes
+							}
 							tooltip = "day_ui_lock_tt"
 							enabled = "[GetScriptedGui('day_ui_lock').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_ui_lock').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						}
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_ui_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_ui_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 162 36 }
-							text = "[SelectLocalization(GetScriptedGui('day_prod_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_prod_on', 'day_ui_prod')]"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 150
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_ui_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "[SelectLocalization(GetScriptedGui('day_prod_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_prod_on', 'day_ui_prod')]"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 150
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_ui_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "[SelectLocalization(GetScriptedGui('day_prod_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_prod_on', 'day_ui_prod')]"
+								alwaystransparent = yes
+							}
 							tooltip = "day_ui_prod_tt"
 							enabled = "[GetScriptedGui('day_ui_prod').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_ui_prod').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						}
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_ui_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_ui_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 162 36 }
-							text = "[SelectLocalization(GetScriptedGui('day_rail_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_rail_on', 'day_ui_rail')]"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 150
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_ui_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "[SelectLocalization(GetScriptedGui('day_rail_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_rail_on', 'day_ui_rail')]"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 150
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_ui_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "[SelectLocalization(GetScriptedGui('day_rail_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_rail_on', 'day_ui_rail')]"
+								alwaystransparent = yes
+							}
 							tooltip = "day_ui_rail_tt"
 							enabled = "[GetScriptedGui('day_ui_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_ui_rail').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						}
 					}
 					flowcontainer = {
-						spacing = 2
+						spacing = 4
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
-							size = { 162 36 }
-							text = "day_ui_restore"
-							tooltip = "day_ui_restore_tt"
-							enabled = "[GetScriptedGui('day_ui_restore').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
-							onclick = "[GetScriptedGui('day_ui_restore').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
-						}
-						button = {
-							using = glow_button
-							background = { using = entry_bg }
-							size = { 162 36 }
-							text = "day_ui_refresh"
+							background = { using = entry_bg visible = "[GetScriptedGui('day_ui_refresh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_ui_refresh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
+							size = { 243 36 }
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 231
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_ui_refresh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "day_ui_refresh"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 231
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_ui_refresh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "day_ui_refresh"
+								alwaystransparent = yes
+							}
 							tooltip = "day_ui_refresh_tt"
 							enabled = "[GetScriptedGui('day_ui_refresh').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_ui_refresh').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						}
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
-							size = { 162 36 }
-							text = "day_ui_release"
-							tooltip = "day_ui_release_tt"
+							background = { using = entry_bg visible = "[GetScriptedGui('day_ui_release').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_ui_release').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
+							size = { 243 36 }
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 231
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_ui_release').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "day_ui_release"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 231
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_ui_release').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "day_ui_release"
+								alwaystransparent = yes
+							}
+							tooltip = "[Select_CString(GetScriptedGui('day_ui_release').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), Localize('day_ui_release_tt'), GetScriptedGui('day_ui_release').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
 							enabled = "[GetScriptedGui('day_ui_release').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_ui_release').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						}
@@ -4616,7 +4958,7 @@ flowcontainer = {
 										autoresize = yes
 										max_width = 190
 										fontsize_min = 12
-										text = "day_give_hawaiian_islands_name"
+										text = "[Country.GetCustom('day_outgoing_hawaiian_islands')]"
 										alwaystransparent = yes
 									}
 								}
@@ -6078,7 +6420,7 @@ flowcontainer = {
 										autoresize = yes
 										max_width = 190
 										fontsize_min = 12
-										text = "day_give_south_sumatra_name"
+										text = "[Country.GetCustom('day_outgoing_south_sumatra')]"
 										alwaystransparent = yes
 									}
 								}
@@ -6293,7 +6635,7 @@ flowcontainer = {
 										autoresize = yes
 										max_width = 190
 										fontsize_min = 12
-										text = "day_give_tonkin_name"
+										text = "[Country.GetCustom('day_outgoing_tonkin')]"
 										alwaystransparent = yes
 									}
 								}
@@ -6508,7 +6850,7 @@ flowcontainer = {
 										autoresize = yes
 										max_width = 190
 										fontsize_min = 12
-										text = "day_give_west_borneo_name"
+										text = "[Country.GetCustom('day_outgoing_west_borneo')]"
 										alwaystransparent = yes
 									}
 								}
@@ -6551,7 +6893,7 @@ flowcontainer = {
 										autoresize = yes
 										max_width = 190
 										fontsize_min = 12
-										text = "day_give_west_java_name"
+										text = "[Country.GetCustom('day_outgoing_west_java')]"
 										alwaystransparent = yes
 									}
 								}
@@ -6721,9 +7063,34 @@ flowcontainer = {
 						visible = "[GetScriptedGui('day_reg_plant').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_reg_rubber').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_reg_rubber').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 490 36 }
-							text = "[SelectLocalization(GetScriptedGui('day_reg_rubber_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_rubber_on', 'day_reg_rubber')]"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 478
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_reg_rubber').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "[SelectLocalization(GetScriptedGui('day_reg_rubber_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_rubber_on', 'day_reg_rubber')]"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 478
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_reg_rubber').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "[SelectLocalization(GetScriptedGui('day_reg_rubber_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_rubber_on', 'day_reg_rubber')]"
+								alwaystransparent = yes
+							}
 							tooltip = "day_reg_rubber_tt"
 							enabled = "[GetScriptedGui('day_reg_rubber').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_reg_rubber').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
@@ -6734,18 +7101,68 @@ flowcontainer = {
 						visible = "[GetScriptedGui('day_reg_ocean').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_reg_ports').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_reg_ports').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 244 36 }
-							text = "[SelectLocalization(GetScriptedGui('day_reg_ports_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_ports_on', 'day_reg_ports')]"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 232
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_reg_ports').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "[SelectLocalization(GetScriptedGui('day_reg_ports_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_ports_on', 'day_reg_ports')]"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 232
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_reg_ports').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "[SelectLocalization(GetScriptedGui('day_reg_ports_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_ports_on', 'day_reg_ports')]"
+								alwaystransparent = yes
+							}
 							tooltip = "day_reg_ports_tt"
 							enabled = "[GetScriptedGui('day_reg_ports').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_reg_ports').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						}
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_reg_embassy').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_reg_embassy').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 244 36 }
-							text = "day_reg_embassy"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 232
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_reg_embassy').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "day_reg_embassy"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 232
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_reg_embassy').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "day_reg_embassy"
+								alwaystransparent = yes
+							}
 							tooltip = "day_reg_embassy_tt"
 							enabled = "[GetScriptedGui('day_reg_embassy').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_reg_embassy').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
@@ -6756,9 +7173,34 @@ flowcontainer = {
 						visible = "[GetScriptedGui('day_reg_pacific').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_reg_guano').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_reg_guano').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 490 36 }
-							text = "[SelectLocalization(GetScriptedGui('day_reg_guano_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_guano_on', 'day_reg_guano')]"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 478
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_reg_guano').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "[SelectLocalization(GetScriptedGui('day_reg_guano_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_guano_on', 'day_reg_guano')]"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 478
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_reg_guano').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "[SelectLocalization(GetScriptedGui('day_reg_guano_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_guano_on', 'day_reg_guano')]"
+								alwaystransparent = yes
+							}
 							tooltip = "day_reg_guano_tt"
 							enabled = "[GetScriptedGui('day_reg_guano').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_reg_guano').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
@@ -6769,9 +7211,34 @@ flowcontainer = {
 						visible = "[GetScriptedGui('day_reg_india').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_reg_recruit').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_reg_recruit').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 490 36 }
-							text = "[SelectLocalization(GetScriptedGui('day_reg_recruit_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_recruit_on', 'day_reg_recruit')]"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 478
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_reg_recruit').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "[SelectLocalization(GetScriptedGui('day_reg_recruit_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_recruit_on', 'day_reg_recruit')]"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 478
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_reg_recruit').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "[SelectLocalization(GetScriptedGui('day_reg_recruit_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_recruit_on', 'day_reg_recruit')]"
+								alwaystransparent = yes
+							}
 							tooltip = "day_reg_recruit_tt"
 							enabled = "[GetScriptedGui('day_reg_recruit').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_reg_recruit').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
@@ -6782,9 +7249,34 @@ flowcontainer = {
 						visible = "[GetScriptedGui('day_reg_destination').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_reg_hire').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_reg_hire').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 490 36 }
-							text = "day_reg_hire"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 478
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_reg_hire').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "day_reg_hire"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 478
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_reg_hire').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "day_reg_hire"
+								alwaystransparent = yes
+							}
 							tooltip = "day_reg_hire_tt"
 							enabled = "[GetScriptedGui('day_reg_hire').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_reg_hire').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
@@ -6795,18 +7287,68 @@ flowcontainer = {
 						visible = "[GetScriptedGui('day_reg_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_reg_council').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_reg_council').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 244 36 }
-							text = "[SelectLocalization(GetScriptedGui('day_reg_council_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_council_on', 'day_reg_council')]"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 232
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_reg_council').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "[SelectLocalization(GetScriptedGui('day_reg_council_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_council_on', 'day_reg_council')]"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 232
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_reg_council').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "[SelectLocalization(GetScriptedGui('day_reg_council_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_council_on', 'day_reg_council')]"
+								alwaystransparent = yes
+							}
 							tooltip = "day_reg_council_tt"
 							enabled = "[GetScriptedGui('day_reg_council').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_reg_council').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						}
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_reg_absorb').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_reg_absorb').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 244 36 }
-							text = "[SelectLocalization(GetScriptedGui('day_reg_preparing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_pending', 'day_reg_review')]"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 232
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_reg_absorb').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "[SelectLocalization(GetScriptedGui('day_reg_preparing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_pending', 'day_reg_review')]"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 232
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_reg_absorb').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "[SelectLocalization(GetScriptedGui('day_reg_preparing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_reg_pending', 'day_reg_review')]"
+								alwaystransparent = yes
+							}
 							tooltip = "day_reg_absorb_tt"
 							enabled = "[GetScriptedGui('day_reg_absorb').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetVariableSystem.Set('day_review', Country.GetIDString)]"
@@ -6818,7 +7360,31 @@ flowcontainer = {
 						button = {
 							using = default_button
 							size = { 320 36 }
-							text = "day_reg_absorb"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 308
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_reg_absorb').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "day_reg_absorb"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 308
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_reg_absorb').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "day_reg_absorb"
+								alwaystransparent = yes
+							}
 							tooltip = "day_reg_absorb_tt"
 							enabled = "[GetScriptedGui('day_reg_absorb').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_reg_absorb').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
@@ -6859,35 +7425,134 @@ flowcontainer = {
 							using = glow_button
 							background = { using = dark_area }
 							size = { 121 36 }
-							text = "[SelectLocalization(GetScriptedGui('day_large_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_ui_size_l', SelectLocalization(GetScriptedGui('day_medium_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_ui_size_m', 'day_ui_size'))]"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 109
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_ui_size').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "[SelectLocalization(GetScriptedGui('day_large_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_ui_size_l', SelectLocalization(GetScriptedGui('day_medium_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_ui_size_m', 'day_ui_size'))]"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 109
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_ui_size').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "[SelectLocalization(GetScriptedGui('day_large_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_ui_size_l', SelectLocalization(GetScriptedGui('day_medium_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'day_ui_size_m', 'day_ui_size'))]"
+								alwaystransparent = yes
+							}
 							tooltip = "day_ui_size_tt"
 							enabled = "[GetScriptedGui('day_ui_size').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_ui_size').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						}
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_ui_han').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_ui_han').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 121 36 }
-							text = "day_ui_han"
-							tooltip = "[SelectLocalization(GetScriptedGui('day_ui_han').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_han_tt', 'day_ui_han_missing')]" 
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 109
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_ui_han').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "day_ui_han"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 109
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_ui_han').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "day_ui_han"
+								alwaystransparent = yes
+							}
+							tooltip = "[Select_CString(GetScriptedGui('day_ui_han').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), Localize('day_ui_han_tt'), GetScriptedGui('day_ui_han').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" 
 							enabled = "[GetScriptedGui('day_ui_han').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_ui_han').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						}
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_ui_hua').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_ui_hua').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 121 36 }
-							text = "day_ui_hua"
-							tooltip = "[SelectLocalization(GetScriptedGui('day_ui_hua').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_hua_tt', 'day_ui_hua_missing')]" 
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 109
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_ui_hua').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "day_ui_hua"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 109
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_ui_hua').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "day_ui_hua"
+								alwaystransparent = yes
+							}
+							tooltip = "[Select_CString(GetScriptedGui('day_ui_hua').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), Localize('day_ui_hua_tt'), GetScriptedGui('day_ui_hua').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" 
 							enabled = "[GetScriptedGui('day_ui_hua').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_ui_hua').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						}
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_ui_other').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_ui_other').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 121 36 }
-							text = "day_ui_other"
-							tooltip = "[SelectLocalization(GetScriptedGui('day_ui_other').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_other_tt', 'day_ui_other_missing')]" 
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 109
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_ui_other').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "day_ui_other"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 109
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_ui_other').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "day_ui_other"
+								alwaystransparent = yes
+							}
+							tooltip = "[Select_CString(GetScriptedGui('day_ui_other').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), Localize('day_ui_other_tt'), GetScriptedGui('day_ui_other').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" 
 							enabled = "[GetScriptedGui('day_ui_other').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_ui_other').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						}
@@ -6951,18 +7616,43 @@ flowcontainer = {
 							background = { using = entry_bg }
 							size = { 244 36 }
 							text = "[SelectLocalization(GetScriptedGui('day_receive_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), SelectLocalization(GetScriptedGui('day_pin_hzn').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_inside_on', 'day_ui_receive_on'), SelectLocalization(GetScriptedGui('day_pin_hzn').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_inside', 'day_ui_receive'))]"
-							tooltip = "day_ui_receive_tt"
+							tooltip = "[Select_CString(GetScriptedGui('day_ui_receive').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), Localize('day_ui_receive_tt'), GetScriptedGui('day_ui_receive').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
 							visible = "[GetScriptedGui('day_ui_receive').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_ui_receive').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						}
 					}
 						button = {
 							using = glow_button
-							background = { using = entry_bg }
+							background = { using = entry_bg visible = "[GetScriptedGui('day_ui_send').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]" }
+							background = { using = dark_area visible = "[Not(GetScriptedGui('day_ui_send').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" }
 							size = { 490 36 }
-							text = "[SelectLocalization(GetScriptedGui('day_send_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_send_on', 'day_ui_send')]"
+							# DAY affordance
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 478
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.97 0.89 0.69 1 }
+								visible = "[GetScriptedGui('day_ui_send').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
+								text = "[SelectLocalization(GetScriptedGui('day_send_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_send_on', 'day_ui_send')]"
+								alwaystransparent = yes
+							}
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 478
+								fontsize = 17
+								fontsize_min = 12
+								align = center|nobaseline
+								fontcolor = { 0.57 0.61 0.63 1 }
+								visible = "[Not(GetScriptedGui('day_ui_send').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]"
+								text = "[SelectLocalization(GetScriptedGui('day_send_on').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), 'day_ui_send_on', 'day_ui_send')]"
+								alwaystransparent = yes
+							}
 							visible = "[GetScriptedGui('day_ui_send').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
-							tooltip = "day_ui_send_tt" 
+							tooltip = "[Select_CString(GetScriptedGui('day_ui_send').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End), Localize('day_ui_send_tt'), GetScriptedGui('day_ui_send').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End))]" 
 							enabled = "[GetScriptedGui('day_ui_send').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 							onclick = "[GetScriptedGui('day_ui_send').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ward',Country.MakeScope).End)]"
 						}

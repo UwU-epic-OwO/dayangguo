@@ -3,28 +3,7 @@
 	is_direct_subject_of = c:DAY
 	is_player = no
 }
-day_chartered = {
-	OR = {
-		has_variable = day_charter
-		has_variable = day_is_special_subject_var
-		has_law = law_type:law_jiangjunfu
-		c:XJA ?= this
-		c:XJB ?= this
-		c:XJC ?= this
-		c:XJD ?= this
-		c:XJE ?= this
-		c:XJF ?= this
-		c:XJS ?= this
-		c:HZN ?= this
-	}
-}
-day_can_restore = {
-	day_manageable = yes
-	OR = {
-		day_chartered = yes
-		c:DAY ?= { has_variable = day_special_subject_var }
-	}
-}
+day_chartered = { OR = { dt_designated = yes has_variable = dt_founded } }
 day_java = {
 	OR = { state_region = s:STATE_WEST_JAVA state_region = s:STATE_CENTRAL_JAVA state_region = s:STATE_EAST_JAVA }
 }
