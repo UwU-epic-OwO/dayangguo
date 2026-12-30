@@ -1,0 +1,203 @@
+﻿pm_day_yl_off = {
+	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+}
+
+pm_day_yl_fixed = {
+	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+}
+
+pm_day_yl_steam = {
+	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_coal_add = 200
+			goods_input_tools_add = 150
+			goods_input_engines_add = 80
+		}
+		level_scaled = {
+			building_employment_engineers_add = 2500
+			building_employment_machinists_add = 2500
+			building_employment_laborers_add = 5000
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			building_group_bg_agriculture_throughput_add = 0.04
+			building_group_bg_plantations_throughput_add = 0.03
+			country_prestige_add = 15
+		}
+	}
+}
+
+pm_day_yl_control = {
+	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	unlocking_technologies = { day_yl_commission_3 }
+	is_hidden_when_unavailable = yes
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 150
+			goods_input_engines_add = 100
+			goods_input_steel_add = 150
+		}
+		level_scaled = {
+			building_employment_engineers_add = 2500
+			building_employment_machinists_add = 2500
+			building_employment_laborers_add = 5000
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			building_group_bg_agriculture_throughput_add = 0.06
+			building_group_bg_plantations_throughput_add = 0.05
+			country_prestige_add = 20
+		}
+	}
+}
+
+pm_day_yl_grid = {
+	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	unlocking_technologies = { day_yl_commission_4 }
+	is_hidden_when_unavailable = yes
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 150
+			goods_input_engines_add = 150
+			goods_input_steel_add = 50
+			goods_input_electricity_add = 300
+		}
+		level_scaled = {
+			building_employment_engineers_add = 2500
+			building_employment_machinists_add = 2500
+			building_employment_laborers_add = 5000
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			building_group_bg_agriculture_throughput_add = 0.08
+			building_group_bg_plantations_throughput_add = 0.08
+			country_prestige_add = 30
+		}
+	}
+}
+
+pm_day_yl_lift = {
+	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_coal_add = 300
+			goods_input_tools_add = 50
+			goods_input_engines_add = 100
+		}
+		level_scaled = {
+			building_employment_engineers_add = 2000
+			building_employment_machinists_add = 4000
+			building_employment_laborers_add = 6000
+		}
+	}
+	state_modifiers = {
+		workforce_scaled = {
+			building_group_bg_agriculture_throughput_add = 0.1
+			building_group_bg_ranching_throughput_add = 0.05
+			state_migration_pull_mult = 0.1
+		}
+	}
+}
+
+pm_day_yl_high = {
+	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	unlocking_technologies = { day_yl_commission_3 }
+	is_hidden_when_unavailable = yes
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_coal_add = 300
+			goods_input_engines_add = 150
+			goods_input_steel_add = 100
+		}
+		level_scaled = {
+			building_employment_engineers_add = 2000
+			building_employment_machinists_add = 4000
+			building_employment_laborers_add = 6000
+		}
+	}
+	state_modifiers = {
+		workforce_scaled = {
+			building_group_bg_agriculture_throughput_add = 0.15
+			building_group_bg_ranching_throughput_add = 0.1
+			state_migration_pull_mult = 0.15
+		}
+	}
+}
+
+pm_day_yl_electric = {
+	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	unlocking_technologies = { day_yl_commission_4 }
+	is_hidden_when_unavailable = yes
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 100
+			goods_input_engines_add = 150
+			goods_input_electricity_add = 400
+		}
+		level_scaled = {
+			building_employment_engineers_add = 2000
+			building_employment_machinists_add = 4000
+			building_employment_laborers_add = 6000
+		}
+	}
+	state_modifiers = {
+		workforce_scaled = {
+			building_group_bg_agriculture_throughput_add = 0.2
+			building_group_bg_ranching_throughput_add = 0.15
+			state_migration_pull_mult = 0.2
+		}
+	}
+}
+
+pm_day_yl_station = {
+	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 100
+			goods_input_engines_add = 100
+			goods_input_electricity_add = 400
+		}
+		level_scaled = {
+			building_employment_engineers_add = 3000
+			building_employment_machinists_add = 7000
+			building_employment_laborers_add = 10000
+		}
+	}
+	state_modifiers = {
+		workforce_scaled = {
+			building_group_bg_agriculture_throughput_add = 0.1
+			building_group_bg_plantations_throughput_add = 0.1
+			state_migration_pull_mult = 0.15
+		}
+	}
+}
+
+pm_day_yl_full = {
+	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	unlocking_technologies = { day_yl_commission_5 }
+	is_hidden_when_unavailable = yes
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_tools_add = 100
+			goods_input_engines_add = 200
+			goods_input_steel_add = 100
+			goods_input_electricity_add = 600
+		}
+		level_scaled = {
+			building_employment_engineers_add = 3000
+			building_employment_machinists_add = 7000
+			building_employment_laborers_add = 10000
+		}
+	}
+	state_modifiers = {
+		workforce_scaled = {
+			building_group_bg_agriculture_throughput_add = 0.2
+			building_group_bg_plantations_throughput_add = 0.2
+			state_migration_pull_mult = 0.25
+		}
+	}
+}

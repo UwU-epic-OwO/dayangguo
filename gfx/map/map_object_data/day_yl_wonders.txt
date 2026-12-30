@@ -1,0 +1,127 @@
+﻿game_object_locator = {
+	name = "day_yl_gate_locator"
+	clamp_to_water_level = no
+	render_under_water = yes
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 7226.50 0 813.50 }
+			rotation = { 0 0 0 1 }
+			scale = { 1 1 1 }
+		}
+	}
+}
+
+game_object_locator = {
+	name = "day_yl_south_locator"
+	clamp_to_water_level = no
+	render_under_water = yes
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 7210.50 0 793.50 }
+			rotation = { 0 0 0 1 }
+			scale = { 1 1 1 }
+		}
+	}
+}
+
+game_object_locator = {
+	name = "day_yl_east_locator"
+	clamp_to_water_level = no
+	render_under_water = yes
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 7299.50 0 759.50 }
+			rotation = { 0 0 0 1 }
+			scale = { 1 1 1 }
+		}
+	}
+}
+
+game_object_locator = {
+	name = "day_yl_pump_locator"
+	clamp_to_water_level = no
+	render_under_water = yes
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 7166.50 0 920.50 }
+			rotation = { 0 0 0 1 }
+			scale = { 1 1 1 }
+		}
+	}
+}
+
+game_object_locator = {
+	name = "day_yl_north_locator"
+	clamp_to_water_level = no
+	render_under_water = yes
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 7262.50 0 949.50 }
+			rotation = { 0 0 0 1 }
+			scale = { 1 1 1 }
+		}
+	}
+}
+
+game_object_locator = {
+	name = "day_yl_canal_locator"
+	clamp_to_water_level = no
+	render_under_water = yes
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 7084.50 0 847.50 }
+			rotation = { 0 0 0 1 }
+			scale = { 1 1 1 }
+		}
+	}
+}
+
+game_object_locator = {
+	name = "day_yl_power_locator"
+	clamp_to_water_level = no
+	render_under_water = yes
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 6982.50 0 852.50 }
+			rotation = { 0 0 0 1 }
+			scale = { 1 1 1 }
+		}
+	}
+}
+
+game_object_locator = {
+	name = "day_yl_west_locator"
+	clamp_to_water_level = no
+	render_under_water = yes
+	generated_content = no
+	layer = "static"
+	instances = {
+		{
+			id = 1
+			position = { 6963.50 0 786.50 }
+			rotation = { 0 0 0 1 }
+			scale = { 1 1 1 }
+		}
+	}
+}

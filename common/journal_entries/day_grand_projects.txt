@@ -1,0 +1,19 @@
+﻿# Added once by the Yinglong opening event. The register stays available after completion.
+je_day_grand_projects = {
+	group = je_group_day_homeland
+	icon = "gfx/interface/icons/day_journal/day_je_rivers.dds"
+	activation_description = { always = yes }
+	widget = {
+		gui = "gui/journal_entry_widgets/day_grand_projects.gui"
+		name = "widget_day_grand_projects"
+		container = "custom_widget_container_3"
+	}
+
+	# Each survey maintains its own clock. Building milestones are settled in the same pulse.
+	on_weekly_pulse = {
+		effect = { day_gp_weekly = yes }
+	}
+
+	weight = 9350
+	should_be_pinned_by_default_uninvolved_or_context = no
+}

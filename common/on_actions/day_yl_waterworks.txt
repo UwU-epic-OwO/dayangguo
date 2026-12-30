@@ -1,0 +1,22 @@
+﻿on_game_started_after_lobby = { on_actions = { day_yl_lobby } }
+day_yl_lobby = {
+	effect = { c:DAY ?= { day_yl_inherit = yes } }
+}
+
+# Monthly fallback also opens the journal for campaigns predating this update.
+on_monthly_pulse = { on_actions = { day_yl_review } }
+day_yl_review = {
+	effect = {
+		c:DAY ?= {
+			if = {
+				limit = {
+					game_date >= 1836.2.1
+					NOT = { has_variable = day_yl_opened }
+				}
+				day_yl_inherit = yes
+				set_variable = day_yl_opened
+				trigger_event = { id = day_yl.1 popup = yes }
+			}
+		}
+	}
+}

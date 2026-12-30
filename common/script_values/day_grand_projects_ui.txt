@@ -1,0 +1,39 @@
+﻿day_gp_ui_built = {
+	value = 0
+	if = { limit = { has_variable = day_yl_done_gate } add = 1 }
+	if = { limit = { has_variable = day_yl_done_south } add = 1 }
+	if = { limit = { has_variable = day_yl_done_east } add = 1 }
+	if = { limit = { has_variable = day_yl_done_pump } add = 1 }
+	if = { limit = { has_variable = day_yl_done_north } add = 1 }
+	if = { limit = { has_variable = day_yl_done_canal } add = 1 }
+	if = { limit = { has_variable = day_yl_done_power } add = 1 }
+	if = { limit = { has_variable = day_yl_done_west } add = 1 }
+}
+
+day_gp_ui_load = {
+	value = 0
+	if = { limit = { has_variable = day_yl_weeks_1 } add = 10 }
+	if = { limit = { has_variable = day_yl_weeks_2 } add = 15 }
+	if = { limit = { has_variable = day_yl_weeks_3 } add = 20 }
+	if = { limit = { has_variable = day_yl_weeks_4 } add = 25 }
+}
+
+day_gp_ui_weeks_1 = {
+	value = 0
+	if = { limit = { has_variable = day_yl_weeks_1 } add = var:day_yl_weeks_1 }
+}
+
+day_gp_ui_weeks_2 = {
+	value = 0
+	if = { limit = { has_variable = day_yl_weeks_2 } add = var:day_yl_weeks_2 }
+}
+
+day_gp_ui_weeks_3 = {
+	value = 0
+	if = { limit = { has_variable = day_yl_weeks_3 } add = var:day_yl_weeks_3 }
+}
+
+day_gp_ui_weeks_4 = {
+	value = 0
+	if = { limit = { has_variable = day_yl_weeks_4 } add = var:day_yl_weeks_4 }
+}

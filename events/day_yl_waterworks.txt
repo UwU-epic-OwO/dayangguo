@@ -1,0 +1,39 @@
+﻿namespace = day_yl
+
+day_yl.1 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_yl.1.t
+	desc = day_yl.1.d
+	flavor = day_yl.1.f
+	event_image = { video = "day_yl_chart" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	option = {
+		name = day_yl.1.a
+		default_option = yes
+		if = {
+			limit = { NOT = { has_journal_entry = je_day_grand_projects } }
+			add_journal_entry = { type = je_day_grand_projects }
+		}
+	}
+}
+
+day_yl.2 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_yl.2.t
+	desc = day_yl.2.d
+	flavor = day_yl.2.f
+	event_image = { video = "day_yl_water" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	option = {
+		name = day_yl.2.a
+		default_option = yes
+	}
+}

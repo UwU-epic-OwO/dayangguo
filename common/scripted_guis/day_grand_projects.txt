@@ -1,0 +1,255 @@
+﻿# Phase 1. Only show an offer when the design has not started.
+day_gp_ui_offer_1 = {
+	scope = country
+	is_valid = { NOR = { has_variable = day_yl_plan_1 has_variable = day_yl_weeks_1 } }
+}
+
+day_gp_ui_start_1 = {
+	scope = country
+	is_valid = {
+		hidden_trigger = { c:DAY ?= this has_journal_entry = je_day_grand_projects NOR = { has_variable = day_yl_plan_1 has_variable = day_yl_weeks_1 } }
+		day_yl_can_plan_1 = yes
+	}
+	effect = {
+		if = {
+			limit = {
+				c:DAY ?= this has_journal_entry = je_day_grand_projects
+				NOR = { has_variable = day_yl_plan_1 has_variable = day_yl_weeks_1 }
+				day_yl_can_plan_1 = yes
+			}
+			day_yl_start_1 = yes
+		}
+	}
+}
+
+day_gp_ui_active_1 = {
+	scope = country
+	is_valid = { has_variable = day_yl_weeks_1 }
+}
+
+day_gp_ui_planned_1 = {
+	scope = country
+	is_valid = { has_variable = day_yl_plan_1 }
+}
+
+# Phase 2. Only show an offer when the design has not started.
+day_gp_ui_offer_2 = {
+	scope = country
+	is_valid = { NOR = { has_variable = day_yl_plan_2 has_variable = day_yl_weeks_2 } }
+}
+
+day_gp_ui_start_2 = {
+	scope = country
+	is_valid = {
+		hidden_trigger = { c:DAY ?= this has_journal_entry = je_day_grand_projects NOR = { has_variable = day_yl_plan_2 has_variable = day_yl_weeks_2 } }
+		day_yl_can_plan_2 = yes
+	}
+	effect = {
+		if = {
+			limit = {
+				c:DAY ?= this has_journal_entry = je_day_grand_projects
+				NOR = { has_variable = day_yl_plan_2 has_variable = day_yl_weeks_2 }
+				day_yl_can_plan_2 = yes
+			}
+			day_yl_start_2 = yes
+		}
+	}
+}
+
+day_gp_ui_active_2 = {
+	scope = country
+	is_valid = { has_variable = day_yl_weeks_2 }
+}
+
+day_gp_ui_planned_2 = {
+	scope = country
+	is_valid = { has_variable = day_yl_plan_2 }
+}
+
+# Phase 3. Only show an offer when the design has not started.
+day_gp_ui_offer_3 = {
+	scope = country
+	is_valid = { NOR = { has_variable = day_yl_plan_3 has_variable = day_yl_weeks_3 } }
+}
+
+day_gp_ui_start_3 = {
+	scope = country
+	is_valid = {
+		hidden_trigger = { c:DAY ?= this has_journal_entry = je_day_grand_projects NOR = { has_variable = day_yl_plan_3 has_variable = day_yl_weeks_3 } }
+		day_yl_can_plan_3 = yes
+	}
+	effect = {
+		if = {
+			limit = {
+				c:DAY ?= this has_journal_entry = je_day_grand_projects
+				NOR = { has_variable = day_yl_plan_3 has_variable = day_yl_weeks_3 }
+				day_yl_can_plan_3 = yes
+			}
+			day_yl_start_3 = yes
+		}
+	}
+}
+
+day_gp_ui_active_3 = {
+	scope = country
+	is_valid = { has_variable = day_yl_weeks_3 }
+}
+
+day_gp_ui_planned_3 = {
+	scope = country
+	is_valid = { has_variable = day_yl_plan_3 }
+}
+
+# Phase 4. Only show an offer when the design has not started.
+day_gp_ui_offer_4 = {
+	scope = country
+	is_valid = { NOR = { has_variable = day_yl_plan_4 has_variable = day_yl_weeks_4 } }
+}
+
+day_gp_ui_start_4 = {
+	scope = country
+	is_valid = {
+		hidden_trigger = { c:DAY ?= this has_journal_entry = je_day_grand_projects NOR = { has_variable = day_yl_plan_4 has_variable = day_yl_weeks_4 } }
+		day_yl_can_plan_4 = yes
+	}
+	effect = {
+		if = {
+			limit = {
+				c:DAY ?= this has_journal_entry = je_day_grand_projects
+				NOR = { has_variable = day_yl_plan_4 has_variable = day_yl_weeks_4 }
+				day_yl_can_plan_4 = yes
+			}
+			day_yl_start_4 = yes
+		}
+	}
+}
+
+day_gp_ui_active_4 = {
+	scope = country
+	is_valid = { has_variable = day_yl_weeks_4 }
+}
+
+day_gp_ui_planned_4 = {
+	scope = country
+	is_valid = { has_variable = day_yl_plan_4 }
+}
+
+day_gp_ui_done_gate = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_gate }
+}
+
+day_gp_ui_building_gate = {
+	scope = country
+	is_valid = { s:STATE_SUNAN.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_gate OR = { is_under_construction = yes level >= 1 } } } }
+}
+
+day_gp_ui_manage_gate = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_gate has_variable = day_yl_site_gate var:day_yl_site_gate ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } } }
+}
+
+day_gp_ui_done_south = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_south }
+}
+
+day_gp_ui_building_south = {
+	scope = country
+	is_valid = { s:STATE_SOUTH_AUSTRALIA.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_south OR = { is_under_construction = yes level >= 1 } } } }
+}
+
+day_gp_ui_manage_south = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_south has_variable = day_yl_site_south var:day_yl_site_south ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_south value >= 1 } } }
+}
+
+day_gp_ui_done_east = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_east }
+}
+
+day_gp_ui_building_east = {
+	scope = country
+	is_valid = { s:STATE_QIANXI.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_east OR = { is_under_construction = yes level >= 1 } } } }
+}
+
+day_gp_ui_manage_east = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_east has_variable = day_yl_site_east var:day_yl_site_east ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_east value >= 1 } } }
+}
+
+day_gp_ui_done_pump = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_pump }
+}
+
+day_gp_ui_building_pump = {
+	scope = country
+	is_valid = { s:STATE_NORTHERN_TERRITORY.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_pump OR = { is_under_construction = yes level >= 1 } } } }
+}
+
+day_gp_ui_manage_pump = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_pump has_variable = day_yl_site_pump var:day_yl_site_pump ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_pump value >= 1 } } }
+}
+
+day_gp_ui_done_north = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_north }
+}
+
+day_gp_ui_building_north = {
+	scope = country
+	is_valid = { s:STATE_SUBEI.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_north OR = { is_under_construction = yes level >= 1 } } } }
+}
+
+day_gp_ui_manage_north = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_north has_variable = day_yl_site_north var:day_yl_site_north ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_north value >= 1 } } }
+}
+
+day_gp_ui_done_canal = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_canal }
+}
+
+day_gp_ui_building_canal = {
+	scope = country
+	is_valid = { s:STATE_NORTHERN_TERRITORY.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_canal OR = { is_under_construction = yes level >= 1 } } } }
+}
+
+day_gp_ui_manage_canal = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_canal has_variable = day_yl_site_canal var:day_yl_site_canal ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_canal value >= 1 } } }
+}
+
+day_gp_ui_done_power = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_power }
+}
+
+day_gp_ui_building_power = {
+	scope = country
+	is_valid = { s:STATE_JINSHA.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_power OR = { is_under_construction = yes level >= 1 } } } }
+}
+
+day_gp_ui_manage_power = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_power has_variable = day_yl_site_power var:day_yl_site_power ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_power value >= 1 } } }
+}
+
+day_gp_ui_done_west = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_west }
+}
+
+day_gp_ui_building_west = {
+	scope = country
+	is_valid = { s:STATE_WUXI.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_west OR = { is_under_construction = yes level >= 1 } } } }
+}
+
+day_gp_ui_manage_west = {
+	scope = country
+	is_valid = { has_variable = day_yl_done_west has_variable = day_yl_site_west var:day_yl_site_west ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_west value >= 1 } } }
+}

@@ -1,0 +1,11 @@
+﻿day_yl_chart = {
+	video = "gfx/event_pictures/day_yl_chart.bk2"
+	audio = "event:/SFX/Events/middleeast/engineer_blueprint"
+	fallback = day_hz_chart
+}
+
+day_yl_water = {
+	video = "gfx/event_pictures/day_yl_water.bk2"
+	audio = "event:/SFX/Events/southamerica/factory_opening"
+	fallback = southamerica_factory_opening
+}

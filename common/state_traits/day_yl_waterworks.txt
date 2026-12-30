@@ -1,0 +1,90 @@
+﻿state_trait_day_yl_old = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+	modifier = {
+		state_infrastructure_add = 10
+		building_group_bg_agriculture_throughput_add = 0.05
+	}
+}
+
+state_trait_day_yl_lake = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+	modifier = {
+		state_infrastructure_add = 20
+		building_group_bg_agriculture_throughput_add = 0.1
+		state_construction_mult = 0.1
+		state_market_access_price_impact = 0.05
+	}
+}
+
+state_trait_day_yl_polder = {
+	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+	modifier = {
+		state_infrastructure_add = 10
+		building_group_bg_agriculture_throughput_add = 0.15
+		building_group_bg_plantations_throughput_add = 0.1
+		state_construction_mult = 0.05
+	}
+}
+
+state_trait_day_yl_east = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+	modifier = {
+		state_infrastructure_add = 15
+		building_group_bg_agriculture_throughput_add = 0.1
+		state_construction_mult = 0.05
+	}
+}
+
+state_trait_day_yl_north = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+	modifier = {
+		state_infrastructure_add = 10
+		building_group_bg_agriculture_throughput_add = 0.1
+		state_construction_mult = 0.05
+	}
+}
+
+state_trait_day_yl_pump = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+	modifier = {
+		state_infrastructure_add = 15
+		building_group_bg_agriculture_throughput_add = 0.15
+		state_construction_mult = 0.05
+		state_migration_pull_mult = 0.15
+	}
+}
+
+state_trait_day_yl_canal = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+	modifier = {
+		state_infrastructure_add = 15
+		state_construction_mult = 0.1
+	}
+}
+
+state_trait_day_yl_power = {
+	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+	modifier = {
+		state_infrastructure_add = 15
+		building_group_bg_agriculture_throughput_add = 0.15
+		building_group_bg_plantations_throughput_add = 0.15
+		state_migration_pull_mult = 0.2
+	}
+}
+
+state_trait_day_yl_west = {
+	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+	modifier = {
+		state_infrastructure_add = 10
+		building_group_bg_agriculture_throughput_add = 0.1
+		building_group_bg_plantations_throughput_add = 0.1
+		state_construction_mult = 0.05
+	}
+}
+
+state_trait_day_yl_gold = {
+	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+	modifier = {
+		building_gold_mine_throughput_add = 0.15
+	}
+}

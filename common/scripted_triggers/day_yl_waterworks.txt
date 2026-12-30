@@ -1,0 +1,64 @@
+﻿day_yl_can_plan_1 = {
+	custom_tooltip = {
+		text = day_yl_available_1_tt
+		c:DAY ?= this
+		has_journal_entry = je_day_grand_projects
+		NOT = { has_variable = day_yl_weeks_1 }
+		NOT = { has_variable = day_yl_plan_1 }
+	}
+	custom_tooltip = {
+		text = day_yl_require_1_tt
+		has_technology_researched = atmospheric_engine
+	}
+}
+
+day_yl_can_plan_2 = {
+	custom_tooltip = {
+		text = day_yl_available_2_tt
+		c:DAY ?= this
+		has_journal_entry = je_day_grand_projects
+		NOT = { has_variable = day_yl_weeks_2 }
+		NOT = { has_variable = day_yl_plan_2 }
+	}
+	custom_tooltip = {
+		text = day_yl_require_2_tt
+		has_technology_researched = railways
+		has_technology_researched = intensive_agriculture
+		has_variable = day_yl_done_gate
+	}
+}
+
+day_yl_can_plan_3 = {
+	custom_tooltip = {
+		text = day_yl_available_3_tt
+		c:DAY ?= this
+		has_journal_entry = je_day_grand_projects
+		NOT = { has_variable = day_yl_weeks_3 }
+		NOT = { has_variable = day_yl_plan_3 }
+	}
+	custom_tooltip = {
+		text = day_yl_require_3_tt
+		has_technology_researched = dynamite
+		has_technology_researched = reinforced_concrete
+		has_variable = day_yl_done_pump
+		s:STATE_NORTHERN_TERRITORY = { any_scope_state = { owner = c:DAY state_has_building_type_levels = { target = bt:building_railway value >= 1 } } }
+	}
+}
+
+day_yl_can_plan_4 = {
+	custom_tooltip = {
+		text = day_yl_available_4_tt
+		c:DAY ?= this
+		has_journal_entry = je_day_grand_projects
+		NOT = { has_variable = day_yl_weeks_4 }
+		NOT = { has_variable = day_yl_plan_4 }
+	}
+	custom_tooltip = {
+		text = day_yl_require_4_tt
+		has_technology_researched = electrical_generation
+		has_technology_researched = steam_turbine
+		has_technology_researched = mechanized_farming
+		has_variable = day_yl_done_canal
+		s:STATE_JINSHA = { any_scope_state = { owner = c:DAY state_has_building_type_levels = { target = bt:building_power_plant value >= 1 } } }
+	}
+}

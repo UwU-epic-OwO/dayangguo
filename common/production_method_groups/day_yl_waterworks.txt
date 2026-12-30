@@ -1,0 +1,79 @@
+﻿pmg_day_yl_gate = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+	is_hidden_when_unavailable = yes
+	production_methods = {
+		pm_day_yl_steam
+		pm_day_yl_control
+		pm_day_yl_grid
+		pm_day_yl_off
+	}
+}
+
+pmg_day_yl_south = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+	is_hidden_when_unavailable = yes
+	production_methods = {
+		pm_day_yl_fixed
+	}
+}
+
+pmg_day_yl_east = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+	is_hidden_when_unavailable = yes
+	production_methods = {
+		pm_day_yl_fixed
+	}
+}
+
+pmg_day_yl_pump = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+	is_hidden_when_unavailable = yes
+	production_methods = {
+		pm_day_yl_lift
+		pm_day_yl_high
+		pm_day_yl_electric
+		pm_day_yl_off
+	}
+}
+
+pmg_day_yl_north = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+	is_hidden_when_unavailable = yes
+	production_methods = {
+		pm_day_yl_fixed
+	}
+}
+
+pmg_day_yl_canal = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+	is_hidden_when_unavailable = yes
+	production_methods = {
+		pm_day_yl_fixed
+	}
+}
+
+pmg_day_yl_power = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+	is_hidden_when_unavailable = yes
+	production_methods = {
+		pm_day_yl_station
+		pm_day_yl_full
+		pm_day_yl_off
+	}
+}
+
+pmg_day_yl_west = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	ai_selection = most_productive
+	is_hidden_when_unavailable = yes
+	production_methods = {
+		pm_day_yl_fixed
+	}
+}

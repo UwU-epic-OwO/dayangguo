@@ -1,0 +1,289 @@
+﻿day_yl_start_1 = {
+	if = {
+		limit = { day_yl_can_plan_1 = yes }
+		set_variable = { name = day_yl_weeks_1 value = 0 }
+		add_modifier = { name = day_yl_design_1 }
+	}
+}
+
+day_yl_start_2 = {
+	if = {
+		limit = { day_yl_can_plan_2 = yes }
+		set_variable = { name = day_yl_weeks_2 value = 0 }
+		add_modifier = { name = day_yl_design_2 }
+	}
+}
+
+day_yl_start_3 = {
+	if = {
+		limit = { day_yl_can_plan_3 = yes }
+		set_variable = { name = day_yl_weeks_3 value = 0 }
+		add_modifier = { name = day_yl_design_3 }
+	}
+}
+
+day_yl_start_4 = {
+	if = {
+		limit = { day_yl_can_plan_4 = yes }
+		set_variable = { name = day_yl_weeks_4 value = 0 }
+		add_modifier = { name = day_yl_design_4 }
+	}
+}
+
+# Public journal tick. Each survey has its own clock and its own cost.
+day_gp_weekly = {
+	if = {
+		limit = { c:DAY ?= this NOT = { has_variable = day_yl_complete } }
+		day_yl_survey_week = yes
+		day_yl_check_works = yes
+	}
+}
+
+day_yl_survey_week = {
+	if = {
+		limit = { has_variable = day_yl_weeks_1 }
+		change_variable = { name = day_yl_weeks_1 add = 1 }
+		if = {
+			limit = { var:day_yl_weeks_1 >= 39 }
+			remove_modifier = day_yl_design_1
+			remove_variable = day_yl_weeks_1
+			set_variable = day_yl_plan_1
+		}
+	}
+	if = {
+		limit = { has_variable = day_yl_weeks_2 }
+		change_variable = { name = day_yl_weeks_2 add = 1 }
+		if = {
+			limit = { var:day_yl_weeks_2 >= 52 }
+			remove_modifier = day_yl_design_2
+			remove_variable = day_yl_weeks_2
+			set_variable = day_yl_plan_2
+		}
+	}
+	if = {
+		limit = { has_variable = day_yl_weeks_3 }
+		change_variable = { name = day_yl_weeks_3 add = 1 }
+		if = {
+			limit = { var:day_yl_weeks_3 >= 78 }
+			remove_modifier = day_yl_design_3
+			remove_variable = day_yl_weeks_3
+			set_variable = day_yl_plan_3
+		}
+	}
+	if = {
+		limit = { has_variable = day_yl_weeks_4 }
+		change_variable = { name = day_yl_weeks_4 add = 1 }
+		if = {
+			limit = { var:day_yl_weeks_4 >= 104 }
+			remove_modifier = day_yl_design_4
+			remove_variable = day_yl_weeks_4
+			set_variable = day_yl_plan_4
+		}
+	}
+}
+
+# Only a completed level counts. Each site pays its regional grants once,
+# including works with multiple beneficiaries in the same region.
+day_yl_check_works = {
+	if = {
+		limit = {
+			has_variable = day_yl_plan_1
+			NOT = { has_variable = day_yl_done_gate }
+			s:STATE_SUNAN = {
+				any_scope_state = {
+					owner = c:DAY
+					state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 }
+				}
+			}
+		}
+		set_variable = day_yl_done_gate
+		set_variable = { name = day_yl_site_gate value = s:STATE_SUNAN.region_state:DAY }
+		s:STATE_SUNAN = {
+			add_arable_land = 40
+			remove_state_trait = state_trait_day_yl_old
+			add_state_trait = state_trait_day_yl_lake
+		}
+	}
+	if = {
+		limit = {
+			has_variable = day_yl_plan_1
+			NOT = { has_variable = day_yl_done_south }
+			s:STATE_SOUTH_AUSTRALIA = {
+				any_scope_state = {
+					owner = c:DAY
+					state_has_building_type_levels = { target = bt:building_day_yl_south value >= 1 }
+				}
+			}
+		}
+		set_variable = day_yl_done_south
+		set_variable = { name = day_yl_site_south value = s:STATE_SOUTH_AUSTRALIA.region_state:DAY }
+		s:STATE_SOUTH_AUSTRALIA = {
+			add_arable_land = 35
+			add_state_trait = state_trait_day_yl_polder
+		}
+	}
+	if = {
+		limit = {
+			has_variable = day_yl_plan_1
+			NOT = { has_variable = day_yl_done_east }
+			s:STATE_QIANXI = {
+				any_scope_state = {
+					owner = c:DAY
+					state_has_building_type_levels = { target = bt:building_day_yl_east value >= 1 }
+				}
+			}
+		}
+		set_variable = day_yl_done_east
+		set_variable = { name = day_yl_site_east value = s:STATE_QIANXI.region_state:DAY }
+		s:STATE_QIANXI = {
+			add_arable_land = 25
+			add_state_trait = state_trait_day_yl_east
+		}
+		s:STATE_QIANDONG = {
+			add_arable_land = 20
+			add_state_trait = state_trait_day_yl_east
+		}
+	}
+	if = {
+		limit = {
+			has_variable = day_yl_plan_2
+			NOT = { has_variable = day_yl_done_pump }
+			s:STATE_NORTHERN_TERRITORY = {
+				any_scope_state = {
+					owner = c:DAY
+					state_has_building_type_levels = { target = bt:building_day_yl_pump value >= 1 }
+				}
+			}
+		}
+		set_variable = day_yl_done_pump
+		set_variable = { name = day_yl_site_pump value = s:STATE_NORTHERN_TERRITORY.region_state:DAY }
+		s:STATE_NORTHERN_TERRITORY = {
+			add_arable_land = 90
+			add_resource_potential = building_wheat_farm
+			add_resource_potential = building_cotton_plantation
+			add_state_trait = state_trait_day_yl_pump
+		}
+		add_technology_researched = day_yl_commission_3
+	}
+	if = {
+		limit = {
+			has_variable = day_yl_plan_2
+			NOT = { has_variable = day_yl_done_north }
+			s:STATE_SUBEI = {
+				any_scope_state = {
+					owner = c:DAY
+					state_has_building_type_levels = { target = bt:building_day_yl_north value >= 1 }
+				}
+			}
+		}
+		set_variable = day_yl_done_north
+		set_variable = { name = day_yl_site_north value = s:STATE_SUBEI.region_state:DAY }
+		s:STATE_SUBEI = {
+			add_arable_land = 40
+			add_state_trait = state_trait_day_yl_north
+		}
+		s:STATE_NORTHERN_TERRITORY = {
+			add_arable_land = 30
+		}
+	}
+	if = {
+		limit = {
+			has_variable = day_yl_plan_3
+			NOT = { has_variable = day_yl_done_canal }
+			s:STATE_NORTHERN_TERRITORY = {
+				any_scope_state = {
+					owner = c:DAY
+					state_has_building_type_levels = { target = bt:building_day_yl_canal value >= 1 }
+				}
+			}
+		}
+		set_variable = day_yl_done_canal
+		set_variable = { name = day_yl_site_canal value = s:STATE_NORTHERN_TERRITORY.region_state:DAY }
+		s:STATE_NORTHERN_TERRITORY = {
+			add_arable_land = 70
+			remove_state_trait = state_trait_HanHaiJinSha
+			add_state_trait = state_trait_day_yl_gold
+			add_state_trait = state_trait_day_yl_canal
+		}
+		s:STATE_JINSHA = {
+			add_arable_land = 80
+			add_resource_potential = building_wheat_farm
+			add_resource_potential = building_cotton_plantation
+			remove_state_trait = state_trait_HanHaiJinSha
+			add_state_trait = state_trait_day_yl_gold
+			add_state_trait = state_trait_day_yl_canal
+		}
+		add_technology_researched = day_yl_commission_4
+	}
+	if = {
+		limit = {
+			has_variable = day_yl_plan_4
+			NOT = { has_variable = day_yl_done_power }
+			s:STATE_JINSHA = {
+				any_scope_state = {
+					owner = c:DAY
+					state_has_building_type_levels = { target = bt:building_day_yl_power value >= 1 }
+				}
+			}
+		}
+		set_variable = day_yl_done_power
+		set_variable = { name = day_yl_site_power value = s:STATE_JINSHA.region_state:DAY }
+		s:STATE_JINSHA = {
+			add_arable_land = 120
+			add_state_trait = state_trait_day_yl_power
+		}
+		s:STATE_NORTHERN_TERRITORY = {
+			add_arable_land = 30
+		}
+	}
+	if = {
+		limit = {
+			has_variable = day_yl_plan_4
+			NOT = { has_variable = day_yl_done_west }
+			s:STATE_WUXI = {
+				any_scope_state = {
+					owner = c:DAY
+					state_has_building_type_levels = { target = bt:building_day_yl_west value >= 1 }
+				}
+			}
+		}
+		set_variable = day_yl_done_west
+		set_variable = { name = day_yl_site_west value = s:STATE_WUXI.region_state:DAY }
+		s:STATE_WUXI = {
+			add_arable_land = 50
+			add_state_trait = state_trait_day_yl_west
+		}
+		add_technology_researched = day_yl_commission_5
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = day_yl_complete }
+			has_variable = day_yl_done_gate
+			has_variable = day_yl_done_south
+			has_variable = day_yl_done_east
+			has_variable = day_yl_done_pump
+			has_variable = day_yl_done_north
+			has_variable = day_yl_done_canal
+			has_variable = day_yl_done_power
+			has_variable = day_yl_done_west
+		}
+		set_variable = day_yl_complete
+		trigger_event = { id = day_yl.2 popup = yes }
+	}
+}
+
+day_yl_inherit = {
+	if = {
+		limit = { NOT = { has_variable = day_yl_inherited } }
+		set_variable = day_yl_inherited
+		s:STATE_SUNAN = {
+			if = {
+				limit = {
+					NOT = { any_scope_state = { has_state_trait = state_trait_day_yl_lake } }
+					NOT = { any_scope_state = { has_state_trait = state_trait_day_yl_old } }
+				}
+				add_state_trait = state_trait_day_yl_old
+			}
+		}
+	}
+}
