@@ -76,10 +76,10 @@ day_jiangnan.3 = {
 		name = day_jiangnan.3.a
 		custom_tooltip = db_unfreeze_tt
 		if = { limit = { NOT = { AND = { has_law_or_variant = law_type:law_slavery_banned scope:dj_ward ?= { dj_locked = yes } gold_reserves >= db_redemption scope:dj_ward ?= { dj_may_abolish = yes } } } } custom_tooltip = db_buyout_unavailable }
-		trigger = { has_law_or_variant = law_type:law_slavery_banned scope:dj_ward ?= { dj_locked = yes } }
+		trigger = { hidden_trigger = { has_law_or_variant = law_type:law_slavery_banned scope:dj_ward ?= { dj_locked = yes } } }
 		if = {
 			limit = { has_law_or_variant = law_type:law_slavery_banned scope:dj_ward ?= { dj_locked = yes } }
-			scope:dj_ward ?= { day_order_lock = yes }
+			scope:dj_ward ?= { day_order_lock = yes hidden_effect = { set_variable = dt_bonds_local } }
 			hidden_effect = { set_variable = { name = dj_case_3_done value = 1 } post_notification = db_note_day_jiangnan_3_a }
 		}
 	}
@@ -88,7 +88,7 @@ day_jiangnan.3 = {
 		trigger = { custom_tooltip = { text = db_redeem_tt has_law_or_variant = law_type:law_slavery_banned scope:dj_ward ?= { dj_locked = yes } gold_reserves >= db_redemption scope:dj_ward ?= { dj_may_abolish = yes } } }
 		if = {
 			limit = { has_law_or_variant = law_type:law_slavery_banned scope:dj_ward ?= { dj_locked = yes } gold_reserves >= db_redemption scope:dj_ward ?= { dj_may_abolish = yes } }
-			add_treasury = { value = tax_income multiply = -4 } scope:dj_ward ?= { day_order_lock = yes activate_law = law_type:law_slavery_banned }
+			add_treasury = { value = tax_income multiply = -4 } scope:dj_ward ?= { day_order_lock = yes hidden_effect = { set_variable = dt_bonds_redeemed } activate_law = law_type:law_slavery_banned }
 			hidden_effect = { set_variable = { name = dj_case_3_done value = 2 } post_notification = db_note_day_jiangnan_3_b }
 		}
 	}

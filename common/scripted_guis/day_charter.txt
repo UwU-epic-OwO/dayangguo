@@ -5,3 +5,21 @@ dc_dt_stop_rail = { scope = country is_valid = { day_policy_in_journal = yes c:D
 dc_dt_start_prod = { scope = country is_valid = { day_policy_in_journal = yes c:DAY ?= this any_subject_or_below = { day_manageable = yes NOT = { has_variable = day_prod } } } effect = { if = { limit = { day_policy_in_journal = yes } dt_start_prod = yes } } }
 
 dc_dt_stop_prod = { scope = country is_valid = { day_policy_in_journal = yes c:DAY ?= this any_subject_or_below = { day_manageable = yes has_variable = day_prod has_variable = dt_bulk_prod } } effect = { if = { limit = { day_policy_in_journal = yes } dt_stop_prod = yes } } }
+
+dt_policy_local = {
+	scope = country
+	is_valid = { day_policy_in_journal = yes OR = { has_variable = dt_integrated has_variable = dt_strict } }
+	effect = { if = { limit = { day_policy_in_journal = yes } dt_policy_local = yes } }
+}
+
+dt_policy_integrated = {
+	scope = country
+	is_valid = { day_policy_in_journal = yes NOT = { has_variable = dt_integrated } }
+	effect = { if = { limit = { day_policy_in_journal = yes } dt_policy_integrated = yes } }
+}
+
+dt_policy_strict = {
+	scope = country
+	is_valid = { day_policy_in_journal = yes NOT = { has_variable = dt_strict } }
+	effect = { if = { limit = { day_policy_in_journal = yes } dt_policy_strict = yes } }
+}

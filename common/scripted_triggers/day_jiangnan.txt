@@ -5,13 +5,7 @@
 }
 dj_may_abolish = {
 	dj_locked = yes
-	NOR = {
-		has_law_commitment = law_type:law_debt_slavery
-		has_law_commitment = law_type:law_day_zhanqi
-		has_law_commitment = law_type:law_legacy_slavery
-		has_law_commitment = law_type:law_slave_trade
-		has_law_commitment = law_type:law_colonial_slavery
-	}
+	dt_bond_commitment = no
 }
 dj_case_3 = {
 	NOR = { has_variable = dj_case_3_done has_variable = dym_contract_pending has_variable = dj_wait }

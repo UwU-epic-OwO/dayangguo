@@ -152,12 +152,16 @@ company_gongye2 = {
 		}
 	}
 	possible = {
-		any_scope_state = {
-			state_region = s:STATE_WESTERN_AUSTRALIA
-			is_incorporated = yes
-			any_scope_building = {
-				is_building_type = building_steel_mill
-				level >= 2
+		# The engine checks eligible HQ assets separately (5 combined levels).
+		custom_tooltip = {
+			text = day_heavy_requirement
+			any_scope_state = {
+				state_region = s:STATE_WESTERN_AUSTRALIA
+				is_incorporated = yes
+				any_scope_building = {
+					is_building_type = building_steel_mill
+					level >= 2
+				}
 			}
 		}
 	}
@@ -442,22 +446,10 @@ company_shiyou = {
 	potential = {
 		c:DAY ?= this
 	}
-	attainable = {
-		hidden_trigger = {
-			# Hide attainable if it's always fulfilled by possible
-			any_scope_state = {
-				state_region = s:STATE_VICTORIA
-			}
-		}
-	}
 	possible = {
-		any_scope_state = {
-			state_region = s:STATE_VICTORIA
-			is_incorporated = yes
-			any_scope_building = {
-				is_building_type = building_oil_rig
-				level >= 2
-			}
+		custom_tooltip = {
+			text = day_petroleum_requirement
+			any_scope_state = { has_potential_resource = building_oil_rig }
 		}
 	}
 	prosperity_modifier = {

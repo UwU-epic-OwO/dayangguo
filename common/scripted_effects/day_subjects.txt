@@ -2,7 +2,7 @@
 	set_variable = british_sumatra_deal_var
 	# Earlier chartered dependencies must honour the agreement as well.
 	every_subject_or_below = {
-		limit = { day_manageable = yes day_chartered = yes has_law_or_variant = law_type:law_debt_slavery }
+		limit = { day_manageable = yes dt_bond_commitment = no OR = { has_law = law_type:law_day_zhanqi AND = { day_chartered = yes has_law_or_variant = law_type:law_debt_slavery } } }
 		activate_law = law_type:law_slavery_banned
 	}
 }
@@ -346,10 +346,7 @@ day_breach_effect = {
 		limit = { day_can_breach = yes }
 		remove_variable = british_sumatra_deal_var
 		if = { limit = { exists = c:GBR } change_relations = { country = c:GBR value = -80 } }
-		every_subject_or_below = {
-			limit = { day_manageable = yes day_chartered = yes has_law = law_type:law_jiangjunfu }
-			activate_law = law_type:law_day_zhanqi
-		}
+		dt_review_bureaus = yes
 	}
 }
 day_clear_regional = {
@@ -359,7 +356,11 @@ day_clear_regional = {
 	if = { limit = { has_modifier = day_joint_council } remove_modifier = day_joint_council }
 	if = { limit = { has_modifier = day_guano } remove_modifier = day_guano }
 	if = { limit = { has_modifier = day_charter_ports } remove_modifier = day_charter_ports }
-	if = { limit = { has_modifier = day_plantation_office } remove_modifier = day_plantation_office }
+	if = {
+		limit = { has_modifier = day_plantation_office }
+		remove_modifier = day_plantation_office
+		if = { limit = { has_law = law_type:law_day_zhanqi } dt_sync_bonds = yes }
+	}
 }
 
 day_reg_rubber = {
@@ -367,6 +368,7 @@ day_reg_rubber = {
 		limit = { day_manageable = yes day_plantation_area = yes }
 		if = { limit = { has_modifier = day_plantation_office } remove_modifier = day_plantation_office }
 		else = { set_variable = day_admin add_modifier = { name = day_plantation_office } }
+		dt_sync_bonds = yes
 	}
 }
 day_reg_ports = {

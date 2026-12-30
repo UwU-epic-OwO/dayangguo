@@ -230,6 +230,7 @@ nj_break = {
 	nj_collect_m = yes
 	set_variable = nj_malaya_placed
 	remove_variable = british_sumatra_deal_var
+	dt_review_bureaus = yes
 	every_scope_treaty = {
 		limit = { binds = c:GBR }
 		withdraw = { country = root apply_break_penalties = no }
@@ -308,6 +309,7 @@ nj_trade = {
 }
 nj_sumatra = {
 	remove_variable = british_sumatra_deal_var
+	dt_review_bureaus = yes
 	every_state = {
 		limit = { nj_u = yes is_treaty_port = yes owner = { nj_british = yes nj_safe = yes } }
 		set_state_type = unincorporated

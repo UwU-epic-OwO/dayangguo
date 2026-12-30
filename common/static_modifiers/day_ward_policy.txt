@@ -1,0 +1,7 @@
+﻿dt_defence = {
+	country_disallow_army_creation_bool = yes
+	country_disallow_military_ship_construction_bool = yes
+}
+dt_garrison = {
+	state_disallow_barracks_construction_bool = yes
+}

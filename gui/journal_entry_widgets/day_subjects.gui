@@ -65,6 +65,60 @@
 				text = "day_help_status"
 			}
 		}
+		flowcontainer = {
+			spacing = 5
+			button = {
+				using = glow_button
+				size = { 160 36 }
+				background = { using = entry_bg }
+				tooltip = "dt_policy_local_tt"
+				onclick = "[GetScriptedGui('dt_policy_local').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					max_width = 150
+					fontsize = 17
+					fontsize_min = 12
+					align = center|nobaseline
+					text = "[SelectLocalization(GetScriptedGui('dt_policy_local').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dt_policy_local', 'dt_policy_local_active')]"
+					alwaystransparent = yes
+				}
+			}
+			button = {
+				using = glow_button
+				size = { 160 36 }
+				background = { using = entry_bg }
+				tooltip = "dt_policy_integrated_tt"
+				onclick = "[GetScriptedGui('dt_policy_integrated').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					max_width = 150
+					fontsize = 17
+					fontsize_min = 12
+					align = center|nobaseline
+					text = "[SelectLocalization(GetScriptedGui('dt_policy_integrated').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dt_policy_integrated', 'dt_policy_integrated_active')]"
+					alwaystransparent = yes
+				}
+			}
+			button = {
+				using = glow_button
+				size = { 160 36 }
+				background = { using = entry_bg }
+				tooltip = "dt_policy_strict_tt"
+				onclick = "[GetScriptedGui('dt_policy_strict').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				textbox = {
+					parentanchor = center
+					autoresize = yes
+					max_width = 150
+					fontsize = 17
+					fontsize_min = 12
+					align = center|nobaseline
+					text = "[SelectLocalization(GetScriptedGui('dt_policy_strict').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'dt_policy_strict', 'dt_policy_strict_active')]"
+					alwaystransparent = yes
+				}
+			}
+		}
 		# BEGIN SCOPE ROW
 		flowcontainer = {
 			spacing = 4

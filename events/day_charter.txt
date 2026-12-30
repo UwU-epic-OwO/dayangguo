@@ -26,3 +26,10 @@ day_charter.11 = {
 		dt_sync_all = yes
 	}
 }
+
+day_charter.12 = {
+	type = country_event
+	hidden = yes
+	trigger = { dt_no_colonies = yes }
+	immediate = { dt_check_colonies = yes }
+}

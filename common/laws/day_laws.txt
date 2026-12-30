@@ -432,133 +432,30 @@ law_panbo = {
 	icon = "gfx/interface/icons/law_icons/extraction_economy.dds"
 	progressiveness = -50
 
-	unlocking_laws = {
-		law_jiangjunfu
-	}
-
+	# The extraction parent restricts new heavy industry in building definitions.
+	# Do not copy its destructive on_activate or penalize existing investment.
 	is_visible = {
 		OR = {
-			c:DAY ?= this
-			country_has_primary_culture = cu:hua
-		}
-		NOT = {
-			has_law = law_type:law_extraction_economy
+			has_law = law_type:law_panbo
+			has_law = law_type:law_jiangjunfu
+			dt_agrarian_rule = yes
 		}
 	}
-
 	can_enact = {
 		is_subject = yes
-	}
-
-	on_activate = {
-		custom_tooltip = industry_banned_tt
 		custom_tooltip = {
-			text = industry_banned_destroy_tt
-			every_scope_state = {
-				if = {
-					limit = {
-						has_building = building_chemical_plant
-					}
-					remove_building = building_chemical_plant
-				}
-				if = {
-					limit = {
-						has_building = building_synthetics_plant
-					}
-					remove_building = building_synthetics_plant
-				}
-				if = {
-					limit = {
-						has_building = building_steel_mill
-					}
-					remove_building = building_steel_mill
-				}
-				if = {
-					limit = {
-						has_building = building_motor_industry
-					}
-					remove_building = building_motor_industry
-				}
-				if = {
-					limit = {
-						has_building = building_automotive_industry
-					}
-					remove_building = building_automotive_industry
-				}
-				if = {
-					limit = {
-						has_building = building_electrics_industry
-					}
-					remove_building = building_electrics_industry
-				}
-				if = {
-					limit = {
-						has_building = building_munition_plant
-					}
-					remove_building = building_munition_plant
-				}
-				if = {
-					limit = {
-						has_building = building_furniture_manufactory
-					}
-					remove_building = building_furniture_manufactory
-				}
-				if = {
-					limit = {
-						has_building = building_textile_mill
-					}
-					remove_building = building_textile_mill
-				}
-				if = {
-					limit = {
-						has_building = building_glassworks
-					}
-					remove_building = building_glassworks
-				}
-				if = {
-					limit = {
-						has_building = building_paper_mill
-					}
-					remove_building = building_paper_mill
-				}
-				if = {
-					limit = {
-						has_building = building_tooling_workshop
-					}
-					remove_building = building_tooling_workshop
-				}
-				if = {
-					limit = {
-						has_building = building_explosives_factory
-					}
-					remove_building = building_explosives_factory
-				}
-				if = {
-					limit = {
-						has_building = building_shipyard
-					}
-					remove_building = building_shipyard
-				}
-			}
+			text = dt_panbo_eligible
+			OR = { has_law = law_type:law_jiangjunfu dt_agrarian_rule = yes }
 		}
 	}
-
+	disallowing_laws = { law_anarchy law_factory_councils }
+	on_activate = { custom_tooltip = dt_panbo_industry }
 	modifier = {
-		building_group_bg_manufacturing_throughput_add = -1.0
-		building_group_bg_agriculture_throughput_add = 0.3
-		building_group_bg_plantations_throughput_add = 0.3
-		building_group_bg_extraction_throughput_add = 0.3
-		building_subsistence_output_add = 1
-		state_shopkeepers_investment_pool_efficiency_mult = -0.99
-		state_bureaucrats_investment_pool_efficiency_mult = -0.99
-		state_capitalists_investment_pool_efficiency_mult = -0.99
-		state_farmers_investment_pool_efficiency_mult = -0.99
-		state_clergymen_investment_pool_efficiency_mult = -0.99
-		state_aristocrats_investment_pool_efficiency_mult = -0.99
-		country_private_construction_allocation_mult = 0.1
-		building_nationalization_investment_return_add = 1
-		country_economic_dependence_on_overlord_add = 0.5
-		country_military_goods_cost_mult = -0.9
+		building_group_bg_agriculture_throughput_add = 0.15
+		building_group_bg_plantations_throughput_add = 0.15
+		building_group_bg_extraction_throughput_add = 0.15
+		country_private_construction_allocation_mult = 0.35
+		country_economic_dependence_on_overlord_add = 0.15
 	}
 
 	ai_will_do = {
@@ -586,6 +483,7 @@ law_social_securities = {
 		OR = {
 			c:DAY ?= this
 			country_has_primary_culture = cu:hua
+			has_law = law_type:law_social_securities
 		}
 		NOT = {
 			has_law = law_type:law_old_age_pension

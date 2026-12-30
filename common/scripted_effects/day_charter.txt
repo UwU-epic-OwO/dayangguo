@@ -70,7 +70,7 @@ dt_law = {
 
 dt_constitution = {
 	# Remove incompatible leftovers before leaving a socialist or confessional system.
-	if = { limit = { has_law_or_variant = law_type:law_serfdom } dt_law = { LAW = tenant_farmers } }
+	if = { limit = { has_law_or_variant = law_type:law_serfdom dt_land_policy_allowed = yes dt_local_rule = no NOT = { has_law_commitment = law_type:law_commercialized_agriculture } } dt_law = { LAW = tenant_farmers } }
 	if = { limit = { has_law = law_type:law_women_in_the_fields } dt_law = { LAW = women_own_property } }
 	if = {
 		limit = { c:DAY ?= { dt_council = no NOT = { has_law = law_type:law_corporate_state } } }
@@ -102,66 +102,192 @@ dt_constitution = {
 }
 
 dt_institutions = {
-	if = {
-		limit = { has_law = law_type:law_jiangjunfu dt_designated = yes }
-		dt_law = { LAW = jiupin }
-		dt_law = { LAW = baojia }
-		dt_law = { LAW = tusi }
-		dt_law = { LAW = jiashu }
-		dt_law = { LAW = panbo }
-		if = { limit = { c:DAY ?= { has_variable = british_sumatra_deal_var } } dt_law = { LAW = slavery_banned } }
-		else = { dt_law = { LAW = day_zhanqi } }
-	}
+	if = { limit = { c:DAY ?= { has_variable = dt_integrated } } dt_follow_reforms = yes }
 	else = {
-		dt_law = { LAW = slavery_banned }
-		if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_elected_bureaucrats } } dt_law = { LAW = elected_bureaucrats } }
-		else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_hereditary_bureaucrats } } dt_law = { LAW = hereditary_bureaucrats } }
-		else = { dt_law = { LAW = appointed_bureaucrats } }
-		if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_local_police } } dt_law = { LAW = local_police } }
-		else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_militarized_police } } dt_law = { LAW = militarized_police } }
-		else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_no_police } } dt_law = { LAW = no_police } }
-		else = { dt_law = { LAW = dedicated_police } }
-		if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_multicultural } } dt_law = { LAW = multicultural } }
-		else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_racial_segregation } } dt_law = { LAW = racial_segregation } }
-		else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_national_supremacy } } dt_law = { LAW = national_supremacy } }
-		else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_ethnostate } } dt_law = { LAW = ethnostate } }
-		else = { dt_law = { LAW = cultural_exclusion } }
-		if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_religious_schools } } dt_law = { LAW = religious_schools } }
-		else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_private_schools } } dt_law = { LAW = private_schools } }
-		else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_no_schools } } dt_law = { LAW = no_schools } }
-		else = { dt_law = { LAW = public_schools } }
-		if = { limit = { c:DAY ?= { OR = { dt_council = yes has_law = law_type:law_corporate_state } OR = { has_law = law_type:law_anarchy has_law = law_type:law_cooperative_ownership } } } dt_law = { LAW = cooperative_ownership } }
-		else_if = { limit = { c:DAY ?= { has_law = law_type:law_command_economy } } dt_law = { LAW = command_economy } }
-		else_if = { limit = { c:DAY ?= { has_law = law_type:law_laissez_faire } } dt_law = { LAW = laissez_faire } }
-		else_if = { limit = { c:DAY ?= { has_law = law_type:law_agrarianism } } dt_law = { LAW = agrarianism } }
-		else = { dt_law = { LAW = interventionism } }
+		# Keep local social legislation. Clear obsolete charter laws on promotion.
+		if = { limit = { c:DAY ?= { day_id_free = yes } } dt_law = { LAW = cooperative_ownership } }
+		else_if = { limit = { dt_agrarian_rule = yes } dt_law = { LAW = panbo } }
+		else_if = { limit = { has_law = law_type:law_panbo } dt_law = { LAW = interventionism } }
+		if = {
+			limit = { dt_local_rule = yes OR = { has_law_or_variant = law_type:law_monarchy has_law = law_type:law_social_monarchy } }
+			dt_law = { LAW = jiupin }
+			dt_law = { LAW = baojia }
+			dt_law = { LAW = tusi }
+			dt_law = { LAW = jiashu }
+		}
+		else = {
+			if = { limit = { OR = { dt_local_rule = yes has_law = law_type:law_jiupin } } dt_law = { LAW = appointed_bureaucrats } }
+			if = { limit = { OR = { dt_local_rule = yes has_law = law_type:law_baojia } } dt_law = { LAW = local_police } }
+			if = { limit = { has_law = law_type:law_tusi } dt_law = { LAW = cultural_exclusion } }
+			if = { limit = { has_law = law_type:law_jiashu } dt_law = { LAW = private_schools } }
+		}
 	}
-	if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_state_religion } } dt_law = { LAW = state_religion } }
+	if = { limit = { dt_local_rule = yes } dt_land_policy = yes }
+	if = { limit = { c:DAY ?= { NOT = { has_variable = dt_integrated } } } dt_sync_bonds = yes }
+}
+
+# Check the subject after settling its economy. Panbo is compatible with commercial farms.
+dt_land_policy = {
+	if = {
+		limit = { dt_land_policy_allowed = yes }
+		if = {
+			limit = {
+				has_technology_researched = mutual_funds
+				NOR = {
+					has_law_or_variant = law_type:law_traditionalism
+					has_law_commitment = law_type:law_tenant_farmers
+				}
+			}
+			dt_law = { LAW = commercialized_agriculture }
+		}
+		else_if = {
+			limit = { NOT = { has_law_commitment = law_type:law_commercialized_agriculture } }
+			dt_law = { LAW = tenant_farmers }
+		}
+	}
+}
+
+# Both tiers require a bureau. Never replace a paid redemption or a local vote.
+dt_sync_bonds = {
+	if = {
+		limit = { dt_bond_commitment = no }
+		if = {
+			limit = { dt_bureau_contract = yes }
+			if = { limit = { NOT = { has_variable = dt_bonds_local } } dt_law = { LAW = day_zhanqi } }
+		}
+		else_if = {
+			limit = { OR = { dt_law_sync_active = yes has_law = law_type:law_day_zhanqi } }
+			dt_law = { LAW = slavery_banned }
+		}
+	}
+}
+
+dt_review_bureaus = {
+	every_subject_or_below = {
+		limit = { day_manageable = yes OR = { has_modifier = day_plantation_office has_law = law_type:law_day_zhanqi } }
+		dt_sync_bonds = yes
+	}
+}
+
+dt_follow_reforms = {
+	if = { limit = { dt_bond_commitment = no } dt_law = { LAW = slavery_banned } }
+	if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_elected_bureaucrats } } dt_law = { LAW = elected_bureaucrats } }
+	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_hereditary_bureaucrats } } dt_law = { LAW = hereditary_bureaucrats } }
+	else = { dt_law = { LAW = appointed_bureaucrats } }
+	if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_local_police } } dt_law = { LAW = local_police } }
+	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_militarized_police } } dt_law = { LAW = militarized_police } }
+	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_no_police } } dt_law = { LAW = no_police } }
+	else = { dt_law = { LAW = dedicated_police } }
+	if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_multicultural } } dt_law = { LAW = multicultural } }
+	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_racial_segregation } } dt_law = { LAW = racial_segregation } }
+	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_national_supremacy } } dt_law = { LAW = national_supremacy } }
+	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_ethnostate } } dt_law = { LAW = ethnostate } }
+	else = { dt_law = { LAW = cultural_exclusion } }
+	if = { limit = { c:DAY ?= { OR = { dt_council = yes has_law = law_type:law_corporate_state } OR = { has_law = law_type:law_anarchy has_law = law_type:law_cooperative_ownership } } } dt_law = { LAW = cooperative_ownership } }
+	else_if = { limit = { c:DAY ?= { has_law = law_type:law_command_economy } } dt_law = { LAW = command_economy } }
+	else_if = { limit = { c:DAY ?= { has_law = law_type:law_laissez_faire } } dt_law = { LAW = laissez_faire } }
+	else_if = { limit = { c:DAY ?= { has_law = law_type:law_agrarianism } } dt_law = { LAW = agrarianism } }
+	else = { dt_law = { LAW = interventionism } }
+	if = {
+		limit = {
+			c:DAY ?= { has_law_or_variant = law_type:law_state_religion }
+			NOR = { dt_social_target = { LAW = public_schools } dt_social_target = { LAW = private_schools } }
+		}
+		dt_law = { LAW = state_religion }
+	}
 	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_total_separation } } dt_law = { LAW = total_separation } }
 	else = { dt_law = { LAW = freedom_of_conscience } }
-	if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_public_health_insurance } } dt_law = { LAW = public_health_insurance } }
-	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_private_health_insurance } } dt_law = { LAW = private_health_insurance } }
-	else = { dt_law = { LAW = no_health_system } }
 	if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_protected_speech } } dt_law = { LAW = protected_speech } }
 	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_censorship } } dt_law = { LAW = censorship } }
 	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_outlawed_dissent } } dt_law = { LAW = outlawed_dissent } }
 	else = { dt_law = { LAW = right_of_assembly } }
-	if = { limit = { c:DAY ?= { dt_council = yes has_law = law_type:law_factory_councils } } dt_law = { LAW = factory_councils } }
-	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_combination_acts } } dt_law = { LAW = combination_acts } }
-	else = { dt_law = { LAW = right_to_associate } }
-	if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_worker_protections } } dt_law = { LAW = worker_protections } }
-	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_regulatory_bodies } } dt_law = { LAW = regulatory_bodies } }
+}
+
+# Run after the franchise and economic settlement. Never force a council
+# subject to give up public schools or insurance during integration.
+dt_social_reforms = {
+	if = {
+		limit = { OR = { dt_social_target = { LAW = public_schools } dt_social_target = { LAW = private_schools } } has_law = law_type:law_state_religion }
+		dt_law = { LAW = freedom_of_conscience }
+	}
+	if = { limit = { dt_social_target = { LAW = public_schools } } dt_law = { LAW = public_schools } }
+	else_if = { limit = { dt_social_target = { LAW = private_schools } } dt_law = { LAW = private_schools } }
+	else_if = {
+		limit = { dt_social_target = { LAW = religious_schools } }
+		if = {
+			limit = { OR = { has_law = law_type:law_total_separation has_law = law_type:law_state_atheism } }
+			dt_law = { LAW = public_schools }
+		}
+		else = { dt_law = { LAW = religious_schools } }
+	}
+	else = { dt_law = { LAW = no_schools } }
+
+	if = { limit = { dt_social_target = { LAW = public_health_insurance } } dt_law = { LAW = public_health_insurance } }
+	else_if = { limit = { dt_social_target = { LAW = private_health_insurance } } dt_law = { LAW = private_health_insurance } }
+	else_if = { limit = { dt_social_target = { LAW = charitable_health_system } } dt_law = { LAW = charitable_health_system } }
+	else = { dt_law = { LAW = no_health_system } }
+
+	if = {
+		limit = { c:DAY ?= { dt_council = yes } dt_social_target = { LAW = factory_councils } }
+		if = { limit = { has_law = law_type:law_laissez_faire } dt_law = { LAW = interventionism } }
+		dt_law = { LAW = factory_councils }
+	}
+	else_if = { limit = { dt_social_target = { LAW = right_to_associate } } dt_law = { LAW = right_to_associate } }
+	else_if = { limit = { dt_social_target = { LAW = corporatized_unions } } dt_law = { LAW = corporatized_unions } }
+	else_if = { limit = { dt_social_target = { LAW = anti_strike_laws } } dt_law = { LAW = anti_strike_laws } }
+	else_if = { limit = { dt_social_target = { LAW = combination_acts } } dt_law = { LAW = combination_acts } }
+	else = { dt_law = { LAW = guild_system } }
+
+	if = { limit = { dt_social_target = { LAW = worker_protections } } dt_law = { LAW = worker_protections } }
+	else_if = { limit = { dt_social_target = { LAW = regulatory_bodies } } dt_law = { LAW = regulatory_bodies } }
 	else = { dt_law = { LAW = no_workers_rights } }
-	if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_old_age_pension } } dt_law = { LAW = old_age_pension } }
-	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_wage_subsidies } } dt_law = { LAW = wage_subsidies } }
-	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_poor_laws } } dt_law = { LAW = poor_laws } }
+
+	# Universal Social Insurance is itself a variant. Only its parent accepts has_law_or_variant.
+	if = {
+		limit = {
+			OR = {
+				c:DAY ?= { has_law = law_type:law_social_securities }
+				AND = { dt_council_reforms = yes has_law = law_type:law_social_securities }
+			}
+		}
+		dt_law = { LAW = social_securities }
+	}
+	else_if = { limit = { dt_social_target = { LAW = old_age_pension } } dt_law = { LAW = old_age_pension } }
+	else_if = { limit = { dt_social_target = { LAW = wage_subsidies } } dt_law = { LAW = wage_subsidies } }
+	else_if = { limit = { dt_social_target = { LAW = poor_laws } } dt_law = { LAW = poor_laws } }
 	else = { dt_law = { LAW = no_social_security } }
+
+	if = { limit = { dt_social_target = { LAW = compulsory_primary_school } } dt_law = { LAW = compulsory_primary_school } }
+	else_if = { limit = { dt_social_target = { LAW = restricted_child_labor } } dt_law = { LAW = restricted_child_labor } }
+	else = { dt_law = { LAW = child_labor_allowed } }
+
+	if = {
+		limit = { dt_social_target = { LAW = womens_suffrage } }
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_census_voting
+					has_law = law_type:law_landed_voting
+					has_law = law_type:law_wealth_voting
+					has_law = law_type:law_universal_suffrage
+					has_law = law_type:law_single_party_state
+					has_law = law_type:law_anarchy
+					has_law = law_type:law_labour_suffrage
+				}
+			}
+			dt_law = { LAW = womens_suffrage }
+		}
+		else = { dt_law = { LAW = women_in_the_workplace } }
+	}
+	else_if = { limit = { dt_social_target = { LAW = women_in_the_workplace } } dt_law = { LAW = women_in_the_workplace } }
+	else_if = { limit = { dt_social_target = { LAW = women_own_property } } dt_law = { LAW = women_own_property } }
+	else = { dt_law = { LAW = no_womens_rights } }
 }
 
 dt_franchise = {
 	if = { limit = { c:DAY ?= { day_id_free = yes } has_law = law_type:law_cooperative_ownership } dt_law = { LAW = anarchy } }
 	else_if = { limit = { c:DAY ?= { dt_council = yes has_law = law_type:law_labour_suffrage } } dt_law = { LAW = labour_suffrage } }
-	else_if = { limit = { has_law = law_type:law_jiangjunfu dt_designated = yes } dt_law = { LAW = keju } }
+	else_if = { limit = { has_law = law_type:law_jiangjunfu dt_local_rule = yes } dt_law = { LAW = keju } }
 	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_single_party_state } } dt_law = { LAW = single_party_state } }
 	else_if = { limit = { c:DAY ?= { has_law_or_variant = law_type:law_technocracy } } dt_law = { LAW = technocracy } }
 	else_if = { limit = { c:DAY ?= { OR = { has_law_or_variant = law_type:law_autocracy has_law = law_type:law_neo_absolutism } } } dt_law = { LAW = autocracy } }
@@ -174,6 +300,9 @@ dt_franchise = {
 }
 
 dt_sync = {
+	dt_check_colonies = yes
+	dt_check_defence = yes
+	if = { limit = { day_manageable = yes dt_managed = no has_law = law_type:law_day_zhanqi } dt_sync_bonds = yes }
 	if = {
 		limit = { dt_managed = yes NOT = { has_variable = dt_syncing } }
 		set_variable = dt_syncing
@@ -184,6 +313,10 @@ dt_sync = {
 			dt_constitution = yes
 			dt_institutions = yes
 			dt_franchise = yes
+			if = {
+				limit = { OR = { dt_council_reforms = yes c:DAY ?= { has_variable = dt_integrated } } }
+				dt_social_reforms = yes
+			}
 		}
 		remove_variable = dt_syncing
 	}
@@ -193,7 +326,7 @@ dt_sync_all = {
 	if = {
 		limit = { c:DAY ?= this }
 		every_subject_or_below = {
-			limit = { dt_managed = yes }
+			limit = { day_manageable = yes }
 			dt_sync = yes
 		}
 	}
@@ -206,4 +339,46 @@ dt_seat_parliament = {
 		limit = { day_id_dependency = yes }
 		post_change_to_parliamentary_elective = yes
 	}
+}
+
+dt_check_colonies = {
+	if = {
+		limit = { dt_no_colonies = yes }
+		if = { limit = { dt_colonial_bill = yes } cancel_enactment = yes }
+		dt_law = { LAW = no_colonial_affairs }
+	}
+}
+
+dt_check_defence = {
+	if = {
+		limit = { dt_law_sync_active = yes }
+		if = { limit = { NOT = { has_modifier = dt_defence } } add_modifier = { name = dt_defence } }
+		if = {
+			limit = { dt_local_rule = yes }
+			if = { limit = { NOT = { has_modifier = dt_garrison } } add_modifier = { name = dt_garrison } }
+		}
+		else_if = { limit = { has_modifier = dt_garrison } remove_modifier = dt_garrison }
+	}
+	else = {
+		if = { limit = { has_modifier = dt_defence } remove_modifier = dt_defence }
+		if = { limit = { has_modifier = dt_garrison } remove_modifier = dt_garrison }
+	}
+}
+
+dt_policy_local = {
+	if = { limit = { has_variable = dt_integrated } remove_variable = dt_integrated }
+	if = { limit = { has_variable = dt_strict } remove_variable = dt_strict }
+	dt_sync_all = yes
+}
+
+dt_policy_integrated = {
+	if = { limit = { has_variable = dt_strict } remove_variable = dt_strict }
+	set_variable = dt_integrated
+	dt_sync_all = yes
+}
+
+dt_policy_strict = {
+	if = { limit = { has_variable = dt_integrated } remove_variable = dt_integrated }
+	set_variable = dt_strict
+	dt_sync_all = yes
 }

@@ -1,6 +1,6 @@
 ﻿# on_law_activated also covers scripted reforms. A monthly audit catches old saves,
 # newly acquired subjects and changes to autonomy made by diplomacy.
-on_law_activated = { on_actions = { dt_reform } }
+on_law_activated = { on_actions = { dt_reform dt_colonial_change } }
 dt_reform = {
 	# Franchise modifiers still reflect the old law on the activation tick.
 	trigger = { c:DAY ?= owner owner ?= { NOT = { has_variable = dt_reform_pending } } }
@@ -12,13 +12,35 @@ dt_reform = {
 	}
 }
 # Wait until the pact and any release/transfer effects have finished.
-on_become_subject = { on_actions = { dt_acquired } }
+on_become_subject = { on_actions = { dt_acquired dt_review_pact } }
 dt_acquired = {
 	trigger = { dt_managed = yes NOT = { has_variable = dt_syncing } }
 	effect = { trigger_event = { id = day_charter.10 days = 1 } }
 }
-on_monthly_pulse_country = { on_actions = { dt_realign } }
+on_monthly_pulse_country = { on_actions = { dt_realign dt_clear_limits } }
 dt_realign = {
 	trigger = { c:DAY ?= this }
 	effect = { dt_sync_all = yes }
+}
+
+on_law_enactment_started = { on_actions = { dt_colonial_proposal } }
+dt_colonial_proposal = {
+	trigger = { dt_no_colonies = yes dt_colonial_bill = yes }
+	effect = { trigger_event = { id = day_charter.12 days = 1 } }
+}
+dt_colonial_change = {
+	trigger = { owner ?= { dt_no_colonies = yes NOT = { has_law = law_type:law_no_colonial_affairs } } }
+	effect = { owner = { trigger_event = { id = day_charter.12 days = 1 } } }
+}
+dt_review_pact = {
+	trigger = { dt_no_colonies = yes dt_managed = no }
+	effect = { trigger_event = { id = day_charter.12 days = 1 } }
+}
+on_become_independent = { on_actions = { dt_clear_limits } }
+dt_clear_limits = {
+	trigger = {
+		OR = { has_modifier = dt_defence has_modifier = dt_garrison }
+		dt_law_sync_active = no
+	}
+	effect = { dt_check_defence = yes }
 }
