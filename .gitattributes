@@ -1,3 +1,2 @@
-dayangguo/** -text
-banners/** -text
-dayangguo/**/*.tga filter=lfs diff=lfs merge=lfs -text
+* -text
+*.tga filter=lfs diff=lfs merge=lfs -text
