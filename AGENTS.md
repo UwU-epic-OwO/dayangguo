@@ -1,22 +1,24 @@
 # After Yashan development
 
-Run `git status -sb` and `git worktree list` before editing. Preserve unrelated changes.
+## Choose the checkout before editing
 
-- Use `mod/dayangguo` on `maintenance/1.5` for fixes to the current build.
-- Use `mod/dayangguo_next` on `develop` for new features and next-version work.
-- Keep both branches checked out in their assigned folders. Bring applicable fixes forward
-  with `git cherry-pick <fix-commit>` on develop. Keep feature work out of maintenance.
+Run `git worktree list`, `git status -sb` and `git branch --show-current` in the target checkout. Preserve unrelated changes. Paths below are relative to Documents/Paradox Interactive/Victoria 3.
 
-Both worktrees share the repository in `Documents/GitHub/dayangguo`. Keep that clone in place.
-Its main branch has a publishing layout with the mod under `dayangguo/` alongside README and banners.
-These working branches have the playable files at the root. For a release, export the selected
-commit with LFS assets materialized into the publishing layout. Preserve README and banners.
-Exclude Git metadata, agent instructions and local tools from Workshop packages.
-Push or publish only when requested.
+- Default to `mod/dayangguo` on `main` for stable fixes, improvements and release candidates.
+- Use `mod/dayangguo_next` on `develop` for unfinished features and the next version.
+- Both roots contain `.metadata/metadata.json` and `common/`. Enable only the intended copy in the launcher.
+- Keep the shared repository in Documents/GitHub/dayangguo. Its detached checkout is the archived v1.5-pre-layout snapshot. Always edit and push from the assigned playable worktree.
+- Reserve `mod/dayangguo_dev` for local documentation, artwork, promo material and the independent hydro_lab repository.
 
-Keep Git LFS enabled for terrain textures. Reserve `mod/dayangguo_dev` for docs, promo assets
-and an independent hydro_lab repository. Never put a playable checkout there.
-Enable only one mod copy at a time in the launcher.
+## Integrate and verify
+
+Keep only main and develop long lived unless the owner approves another branch. Bring applicable fixes forward with `git cherry-pick -x <fix-commit>` on develop. Review conflicts against newer scripts. Respect features deliberately kept on main, including the 1.5 subject rework, until the owner requests integration. Review the full diff before promoting next-version features.
+
+Run `git lfs pull` and check both terrain files show stars in `git lfs ls-files`. Test the changed checkout in Victoria 3, confirm its path in the log and advance the game. Check errors and localization in both supported languages for UI changes. Verify the branch and staged diff again before committing.
+
+## Publishing
+
+Keep README, music credits, banners and existing main image URLs intact. Both branches use the playable root layout. Preserve .metadata and materialized LFS assets. Exclude Git files, README, AGENTS.md, banners and local tools from any Workshop staging copy. Push to GitHub only when requested. Publishing to Steam requires separate explicit permission.
 
 ## Player-facing conditions
 
