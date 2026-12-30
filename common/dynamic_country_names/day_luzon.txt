@@ -134,6 +134,13 @@
 		trigger = { scope:actor ?= { c:LZH ?= this has_variable = day_luzon_civil dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
 	}
 	dynamic_country_name = {
+		name = day_dep_XJC_commonwealth_high
+		adjective = day_local_XJC
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:LZH ?= this has_variable = day_luzon_civil dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
+	}
+	dynamic_country_name = {
 		name = day_dep_XJC_president_high
 		adjective = day_local_XJC
 		is_main_tag_only = yes

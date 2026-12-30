@@ -60,3 +60,37 @@ dt_title_identity = {
 		AND = { dt_managed = no $IDENTITY$ = yes }
 	}
 }
+
+# The commonwealth is a presidential variant. A single party or oligarchy
+# still takes precedence over its democratic title.
+dt_commonwealth = { day_id_president = yes has_law = law_type:law_day_commonwealth }
+
+# Shared with the title rules. The Restoration Army keeps its command until handover.
+dt_subject_government = {
+	OR = {
+		AND = {
+			day_id_dependency = yes
+			dt_custom_$TIER$ = yes
+			OR = { NOT = { c:LZH ?= this } has_variable = day_luzon_civil }
+			dt_title_identity = { IDENTITY = $IDENTITY$ }
+		}
+		# create_country chooses a government before the new country has a pact.
+		AND = {
+			c:DAY ?= { has_variable = dt_creating_$TIER$ $IDENTITY$ = yes }
+			dt_designated = yes
+			is_subject = no
+			NOT = { c:LZH ?= this }
+		}
+	}
+}
+
+dt_grand_protectorate = { OR = { c:HZA ?= this c:HZN ?= this c:HZY ?= this c:XJB ?= this } }
+dt_indian_viceroyalty = { OR = { c:TZA ?= this c:TZB ?= this c:TZC ?= this c:TZD ?= this c:TZE ?= this c:TZF ?= this } }
+dt_military_district = { OR = { c:XJS ?= this c:XJD ?= this } }
+
+dt_has_local_administration = {
+	day_id_dependency = yes
+	OR = { dt_custom_high = yes dt_custom_low = yes }
+	OR = { NOT = { c:LZH ?= this } has_variable = day_luzon_civil }
+	dt_title_identity = { IDENTITY = day_id_president }
+}

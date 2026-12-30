@@ -31,10 +31,9 @@
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = XJA state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = XJA SEAT = scope:day_seat TIER = low }
 		if = {
 			limit = { exists = c:XJA }
-			dt_found = { WARD = c:XJA TIER = low }
 			if = {
 				limit = { c:XJA = { day_manageable = yes } }
 				s:STATE_WEST_BORNEO = {
@@ -108,10 +107,9 @@ day_found_xjc = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = XJC state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = XJC SEAT = scope:day_seat TIER = low }
 		if = {
 			limit = { exists = c:XJC }
-			dt_found = { WARD = c:XJC TIER = low }
 			if = {
 				limit = { c:XJC = { day_manageable = yes } }
 				s:STATE_LUZON = {
@@ -185,10 +183,9 @@ day_found_xjd = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = XJD state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = XJD SEAT = scope:day_seat TIER = low }
 		if = {
 			limit = { exists = c:XJD }
-			dt_found = { WARD = c:XJD TIER = low }
 			if = {
 				limit = { c:XJD = { day_manageable = yes } }
 				s:STATE_CELEBES = {
@@ -262,10 +259,9 @@ day_found_xje = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = XJE state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = XJE SEAT = scope:day_seat TIER = low }
 		if = {
 			limit = { exists = c:XJE }
-			dt_found = { WARD = c:XJE TIER = low }
 			if = {
 				limit = { c:XJE = { day_manageable = yes } }
 				s:STATE_WEST_JAVA = {
@@ -339,10 +335,9 @@ day_found_xjf = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = XJF state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = XJF SEAT = scope:day_seat TIER = low }
 		if = {
 			limit = { exists = c:XJF }
-			dt_found = { WARD = c:XJF TIER = low }
 			if = {
 				limit = { c:XJF = { day_manageable = yes } }
 				s:STATE_NORTH_SUMATRA = {
@@ -536,10 +531,9 @@ day_found_hzn = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = HZN state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = HZN SEAT = scope:day_seat TIER = high }
 		if = {
 			limit = { exists = c:HZN }
-			dt_found = { WARD = c:HZN TIER = high }
 			if = {
 				limit = { c:HZN = { day_manageable = yes } }
 				s:STATE_WEST_BORNEO = {
@@ -865,10 +859,9 @@ day_found_hza = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = HZA state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = HZA SEAT = scope:day_seat TIER = high }
 		if = {
 			limit = { exists = c:HZA }
-			dt_found = { WARD = c:HZA TIER = high }
 			if = {
 				limit = { c:HZA = { day_manageable = yes } }
 				s:STATE_CAMBODIA = {
@@ -1154,10 +1147,9 @@ day_found_xjs = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = XJS state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = XJS SEAT = scope:day_seat TIER = low }
 		if = {
 			limit = { exists = c:XJS }
-			dt_found = { WARD = c:XJS TIER = low }
 			if = {
 				limit = { c:XJS = { day_manageable = yes } }
 				s:STATE_HAWAIIAN_ISLANDS = {
@@ -1339,10 +1331,9 @@ day_found_xjb = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = XJB state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = XJB SEAT = scope:day_seat TIER = low }
 		if = {
 			limit = { exists = c:XJB }
-			dt_found = { WARD = c:XJB TIER = low }
 			if = {
 				limit = { c:XJB = { day_manageable = yes } }
 				s:STATE_CEYLON = {
@@ -1428,10 +1419,9 @@ day_found_tza = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = TZA state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = TZA SEAT = scope:day_seat TIER = low }
 		if = {
 			limit = { exists = c:TZA }
-			dt_found = { WARD = c:TZA TIER = low }
 			if = {
 				limit = { c:TZA = { day_manageable = yes } }
 				s:STATE_MADRAS = {
@@ -1514,10 +1504,9 @@ day_found_tzb = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = TZB state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = TZB SEAT = scope:day_seat TIER = low }
 		if = {
 			limit = { exists = c:TZB }
-			dt_found = { WARD = c:TZB TIER = low }
 			if = {
 				limit = { c:TZB = { day_manageable = yes } }
 				s:STATE_WEST_BENGAL = {
@@ -1613,10 +1602,9 @@ day_found_tzc = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = TZC state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = TZC SEAT = scope:day_seat TIER = low }
 		if = {
 			limit = { exists = c:TZC }
-			dt_found = { WARD = c:TZC TIER = low }
 			if = {
 				limit = { c:TZC = { day_manageable = yes } }
 				s:STATE_RAJPUTANA = {
@@ -1720,10 +1708,9 @@ day_found_tzd = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = TZD state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = TZD SEAT = scope:day_seat TIER = low }
 		if = {
 			limit = { exists = c:TZD }
-			dt_found = { WARD = c:TZD TIER = low }
 			if = {
 				limit = { c:TZD = { day_manageable = yes } }
 				s:STATE_CENTRAL_PROVINCES = {
@@ -1860,10 +1847,9 @@ day_found_tze = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = TZE state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = TZE SEAT = scope:day_seat TIER = low }
 		if = {
 			limit = { exists = c:TZE }
-			dt_found = { WARD = c:TZE TIER = low }
 			if = {
 				limit = { c:TZE = { day_manageable = yes } }
 				s:STATE_SINDH = {
@@ -1980,10 +1966,9 @@ day_found_tzf = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = TZF state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = TZF SEAT = scope:day_seat TIER = low }
 		if = {
 			limit = { exists = c:TZF }
-			dt_found = { WARD = c:TZF TIER = low }
 			if = {
 				limit = { c:TZF = { day_manageable = yes } }
 				s:STATE_DELHI = {
@@ -2298,10 +2283,9 @@ day_found_hzy = {
 				}
 			}
 		}
-		create_country = { origin = scope:day_origin tag = HZY state = scope:day_seat }
+		dt_release = { ORIGIN = scope:day_origin TAG = HZY SEAT = scope:day_seat TIER = high }
 		if = {
 			limit = { exists = c:HZY }
-			dt_found = { WARD = c:HZY TIER = high }
 			if = {
 				limit = { c:HZY = { day_manageable = yes } }
 				s:STATE_MADRAS = {

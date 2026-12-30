@@ -243,6 +243,462 @@ gov_day_cybernetic_state = {
 	}
 }
 
+# Overseas governments precede the legacy administrations and vanilla fallbacks.
+
+gov_day_dep_song_high = {
+	transfer_of_power = hereditary
+	male_ruler = "RULER_DAY_DEP_SONG_HIGH"
+	female_ruler = "RULER_TITLE_QUEEN"
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_song }
+		OR = { has_law_or_variant = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	}
+	on_government_type_change = { change_to_hereditary = yes }
+	on_post_government_type_change = { post_change_to_hereditary = yes }
+}
+
+gov_day_dep_song_low = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_SONG_LOW"
+	female_ruler = "RULER_DAY_DEP_SONG_LOW"
+	possible = {
+		OR = { dt_subject_government = { TIER = low IDENTITY = day_id_song } AND = { c:XJF ?= this dt_subject_government = { TIER = low IDENTITY = day_id_crown } } }
+		OR = { has_law_or_variant = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_crown_high = {
+	transfer_of_power = hereditary
+	male_ruler = "RULER_DAY_DEP_CROWN_HIGH"
+	female_ruler = "RULER_TITLE_QUEEN"
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_crown }
+		OR = { has_law_or_variant = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	}
+	on_government_type_change = { change_to_hereditary = yes }
+	on_post_government_type_change = { post_change_to_hereditary = yes }
+}
+
+gov_day_dep_crown_low = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_CROWN_LOW"
+	female_ruler = "RULER_DAY_DEP_CROWN_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_crown }
+		NOR = { dt_grand_protectorate = yes dt_indian_viceroyalty = yes dt_military_district = yes c:XJF ?= this }
+		OR = { has_law_or_variant = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_charter_high = {
+	transfer_of_power = hereditary
+	male_ruler = "RULER_DAY_DEP_CHARTER_HIGH"
+	female_ruler = "RULER_TITLE_QUEEN"
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_charter }
+		OR = { has_law_or_variant = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	}
+	on_government_type_change = { change_to_hereditary = yes }
+	on_post_government_type_change = { post_change_to_hereditary = yes }
+}
+
+gov_day_dep_charter_low = {
+	transfer_of_power = hereditary
+	male_ruler = "RULER_DAY_DEP_CHARTER_LOW"
+	female_ruler = "RULER_DAY_DEP_CHARTER_LOW"
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_charter }
+		OR = { has_law_or_variant = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	}
+	on_government_type_change = { change_to_hereditary = yes }
+	on_post_government_type_change = { post_change_to_hereditary = yes }
+}
+
+gov_day_dep_social_high = {
+	transfer_of_power = hereditary
+	male_ruler = "RULER_DAY_DEP_SOCIAL_HIGH"
+	female_ruler = "RULER_TITLE_QUEEN"
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_social }
+		OR = { has_law_or_variant = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	}
+	on_government_type_change = { change_to_hereditary = yes }
+	on_post_government_type_change = { post_change_to_hereditary = yes }
+}
+
+gov_day_dep_social_low = {
+	transfer_of_power = hereditary
+	male_ruler = "RULER_DAY_DEP_SOCIAL_LOW"
+	female_ruler = "RULER_DAY_DEP_SOCIAL_LOW"
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_social }
+		OR = { has_law_or_variant = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	}
+	on_government_type_change = { change_to_hereditary = yes }
+	on_post_government_type_change = { post_change_to_hereditary = yes }
+}
+
+gov_day_dep_military_high = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_MILITARY_HIGH"
+	female_ruler = "RULER_DAY_DEP_MILITARY_HIGH"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_military }
+		OR = { has_law_or_variant = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_military_low = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_MILITARY_LOW"
+	female_ruler = "RULER_DAY_DEP_MILITARY_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_military }
+		OR = { has_law_or_variant = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_commonwealth_high = {
+	transfer_of_power = presidential_elective
+	male_ruler = "RULER_DAY_DEP_COMMONWEALTH_HIGH"
+	female_ruler = "RULER_DAY_DEP_COMMONWEALTH_HIGH"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = dt_commonwealth }
+	}
+	on_government_type_change = { change_to_presidential_elective = yes }
+	on_post_government_type_change = { post_change_to_presidential_elective = yes }
+}
+
+gov_day_dep_president_high = {
+	transfer_of_power = presidential_elective
+	male_ruler = "RULER_DAY_DEP_PRESIDENT_HIGH"
+	female_ruler = "RULER_DAY_DEP_PRESIDENT_HIGH"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_president }
+		NOT = { dt_title_identity = { IDENTITY = dt_commonwealth } }
+	}
+	on_government_type_change = { change_to_presidential_elective = yes }
+	on_post_government_type_change = { post_change_to_presidential_elective = yes }
+}
+
+gov_day_dep_president_low = {
+	transfer_of_power = presidential_elective
+	male_ruler = "RULER_DAY_DEP_PRESIDENT_LOW"
+	female_ruler = "RULER_DAY_DEP_PRESIDENT_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_president }
+	}
+	on_government_type_change = { change_to_presidential_elective = yes }
+	on_post_government_type_change = { post_change_to_presidential_elective = yes }
+}
+
+gov_day_dep_parliament_high = {
+	transfer_of_power = parliamentary_elective
+	male_ruler = "RULER_DAY_DEP_PARLIAMENT_HIGH"
+	female_ruler = "RULER_DAY_DEP_PARLIAMENT_HIGH"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_parliament }
+	}
+	on_government_type_change = { change_to_parliamentary_elective = yes }
+	on_post_government_type_change = { dt_seat_parliament = yes }
+}
+
+gov_day_dep_parliament_low = {
+	transfer_of_power = parliamentary_elective
+	male_ruler = "RULER_DAY_DEP_PARLIAMENT_LOW"
+	female_ruler = "RULER_DAY_DEP_PARLIAMENT_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_parliament }
+	}
+	on_government_type_change = { change_to_parliamentary_elective = yes }
+	on_post_government_type_change = { dt_seat_parliament = yes }
+}
+
+gov_day_dep_directorate_high = {
+	transfer_of_power = presidential_elective
+	male_ruler = "RULER_DAY_DEP_DIRECTORATE_HIGH"
+	female_ruler = "RULER_DAY_DEP_DIRECTORATE_HIGH"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_directorate }
+	}
+	on_government_type_change = { change_to_presidential_elective = yes }
+	on_post_government_type_change = { post_change_to_presidential_elective = yes }
+}
+
+gov_day_dep_directorate_low = {
+	transfer_of_power = presidential_elective
+	male_ruler = "RULER_DAY_DEP_DIRECTORATE_LOW"
+	female_ruler = "RULER_DAY_DEP_DIRECTORATE_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_directorate }
+	}
+	on_government_type_change = { change_to_presidential_elective = yes }
+	on_post_government_type_change = { post_change_to_presidential_elective = yes }
+}
+
+gov_day_dep_technate_high = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_TECHNATE_HIGH"
+	female_ruler = "RULER_DAY_DEP_TECHNATE_HIGH"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_technate }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_technate_low = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_TECHNATE_LOW"
+	female_ruler = "RULER_DAY_DEP_TECHNATE_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_technate }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_autocrat_high = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_AUTOCRAT_HIGH"
+	female_ruler = "RULER_DAY_DEP_AUTOCRAT_HIGH"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_autocrat }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_autocrat_low = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_AUTOCRAT_LOW"
+	female_ruler = "RULER_DAY_DEP_AUTOCRAT_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_autocrat }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_oligarchy_high = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_OLIGARCHY_HIGH"
+	female_ruler = "RULER_DAY_DEP_OLIGARCHY_HIGH"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_oligarchy }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_oligarchy_low = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_OLIGARCHY_LOW"
+	female_ruler = "RULER_DAY_DEP_OLIGARCHY_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_oligarchy }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_party_high = {
+	transfer_of_power = presidential_elective
+	male_ruler = "RULER_DAY_DEP_PARTY_HIGH"
+	female_ruler = "RULER_DAY_DEP_PARTY_HIGH"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_party }
+		dt_council = yes
+	}
+	on_government_type_change = { change_to_presidential_elective = yes }
+	on_post_government_type_change = { post_change_to_presidential_elective = yes }
+}
+
+gov_day_dep_party_low = {
+	transfer_of_power = presidential_elective
+	male_ruler = "RULER_DAY_DEP_PARTY_LOW"
+	female_ruler = "RULER_DAY_DEP_PARTY_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_party }
+		dt_council = yes
+	}
+	on_government_type_change = { change_to_presidential_elective = yes }
+	on_post_government_type_change = { post_change_to_presidential_elective = yes }
+}
+
+gov_day_dep_syndicate_high = {
+	transfer_of_power = presidential_elective
+	male_ruler = "RULER_DAY_DEP_SYNDICATE_HIGH"
+	female_ruler = "RULER_DAY_DEP_SYNDICATE_HIGH"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_syndicate }
+		dt_council = yes
+	}
+	on_government_type_change = { change_to_presidential_elective = yes }
+	on_post_government_type_change = { post_change_to_presidential_elective = yes }
+}
+
+gov_day_dep_syndicate_low = {
+	transfer_of_power = presidential_elective
+	male_ruler = "RULER_DAY_DEP_SYNDICATE_LOW"
+	female_ruler = "RULER_DAY_DEP_SYNDICATE_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_syndicate }
+		dt_council = yes
+	}
+	on_government_type_change = { change_to_presidential_elective = yes }
+	on_post_government_type_change = { post_change_to_presidential_elective = yes }
+}
+
+gov_day_dep_council_high = {
+	transfer_of_power = parliamentary_elective
+	male_ruler = "RULER_DAY_DEP_COUNCIL_HIGH"
+	female_ruler = "RULER_DAY_DEP_COUNCIL_HIGH"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_council }
+		dt_council = yes
+	}
+	on_government_type_change = { change_to_parliamentary_elective = yes }
+	on_post_government_type_change = { dt_seat_parliament = yes }
+}
+
+gov_day_dep_council_low = {
+	transfer_of_power = parliamentary_elective
+	male_ruler = "RULER_DAY_DEP_COUNCIL_LOW"
+	female_ruler = "RULER_DAY_DEP_COUNCIL_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_council }
+		dt_council = yes
+	}
+	on_government_type_change = { change_to_parliamentary_elective = yes }
+	on_post_government_type_change = { dt_seat_parliament = yes }
+}
+
+gov_day_dep_free_high = {
+	transfer_of_power = parliamentary_elective
+	male_ruler = "RULER_DAY_DEP_FREE_HIGH"
+	female_ruler = "RULER_DAY_DEP_FREE_HIGH"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_free }
+	}
+	on_government_type_change = { change_to_parliamentary_elective = yes }
+	on_post_government_type_change = { dt_seat_parliament = yes }
+}
+
+gov_day_dep_free_low = {
+	transfer_of_power = parliamentary_elective
+	male_ruler = "RULER_DAY_DEP_FREE_LOW"
+	female_ruler = "RULER_DAY_DEP_FREE_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_free }
+	}
+	on_government_type_change = { change_to_parliamentary_elective = yes }
+	on_post_government_type_change = { dt_seat_parliament = yes }
+}
+
+gov_day_dep_company_high = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_COMPANY_HIGH"
+	female_ruler = "RULER_DAY_DEP_COMPANY_HIGH"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_company }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_company_low = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_COMPANY_LOW"
+	female_ruler = "RULER_DAY_DEP_COMPANY_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_company }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_faith_high = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_FAITH_HIGH"
+	female_ruler = "RULER_DAY_DEP_FAITH_HIGH"
+	possible = {
+		dt_subject_government = { TIER = high IDENTITY = day_id_faith }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_faith_low = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_FAITH_LOW"
+	female_ruler = "RULER_DAY_DEP_FAITH_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_faith }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_grand_low = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_GRAND_LOW"
+	female_ruler = "RULER_DAY_DEP_GRAND_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_crown }
+		dt_grand_protectorate = yes
+		OR = { has_law_or_variant = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_vice_low = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_VICE_LOW"
+	female_ruler = "RULER_DAY_DEP_VICE_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_crown }
+		dt_indian_viceroyalty = yes
+		OR = { has_law_or_variant = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_day_dep_district_low = {
+	transfer_of_power = dictatorial
+	male_ruler = "RULER_DAY_DEP_DISTRICT_LOW"
+	female_ruler = "RULER_DAY_DEP_DISTRICT_LOW"
+	possible = {
+		dt_subject_government = { TIER = low IDENTITY = day_id_crown }
+		dt_military_district = yes
+		OR = { has_law_or_variant = law_type:law_monarchy has_law = law_type:law_social_monarchy }
+	}
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
 gov_day_duhufu = {
 	transfer_of_power = dictatorial
 	male_ruler = "RULER_DAY_XJSA"

@@ -21,6 +21,18 @@ dt_convert = {
 	}
 }
 
+# Keep the tier visible during initial government selection only. Afterwards the
+# existing diplomatic pact is authoritative, including player changes of autonomy.
+dt_release = {
+	set_variable = dt_creating_$TIER$
+	create_country = { origin = $ORIGIN$ tag = $TAG$ state = $SEAT$ }
+	remove_variable = dt_creating_$TIER$
+	if = {
+		limit = { exists = c:$TAG$ }
+		dt_found = { WARD = c:$TAG$ TIER = $TIER$ }
+	}
+}
+
 # Create new dependencies with a valid pact even before their first tick.
 dt_found = {
 	if = { limit = { dt_family_imperial = yes } create_diplomatic_pact = { country = $WARD$ type = day_imperial_$TIER$ } }
@@ -184,5 +196,14 @@ dt_sync_all = {
 			limit = { dt_managed = yes }
 			dt_sync = yes
 		}
+	}
+}
+
+# A new country's parliamentary parties have no leaders during create_country.
+# Wait for the acquisition event before filling a vacant premiership.
+dt_seat_parliament = {
+	if = {
+		limit = { day_id_dependency = yes }
+		post_change_to_parliamentary_elective = yes
 	}
 }

@@ -610,13 +610,13 @@
  claims_after_nanyang_tt: "#v 获得对印度支那、印度、印度洋领地、也门、西奈及东非的宣称。#!"
  claims_after_china_tt: "#v 获得对东北亚、西伯利亚、中亚和喜马拉雅地区的领土宣称。#!"
 
- release_special_subjects_decision_on: "同步全部适用属国"
- release_special_subjects_decision_on_desc: "立即同步现有及今后符合条件的直属电脑属国，保留自治等级和主体文化。"
+ release_special_subjects_decision_on: "同步全部适用藩属"
+ release_special_subjects_decision_on_desc: "符合条件的非玩家直属藩属将立即同步改制，今后新纳的藩属也适用。自治等级和主体文化不变。"
 
- release_special_subject_tt: "立即同步现有及今后符合条件的直属电脑属国，保留自治等级和主体文化。"
+ release_special_subject_tt: "符合条件的非玩家直属藩属将立即同步改制，今后新纳的藩属也适用。自治等级和主体文化不变。"
 
- release_special_subjects_decision_off: "仅同步特设属国"
- release_special_subjects_decision_off_desc: "今后仅特设属国跟随改革。其余属国保留现行法律。"
+ release_special_subjects_decision_off: "仅同步特设藩属"
+ release_special_subjects_decision_off_desc: "今后仅特设藩属跟随改革。其余藩属保留现行法律。"
  nanyangxinju.25.e: "将兰芳并入当地都护府。未设府，则归汉洲直辖。"
  hzn_takes_luzon_tt: "汉洲在吕宋的直辖地一并交南洋大都护府管辖，首都与条约港除外。"
 

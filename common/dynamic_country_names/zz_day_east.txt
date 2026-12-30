@@ -126,6 +126,13 @@
 		trigger = { scope:actor ?= { c:XJS ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
 	}
 	dynamic_country_name = {
+		name = day_dep_XJS_commonwealth_high
+		adjective = day_local_XJS
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:XJS ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
+	}
+	dynamic_country_name = {
 		name = day_dep_XJS_president_high
 		adjective = day_local_XJS
 		is_main_tag_only = yes
@@ -623,6 +630,13 @@ XJB = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:XJB ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_XJB_commonwealth_high
+		adjective = day_local_XJB
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:XJB ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_XJB_president_high
@@ -1124,6 +1138,13 @@ XJA = {
 		trigger = { scope:actor ?= { c:XJA ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
 	}
 	dynamic_country_name = {
+		name = day_dep_XJA_commonwealth_high
+		adjective = day_local_XJA
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:XJA ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
+	}
+	dynamic_country_name = {
 		name = day_dep_XJA_president_high
 		adjective = day_local_XJA
 		is_main_tag_only = yes
@@ -1621,6 +1642,13 @@ XJC = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:XJC ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_XJC_commonwealth_high
+		adjective = day_local_XJC
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:XJC ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_XJC_president_high
@@ -2122,6 +2150,13 @@ XJD = {
 		trigger = { scope:actor ?= { c:XJD ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
 	}
 	dynamic_country_name = {
+		name = day_dep_XJD_commonwealth_high
+		adjective = day_local_XJD
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:XJD ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
+	}
+	dynamic_country_name = {
 		name = day_dep_XJD_president_high
 		adjective = day_local_XJD
 		is_main_tag_only = yes
@@ -2619,6 +2654,13 @@ XJE = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:XJE ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_XJE_commonwealth_high
+		adjective = day_local_XJE
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:XJE ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_XJE_president_high
@@ -3120,6 +3162,13 @@ XJF = {
 		trigger = { scope:actor ?= { c:XJF ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
 	}
 	dynamic_country_name = {
+		name = day_dep_XJF_commonwealth_high
+		adjective = day_local_XJF
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:XJF ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
+	}
+	dynamic_country_name = {
 		name = day_dep_XJF_president_high
 		adjective = day_local_XJF
 		is_main_tag_only = yes
@@ -3617,6 +3666,13 @@ TZA = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:TZA ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_TZA_commonwealth_high
+		adjective = day_local_TZA
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:TZA ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_TZA_president_high
@@ -4118,6 +4174,13 @@ TZB = {
 		trigger = { scope:actor ?= { c:TZB ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
 	}
 	dynamic_country_name = {
+		name = day_dep_TZB_commonwealth_high
+		adjective = day_local_TZB
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:TZB ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
+	}
+	dynamic_country_name = {
 		name = day_dep_TZB_president_high
 		adjective = day_local_TZB
 		is_main_tag_only = yes
@@ -4615,6 +4678,13 @@ TZC = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:TZC ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_TZC_commonwealth_high
+		adjective = day_local_TZC
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:TZC ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_TZC_president_high
@@ -5116,6 +5186,13 @@ TZD = {
 		trigger = { scope:actor ?= { c:TZD ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
 	}
 	dynamic_country_name = {
+		name = day_dep_TZD_commonwealth_high
+		adjective = day_local_TZD
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:TZD ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
+	}
+	dynamic_country_name = {
 		name = day_dep_TZD_president_high
 		adjective = day_local_TZD
 		is_main_tag_only = yes
@@ -5613,6 +5690,13 @@ TZE = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:TZE ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_TZE_commonwealth_high
+		adjective = day_local_TZE
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:TZE ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_TZE_president_high
@@ -6114,6 +6198,13 @@ TZF = {
 		trigger = { scope:actor ?= { c:TZF ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
 	}
 	dynamic_country_name = {
+		name = day_dep_TZF_commonwealth_high
+		adjective = day_local_TZF
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:TZF ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
+	}
+	dynamic_country_name = {
 		name = day_dep_TZF_president_high
 		adjective = day_local_TZF
 		is_main_tag_only = yes
@@ -6611,6 +6702,13 @@ HZY = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:HZY ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_HZY_commonwealth_high
+		adjective = day_local_HZY
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:HZY ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_HZY_president_high
@@ -7112,6 +7210,13 @@ HZN = {
 		trigger = { scope:actor ?= { c:HZN ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
 	}
 	dynamic_country_name = {
+		name = day_dep_HZN_commonwealth_high
+		adjective = day_local_HZN
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:HZN ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
+	}
+	dynamic_country_name = {
 		name = day_dep_HZN_president_high
 		adjective = day_local_HZN
 		is_main_tag_only = yes
@@ -7609,6 +7714,13 @@ HZA = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:HZA ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_HZA_commonwealth_high
+		adjective = day_local_HZA
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:HZA ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_HZA_president_high
@@ -8110,6 +8222,13 @@ INJECT:JAP = {
 		trigger = { scope:actor ?= { c:JAP ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
 	}
 	dynamic_country_name = {
+		name = day_dep_JAP_commonwealth_high
+		adjective = day_local_JAP
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:JAP ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
+	}
+	dynamic_country_name = {
 		name = day_dep_JAP_president_high
 		adjective = day_local_JAP
 		is_main_tag_only = yes
@@ -8254,231 +8373,231 @@ INJECT:JAP = {
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 9000
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_anarchy } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_anarchy } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_0_1
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 9001
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_0_2
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 9002
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_1_0
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8990
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_council_republic } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_council_republic } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_1_1
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8991
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_1_2
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8992
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_2_0
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8980
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_theocracy } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_theocracy } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_2_1
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8981
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_2_2
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8982
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_3_0
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8970
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_corporate_state } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_corporate_state } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_3_1
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8971
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_3_2
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8972
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_4_0
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8960
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_jiangjunfu } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_4_1
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8961
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_4_2
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8962
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_5_0
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8950
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_5_1
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8951
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_5_2
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8952
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_6_0
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8940
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_6_1
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8941
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_6_2
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8942
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_7_0
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8930
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_7_1
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8931
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_7_2
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8932
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_8_0
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8920
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes country_has_voting_franchise = yes } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes country_has_voting_franchise = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_8_1
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8921
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_8_2
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8922
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_9_0
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8910
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_9_1
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8911
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_9_2
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8912
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_10_0
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8900
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes always = yes } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes always = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_10_1
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8901
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_JAP_10_2
 		adjective = day_local_JAP
 		is_main_tag_only = yes
 		priority = 8902
-		trigger = { scope:actor ?= { c:JAP ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:JAP ?= this dt_managed = yes always = yes c:DAY ?= { day_id_song = yes } } }
 	}
 }
 INJECT:KOR = {
@@ -8607,6 +8726,13 @@ INJECT:KOR = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:KOR ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_KOR_commonwealth_high
+		adjective = day_local_KOR
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:KOR ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_KOR_president_high
@@ -8753,231 +8879,231 @@ INJECT:KOR = {
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 9000
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_anarchy } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_anarchy } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_0_1
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 9001
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_0_2
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 9002
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_1_0
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8990
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_council_republic } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_council_republic } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_1_1
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8991
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_1_2
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8992
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_2_0
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8980
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_theocracy } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_theocracy } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_2_1
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8981
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_2_2
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8982
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_3_0
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8970
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_corporate_state } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_corporate_state } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_3_1
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8971
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_3_2
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8972
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_4_0
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8960
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_jiangjunfu } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_4_1
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8961
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_4_2
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8962
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_5_0
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8950
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_5_1
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8951
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_5_2
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8952
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_6_0
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8940
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_6_1
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8941
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_6_2
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8942
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_7_0
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8930
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_7_1
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8931
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_7_2
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8932
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_8_0
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8920
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes country_has_voting_franchise = yes } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes country_has_voting_franchise = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_8_1
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8921
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_8_2
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8922
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_9_0
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8910
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_9_1
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8911
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_9_2
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8912
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_10_0
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8900
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes always = yes } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes always = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_10_1
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8901
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_KOR_10_2
 		adjective = day_local_KOR
 		is_main_tag_only = yes
 		priority = 8902
-		trigger = { scope:actor ?= { c:KOR ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:KOR ?= this dt_managed = yes always = yes c:DAY ?= { day_id_song = yes } } }
 	}
 }
 BUR = {
@@ -9106,6 +9232,13 @@ BUR = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:BUR ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_BUR_commonwealth_high
+		adjective = day_local_BUR
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:BUR ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_BUR_president_high
@@ -9252,231 +9385,231 @@ BUR = {
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 9000
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_anarchy } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_anarchy } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_0_1
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 9001
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_0_2
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 9002
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_1_0
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8990
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_council_republic } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_council_republic } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_1_1
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8991
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_1_2
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8992
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_2_0
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8980
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_theocracy } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_theocracy } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_2_1
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8981
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_2_2
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8982
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_3_0
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8970
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_corporate_state } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_corporate_state } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_3_1
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8971
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_3_2
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8972
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_4_0
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8960
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_jiangjunfu } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_4_1
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8961
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_4_2
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8962
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_5_0
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8950
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_5_1
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8951
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_5_2
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8952
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_6_0
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8940
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_6_1
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8941
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_6_2
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8942
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_7_0
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8930
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_7_1
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8931
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_7_2
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8932
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_8_0
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8920
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes country_has_voting_franchise = yes } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes country_has_voting_franchise = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_8_1
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8921
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_8_2
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8922
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_9_0
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8910
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_9_1
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8911
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_9_2
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8912
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_10_0
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8900
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes always = yes } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes always = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_10_1
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8901
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_BUR_10_2
 		adjective = day_local_BUR
 		is_main_tag_only = yes
 		priority = 8902
-		trigger = { scope:actor ?= { c:BUR ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:BUR ?= this dt_managed = yes always = yes c:DAY ?= { day_id_song = yes } } }
 	}
 }
 INJECT:CAM = {
@@ -9605,6 +9738,13 @@ INJECT:CAM = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:CAM ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_CAM_commonwealth_high
+		adjective = day_local_CAM
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:CAM ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_CAM_president_high
@@ -9751,231 +9891,231 @@ INJECT:CAM = {
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 9000
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_anarchy } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_anarchy } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_0_1
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 9001
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_0_2
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 9002
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_1_0
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8990
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_council_republic } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_council_republic } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_1_1
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8991
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_1_2
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8992
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_2_0
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8980
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_theocracy } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_theocracy } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_2_1
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8981
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_2_2
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8982
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_3_0
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8970
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_corporate_state } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_corporate_state } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_3_1
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8971
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_3_2
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8972
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_4_0
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8960
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_jiangjunfu } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_4_1
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8961
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_4_2
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8962
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_5_0
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8950
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_5_1
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8951
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_5_2
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8952
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_6_0
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8940
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_6_1
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8941
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_6_2
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8942
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_7_0
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8930
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_7_1
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8931
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_7_2
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8932
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_8_0
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8920
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes country_has_voting_franchise = yes } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes country_has_voting_franchise = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_8_1
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8921
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_8_2
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8922
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_9_0
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8910
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_9_1
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8911
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_9_2
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8912
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_10_0
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8900
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes always = yes } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes always = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_10_1
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8901
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_CAM_10_2
 		adjective = day_local_CAM
 		is_main_tag_only = yes
 		priority = 8902
-		trigger = { scope:actor ?= { c:CAM ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:CAM ?= this dt_managed = yes always = yes c:DAY ?= { day_id_song = yes } } }
 	}
 }
 DAI = {
@@ -10104,6 +10244,13 @@ DAI = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:DAI ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_DAI_commonwealth_high
+		adjective = day_local_DAI
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:DAI ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_DAI_president_high
@@ -10250,231 +10397,231 @@ DAI = {
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 9000
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_anarchy } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_anarchy } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_0_1
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 9001
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_0_2
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 9002
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_1_0
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8990
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_council_republic } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_council_republic } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_1_1
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8991
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_1_2
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8992
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_2_0
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8980
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_theocracy } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_theocracy } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_2_1
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8981
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_2_2
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8982
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_3_0
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8970
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_corporate_state } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_corporate_state } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_3_1
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8971
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_3_2
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8972
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_4_0
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8960
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_jiangjunfu } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_4_1
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8961
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_4_2
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8962
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_5_0
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8950
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_5_1
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8951
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_5_2
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8952
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_6_0
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8940
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_6_1
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8941
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_6_2
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8942
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_7_0
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8930
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_7_1
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8931
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_7_2
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8932
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_8_0
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8920
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes country_has_voting_franchise = yes } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes country_has_voting_franchise = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_8_1
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8921
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_8_2
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8922
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_9_0
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8910
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_9_1
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8911
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_9_2
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8912
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_10_0
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8900
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes always = yes } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes always = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_10_1
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8901
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_DAI_10_2
 		adjective = day_local_DAI
 		is_main_tag_only = yes
 		priority = 8902
-		trigger = { scope:actor ?= { c:DAI ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:DAI ?= this dt_managed = yes always = yes c:DAY ?= { day_id_song = yes } } }
 	}
 }
 SIA = {
@@ -10603,6 +10750,13 @@ SIA = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:SIA ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_SIA_commonwealth_high
+		adjective = day_local_SIA
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:SIA ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_SIA_president_high
@@ -10749,231 +10903,231 @@ SIA = {
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 9000
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_anarchy } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_anarchy } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_0_1
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 9001
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_0_2
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 9002
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_1_0
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8990
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_council_republic } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_council_republic } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_1_1
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8991
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_1_2
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8992
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_2_0
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8980
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_theocracy } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_theocracy } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_2_1
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8981
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_2_2
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8982
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_3_0
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8970
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_corporate_state } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_corporate_state } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_3_1
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8971
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_3_2
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8972
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_4_0
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8960
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_jiangjunfu } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_4_1
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8961
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_4_2
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8962
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_5_0
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8950
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_5_1
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8951
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_5_2
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8952
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_6_0
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8940
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_6_1
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8941
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_6_2
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8942
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_7_0
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8930
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_7_1
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8931
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_7_2
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8932
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_8_0
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8920
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes country_has_voting_franchise = yes } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes country_has_voting_franchise = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_8_1
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8921
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_8_2
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8922
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_9_0
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8910
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_9_1
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8911
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_9_2
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8912
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_10_0
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8900
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes always = yes } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes always = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_10_1
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8901
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_SIA_10_2
 		adjective = day_local_SIA
 		is_main_tag_only = yes
 		priority = 8902
-		trigger = { scope:actor ?= { c:SIA ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:SIA ?= this dt_managed = yes always = yes c:DAY ?= { day_id_song = yes } } }
 	}
 }
 FJI = {
@@ -11102,6 +11256,13 @@ FJI = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:FJI ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_FJI_commonwealth_high
+		adjective = day_local_FJI
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:FJI ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_FJI_president_high
@@ -11248,231 +11409,231 @@ FJI = {
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 9000
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_anarchy } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_anarchy } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_0_1
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 9001
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_0_2
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 9002
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_1_0
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8990
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_council_republic } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_council_republic } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_1_1
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8991
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_1_2
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8992
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_2_0
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8980
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_theocracy } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_theocracy } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_2_1
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8981
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_2_2
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8982
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_3_0
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8970
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_corporate_state } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_corporate_state } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_3_1
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8971
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_3_2
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8972
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_4_0
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8960
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_jiangjunfu } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_4_1
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8961
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_4_2
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8962
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_5_0
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8950
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_5_1
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8951
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_5_2
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8952
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_6_0
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8940
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_6_1
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8941
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_6_2
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8942
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_7_0
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8930
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_7_1
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8931
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_7_2
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8932
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_8_0
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8920
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes country_has_voting_franchise = yes } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes country_has_voting_franchise = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_8_1
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8921
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_8_2
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8922
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_9_0
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8910
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_9_1
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8911
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_9_2
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8912
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_10_0
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8900
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes always = yes } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes always = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_10_1
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8901
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_FJI_10_2
 		adjective = day_local_FJI
 		is_main_tag_only = yes
 		priority = 8902
-		trigger = { scope:actor ?= { c:FJI ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:FJI ?= this dt_managed = yes always = yes c:DAY ?= { day_id_song = yes } } }
 	}
 }
 PLY = {
@@ -11601,6 +11762,13 @@ PLY = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:PLY ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_PLY_commonwealth_high
+		adjective = day_local_PLY
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:PLY ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_PLY_president_high
@@ -11747,231 +11915,231 @@ PLY = {
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 9000
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_anarchy } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_anarchy } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_0_1
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 9001
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_0_2
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 9002
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_1_0
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8990
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_council_republic } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_council_republic } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_1_1
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8991
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_1_2
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8992
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_2_0
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8980
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_theocracy } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_theocracy } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_2_1
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8981
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_2_2
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8982
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_3_0
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8970
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_corporate_state } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_corporate_state } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_3_1
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8971
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_3_2
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8972
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_4_0
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8960
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_jiangjunfu } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_4_1
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8961
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_4_2
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8962
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_5_0
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8950
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_5_1
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8951
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_5_2
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8952
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_6_0
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8940
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_6_1
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8941
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_6_2
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8942
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_7_0
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8930
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_7_1
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8931
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_7_2
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8932
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_8_0
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8920
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes country_has_voting_franchise = yes } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes country_has_voting_franchise = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_8_1
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8921
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_8_2
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8922
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_9_0
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8910
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_9_1
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8911
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_9_2
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8912
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_10_0
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8900
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes always = yes } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes always = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_10_1
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8901
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_PLY_10_2
 		adjective = day_local_PLY
 		is_main_tag_only = yes
 		priority = 8902
-		trigger = { scope:actor ?= { c:PLY ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:PLY ?= this dt_managed = yes always = yes c:DAY ?= { day_id_song = yes } } }
 	}
 }
 HAW = {
@@ -12100,6 +12268,13 @@ HAW = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:HAW ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_HAW_commonwealth_high
+		adjective = day_local_HAW
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:HAW ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_HAW_president_high
@@ -12246,231 +12421,231 @@ HAW = {
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 9000
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_anarchy } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_anarchy } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_0_1
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 9001
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_0_2
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 9002
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_1_0
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8990
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_council_republic } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_council_republic } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_1_1
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8991
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_1_2
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8992
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_2_0
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8980
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_theocracy } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_theocracy } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_2_1
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8981
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_2_2
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8982
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_3_0
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8970
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_corporate_state } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_corporate_state } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_3_1
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8971
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_3_2
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8972
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_4_0
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8960
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_jiangjunfu } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_4_1
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8961
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_4_2
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8962
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_5_0
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8950
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_5_1
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8951
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_5_2
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8952
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_6_0
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8940
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_6_1
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8941
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_6_2
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8942
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_7_0
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8930
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_7_1
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8931
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_7_2
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8932
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_8_0
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8920
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes country_has_voting_franchise = yes } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes country_has_voting_franchise = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_8_1
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8921
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_8_2
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8922
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_9_0
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8910
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_9_1
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8911
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_9_2
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8912
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_10_0
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8900
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes always = yes } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes always = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_10_1
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8901
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_HAW_10_2
 		adjective = day_local_HAW
 		is_main_tag_only = yes
 		priority = 8902
-		trigger = { scope:actor ?= { c:HAW ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:HAW ?= this dt_managed = yes always = yes c:DAY ?= { day_id_song = yes } } }
 	}
 }
 INJECT:MAD = {
@@ -12599,6 +12774,13 @@ INJECT:MAD = {
 		is_main_tag_only = yes
 		priority = 9500
 		trigger = { scope:actor ?= { c:MAD ?= this dt_custom_low = yes dt_title_identity = { IDENTITY = day_id_parliament } } }
+	}
+	dynamic_country_name = {
+		name = day_dep_MAD_commonwealth_high
+		adjective = day_local_MAD
+		is_main_tag_only = yes
+		priority = 9501
+		trigger = { scope:actor ?= { c:MAD ?= this dt_custom_high = yes dt_title_identity = { IDENTITY = dt_commonwealth } } }
 	}
 	dynamic_country_name = {
 		name = day_dep_MAD_president_high
@@ -12745,230 +12927,230 @@ INJECT:MAD = {
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 9000
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_anarchy } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_anarchy } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_0_1
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 9001
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_0_2
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 9002
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_anarchy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_1_0
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8990
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_council_republic } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_council_republic } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_1_1
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8991
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_1_2
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8992
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_council_republic c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_2_0
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8980
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_theocracy } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_theocracy } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_2_1
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8981
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_2_2
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8982
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_theocracy c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_3_0
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8970
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_corporate_state } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_corporate_state } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_3_1
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8971
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_3_2
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8972
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_corporate_state c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_4_0
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8960
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_jiangjunfu } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_4_1
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8961
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_4_2
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8962
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes has_law = law_type:law_jiangjunfu c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_5_0
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8950
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_5_1
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8951
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_5_2
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8952
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes c:DAY ?= { day_id_collective = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_6_0
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8940
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_6_1
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8941
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_6_2
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8942
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes c:DAY ?= { day_id_company = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_7_0
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8930
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_7_1
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8931
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_7_2
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8932
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes c:DAY ?= { day_id_faith = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_8_0
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8920
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes country_has_voting_franchise = yes } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes country_has_voting_franchise = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_8_1
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8921
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_8_2
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8922
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes country_has_voting_franchise = yes c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_9_0
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8910
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_9_1
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8911
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_9_2
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8912
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes c:DAY ?= { day_id_dynasty = yes } c:DAY ?= { day_id_song = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_10_0
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8900
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes always = yes } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes always = yes } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_10_1
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8901
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes always = yes c:DAY ?= { day_id_mainland = yes } } }
 	}
 	dynamic_country_name = {
 		name = day_title_MAD_10_2
 		adjective = day_local_MAD
 		is_main_tag_only = yes
 		priority = 8902
-		trigger = { scope:actor ?= { c:MAD ?= this day_id_dependency = yes always = yes c:DAY ?= { day_id_song = yes } } }
+		trigger = { scope:actor ?= { c:MAD ?= this dt_managed = yes always = yes c:DAY ?= { day_id_song = yes } } }
 	}
 }

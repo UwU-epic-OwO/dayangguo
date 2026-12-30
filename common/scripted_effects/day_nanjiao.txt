@@ -144,12 +144,7 @@ nj_restore_u = {
 			order_by = state_population position = 0
 			save_scope_as = nj_seat
 		}
-		create_country = {
-			origin = c:DAY tag = XJF state = scope:nj_seat
-			on_created = {
-				c:DAY = { dt_found = { WARD = c:XJF TIER = low } }
-			}
-		}
+		c:DAY = { dt_release = { ORIGIN = c:DAY TAG = XJF SEAT = scope:nj_seat TIER = low } }
 		c:XJF ?= { if = { limit = { day_manageable = yes } DAY_subject_laws_effect = yes DAY_subject_strategy_effect = yes } }
 	}
 	if = {

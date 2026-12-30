@@ -211,12 +211,7 @@ nanyangxinju.12 = {
 				}
 				save_scope_as = luzon_scope
 			}
-			create_country = {
-				origin = root
-				tag = XJC
-				state = scope:luzon_scope
-			}
-			dt_found = { WARD = c:XJC TIER = low }
+			dt_release = { ORIGIN = root TAG = XJC SEAT = scope:luzon_scope TIER = low }
 		}
 		c:XJC ?= {
 			DAY_subject_laws_effect = yes

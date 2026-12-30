@@ -4,7 +4,17 @@ day_charter.10 = {
 	type = country_event
 	hidden = yes
 	trigger = { dt_managed = yes }
-	immediate = { dt_sync = yes }
+	immediate = {
+		dt_sync = yes
+		if = {
+			limit = {
+				government_transfer_of_power = parliamentary_elective
+				NOT = { exists = ruler }
+				OR = { NOT = { c:LZH ?= this } has_variable = day_luzon_civil }
+			}
+			dt_seat_parliament = yes
+		}
+	}
 }
 
 day_charter.11 = {

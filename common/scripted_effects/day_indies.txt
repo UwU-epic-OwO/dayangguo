@@ -103,10 +103,9 @@ day_indies_xja = {
 			position = 0
 			save_scope_as = indies_seat_xja
 		}
-		create_country = { origin = root tag = XJA state = scope:indies_seat_xja }
+		dt_release = { ORIGIN = root TAG = XJA SEAT = scope:indies_seat_xja TIER = low }
 		if = {
 			limit = { exists = c:XJA }
-			dt_found = { WARD = c:XJA TIER = low }
 			c:XJA ?= {
 				if = {
 					limit = { day_manageable = yes }
@@ -133,10 +132,9 @@ day_indies_xjd = {
 			position = 0
 			save_scope_as = indies_seat_xjd
 		}
-		create_country = { origin = root tag = XJD state = scope:indies_seat_xjd }
+		dt_release = { ORIGIN = root TAG = XJD SEAT = scope:indies_seat_xjd TIER = low }
 		if = {
 			limit = { exists = c:XJD }
-			dt_found = { WARD = c:XJD TIER = low }
 			c:XJD ?= {
 				if = {
 					limit = { day_manageable = yes }
@@ -163,10 +161,9 @@ day_indies_xje = {
 			position = 0
 			save_scope_as = indies_seat_xje
 		}
-		create_country = { origin = root tag = XJE state = scope:indies_seat_xje }
+		dt_release = { ORIGIN = root TAG = XJE SEAT = scope:indies_seat_xje TIER = low }
 		if = {
 			limit = { exists = c:XJE }
-			dt_found = { WARD = c:XJE TIER = low }
 			c:XJE ?= {
 				if = {
 					limit = { day_manageable = yes }
@@ -193,10 +190,9 @@ day_indies_xjf = {
 			position = 0
 			save_scope_as = indies_seat_xjf
 		}
-		create_country = { origin = root tag = XJF state = scope:indies_seat_xjf }
+		dt_release = { ORIGIN = root TAG = XJF SEAT = scope:indies_seat_xjf TIER = low }
 		if = {
 			limit = { exists = c:XJF }
-			dt_found = { WARD = c:XJF TIER = low }
 			c:XJF ?= {
 				if = {
 					limit = { day_manageable = yes }
@@ -223,10 +219,9 @@ day_indies_hzn = {
 			position = 0
 			save_scope_as = indies_seat_hzn
 		}
-		create_country = { origin = root tag = HZN state = scope:indies_seat_hzn }
+		dt_release = { ORIGIN = root TAG = HZN SEAT = scope:indies_seat_hzn TIER = high }
 		if = {
 			limit = { exists = c:HZN }
-			dt_found = { WARD = c:HZN TIER = high }
 			c:HZN ?= {
 				if = {
 					limit = { day_manageable = yes }
