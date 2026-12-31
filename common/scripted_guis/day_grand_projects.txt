@@ -134,122 +134,571 @@ day_gp_ui_planned_4 = {
 	is_valid = { has_variable = day_yl_plan_4 }
 }
 
-day_gp_ui_done_gate = {
+day_gp_ui_water = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_gate }
+	is_valid = {
+		NOT = { has_variable = day_gp_show_kp }
+	}
 }
 
-day_gp_ui_building_gate = {
+day_gp_ui_rail = {
 	scope = country
-	is_valid = { s:STATE_SUNAN.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_gate OR = { is_under_construction = yes level >= 1 } } } }
+	is_valid = {
+		has_variable = day_gp_show_kp
+	}
+}
+
+day_gp_ui_show_water = {
+	scope = country
+	is_valid = {
+		has_variable = day_gp_show_kp
+	}
+	effect = {
+		if = {
+			limit = { c:DAY ?= this has_journal_entry = je_day_grand_projects }
+			remove_variable = day_gp_show_kp
+		}
+	}
+}
+
+day_gp_ui_show_rail = {
+	scope = country
+	is_valid = {
+		NOT = { has_variable = day_gp_show_kp }
+	}
+	effect = {
+		if = {
+			limit = { c:DAY ?= this has_journal_entry = je_day_grand_projects }
+			set_variable = day_gp_show_kp
+		}
+	}
+}
+
+day_gp_ui_off_gate = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_built_gate s:STATE_SUNAN.region_state:DAY ?= { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } }
+	}
+}
+
+day_gp_ui_off_pump = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_built_pump s:STATE_NORTHERN_TERRITORY.region_state:DAY ?= { is_production_method_active = { building_type = building_day_yl_pump production_method = pm_day_yl_off } }
+	}
+}
+
+day_gp_ui_off_power = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_built_power s:STATE_JINSHA.region_state:DAY ?= { is_production_method_active = { building_type = building_day_yl_power production_method = pm_day_yl_off } }
+	}
+}
+
+day_gp_ui_wet_yunmeng = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_wet_yunmeng
+	}
+}
+
+day_gp_ui_wet_changlu = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_wet_changlu
+	}
+}
+
+day_gp_ui_inlet_changlu = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_inlet_changlu NOT = { has_global_variable = day_yl_shallow_changlu }
+	}
+}
+
+day_gp_ui_shallow_changlu = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_shallow_changlu NOT = { has_global_variable = day_yl_wet_changlu }
+	}
+}
+
+day_gp_ui_empty_changlu = {
+	scope = country
+	is_valid = {
+		NOT = { has_global_variable = day_yl_inlet_changlu } NOT = { has_global_variable = day_yl_wet_changlu }
+	}
+}
+
+day_gp_ui_wet_nantang = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_wet_nantang
+	}
+}
+
+day_gp_ui_inlet_nantang = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_inlet_nantang NOT = { has_global_variable = day_yl_shallow_nantang }
+	}
+}
+
+day_gp_ui_shallow_nantang = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_shallow_nantang NOT = { has_global_variable = day_yl_wet_nantang }
+	}
+}
+
+day_gp_ui_empty_nantang = {
+	scope = country
+	is_valid = {
+		NOT = { has_global_variable = day_yl_inlet_nantang } NOT = { has_global_variable = day_yl_wet_nantang }
+	}
+}
+
+day_gp_ui_wet_yueya = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_wet_yueya
+	}
+}
+
+day_gp_ui_wet_xiting = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_wet_xiting
+	}
+}
+
+day_gp_ui_inlet_xiting = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_inlet_xiting NOT = { has_global_variable = day_yl_shallow_xiting }
+	}
+}
+
+day_gp_ui_shallow_xiting = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_shallow_xiting NOT = { has_global_variable = day_yl_wet_xiting }
+	}
+}
+
+day_gp_ui_empty_xiting = {
+	scope = country
+	is_valid = {
+		NOT = { has_global_variable = day_yl_inlet_xiting } NOT = { has_global_variable = day_yl_wet_xiting }
+	}
 }
 
 day_gp_ui_manage_gate = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_gate has_variable = day_yl_site_gate var:day_yl_site_gate ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } } }
+	is_valid = {
+		has_variable = day_yl_site_gate var:day_yl_site_gate ?= { owner ?= c:DAY state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } }
+	}
 }
 
-day_gp_ui_done_south = {
+day_gp_ui_queued_gate = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_south }
+	is_valid = {
+		s:STATE_SUNAN.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_gate OR = { is_under_construction = yes level >= 1 } } }
+	}
 }
 
-day_gp_ui_building_south = {
+day_gp_ui_allowed_gate = {
 	scope = country
-	is_valid = { s:STATE_SOUTH_AUSTRALIA.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_south OR = { is_under_construction = yes level >= 1 } } } }
+	is_valid = {
+		c:DAY ?= this
+		has_variable = day_yl_plan_1
+		owns_entire_state_region = STATE_SUNAN
+		owns_entire_state_region = STATE_SOUTH_AUSTRALIA
+		owns_entire_state_region = STATE_QIANXI
+		owns_entire_state_region = STATE_QIANDONG
+	}
 }
 
-day_gp_ui_manage_south = {
+day_gp_ui_ready_gate = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_south has_variable = day_yl_site_south var:day_yl_site_south ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_south value >= 1 } } }
+	is_valid = {
+		has_global_variable = day_yl_irrigated_gate
+	}
 }
 
-day_gp_ui_done_east = {
+day_gp_ui_filling_gate = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_east }
+	is_valid = {
+		has_global_variable = day_yl_built_gate NOT = { has_global_variable = day_yl_irrigated_gate } owns_entire_state_region = STATE_SUNAN owns_entire_state_region = STATE_SOUTH_AUSTRALIA owns_entire_state_region = STATE_QIANXI owns_entire_state_region = STATE_QIANDONG
+
+		s:STATE_SUNAN = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } } } }
+	}
 }
 
-day_gp_ui_building_east = {
+day_gp_ui_paused_gate = {
 	scope = country
-	is_valid = { s:STATE_QIANXI.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_east OR = { is_under_construction = yes level >= 1 } } } }
+	is_valid = {
+		has_global_variable = day_yl_built_gate NOT = { has_global_variable = day_yl_irrigated_gate } NAND = { owns_entire_state_region = STATE_SUNAN owns_entire_state_region = STATE_SOUTH_AUSTRALIA owns_entire_state_region = STATE_QIANXI owns_entire_state_region = STATE_QIANDONG
+
+		s:STATE_SUNAN = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } } } } }
+	}
 }
 
-day_gp_ui_manage_east = {
+day_gp_ui_visible_gate = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_east has_variable = day_yl_site_east var:day_yl_site_east ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_east value >= 1 } } }
-}
-
-day_gp_ui_done_pump = {
-	scope = country
-	is_valid = { has_variable = day_yl_done_pump }
-}
-
-day_gp_ui_building_pump = {
-	scope = country
-	is_valid = { s:STATE_NORTHERN_TERRITORY.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_pump OR = { is_under_construction = yes level >= 1 } } } }
+	is_valid = {
+		OR = { day_gp_reveal_gate = yes has_global_variable = day_yl_built_gate }
+	}
 }
 
 day_gp_ui_manage_pump = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_pump has_variable = day_yl_site_pump var:day_yl_site_pump ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_pump value >= 1 } } }
+	is_valid = {
+		has_variable = day_yl_site_pump var:day_yl_site_pump ?= { owner ?= c:DAY state_has_building_type_levels = { target = bt:building_day_yl_pump value >= 1 } }
+	}
 }
 
-day_gp_ui_done_north = {
+day_gp_ui_queued_pump = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_north }
+	is_valid = {
+		s:STATE_NORTHERN_TERRITORY.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_pump OR = { is_under_construction = yes level >= 1 } } }
+	}
 }
 
-day_gp_ui_building_north = {
+day_gp_ui_allowed_pump = {
 	scope = country
-	is_valid = { s:STATE_SUBEI.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_north OR = { is_under_construction = yes level >= 1 } } } }
+	is_valid = {
+		c:DAY ?= this
+		has_variable = day_yl_plan_2
+		owns_entire_state_region = STATE_NORTHERN_TERRITORY
+		owns_entire_state_region = STATE_SUBEI
+		s:STATE_SUNAN = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } } } }
+	}
 }
 
-day_gp_ui_manage_north = {
+day_gp_ui_ready_pump = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_north has_variable = day_yl_site_north var:day_yl_site_north ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_north value >= 1 } } }
+	is_valid = {
+		has_global_variable = day_yl_irrigated_pump
+	}
 }
 
-day_gp_ui_done_canal = {
+day_gp_ui_filling_pump = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_canal }
+	is_valid = {
+		has_global_variable = day_yl_built_pump NOT = { has_global_variable = day_yl_irrigated_pump } owns_entire_state_region = STATE_NORTHERN_TERRITORY owns_entire_state_region = STATE_SUBEI
+		s:STATE_SUNAN = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } } } }
+		s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_pump value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_pump production_method = pm_day_yl_off } } } }
+	}
 }
 
-day_gp_ui_building_canal = {
+day_gp_ui_paused_pump = {
 	scope = country
-	is_valid = { s:STATE_NORTHERN_TERRITORY.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_canal OR = { is_under_construction = yes level >= 1 } } } }
+	is_valid = {
+		has_global_variable = day_yl_built_pump NOT = { has_global_variable = day_yl_irrigated_pump } NAND = { owns_entire_state_region = STATE_NORTHERN_TERRITORY owns_entire_state_region = STATE_SUBEI
+		s:STATE_SUNAN = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } } } }
+		s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_pump value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_pump production_method = pm_day_yl_off } } } } }
+	}
+}
+
+day_gp_ui_visible_pump = {
+	scope = country
+	is_valid = {
+		OR = { day_gp_reveal_pump = yes has_global_variable = day_yl_built_pump }
+	}
 }
 
 day_gp_ui_manage_canal = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_canal has_variable = day_yl_site_canal var:day_yl_site_canal ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_canal value >= 1 } } }
+	is_valid = {
+		has_variable = day_yl_site_canal var:day_yl_site_canal ?= { owner ?= c:DAY state_has_building_type_levels = { target = bt:building_day_yl_canal value >= 1 } }
+	}
 }
 
-day_gp_ui_done_power = {
+day_gp_ui_queued_canal = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_power }
+	is_valid = {
+		s:STATE_NORTHERN_TERRITORY.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_canal OR = { is_under_construction = yes level >= 1 } } }
+	}
 }
 
-day_gp_ui_building_power = {
+day_gp_ui_allowed_canal = {
 	scope = country
-	is_valid = { s:STATE_JINSHA.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_power OR = { is_under_construction = yes level >= 1 } } } }
+	is_valid = {
+		c:DAY ?= this
+		has_variable = day_yl_plan_3
+		owns_entire_state_region = STATE_NORTHERN_TERRITORY
+		owns_entire_state_region = STATE_JINSHA
+		s:STATE_SUNAN = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } } } } s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_pump value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_pump production_method = pm_day_yl_off } } } }
+	}
+}
+
+day_gp_ui_ready_canal = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_irrigated_canal
+	}
+}
+
+day_gp_ui_filling_canal = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_built_canal NOT = { has_global_variable = day_yl_irrigated_canal } owns_entire_state_region = STATE_NORTHERN_TERRITORY owns_entire_state_region = STATE_JINSHA
+		s:STATE_SUNAN = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } } } } s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_pump value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_pump production_method = pm_day_yl_off } } } }
+		s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_canal value >= 1 } } }
+	}
+}
+
+day_gp_ui_paused_canal = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_built_canal NOT = { has_global_variable = day_yl_irrigated_canal } NAND = { owns_entire_state_region = STATE_NORTHERN_TERRITORY owns_entire_state_region = STATE_JINSHA
+		s:STATE_SUNAN = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } } } } s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_pump value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_pump production_method = pm_day_yl_off } } } }
+		s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_canal value >= 1 } } } }
+	}
+}
+
+day_gp_ui_visible_canal = {
+	scope = country
+	is_valid = {
+		OR = { day_gp_reveal_canal = yes has_global_variable = day_yl_built_canal }
+	}
 }
 
 day_gp_ui_manage_power = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_power has_variable = day_yl_site_power var:day_yl_site_power ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_power value >= 1 } } }
+	is_valid = {
+		has_variable = day_yl_site_power var:day_yl_site_power ?= { owner ?= c:DAY state_has_building_type_levels = { target = bt:building_day_yl_power value >= 1 } }
+	}
 }
 
-day_gp_ui_done_west = {
+day_gp_ui_queued_power = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_west }
+	is_valid = {
+		s:STATE_JINSHA.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_power OR = { is_under_construction = yes level >= 1 } } }
+	}
 }
 
-day_gp_ui_building_west = {
+day_gp_ui_allowed_power = {
 	scope = country
-	is_valid = { s:STATE_WUXI.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_yl_west OR = { is_under_construction = yes level >= 1 } } } }
+	is_valid = {
+		c:DAY ?= this
+		has_variable = day_yl_plan_4
+		owns_entire_state_region = STATE_JINSHA
+		owns_entire_state_region = STATE_NORTHERN_TERRITORY
+		owns_entire_state_region = STATE_WUXI
+		has_global_variable = day_yl_wet_nantang s:STATE_SUNAN = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } } } } s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_pump value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_pump production_method = pm_day_yl_off } } } } s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_canal value >= 1 } } }
+	}
 }
 
-day_gp_ui_manage_west = {
+day_gp_ui_ready_power = {
 	scope = country
-	is_valid = { has_variable = day_yl_done_west has_variable = day_yl_site_west var:day_yl_site_west ?= { owner ?= root state_has_building_type_levels = { target = bt:building_day_yl_west value >= 1 } } }
+	is_valid = {
+		has_global_variable = day_yl_irrigated_power
+	}
+}
+
+day_gp_ui_filling_power = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_built_power NOT = { has_global_variable = day_yl_irrigated_power } owns_entire_state_region = STATE_JINSHA owns_entire_state_region = STATE_NORTHERN_TERRITORY owns_entire_state_region = STATE_WUXI
+		has_global_variable = day_yl_wet_nantang s:STATE_SUNAN = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } } } } s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_pump value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_pump production_method = pm_day_yl_off } } } } s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_canal value >= 1 } } }
+		s:STATE_JINSHA = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_power value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_power production_method = pm_day_yl_off } } } }
+	}
+}
+
+day_gp_ui_paused_power = {
+	scope = country
+	is_valid = {
+		has_global_variable = day_yl_built_power NOT = { has_global_variable = day_yl_irrigated_power } NAND = { owns_entire_state_region = STATE_JINSHA owns_entire_state_region = STATE_NORTHERN_TERRITORY owns_entire_state_region = STATE_WUXI
+		has_global_variable = day_yl_wet_nantang s:STATE_SUNAN = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } } } } s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_pump value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_pump production_method = pm_day_yl_off } } } } s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_canal value >= 1 } } }
+		s:STATE_JINSHA = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_power value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_power production_method = pm_day_yl_off } } } } }
+	}
+}
+
+day_gp_ui_visible_power = {
+	scope = country
+	is_valid = {
+		OR = { day_gp_reveal_power = yes has_global_variable = day_yl_built_power }
+	}
+}
+
+day_gp_ui_await_nantang = {
+	scope = country
+	is_valid = {
+		has_variable = day_yl_plan_4 NOT = { has_global_variable = day_yl_wet_nantang }
+	}
+}
+
+day_gp_ui_offer_kp1 = {
+	scope = country
+	is_valid = {
+		NOR = { has_variable = day_kp_weeks_1 has_variable = day_kp_plan_1 }
+	}
+}
+
+day_gp_ui_start_kp1 = {
+	scope = country
+	is_valid = {
+		day_kp_can_plan_1 = yes
+	}
+	effect = {
+		if = {
+			limit = { c:DAY ?= this has_journal_entry = je_day_grand_projects }
+			day_kp_start_1 = yes
+		}
+	}
+}
+
+day_gp_ui_active_kp1 = {
+	scope = country
+	is_valid = {
+		has_variable = day_kp_weeks_1
+	}
+}
+
+day_gp_ui_planned_kp1 = {
+	scope = country
+	is_valid = {
+		has_variable = day_kp_plan_1
+	}
+}
+
+day_gp_ui_rail_HUIJING = {
+	scope = country
+	is_valid = {
+		s:STATE_HUIJING.region_state:DAY ?= { is_split_state = no state_has_building_type_levels = { target = bt:building_railway value >= 3 } }
+	}
+}
+
+day_gp_ui_rail_VICTORIA = {
+	scope = country
+	is_valid = {
+		s:STATE_VICTORIA.region_state:DAY ?= { is_split_state = no state_has_building_type_levels = { target = bt:building_railway value >= 3 } }
+	}
+}
+
+day_gp_ui_rail_XUNBEI = {
+	scope = country
+	is_valid = {
+		s:STATE_XUNBEI.region_state:DAY ?= { is_split_state = no state_has_building_type_levels = { target = bt:building_railway value >= 3 } }
+	}
+}
+
+day_gp_ui_rail_QIANXI = {
+	scope = country
+	is_valid = {
+		s:STATE_QIANXI.region_state:DAY ?= { is_split_state = no state_has_building_type_levels = { target = bt:building_railway value >= 3 } }
+	}
+}
+
+day_gp_ui_rail_SUNAN = {
+	scope = country
+	is_valid = {
+		s:STATE_SUNAN.region_state:DAY ?= { is_split_state = no state_has_building_type_levels = { target = bt:building_railway value >= 3 } }
+	}
+}
+
+day_gp_ui_offer_kp2 = {
+	scope = country
+	is_valid = {
+		NOR = { has_variable = day_kp_weeks_2 has_variable = day_kp_plan_2 }
+	}
+}
+
+day_gp_ui_start_kp2 = {
+	scope = country
+	is_valid = {
+		day_kp_can_plan_2 = yes
+	}
+	effect = {
+		if = {
+			limit = { c:DAY ?= this has_journal_entry = je_day_grand_projects }
+			day_kp_start_2 = yes
+		}
+	}
+}
+
+day_gp_ui_active_kp2 = {
+	scope = country
+	is_valid = {
+		has_variable = day_kp_weeks_2
+	}
+}
+
+day_gp_ui_planned_kp2 = {
+	scope = country
+	is_valid = {
+		has_variable = day_kp_plan_2
+	}
+}
+
+day_gp_ui_rail_NORTHERN_TERRITORY = {
+	scope = country
+	is_valid = {
+		s:STATE_NORTHERN_TERRITORY.region_state:DAY ?= { is_split_state = no state_has_building_type_levels = { target = bt:building_railway value >= 5 } }
+	}
+}
+
+day_gp_ui_rail_JINSHA = {
+	scope = country
+	is_valid = {
+		s:STATE_JINSHA.region_state:DAY ?= { is_split_state = no state_has_building_type_levels = { target = bt:building_railway value >= 5 } }
+	}
+}
+
+day_gp_ui_rail_WESTERN_AUSTRALIA = {
+	scope = country
+	is_valid = {
+		s:STATE_WESTERN_AUSTRALIA.region_state:DAY ?= { is_split_state = no state_has_building_type_levels = { target = bt:building_railway value >= 5 } }
+	}
+}
+
+day_gp_ui_manage_terminal = {
+	scope = country
+	is_valid = {
+		has_variable = day_yl_site_terminal var:day_yl_site_terminal ?= { owner ?= c:DAY state_has_building_type_levels = { target = bt:building_day_kp_terminal value >= 1 } }
+	}
+}
+
+day_gp_ui_queued_terminal = {
+	scope = country
+	is_valid = {
+		s:STATE_WESTERN_AUSTRALIA.region_state:DAY ?= { any_scope_building = { is_building_type = building_day_kp_terminal OR = { is_under_construction = yes level >= 1 } } }
+	}
+}
+
+day_gp_ui_allowed_terminal = {
+	scope = country
+	is_valid = {
+		c:DAY ?= this has_variable = day_kp_plan_2 owns_entire_state_region = STATE_WESTERN_AUSTRALIA
+	}
+}
+
+day_gp_ui_manage_bridge = {
+	scope = country
+	is_valid = {
+		has_variable = day_yl_site_bridge var:day_yl_site_bridge ?= { owner ?= c:DAY state_has_building_type_levels = { target = bt:haijiao_Bridge value >= 1 } }
+	}
+}
+
+day_gp_ui_queued_bridge = {
+	scope = country
+	is_valid = {
+		s:STATE_HUIJING.region_state:DAY ?= { any_scope_building = { is_building_type = haijiao_Bridge OR = { is_under_construction = yes level >= 1 } } }
+	}
+}
+
+day_gp_ui_allowed_bridge = {
+	scope = country
+	is_valid = {
+		has_technology_researched = steel_frame_buildings owns_entire_state_region = STATE_HUIJING
+	}
+}
+
+day_gp_ui_crossing = {
+	scope = country
+	is_valid = {
+		has_variable = day_kp_complete
+	}
 }

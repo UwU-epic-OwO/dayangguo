@@ -17,6 +17,16 @@
         shader_file = "gfx/FX/pdxmesh.shader"
     }
     meshsettings = {
+        name = "LOD_0|ylcut|ylcutShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
         name = "LOD_1|monument|monumentShape"
         index = 0
         texture_diffuse = "day_hanzhou_diffuse.dds"
@@ -27,7 +37,27 @@
         shader_file = "gfx/FX/pdxmesh.shader"
     }
     meshsettings = {
+        name = "LOD_1|ylcut|ylcutShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
         name = "LOD_2|monument|monumentShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_2|ylcut|ylcutShape"
         index = 0
         texture_diffuse = "day_hanzhou_diffuse.dds"
         texture_normal = "day_hanzhou_normal.dds"

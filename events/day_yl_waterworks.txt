@@ -37,3 +37,54 @@ day_yl.2 = {
 		default_option = yes
 	}
 }
+
+day_yl.3 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_yl.3.t
+	desc = day_yl.3.d
+	flavor = day_yl.3.f
+	event_image = { video = "day_yl_chart" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	option = {
+		name = day_yl.3.a
+		default_option = yes
+	}
+}
+
+day_yl.4 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_yl.4.t
+	desc = day_yl.4.d
+	flavor = day_yl.4.f
+	event_image = { video = "day_yl_chart" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	option = {
+		name = day_yl.4.a
+		default_option = yes
+	}
+}
+
+day_yl.5 = {
+	type = country_event
+	placement = root.capital
+	duration = 3
+	gui_window = day_act_1
+	title = day_yl.5.t
+	desc = day_yl.5.d
+	flavor = day_yl.5.f
+	event_image = { video = "day_yl_chart" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	option = {
+		name = day_yl.5.a
+		default_option = yes
+	}
+}

@@ -14,37 +14,9 @@
 	}
 }
 
-game_object_locator = {
-	name = "day_yl_south_locator"
-	clamp_to_water_level = no
-	render_under_water = yes
-	generated_content = no
-	layer = "static"
-	instances = {
-		{
-			id = 1
-			position = { 7210.50 0 793.50 }
-			rotation = { 0 0 0 1 }
-			scale = { 1 1 1 }
-		}
-	}
-}
 
-game_object_locator = {
-	name = "day_yl_east_locator"
-	clamp_to_water_level = no
-	render_under_water = yes
-	generated_content = no
-	layer = "static"
-	instances = {
-		{
-			id = 1
-			position = { 7299.50 0 759.50 }
-			rotation = { 0 0 0 1 }
-			scale = { 1 1 1 }
-		}
-	}
-}
+
+
 
 game_object_locator = {
 	name = "day_yl_pump_locator"
@@ -62,21 +34,7 @@ game_object_locator = {
 	}
 }
 
-game_object_locator = {
-	name = "day_yl_north_locator"
-	clamp_to_water_level = no
-	render_under_water = yes
-	generated_content = no
-	layer = "static"
-	instances = {
-		{
-			id = 1
-			position = { 7262.50 0 949.50 }
-			rotation = { 0 0 0 1 }
-			scale = { 1 1 1 }
-		}
-	}
-}
+
 
 game_object_locator = {
 	name = "day_yl_canal_locator"
@@ -110,8 +68,10 @@ game_object_locator = {
 	}
 }
 
+
+
 game_object_locator = {
-	name = "day_yl_west_locator"
+	name = "day_kp_terminal_locator"
 	clamp_to_water_level = no
 	render_under_water = yes
 	generated_content = no
@@ -119,7 +79,7 @@ game_object_locator = {
 	instances = {
 		{
 			id = 1
-			position = { 6963.50 0 786.50 }
+			position = { 6733.5 0 702.5 }
 			rotation = { 0 0 0 1 }
 			scale = { 1 1 1 }
 		}

@@ -1,13 +1,15 @@
 ﻿pm_day_yl_off = {
-	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	texture = "gfx/interface/icons/production_method_icons/no_automation.dds"
 }
 
 pm_day_yl_fixed = {
+	country_modifiers = { level_scaled = { country_prestige_add = 15 } }
+	state_modifiers = { level_scaled = { state_infrastructure_add = 15 } }
 	texture = "gfx/interface/icons/production_method_icons/canals.dds"
 }
 
 pm_day_yl_steam = {
-	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	texture = "gfx/interface/icons/production_method_icons/steamworks.dds"
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_coal_add = 200
@@ -30,7 +32,7 @@ pm_day_yl_steam = {
 }
 
 pm_day_yl_control = {
-	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	texture = "gfx/interface/icons/production_method_icons/rotary_valve_engine.dds"
 	unlocking_technologies = { day_yl_commission_3 }
 	is_hidden_when_unavailable = yes
 	building_modifiers = {
@@ -55,7 +57,7 @@ pm_day_yl_control = {
 }
 
 pm_day_yl_grid = {
-	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	texture = "gfx/interface/icons/production_method_icons/power_plant.dds"
 	unlocking_technologies = { day_yl_commission_4 }
 	is_hidden_when_unavailable = yes
 	building_modifiers = {
@@ -81,7 +83,7 @@ pm_day_yl_grid = {
 }
 
 pm_day_yl_lift = {
-	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	texture = "gfx/interface/icons/production_method_icons/pumps.dds"
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_coal_add = 300
@@ -104,7 +106,7 @@ pm_day_yl_lift = {
 }
 
 pm_day_yl_high = {
-	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	texture = "gfx/interface/icons/production_method_icons/condensing_engine_pump.dds"
 	unlocking_technologies = { day_yl_commission_3 }
 	is_hidden_when_unavailable = yes
 	building_modifiers = {
@@ -129,7 +131,7 @@ pm_day_yl_high = {
 }
 
 pm_day_yl_electric = {
-	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	texture = "gfx/interface/icons/production_method_icons/electric_engines.dds"
 	unlocking_technologies = { day_yl_commission_4 }
 	is_hidden_when_unavailable = yes
 	building_modifiers = {
@@ -154,7 +156,7 @@ pm_day_yl_electric = {
 }
 
 pm_day_yl_station = {
-	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	texture = "gfx/interface/icons/production_method_icons/hydroelectric_plant.dds"
 	building_modifiers = {
 		workforce_scaled = {
 			goods_input_tools_add = 100
@@ -177,7 +179,7 @@ pm_day_yl_station = {
 }
 
 pm_day_yl_full = {
-	texture = "gfx/interface/icons/production_method_icons/canals.dds"
+	texture = "gfx/interface/icons/production_method_icons/automatic_irrigation.dds"
 	unlocking_technologies = { day_yl_commission_5 }
 	is_hidden_when_unavailable = yes
 	building_modifiers = {
@@ -199,5 +201,44 @@ pm_day_yl_full = {
 			building_group_bg_plantations_throughput_add = 0.2
 			state_migration_pull_mult = 0.25
 		}
+	}
+}
+
+pm_day_yl_dredge = {
+	texture = "gfx/interface/icons/production_method_icons/steam_donkey.dds"
+	building_modifiers = {
+		level_scaled = {
+			building_employment_engineers_add = 500
+			building_employment_machinists_add = 1000
+			building_employment_laborers_add = 1500
+		}
+		workforce_scaled = {
+			goods_input_engines_add = 15
+			goods_input_tools_add = 25
+			goods_input_coal_add = 40
+		}
+	}
+	state_modifiers = {
+		workforce_scaled = {
+			state_infrastructure_add = 35
+			building_group_bg_agriculture_throughput_add = 0.1
+		}
+	}
+}
+
+pm_day_kp_dispatch = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	building_modifiers = {
+		level_scaled = {
+			building_employment_clerks_add = 1200
+			building_employment_machinists_add = 800
+		}
+		workforce_scaled = {
+			goods_input_paper_add = 10
+			goods_input_engines_add = 5
+		}
+	}
+	state_modifiers = {
+		workforce_scaled = { building_port_throughput_add = 0.1 }
 	}
 }

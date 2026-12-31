@@ -1,0 +1,392 @@
+﻿# Permanent improvements follow the land, independent of ownership.
+day_yl_sync_map = {
+    if = {
+        limit = {
+            has_global_variable = day_yl_green_gate
+            NOT = { has_global_variable = day_yl_field_gate }
+            OR = {
+                s:STATE_SUNAN = {
+                    any_scope_state = {
+                        OR = {
+                            state_has_building_type_levels = { target = bt:building_wheat_farm value >= 1 }
+                            state_has_building_type_levels = { target = bt:building_cotton_plantation value >= 1 }
+                        }
+                    }
+                }
+            }
+        }
+        set_global_variable = day_yl_field_gate
+    }
+    if = {
+        limit = {
+            has_global_variable = day_yl_green_south
+            NOT = { has_global_variable = day_yl_field_south }
+            OR = {
+                s:STATE_SOUTH_AUSTRALIA = {
+                    any_scope_state = {
+                        OR = {
+                            state_has_building_type_levels = { target = bt:building_wheat_farm value >= 1 }
+                            state_has_building_type_levels = { target = bt:building_cotton_plantation value >= 1 }
+                        }
+                    }
+                }
+            }
+        }
+        set_global_variable = day_yl_field_south
+    }
+    if = {
+        limit = {
+            has_global_variable = day_yl_green_east
+            NOT = { has_global_variable = day_yl_field_east }
+            OR = {
+                s:STATE_QIANXI = {
+                    any_scope_state = {
+                        OR = {
+                            state_has_building_type_levels = { target = bt:building_wheat_farm value >= 1 }
+                            state_has_building_type_levels = { target = bt:building_cotton_plantation value >= 1 }
+                        }
+                    }
+                }
+                s:STATE_QIANDONG = {
+                    any_scope_state = {
+                        OR = {
+                            state_has_building_type_levels = { target = bt:building_wheat_farm value >= 1 }
+                            state_has_building_type_levels = { target = bt:building_cotton_plantation value >= 1 }
+                        }
+                    }
+                }
+            }
+        }
+        set_global_variable = day_yl_field_east
+    }
+    if = {
+        limit = {
+            has_global_variable = day_yl_green_pump
+            NOT = { has_global_variable = day_yl_field_pump }
+            OR = {
+                s:STATE_NORTHERN_TERRITORY = {
+                    any_scope_state = {
+                        OR = {
+                            state_has_building_type_levels = { target = bt:building_wheat_farm value >= 1 }
+                            state_has_building_type_levels = { target = bt:building_cotton_plantation value >= 1 }
+                        }
+                    }
+                }
+            }
+        }
+        set_global_variable = day_yl_field_pump
+    }
+    if = {
+        limit = {
+            has_global_variable = day_yl_green_north
+            NOT = { has_global_variable = day_yl_field_north }
+            OR = {
+                s:STATE_SUBEI = {
+                    any_scope_state = {
+                        OR = {
+                            state_has_building_type_levels = { target = bt:building_wheat_farm value >= 1 }
+                            state_has_building_type_levels = { target = bt:building_cotton_plantation value >= 1 }
+                        }
+                    }
+                }
+            }
+        }
+        set_global_variable = day_yl_field_north
+    }
+    if = {
+        limit = {
+            has_global_variable = day_yl_green_canal
+            NOT = { has_global_variable = day_yl_field_canal }
+            OR = {
+                s:STATE_NORTHERN_TERRITORY = {
+                    any_scope_state = {
+                        OR = {
+                            state_has_building_type_levels = { target = bt:building_wheat_farm value >= 1 }
+                            state_has_building_type_levels = { target = bt:building_cotton_plantation value >= 1 }
+                        }
+                    }
+                }
+            }
+        }
+        set_global_variable = day_yl_field_canal
+    }
+    if = {
+        limit = {
+            has_global_variable = day_yl_green_power
+            NOT = { has_global_variable = day_yl_field_power }
+            OR = {
+                s:STATE_JINSHA = {
+                    any_scope_state = {
+                        OR = {
+                            state_has_building_type_levels = { target = bt:building_wheat_farm value >= 1 }
+                            state_has_building_type_levels = { target = bt:building_cotton_plantation value >= 1 }
+                        }
+                    }
+                }
+            }
+        }
+        set_global_variable = day_yl_field_power
+    }
+    if = {
+        limit = {
+            has_global_variable = day_yl_green_west
+            NOT = { has_global_variable = day_yl_field_west }
+            OR = {
+                s:STATE_WUXI = {
+                    any_scope_state = {
+                        OR = {
+                            state_has_building_type_levels = { target = bt:building_wheat_farm value >= 1 }
+                            state_has_building_type_levels = { target = bt:building_cotton_plantation value >= 1 }
+                        }
+                    }
+                }
+            }
+        }
+        set_global_variable = day_yl_field_west
+    }
+
+    # Replay missing signals only. Never refresh an existing start date.
+    if = {
+        limit = { has_global_variable = day_yl_inlet_changlu }
+        s:STATE_DAY_SOUTHERN_BEACON_01 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_shallow_changlu }
+        s:STATE_DAY_SOUTHERN_BEACON_02 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_inlet_nantang }
+        s:STATE_DAY_SOUTHERN_BEACON_03 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_shallow_nantang }
+        s:STATE_DAY_SOUTHERN_BEACON_04 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_inlet_xiting }
+        s:STATE_DAY_SOUTHERN_BEACON_05 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_shallow_xiting }
+        s:STATE_DAY_SOUTHERN_BEACON_06 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_wet_yunmeng }
+        s:STATE_DAY_SOUTHERN_BEACON_07 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_wet_yueya }
+        s:STATE_DAY_SOUTHERN_BEACON_08 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_wet_changlu }
+        s:STATE_DAY_SOUTHERN_BEACON_09 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_wet_nantang }
+        s:STATE_DAY_SOUTHERN_BEACON_10 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_wet_xiting }
+        s:STATE_DAY_SOUTHERN_BEACON_11 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_green_north }
+        s:STATE_DAY_SOUTHERN_BEACON_12 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_field_north }
+        s:STATE_DAY_SOUTHERN_BEACON_13 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_green_gate }
+        s:STATE_DAY_SOUTHERN_BEACON_14 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_field_gate }
+        s:STATE_DAY_SOUTHERN_BEACON_15 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_green_south }
+        s:STATE_DAY_SOUTHERN_BEACON_16 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_field_south }
+        s:STATE_DAY_SOUTHERN_BEACON_17 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_green_east }
+        s:STATE_DAY_SOUTHERN_BEACON_18 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_field_east }
+        s:STATE_DAY_SOUTHERN_BEACON_19 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_green_pump }
+        s:STATE_DAY_SOUTHERN_BEACON_20 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_field_pump }
+        s:STATE_DAY_SOUTHERN_BEACON_21 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_green_canal }
+        s:STATE_DAY_SOUTHERN_BEACON_22 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_field_canal }
+        s:STATE_DAY_SOUTHERN_BEACON_23 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_green_power }
+        s:STATE_DAY_SOUTHERN_BEACON_24 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_field_power }
+        s:STATE_DAY_SOUTHERN_BEACON_25 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_green_west }
+        s:STATE_DAY_SOUTHERN_BEACON_26 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+    if = {
+        limit = { has_global_variable = day_yl_field_west }
+        s:STATE_DAY_SOUTHERN_BEACON_27 = {
+            if = {
+                limit = { NOT = { has_harvest_condition = day_yl_signal } }
+                start_harvest_condition = day_yl_signal
+            }
+        }
+    }
+}

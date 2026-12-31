@@ -1,5 +1,5 @@
 ﻿state_trait_day_yl_old = {
-	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_yl_old.dds"
 	modifier = {
 		state_infrastructure_add = 10
 		building_group_bg_agriculture_throughput_add = 0.05
@@ -7,7 +7,7 @@
 }
 
 state_trait_day_yl_lake = {
-	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_yl_lake.dds"
 	modifier = {
 		state_infrastructure_add = 20
 		building_group_bg_agriculture_throughput_add = 0.1
@@ -17,7 +17,7 @@ state_trait_day_yl_lake = {
 }
 
 state_trait_day_yl_polder = {
-	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_yl_polder.dds"
 	modifier = {
 		state_infrastructure_add = 10
 		building_group_bg_agriculture_throughput_add = 0.15
@@ -27,7 +27,7 @@ state_trait_day_yl_polder = {
 }
 
 state_trait_day_yl_east = {
-	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_yl_east.dds"
 	modifier = {
 		state_infrastructure_add = 15
 		building_group_bg_agriculture_throughput_add = 0.1
@@ -36,7 +36,7 @@ state_trait_day_yl_east = {
 }
 
 state_trait_day_yl_north = {
-	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_yl_north.dds"
 	modifier = {
 		state_infrastructure_add = 10
 		building_group_bg_agriculture_throughput_add = 0.1
@@ -45,7 +45,7 @@ state_trait_day_yl_north = {
 }
 
 state_trait_day_yl_pump = {
-	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_yl_pump.dds"
 	modifier = {
 		state_infrastructure_add = 15
 		building_group_bg_agriculture_throughput_add = 0.15
@@ -55,7 +55,7 @@ state_trait_day_yl_pump = {
 }
 
 state_trait_day_yl_canal = {
-	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_yl_canal.dds"
 	modifier = {
 		state_infrastructure_add = 15
 		state_construction_mult = 0.1
@@ -63,7 +63,7 @@ state_trait_day_yl_canal = {
 }
 
 state_trait_day_yl_power = {
-	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_yl_power.dds"
 	modifier = {
 		state_infrastructure_add = 15
 		building_group_bg_agriculture_throughput_add = 0.15
@@ -73,7 +73,7 @@ state_trait_day_yl_power = {
 }
 
 state_trait_day_yl_west = {
-	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_yl_west.dds"
 	modifier = {
 		state_infrastructure_add = 10
 		building_group_bg_agriculture_throughput_add = 0.1
@@ -83,8 +83,25 @@ state_trait_day_yl_west = {
 }
 
 state_trait_day_yl_gold = {
-	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_yl_gold.dds"
 	modifier = {
 		building_gold_mine_throughput_add = 0.15
+	}
+}
+
+state_trait_day_kp_trunk = {
+	icon = "gfx/interface/icons/state_trait_icons/day_kp_rail.dds"
+	modifier = {
+		state_infrastructure_add = 10
+		building_railway_throughput_add = 0.1
+	}
+}
+
+state_trait_day_kp_oceans = {
+	icon = "gfx/interface/icons/state_trait_icons/day_kp_sea.dds"
+	modifier = {
+		state_infrastructure_add = 20
+		building_railway_throughput_add = 0.2
+		state_migration_pull_mult = 0.10
 	}
 }

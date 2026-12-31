@@ -41,7 +41,7 @@ state_trait_qianjiang = {
 }
 #江南盆地-江南省/巽江省/江东省/乾江省
 state_trait_JiangNanPenDi = {
-	icon = "gfx/interface/icons/state_trait_icons/resources_grazing.dds"
+	icon = "gfx/interface/icons/state_trait_icons/vineyard.dds"
 
 	modifier = {
 		building_group_bg_ranching_throughput_add = 0.1
@@ -51,7 +51,7 @@ state_trait_JiangNanPenDi = {
 }
 #丰山煤田-丰山/大兴/直隶
 state_trait_FengShanMeiTian = {
-	icon = "gfx/interface/icons/state_trait_icons/resources_ore.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_coal.dds"
 
 	modifier = {
 		building_coal_mine_throughput_add = 0.25
@@ -93,7 +93,7 @@ state_trait_FengShanYuChang = {
 
 #巽江煤矿-江南省/巽江省/江东省/江北省/乾江省
 state_trait_XunJiangMeiKuang = {
-	icon = "gfx/interface/icons/state_trait_icons/resources_ore.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_coal.dds"
 
 	modifier = {
 		building_coal_mine_throughput_add = 0.2
@@ -113,7 +113,7 @@ state_trait_XuFuGangQu = {
 
 #汉洲湾海上油田-江南省/巽江省/乾江省
 state_trait_HanZhouWanYouTian = {
-	icon = "gfx/interface/icons/state_trait_icons/tropical_climate.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_oil.dds"
 
 	modifier = {
 		building_group_bg_oil_extraction_throughput_add = 0.25
@@ -144,7 +144,7 @@ state_trait_TianMenGangQu = {
 
 #溯川盆地-溯北/溯川/江北
 state_trait_SuChuanPenDi = {
-	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+	icon = "gfx/interface/icons/state_trait_icons/resources_grazing.dds"
 
 	modifier = {
 		building_group_bg_ranching_throughput_add = 0.25
@@ -209,7 +209,7 @@ state_trait_NingHaiZuanShi = {
 }
 #北海油田-北滨/宁海
 state_trait_BeiHaiYouTian = {
-	icon = "gfx/interface/icons/state_trait_icons/tropical_climate.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_oil.dds"
 
 	modifier = {
 		building_group_bg_oil_extraction_throughput_add = 0.15
@@ -231,7 +231,7 @@ state_trait_ChiLingKuangQu = {
 }
 #西海油田-鸿溪/赤岭
 state_trait_XiHaiYouTian = {
-	icon = "gfx/interface/icons/state_trait_icons/tropical_climate.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_oil.dds"
 
 	modifier = {
 		building_group_bg_oil_extraction_throughput_add = 0.20
@@ -347,7 +347,7 @@ state_trait_HuaiDaoYuLin = {
 }
 ##林岛油田
 state_trait_HuaiDaoYouTian = {
-	icon = "gfx/interface/icons/state_trait_icons/swamp.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_oil.dds"
 
 	modifier = {
 		building_group_bg_oil_extraction_throughput_add = 0.1
@@ -355,7 +355,7 @@ state_trait_HuaiDaoYouTian = {
 }
 #拓殖区
 state_trait_DAY_soils = {
-	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+	icon = "gfx/interface/icons/state_trait_icons/resources_exotic.dds"
 
 	modifier = {
 		building_group_bg_plantations_throughput_add = 0.25
@@ -363,7 +363,7 @@ state_trait_DAY_soils = {
 }
 ##汉洲中央油田-溯北/溯川/瀚海
 state_trait_ZhongYangYouTian = {
-	icon = "gfx/interface/icons/state_trait_icons/poor_soils.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_oil.dds"
 
 	modifier = {
 		building_group_bg_oil_extraction_throughput_add = 0.25
@@ -371,7 +371,7 @@ state_trait_ZhongYangYouTian = {
 }
 
 state_trait_nauru_bird_poop = {
-	icon = "gfx/interface/icons/state_trait_icons/tropical_climate.dds"
+	icon = "gfx/interface/icons/state_trait_icons/day_phosphate.dds"
 
 	modifier = {
 		building_sulfur_mine_throughput_add = 1

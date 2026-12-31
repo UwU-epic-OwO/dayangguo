@@ -1,5 +1,5 @@
 ﻿pmg_day_yl_gate = {
-	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	texture = "gfx/interface/icons/production_method_icons/rotary_valve_engine.dds"
 	ai_selection = most_productive
 	is_hidden_when_unavailable = yes
 	production_methods = {
@@ -10,26 +10,12 @@
 	}
 }
 
-pmg_day_yl_south = {
-	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
-	ai_selection = most_productive
-	is_hidden_when_unavailable = yes
-	production_methods = {
-		pm_day_yl_fixed
-	}
-}
 
-pmg_day_yl_east = {
-	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
-	ai_selection = most_productive
-	is_hidden_when_unavailable = yes
-	production_methods = {
-		pm_day_yl_fixed
-	}
-}
+
+
 
 pmg_day_yl_pump = {
-	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	texture = "gfx/interface/icons/production_method_icons/pumps.dds"
 	ai_selection = most_productive
 	is_hidden_when_unavailable = yes
 	production_methods = {
@@ -40,26 +26,20 @@ pmg_day_yl_pump = {
 	}
 }
 
-pmg_day_yl_north = {
-	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
-	ai_selection = most_productive
-	is_hidden_when_unavailable = yes
-	production_methods = {
-		pm_day_yl_fixed
-	}
-}
+
 
 pmg_day_yl_canal = {
-	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	texture = "gfx/interface/icons/production_method_icons/canals.dds"
 	ai_selection = most_productive
 	is_hidden_when_unavailable = yes
 	production_methods = {
 		pm_day_yl_fixed
+		pm_day_yl_dredge
 	}
 }
 
 pmg_day_yl_power = {
-	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+	texture = "gfx/interface/icons/production_method_icons/hydroelectric_plant.dds"
 	ai_selection = most_productive
 	is_hidden_when_unavailable = yes
 	production_methods = {
@@ -69,11 +49,9 @@ pmg_day_yl_power = {
 	}
 }
 
-pmg_day_yl_west = {
+
+
+pmg_day_kp_terminal = {
 	texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
-	ai_selection = most_productive
-	is_hidden_when_unavailable = yes
-	production_methods = {
-		pm_day_yl_fixed
-	}
+	production_methods = { pm_day_kp_dispatch }
 }

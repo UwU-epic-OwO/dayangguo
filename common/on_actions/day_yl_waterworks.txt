@@ -3,7 +3,6 @@ day_yl_lobby = {
 	effect = { c:DAY ?= { day_yl_inherit = yes } }
 }
 
-# Monthly fallback also opens the journal for campaigns predating this update.
 on_monthly_pulse = { on_actions = { day_yl_review } }
 day_yl_review = {
 	effect = {

@@ -1,17 +1,15 @@
 ﻿day_gp_ui_built = {
 	value = 0
-	if = { limit = { has_variable = day_yl_done_gate } add = 1 }
-	if = { limit = { has_variable = day_yl_done_south } add = 1 }
-	if = { limit = { has_variable = day_yl_done_east } add = 1 }
-	if = { limit = { has_variable = day_yl_done_pump } add = 1 }
-	if = { limit = { has_variable = day_yl_done_north } add = 1 }
-	if = { limit = { has_variable = day_yl_done_canal } add = 1 }
-	if = { limit = { has_variable = day_yl_done_power } add = 1 }
-	if = { limit = { has_variable = day_yl_done_west } add = 1 }
+	if = { limit = { has_global_variable = day_yl_built_gate } add = 1 }
+	if = { limit = { has_global_variable = day_yl_built_pump } add = 1 }
+	if = { limit = { has_global_variable = day_yl_built_canal } add = 1 }
+	if = { limit = { has_global_variable = day_yl_built_power } add = 1 }
 }
 
 day_gp_ui_load = {
 	value = 0
+	if = { limit = { has_variable = day_kp_weeks_1 } add = 5 }
+	if = { limit = { has_variable = day_kp_weeks_2 } add = 10 }
 	if = { limit = { has_variable = day_yl_weeks_1 } add = 10 }
 	if = { limit = { has_variable = day_yl_weeks_2 } add = 15 }
 	if = { limit = { has_variable = day_yl_weeks_3 } add = 20 }
@@ -36,4 +34,84 @@ day_gp_ui_weeks_3 = {
 day_gp_ui_weeks_4 = {
 	value = 0
 	if = { limit = { has_variable = day_yl_weeks_4 } add = var:day_yl_weeks_4 }
+}
+
+day_gp_ui_land = {
+	value = 0
+	if = {
+		limit = { has_global_variable = day_yl_granted }
+		add = global_var:day_yl_granted
+	}
+}
+
+day_gp_ui_lakes = {
+	value = 0
+	if = {
+		limit = { has_global_variable = day_yl_wet_yunmeng }
+		add = 1
+	}
+	if = {
+		limit = { has_global_variable = day_yl_wet_changlu }
+		add = 1
+	}
+	if = {
+		limit = { has_global_variable = day_yl_wet_nantang }
+		add = 1
+	}
+	if = {
+		limit = { has_global_variable = day_yl_wet_yueya }
+		add = 1
+	}
+	if = {
+		limit = { has_global_variable = day_yl_wet_xiting }
+		add = 1
+	}
+}
+
+day_gp_ui_time_gate = {
+	value = 0
+	if = {
+		limit = { has_global_variable = day_yl_clock_gate }
+		add = global_var:day_yl_clock_gate
+	}
+}
+
+day_gp_ui_time_pump = {
+	value = 0
+	if = {
+		limit = { has_global_variable = day_yl_clock_pump }
+		add = global_var:day_yl_clock_pump
+	}
+}
+
+day_gp_ui_time_canal = {
+	value = 0
+	if = {
+		limit = { has_global_variable = day_yl_clock_canal }
+		add = global_var:day_yl_clock_canal
+	}
+}
+
+day_gp_ui_time_power = {
+	value = 0
+	if = {
+		limit = { has_global_variable = day_yl_clock_power }
+		add = global_var:day_yl_clock_power
+	}
+}
+
+day_gp_ui_weeks_kp1 = {
+	value = 0
+	if = {
+		limit = { has_variable = day_kp_weeks_1 }
+		add = var:day_kp_weeks_1
+	}
+}
+
+day_gp_ui_weeks_kp2 = {
+	value = 0
+	if = {
+		limit = { has_variable = day_kp_weeks_2 }
+		add = var:day_kp_weeks_2
+	}
 }

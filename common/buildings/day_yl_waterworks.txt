@@ -3,164 +3,119 @@
 	expandable = no
 	downsizeable = no
 	unique = yes
-	icon = "gfx/interface/icons/building_icons/panama_canal.dds"
+	icon = "gfx/interface/icons/building_icons/day_yl_gate.dds"
 	locator = "day_yl_gate_locator"
 	entity_not_constructed = { "day_yl_gate_old_entity" }
 	entity_under_construction = { "day_yl_gate_works_entity" }
 	entity_constructed = { "day_yl_gate_entity" }
 	city_gfx_interactions = { clear_size_area = yes size = 3 }
 	production_method_groups = { pmg_day_yl_gate }
-	potential = { state_region = s:STATE_SUNAN }
+	potential = {
+		state_region = s:STATE_SUNAN
+		OR = {
+			has_global_variable = day_yl_built_gate
+			owner ?= {
+				c:DAY ?= this
+				day_gp_reveal_gate = yes
+			}
+		}
+	}
 	can_build_government = {
 		custom_tooltip = {
 			text = day_yl_order_gate_tt
 			owner = {
 				c:DAY ?= this
 				has_variable = day_yl_plan_1
-				any_scope_state = { state_region = s:STATE_SUNAN is_split_state = no }
+				owns_entire_state_region = STATE_SUNAN
+				owns_entire_state_region = STATE_SOUTH_AUSTRALIA
+				owns_entire_state_region = STATE_QIANXI
+				owns_entire_state_region = STATE_QIANDONG
 			}
 		}
 	}
 	ai_value = 100
-	required_construction = 2500
+	required_construction = 5500
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 }
 
-building_day_yl_south = {
-	building_group = bg_monuments
-	expandable = no
-	downsizeable = no
-	unique = yes
-	icon = "gfx/interface/icons/building_icons/suez_canal.dds"
-	locator = "day_yl_south_locator"
-	entity_not_constructed = { "day_yl_south_old_entity" }
-	entity_under_construction = { "day_yl_south_works_entity" }
-	entity_constructed = { "day_yl_south_entity" }
-	city_gfx_interactions = { clear_size_area = yes size = 2 }
-	production_method_groups = { pmg_day_yl_south }
-	potential = { state_region = s:STATE_SOUTH_AUSTRALIA }
-	can_build_government = {
-		custom_tooltip = {
-			text = day_yl_order_south_tt
-			owner = {
-				c:DAY ?= this
-				has_variable = day_yl_plan_1
-				any_scope_state = { state_region = s:STATE_SOUTH_AUSTRALIA is_split_state = no }
-			}
-		}
-	}
-	ai_value = 100
-	required_construction = 1500
-	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
-}
 
-building_day_yl_east = {
-	building_group = bg_monuments
-	expandable = no
-	downsizeable = no
-	unique = yes
-	icon = "gfx/interface/icons/building_icons/kiel_canal.dds"
-	locator = "day_yl_east_locator"
-	entity_not_constructed = { "day_yl_east_old_entity" }
-	entity_under_construction = { "day_yl_east_works_entity" }
-	entity_constructed = { "day_yl_east_entity" }
-	city_gfx_interactions = { clear_size_area = yes size = 2 }
-	production_method_groups = { pmg_day_yl_east }
-	potential = { state_region = s:STATE_QIANXI }
-	can_build_government = {
-		custom_tooltip = {
-			text = day_yl_order_east_tt
-			owner = {
-				c:DAY ?= this
-				has_variable = day_yl_plan_1
-				any_scope_state = { state_region = s:STATE_QIANXI is_split_state = no }
-				any_scope_state = { state_region = s:STATE_QIANDONG is_split_state = no }
-			}
-		}
-	}
-	ai_value = 100
-	required_construction = 1500
-	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
-}
+
+
+
 
 building_day_yl_pump = {
 	building_group = bg_monuments
 	expandable = no
 	downsizeable = no
 	unique = yes
-	icon = "gfx/interface/icons/building_icons/power_plant.dds"
+	icon = "gfx/interface/icons/building_icons/day_yl_pump.dds"
 	locator = "day_yl_pump_locator"
 	entity_not_constructed = { "day_yl_pump_old_entity" }
 	entity_under_construction = { "day_yl_pump_works_entity" }
 	entity_constructed = { "day_yl_pump_entity" }
 	city_gfx_interactions = { clear_size_area = yes size = 3 }
 	production_method_groups = { pmg_day_yl_pump }
-	potential = { state_region = s:STATE_NORTHERN_TERRITORY }
+	potential = {
+		state_region = s:STATE_NORTHERN_TERRITORY
+		OR = {
+			has_global_variable = day_yl_built_pump
+			owner ?= {
+				c:DAY ?= this
+				day_gp_reveal_pump = yes
+			}
+		}
+	}
 	can_build_government = {
 		custom_tooltip = {
 			text = day_yl_order_pump_tt
 			owner = {
 				c:DAY ?= this
 				has_variable = day_yl_plan_2
-				any_scope_state = { state_region = s:STATE_NORTHERN_TERRITORY is_split_state = no }
+				owns_entire_state_region = STATE_NORTHERN_TERRITORY
+				owns_entire_state_region = STATE_SUBEI
+				s:STATE_SUNAN = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } } } }
 			}
 		}
 	}
 	ai_value = 100
-	required_construction = 4000
+	required_construction = 6500
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 }
 
-building_day_yl_north = {
-	building_group = bg_monuments
-	expandable = no
-	downsizeable = no
-	unique = yes
-	icon = "gfx/interface/icons/building_icons/panama_canal.dds"
-	locator = "day_yl_north_locator"
-	entity_not_constructed = { "day_yl_north_old_entity" }
-	entity_under_construction = { "day_yl_north_works_entity" }
-	entity_constructed = { "day_yl_north_entity" }
-	city_gfx_interactions = { clear_size_area = yes size = 2 }
-	production_method_groups = { pmg_day_yl_north }
-	potential = { state_region = s:STATE_SUBEI }
-	can_build_government = {
-		custom_tooltip = {
-			text = day_yl_order_north_tt
-			owner = {
-				c:DAY ?= this
-				has_variable = day_yl_plan_2
-				any_scope_state = { state_region = s:STATE_SUBEI is_split_state = no }
-				any_scope_state = { state_region = s:STATE_NORTHERN_TERRITORY is_split_state = no }
-			}
-		}
-	}
-	ai_value = 100
-	required_construction = 2500
-	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
-}
+
+
 
 building_day_yl_canal = {
 	building_group = bg_monuments
 	expandable = no
 	downsizeable = no
 	unique = yes
-	icon = "gfx/interface/icons/building_icons/suez_canal.dds"
+	icon = "gfx/interface/icons/building_icons/day_yl_canal.dds"
 	locator = "day_yl_canal_locator"
 	entity_not_constructed = { "day_yl_canal_old_entity" }
 	entity_under_construction = { "day_yl_canal_works_entity" }
 	entity_constructed = { "day_yl_canal_entity" }
 	city_gfx_interactions = { clear_size_area = yes size = 2 }
 	production_method_groups = { pmg_day_yl_canal }
-	potential = { state_region = s:STATE_NORTHERN_TERRITORY }
+	potential = {
+		state_region = s:STATE_NORTHERN_TERRITORY
+		OR = {
+			has_global_variable = day_yl_built_canal
+			owner ?= {
+				c:DAY ?= this
+				day_gp_reveal_canal = yes
+			}
+		}
+	}
 	can_build_government = {
 		custom_tooltip = {
 			text = day_yl_order_canal_tt
 			owner = {
 				c:DAY ?= this
 				has_variable = day_yl_plan_3
-				any_scope_state = { state_region = s:STATE_NORTHERN_TERRITORY is_split_state = no }
-				any_scope_state = { state_region = s:STATE_JINSHA is_split_state = no }
+				owns_entire_state_region = STATE_NORTHERN_TERRITORY
+				owns_entire_state_region = STATE_JINSHA
+				s:STATE_SUNAN = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } } } } s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_pump value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_pump production_method = pm_day_yl_off } } } }
 			}
 		}
 	}
@@ -168,60 +123,74 @@ building_day_yl_canal = {
 	required_construction = 6000
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 }
+
 
 building_day_yl_power = {
 	building_group = bg_monuments
 	expandable = no
 	downsizeable = no
 	unique = yes
-	icon = "gfx/interface/icons/building_icons/power_plant.dds"
+	icon = "gfx/interface/icons/building_icons/day_yl_power.dds"
 	locator = "day_yl_power_locator"
 	entity_not_constructed = { "day_yl_power_old_entity" }
 	entity_under_construction = { "day_yl_power_works_entity" }
 	entity_constructed = { "day_yl_power_entity" }
 	city_gfx_interactions = { clear_size_area = yes size = 3 }
 	production_method_groups = { pmg_day_yl_power }
-	potential = { state_region = s:STATE_JINSHA }
+	potential = {
+		state_region = s:STATE_JINSHA
+		OR = {
+			has_global_variable = day_yl_built_power
+			owner ?= {
+				c:DAY ?= this
+				day_gp_reveal_power = yes
+			}
+		}
+	}
 	can_build_government = {
 		custom_tooltip = {
 			text = day_yl_order_power_tt
 			owner = {
 				c:DAY ?= this
 				has_variable = day_yl_plan_4
-				any_scope_state = { state_region = s:STATE_JINSHA is_split_state = no }
-				any_scope_state = { state_region = s:STATE_NORTHERN_TERRITORY is_split_state = no }
+				owns_entire_state_region = STATE_JINSHA
+				owns_entire_state_region = STATE_NORTHERN_TERRITORY
+				owns_entire_state_region = STATE_WUXI
+				has_global_variable = day_yl_wet_nantang s:STATE_SUNAN = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_gate value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_gate production_method = pm_day_yl_off } } } } s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_pump value >= 1 } NOT = { is_production_method_active = { building_type = building_day_yl_pump production_method = pm_day_yl_off } } } } s:STATE_NORTHERN_TERRITORY = { any_scope_state = { is_split_state = no state_has_building_type_levels = { target = bt:building_day_yl_canal value >= 1 } } }
 			}
 		}
 	}
 	ai_value = 100
-	required_construction = 6000
+	required_construction = 8500
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 }
 
-building_day_yl_west = {
+
+
+
+building_day_kp_terminal = {
 	building_group = bg_monuments
 	expandable = no
 	downsizeable = no
 	unique = yes
-	icon = "gfx/interface/icons/building_icons/kiel_canal.dds"
-	locator = "day_yl_west_locator"
-	entity_not_constructed = { "day_yl_west_old_entity" }
-	entity_under_construction = { "day_yl_west_works_entity" }
-	entity_constructed = { "day_yl_west_entity" }
-	city_gfx_interactions = { clear_size_area = yes size = 2 }
-	production_method_groups = { pmg_day_yl_west }
-	potential = { state_region = s:STATE_WUXI }
-	can_build_government = {
-		custom_tooltip = {
-			text = day_yl_order_west_tt
-			owner = {
+	icon = "gfx/interface/icons/building_icons/day_kp_terminal.dds"
+	locator = "day_kp_terminal_locator"
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_3x3_entity" }
+	entity_constructed = { "day_kp_terminal_entity" }
+	production_method_groups = { pmg_day_kp_terminal }
+	potential = {
+		state_region = s:STATE_WESTERN_AUSTRALIA
+		OR = {
+			has_global_variable = day_kp_terminal_built
+			owner ?= {
 				c:DAY ?= this
-				has_variable = day_yl_plan_4
-				any_scope_state = { state_region = s:STATE_WUXI is_split_state = no }
+				day_gp_reveal_terminal = yes
 			}
 		}
 	}
+	can_build_government = { custom_tooltip = { text = day_kp_terminal_tt owner = { c:DAY ?= this has_variable = day_kp_plan_2 owns_entire_state_region = STATE_WESTERN_AUSTRALIA } } }
 	ai_value = 100
-	required_construction = 2500
+	required_construction = 3500
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 }

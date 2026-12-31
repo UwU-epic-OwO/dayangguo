@@ -3,64 +3,292 @@
 	direction = vertical
 	ignoreinvisible = yes
 	spacing = 4
-	visible = "[ObjectsEqual(JournalEntry.GetCountry, GetPlayer.Self)]"
 	widget = {
-		size = { 490 36 }
-		icon = { size = { 490 36 } texture = "gfx/interface/day_chart/register_fret.dds" alwaystransparent = yes }
-		textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 152 fontsize = 18 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_header" alwaystransparent = yes }
+	size = { 490 36 }
+	widget = {
+		size = { 244 34 }
+		visible = "[GetScriptedGui('day_gp_ui_show_water').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		parentanchor = vcenter position = { 0 0 }
+		tab_button = {
+			size = { 244 34 }
+			tooltip = "day_gp_water"
+			onclick = "[GetScriptedGui('day_gp_ui_show_water').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 234 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_water" alwaystransparent = yes
+		}
+	}
+	widget = {
+		size = { 244 34 }
+		visible = "[GetScriptedGui('day_gp_ui_water').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		background = { using = dark_area }
+		parentanchor = vcenter position = { 0 0 }
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 234 fontsize = 18 fontsize_min = 10 align = center|nobaseline text = "day_gp_water" alwaystransparent = yes
+		}
+	}
+	widget = {
+		size = { 244 34 }
+		visible = "[GetScriptedGui('day_gp_ui_show_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		parentanchor = vcenter position = { 245 0 }
+		tab_button = {
+			size = { 244 34 }
+			tooltip = "day_gp_rail"
+			onclick = "[GetScriptedGui('day_gp_ui_show_rail').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		}
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 234 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_rail" alwaystransparent = yes
+		}
+	}
+	widget = {
+		size = { 244 34 }
+		visible = "[GetScriptedGui('day_gp_ui_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		background = { using = dark_area }
+		parentanchor = vcenter position = { 245 0 }
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 234 fontsize = 18 fontsize_min = 10 align = center|nobaseline text = "day_gp_rail" alwaystransparent = yes
+		}
+	}
+}
+flowcontainer = {
+	direction = vertical
+	ignoreinvisible = yes
+	spacing = 3
+	visible = "[GetScriptedGui('day_gp_ui_water').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	icon = {
+		size = { 488 122 }
+		texture = "gfx/interface/day_yl/yinglong_banner.dds"
+		alwaystransparent = yes
 	}
 	widget = {
 		size = { 490 30 }
-		textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 478 fontsize = 17 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_summary" alwaystransparent = yes }
+		tooltip = "day_gp_flow_tt"
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 484 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_summary" alwaystransparent = yes
+		}
 	}
-	# Phase 1
+	widget = {
+		size = { 490 38 }
+		visible = "[GetScriptedGui('day_gp_ui_off_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		tooltip = "day_gp_restart_tt"
+		background = { using = dark_area }
+		textbox = {
+			parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 354 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_off_gate" alwaystransparent = yes
+		}
+		widget = {
+			size = { 118 34 }
+			visible = "[GetScriptedGui('day_gp_ui_manage_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			parentanchor = vcenter position = { 369 0 }
+			tab_button = {
+				size = { 118 34 }
+				tooltip = "day_gp_restart_tt"
+				datacontext = "[GetPlayer.MakeScope.Var('day_yl_site_gate').GetState.GetBuilding('building_day_yl_gate')]"
+				onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
+			}
+			textbox = {
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes
+			}
+		}
+	}
+	widget = {
+		size = { 490 38 }
+		visible = "[GetScriptedGui('day_gp_ui_off_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		tooltip = "day_gp_restart_tt"
+		background = { using = dark_area }
+		textbox = {
+			parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 354 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_off_pump" alwaystransparent = yes
+		}
+		widget = {
+			size = { 118 34 }
+			visible = "[GetScriptedGui('day_gp_ui_manage_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			parentanchor = vcenter position = { 369 0 }
+			tab_button = {
+				size = { 118 34 }
+				tooltip = "day_gp_restart_tt"
+				datacontext = "[GetPlayer.MakeScope.Var('day_yl_site_pump').GetState.GetBuilding('building_day_yl_pump')]"
+				onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
+			}
+			textbox = {
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes
+			}
+		}
+	}
+	widget = {
+		size = { 490 38 }
+		visible = "[GetScriptedGui('day_gp_ui_off_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		tooltip = "day_gp_restart_tt"
+		background = { using = dark_area }
+		textbox = {
+			parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 354 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_off_power" alwaystransparent = yes
+		}
+		widget = {
+			size = { 118 34 }
+			visible = "[GetScriptedGui('day_gp_ui_manage_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			parentanchor = vcenter position = { 369 0 }
+			tab_button = {
+				size = { 118 34 }
+				tooltip = "day_gp_restart_tt"
+				datacontext = "[GetPlayer.MakeScope.Var('day_yl_site_power').GetState.GetBuilding('building_day_yl_power')]"
+				onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
+			}
+			textbox = {
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes
+			}
+		}
+	}
+	widget = {
+		size = { 490 31 }
+		widget = {
+			size = { 96 30 }
+			tooltip = "day_gp_lake_yunmeng_tt"
+			background = { using = dark_area }
+			position = { 0 0 }
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_wet_yunmeng').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 15 fontsize_min = 10 align = center|nobaseline text = "day_gp_wet_yunmeng" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('day_gp_ui_wet_yunmeng').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 15 fontsize_min = 10 align = center|nobaseline text = "day_gp_dry_yunmeng" alwaystransparent = yes
+			}
+		}
+		widget = {
+			size = { 96 30 }
+			tooltip = "day_gp_lake_changlu_tt"
+			background = { using = dark_area }
+			position = { 98 0 }
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_wet_changlu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 15 fontsize_min = 10 align = center|nobaseline text = "day_gp_wet_changlu" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_empty_changlu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 15 fontsize_min = 10 align = center|nobaseline text = "day_gp_dry_changlu" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_inlet_changlu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_inlet_changlu" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_shallow_changlu').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_shallow_changlu" alwaystransparent = yes
+			}
+		}
+		widget = {
+			size = { 96 30 }
+			tooltip = "day_gp_lake_nantang_tt"
+			background = { using = dark_area }
+			position = { 196 0 }
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_wet_nantang').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 15 fontsize_min = 10 align = center|nobaseline text = "day_gp_wet_nantang" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_empty_nantang').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 15 fontsize_min = 10 align = center|nobaseline text = "day_gp_dry_nantang" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_inlet_nantang').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_inlet_nantang" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_shallow_nantang').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_shallow_nantang" alwaystransparent = yes
+			}
+		}
+		widget = {
+			size = { 96 30 }
+			tooltip = "day_gp_lake_yueya_tt"
+			background = { using = dark_area }
+			position = { 294 0 }
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_wet_yueya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 15 fontsize_min = 10 align = center|nobaseline text = "day_gp_wet_yueya" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('day_gp_ui_wet_yueya').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 15 fontsize_min = 10 align = center|nobaseline text = "day_gp_dry_yueya" alwaystransparent = yes
+			}
+		}
+		widget = {
+			size = { 96 30 }
+			tooltip = "day_gp_lake_xiting_tt"
+			background = { using = dark_area }
+			position = { 392 0 }
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_wet_xiting').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 15 fontsize_min = 10 align = center|nobaseline text = "day_gp_wet_xiting" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_empty_xiting').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 15 fontsize_min = 10 align = center|nobaseline text = "day_gp_dry_xiting" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_inlet_xiting').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_inlet_xiting" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_shallow_xiting').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = center position = { 0 0 } autoresize = yes max_width = 94 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_shallow_xiting" alwaystransparent = yes
+			}
+		}
+	}
 	flowcontainer = {
 		direction = vertical
 		ignoreinvisible = yes
-		spacing = 2
+		spacing = 3
 		visible = "[GetScriptedGui('day_gp_ui_offer_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 		widget = {
 			size = { 490 40 }
-			background = { using = dark_area }
 			visible = "[GetScriptedGui('day_gp_ui_start_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			tooltip = "day_gp_ui_start_1_tt"
-			textbox = { parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 165 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_title_1" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 181 0 } autoresize = yes max_width = 181 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_cost_1" alwaystransparent = yes }
+			background = { using = dark_area }
+			textbox = {
+				parentanchor = vcenter position = { 8 0 } autoresize = yes max_width = 154 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_1" alwaystransparent = yes
+			}
+			textbox = {
+				parentanchor = vcenter position = { 166 0 } autoresize = yes max_width = 198 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_cost_1" alwaystransparent = yes
+			}
 			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-
+				size = { 117 34 }
+				parentanchor = vcenter position = { 370 0 }
 				tab_button = {
-					size = { 117 35 }
+					size = { 117 34 }
 					tooltip = "day_gp_ui_start_1_tt"
 					onclick = "[GetScriptedGui('day_gp_ui_start_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_survey" alwaystransparent = yes }
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 107 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_survey" alwaystransparent = yes
+				}
 			}
 		}
 		widget = {
-			size = { 490 42 }
+			size = { 490 40 }
 			visible = "[Not(GetScriptedGui('day_gp_ui_start_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
 			tooltip = "[GetScriptedGui('day_gp_ui_start_1').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-			textbox = { parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 152 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_title_1" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 164 0 } autoresize = yes maximumsize = { 318 41 } multiline = yes fontsize = 14 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_lock_1" alwaystransparent = yes }
+			textbox = {
+				parentanchor = vcenter position = { 8 0 } autoresize = yes max_width = 154 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_1" alwaystransparent = yes
+			}
+			textbox = {
+				parentanchor = vcenter position = { 166 0 } autoresize = yes max_width = 314 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_lock_1" alwaystransparent = yes
+			}
 		}
 	}
 	widget = {
-		size = { 490 48 }
+		size = { 490 46 }
 		visible = "[GetScriptedGui('day_gp_ui_active_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-		background = { using = dark_area }
 		tooltip = "day_gp_ui_start_1_tt"
-		textbox = { parentanchor = vcenter position = { 9 -6 } autoresize = yes max_width = 200 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_title_1" alwaystransparent = yes }
-		textbox = { parentanchor = vcenter position = { 215 -6 } autoresize = yes max_width = 268 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_progress_1" alwaystransparent = yes }
+		background = { using = dark_area }
+		textbox = {
+			parentanchor = vcenter position = { 8 -6 } autoresize = yes max_width = 165 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_1" alwaystransparent = yes
+		}
+		textbox = {
+			parentanchor = vcenter position = { 175 -6 } autoresize = yes max_width = 306 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_progress_1" alwaystransparent = yes
+		}
 		progressbar = {
-			position = { 8 34 }
-			size = { 474 8 }
+			position = { 8 34 } size = { 474 8 }
 			value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('day_gp_ui_weeks_1'))]"
-			min = 0
-			max = 39
-			skip_initial_animation = yes
+			min = 0 max = 39 skip_initial_animation = yes
 			progresstexture = "gfx/interface/progressbar/progressbar_gold.dds"
 			noprogresstexture = "gfx/interface/progressbar/progressbar_empty.dds"
 			alwaystransparent = yes
@@ -68,159 +296,123 @@
 	}
 	flowcontainer = {
 		direction = vertical
-		spacing = 2
+		ignoreinvisible = yes
+		spacing = 3
 		visible = "[GetScriptedGui('day_gp_ui_planned_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 		widget = {
-			size = { 490 38 }
-			background = { using = dark_area }
+			size = { 490 40 }
+			visible = "[GetScriptedGui('day_gp_ui_visible_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			tooltip = "day_gp_ui_site_gate_tt"
-			icon = { parentanchor = vcenter position = { 7 0 } size = { 26 26 } texture = "[GetBuildingType('building_day_yl_gate').GetIcon]" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 39 0 } autoresize = yes max_width = 326 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_site_gate" alwaystransparent = yes }
+			background = { using = dark_area }
+			icon = { parentanchor = vcenter position = { 5 0 } size = { 32 32 } texture = "[GetBuildingType('building_day_yl_gate').GetIcon]" alwaystransparent = yes }
+			textbox = {
+				parentanchor = vcenter position = { 41 0 } autoresize = yes max_width = 222 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_site_gate" alwaystransparent = yes
+			}
 			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-				visible = "[Not(Or(GetScriptedGui('day_gp_ui_done_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('day_gp_ui_building_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				size = { 118 34 }
+				visible = "[And(Not(GetScriptedGui('day_gp_ui_queued_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), GetScriptedGui('day_gp_ui_allowed_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 369 0 }
 				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_build_tt"
+					size = { 118 34 }
+					tooltip = "day_yl_order_gate_tt"
 					onclick = "[GetBuildingType('building_day_yl_gate').ActivateExpansionLens]"
 				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_build" alwaystransparent = yes }
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_build" alwaystransparent = yes
+				}
 			}
-			textbox = { visible = "[And(Not(GetScriptedGui('day_gp_ui_done_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), GetScriptedGui('day_gp_ui_building_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_queued" alwaystransparent = yes }
-			textbox = { visible = "[And(GetScriptedGui('day_gp_ui_done_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('day_gp_ui_manage_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_completed" alwaystransparent = yes }
+			textbox = {
+				visible = "[Not(Or(GetScriptedGui('day_gp_ui_queued_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('day_gp_ui_allowed_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				parentanchor = vcenter position = { 375 0 } autoresize = yes max_width = 110 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_wait" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[And(GetScriptedGui('day_gp_ui_queued_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('day_gp_ui_manage_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				parentanchor = vcenter position = { 375 0 } autoresize = yes max_width = 110 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_queued" alwaystransparent = yes
+			}
 			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
+				size = { 118 34 }
 				visible = "[GetScriptedGui('day_gp_ui_manage_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 369 0 }
 				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_manage_tt"
+					size = { 118 34 }
+					tooltip = "day_gp_ui_site_gate_tt"
 					datacontext = "[GetPlayer.MakeScope.Var('day_yl_site_gate').GetState.GetBuilding('building_day_yl_gate')]"
 					onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
 				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes }
-			}
-		}
-		widget = {
-			size = { 490 38 }
-			background = { using = dark_area }
-			tooltip = "day_gp_ui_site_south_tt"
-			icon = { parentanchor = vcenter position = { 7 0 } size = { 26 26 } texture = "[GetBuildingType('building_day_yl_south').GetIcon]" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 39 0 } autoresize = yes max_width = 326 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_site_south" alwaystransparent = yes }
-			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-				visible = "[Not(Or(GetScriptedGui('day_gp_ui_done_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('day_gp_ui_building_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
-				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_build_tt"
-					onclick = "[GetBuildingType('building_day_yl_south').ActivateExpansionLens]"
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes
 				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_build" alwaystransparent = yes }
 			}
-			textbox = { visible = "[And(Not(GetScriptedGui('day_gp_ui_done_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), GetScriptedGui('day_gp_ui_building_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_queued" alwaystransparent = yes }
-			textbox = { visible = "[And(GetScriptedGui('day_gp_ui_done_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('day_gp_ui_manage_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_completed" alwaystransparent = yes }
-			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-				visible = "[GetScriptedGui('day_gp_ui_manage_south').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_manage_tt"
-					datacontext = "[GetPlayer.MakeScope.Var('day_yl_site_south').GetState.GetBuilding('building_day_yl_south')]"
-					onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
-				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes }
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_ready_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 266 0 } autoresize = yes max_width = 98 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_green" alwaystransparent = yes
 			}
-		}
-		widget = {
-			size = { 490 38 }
-			background = { using = dark_area }
-			tooltip = "day_gp_ui_site_east_tt"
-			icon = { parentanchor = vcenter position = { 7 0 } size = { 26 26 } texture = "[GetBuildingType('building_day_yl_east').GetIcon]" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 39 0 } autoresize = yes max_width = 326 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_site_east" alwaystransparent = yes }
-			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-				visible = "[Not(Or(GetScriptedGui('day_gp_ui_done_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('day_gp_ui_building_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
-				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_build_tt"
-					onclick = "[GetBuildingType('building_day_yl_east').ActivateExpansionLens]"
-				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_build" alwaystransparent = yes }
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_paused_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 266 0 } autoresize = yes max_width = 98 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_paused" alwaystransparent = yes
 			}
-			textbox = { visible = "[And(Not(GetScriptedGui('day_gp_ui_done_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), GetScriptedGui('day_gp_ui_building_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_queued" alwaystransparent = yes }
-			textbox = { visible = "[And(GetScriptedGui('day_gp_ui_done_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('day_gp_ui_manage_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_completed" alwaystransparent = yes }
-			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-				visible = "[GetScriptedGui('day_gp_ui_manage_east').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_manage_tt"
-					datacontext = "[GetPlayer.MakeScope.Var('day_yl_site_east').GetState.GetBuilding('building_day_yl_east')]"
-					onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
-				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes }
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_filling_gate').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 266 0 } autoresize = yes max_width = 98 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_time_gate" alwaystransparent = yes
 			}
 		}
 	}
-	# Phase 2
 	flowcontainer = {
 		direction = vertical
 		ignoreinvisible = yes
-		spacing = 2
+		spacing = 3
 		visible = "[GetScriptedGui('day_gp_ui_offer_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 		widget = {
 			size = { 490 40 }
-			background = { using = dark_area }
 			visible = "[GetScriptedGui('day_gp_ui_start_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			tooltip = "day_gp_ui_start_2_tt"
-			textbox = { parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 165 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_title_2" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 181 0 } autoresize = yes max_width = 181 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_cost_2" alwaystransparent = yes }
+			background = { using = dark_area }
+			textbox = {
+				parentanchor = vcenter position = { 8 0 } autoresize = yes max_width = 154 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_2" alwaystransparent = yes
+			}
+			textbox = {
+				parentanchor = vcenter position = { 166 0 } autoresize = yes max_width = 198 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_cost_2" alwaystransparent = yes
+			}
 			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-
+				size = { 117 34 }
+				parentanchor = vcenter position = { 370 0 }
 				tab_button = {
-					size = { 117 35 }
+					size = { 117 34 }
 					tooltip = "day_gp_ui_start_2_tt"
 					onclick = "[GetScriptedGui('day_gp_ui_start_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_survey" alwaystransparent = yes }
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 107 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_survey" alwaystransparent = yes
+				}
 			}
 		}
 		widget = {
-			size = { 490 42 }
+			size = { 490 40 }
 			visible = "[Not(GetScriptedGui('day_gp_ui_start_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
 			tooltip = "[GetScriptedGui('day_gp_ui_start_2').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-			textbox = { parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 152 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_title_2" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 164 0 } autoresize = yes maximumsize = { 318 41 } multiline = yes fontsize = 14 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_lock_2" alwaystransparent = yes }
+			textbox = {
+				parentanchor = vcenter position = { 8 0 } autoresize = yes max_width = 154 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_2" alwaystransparent = yes
+			}
+			textbox = {
+				parentanchor = vcenter position = { 166 0 } autoresize = yes max_width = 314 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_lock_2" alwaystransparent = yes
+			}
 		}
 	}
 	widget = {
-		size = { 490 48 }
+		size = { 490 46 }
 		visible = "[GetScriptedGui('day_gp_ui_active_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-		background = { using = dark_area }
 		tooltip = "day_gp_ui_start_2_tt"
-		textbox = { parentanchor = vcenter position = { 9 -6 } autoresize = yes max_width = 200 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_title_2" alwaystransparent = yes }
-		textbox = { parentanchor = vcenter position = { 215 -6 } autoresize = yes max_width = 268 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_progress_2" alwaystransparent = yes }
+		background = { using = dark_area }
+		textbox = {
+			parentanchor = vcenter position = { 8 -6 } autoresize = yes max_width = 165 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_2" alwaystransparent = yes
+		}
+		textbox = {
+			parentanchor = vcenter position = { 175 -6 } autoresize = yes max_width = 306 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_progress_2" alwaystransparent = yes
+		}
 		progressbar = {
-			position = { 8 34 }
-			size = { 474 8 }
+			position = { 8 34 } size = { 474 8 }
 			value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('day_gp_ui_weeks_2'))]"
-			min = 0
-			max = 52
-			skip_initial_animation = yes
+			min = 0 max = 52 skip_initial_animation = yes
 			progresstexture = "gfx/interface/progressbar/progressbar_gold.dds"
 			noprogresstexture = "gfx/interface/progressbar/progressbar_empty.dds"
 			alwaystransparent = yes
@@ -228,217 +420,247 @@
 	}
 	flowcontainer = {
 		direction = vertical
-		spacing = 2
+		ignoreinvisible = yes
+		spacing = 3
 		visible = "[GetScriptedGui('day_gp_ui_planned_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 		widget = {
-			size = { 490 38 }
-			background = { using = dark_area }
+			size = { 490 40 }
+			visible = "[GetScriptedGui('day_gp_ui_visible_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			tooltip = "day_gp_ui_site_pump_tt"
-			icon = { parentanchor = vcenter position = { 7 0 } size = { 26 26 } texture = "[GetBuildingType('building_day_yl_pump').GetIcon]" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 39 0 } autoresize = yes max_width = 326 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_site_pump" alwaystransparent = yes }
+			background = { using = dark_area }
+			icon = { parentanchor = vcenter position = { 5 0 } size = { 32 32 } texture = "[GetBuildingType('building_day_yl_pump').GetIcon]" alwaystransparent = yes }
+			textbox = {
+				parentanchor = vcenter position = { 41 0 } autoresize = yes max_width = 222 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_site_pump" alwaystransparent = yes
+			}
 			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-				visible = "[Not(Or(GetScriptedGui('day_gp_ui_done_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('day_gp_ui_building_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				size = { 118 34 }
+				visible = "[And(Not(GetScriptedGui('day_gp_ui_queued_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), GetScriptedGui('day_gp_ui_allowed_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 369 0 }
 				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_build_tt"
+					size = { 118 34 }
+					tooltip = "day_yl_order_pump_tt"
 					onclick = "[GetBuildingType('building_day_yl_pump').ActivateExpansionLens]"
 				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_build" alwaystransparent = yes }
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_build" alwaystransparent = yes
+				}
 			}
-			textbox = { visible = "[And(Not(GetScriptedGui('day_gp_ui_done_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), GetScriptedGui('day_gp_ui_building_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_queued" alwaystransparent = yes }
-			textbox = { visible = "[And(GetScriptedGui('day_gp_ui_done_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('day_gp_ui_manage_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_completed" alwaystransparent = yes }
+			textbox = {
+				visible = "[Not(Or(GetScriptedGui('day_gp_ui_queued_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('day_gp_ui_allowed_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				parentanchor = vcenter position = { 375 0 } autoresize = yes max_width = 110 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_wait" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[And(GetScriptedGui('day_gp_ui_queued_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('day_gp_ui_manage_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				parentanchor = vcenter position = { 375 0 } autoresize = yes max_width = 110 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_queued" alwaystransparent = yes
+			}
 			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
+				size = { 118 34 }
 				visible = "[GetScriptedGui('day_gp_ui_manage_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 369 0 }
 				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_manage_tt"
+					size = { 118 34 }
+					tooltip = "day_gp_ui_site_pump_tt"
 					datacontext = "[GetPlayer.MakeScope.Var('day_yl_site_pump').GetState.GetBuilding('building_day_yl_pump')]"
 					onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
 				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes }
-			}
-		}
-		widget = {
-			size = { 490 38 }
-			background = { using = dark_area }
-			tooltip = "day_gp_ui_site_north_tt"
-			icon = { parentanchor = vcenter position = { 7 0 } size = { 26 26 } texture = "[GetBuildingType('building_day_yl_north').GetIcon]" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 39 0 } autoresize = yes max_width = 326 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_site_north" alwaystransparent = yes }
-			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-				visible = "[Not(Or(GetScriptedGui('day_gp_ui_done_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('day_gp_ui_building_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
-				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_build_tt"
-					onclick = "[GetBuildingType('building_day_yl_north').ActivateExpansionLens]"
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes
 				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_build" alwaystransparent = yes }
 			}
-			textbox = { visible = "[And(Not(GetScriptedGui('day_gp_ui_done_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), GetScriptedGui('day_gp_ui_building_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_queued" alwaystransparent = yes }
-			textbox = { visible = "[And(GetScriptedGui('day_gp_ui_done_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('day_gp_ui_manage_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_completed" alwaystransparent = yes }
-			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-				visible = "[GetScriptedGui('day_gp_ui_manage_north').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_manage_tt"
-					datacontext = "[GetPlayer.MakeScope.Var('day_yl_site_north').GetState.GetBuilding('building_day_yl_north')]"
-					onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
-				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes }
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_ready_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 266 0 } autoresize = yes max_width = 98 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_green" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_paused_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 266 0 } autoresize = yes max_width = 98 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_paused" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_filling_pump').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 266 0 } autoresize = yes max_width = 98 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_time_pump" alwaystransparent = yes
 			}
 		}
 	}
-	# Phase 3
 	flowcontainer = {
 		direction = vertical
 		ignoreinvisible = yes
-		spacing = 2
+		spacing = 3
 		visible = "[GetScriptedGui('day_gp_ui_offer_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 		widget = {
 			size = { 490 40 }
-			background = { using = dark_area }
 			visible = "[GetScriptedGui('day_gp_ui_start_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			tooltip = "day_gp_ui_start_3_tt"
-			textbox = { parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 165 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_title_3" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 181 0 } autoresize = yes max_width = 181 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_cost_3" alwaystransparent = yes }
+			background = { using = dark_area }
+			textbox = {
+				parentanchor = vcenter position = { 8 0 } autoresize = yes max_width = 154 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_3" alwaystransparent = yes
+			}
+			textbox = {
+				parentanchor = vcenter position = { 166 0 } autoresize = yes max_width = 198 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_cost_3" alwaystransparent = yes
+			}
 			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-
+				size = { 117 34 }
+				parentanchor = vcenter position = { 370 0 }
 				tab_button = {
-					size = { 117 35 }
+					size = { 117 34 }
 					tooltip = "day_gp_ui_start_3_tt"
 					onclick = "[GetScriptedGui('day_gp_ui_start_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_survey" alwaystransparent = yes }
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 107 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_survey" alwaystransparent = yes
+				}
 			}
 		}
 		widget = {
-			size = { 490 42 }
+			size = { 490 40 }
 			visible = "[Not(GetScriptedGui('day_gp_ui_start_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
 			tooltip = "[GetScriptedGui('day_gp_ui_start_3').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-			textbox = { parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 152 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_title_3" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 164 0 } autoresize = yes maximumsize = { 318 41 } multiline = yes fontsize = 14 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_lock_3" alwaystransparent = yes }
+			textbox = {
+				parentanchor = vcenter position = { 8 0 } autoresize = yes max_width = 154 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_3" alwaystransparent = yes
+			}
+			textbox = {
+				parentanchor = vcenter position = { 166 0 } autoresize = yes max_width = 314 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_lock_3" alwaystransparent = yes
+			}
 		}
 	}
 	widget = {
-		size = { 490 48 }
+		size = { 490 46 }
 		visible = "[GetScriptedGui('day_gp_ui_active_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-		background = { using = dark_area }
 		tooltip = "day_gp_ui_start_3_tt"
-		textbox = { parentanchor = vcenter position = { 9 -6 } autoresize = yes max_width = 200 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_title_3" alwaystransparent = yes }
-		textbox = { parentanchor = vcenter position = { 215 -6 } autoresize = yes max_width = 268 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_progress_3" alwaystransparent = yes }
+		background = { using = dark_area }
+		textbox = {
+			parentanchor = vcenter position = { 8 -6 } autoresize = yes max_width = 165 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_3" alwaystransparent = yes
+		}
+		textbox = {
+			parentanchor = vcenter position = { 175 -6 } autoresize = yes max_width = 306 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_progress_3" alwaystransparent = yes
+		}
 		progressbar = {
-			position = { 8 34 }
-			size = { 474 8 }
+			position = { 8 34 } size = { 474 8 }
 			value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('day_gp_ui_weeks_3'))]"
-			min = 0
-			max = 78
-			skip_initial_animation = yes
+			min = 0 max = 78 skip_initial_animation = yes
 			progresstexture = "gfx/interface/progressbar/progressbar_gold.dds"
 			noprogresstexture = "gfx/interface/progressbar/progressbar_empty.dds"
 			alwaystransparent = yes
 		}
 	}
-	flowcontainer = {
-		direction = vertical
-		spacing = 2
-		visible = "[GetScriptedGui('day_gp_ui_planned_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-		widget = {
-			size = { 490 38 }
-			background = { using = dark_area }
-			tooltip = "day_gp_ui_site_canal_tt"
-			icon = { parentanchor = vcenter position = { 7 0 } size = { 26 26 } texture = "[GetBuildingType('building_day_yl_canal').GetIcon]" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 39 0 } autoresize = yes max_width = 326 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_site_canal" alwaystransparent = yes }
-			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-				visible = "[Not(Or(GetScriptedGui('day_gp_ui_done_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('day_gp_ui_building_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
-				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_build_tt"
-					onclick = "[GetBuildingType('building_day_yl_canal').ActivateExpansionLens]"
-				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_build" alwaystransparent = yes }
-			}
-			textbox = { visible = "[And(Not(GetScriptedGui('day_gp_ui_done_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), GetScriptedGui('day_gp_ui_building_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_queued" alwaystransparent = yes }
-			textbox = { visible = "[And(GetScriptedGui('day_gp_ui_done_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('day_gp_ui_manage_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_completed" alwaystransparent = yes }
-			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-				visible = "[GetScriptedGui('day_gp_ui_manage_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_manage_tt"
-					datacontext = "[GetPlayer.MakeScope.Var('day_yl_site_canal').GetState.GetBuilding('building_day_yl_canal')]"
-					onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
-				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes }
-			}
-		}
-	}
-	# Phase 4
 	flowcontainer = {
 		direction = vertical
 		ignoreinvisible = yes
-		spacing = 2
+		spacing = 3
+		visible = "[GetScriptedGui('day_gp_ui_planned_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		widget = {
+			size = { 490 40 }
+			visible = "[GetScriptedGui('day_gp_ui_visible_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			tooltip = "day_gp_ui_site_canal_tt"
+			background = { using = dark_area }
+			icon = { parentanchor = vcenter position = { 5 0 } size = { 32 32 } texture = "[GetBuildingType('building_day_yl_canal').GetIcon]" alwaystransparent = yes }
+			textbox = {
+				parentanchor = vcenter position = { 41 0 } autoresize = yes max_width = 222 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_site_canal" alwaystransparent = yes
+			}
+			widget = {
+				size = { 118 34 }
+				visible = "[And(Not(GetScriptedGui('day_gp_ui_queued_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), GetScriptedGui('day_gp_ui_allowed_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 369 0 }
+				tab_button = {
+					size = { 118 34 }
+					tooltip = "day_yl_order_canal_tt"
+					onclick = "[GetBuildingType('building_day_yl_canal').ActivateExpansionLens]"
+				}
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_build" alwaystransparent = yes
+				}
+			}
+			textbox = {
+				visible = "[Not(Or(GetScriptedGui('day_gp_ui_queued_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('day_gp_ui_allowed_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				parentanchor = vcenter position = { 375 0 } autoresize = yes max_width = 110 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_wait" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[And(GetScriptedGui('day_gp_ui_queued_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('day_gp_ui_manage_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				parentanchor = vcenter position = { 375 0 } autoresize = yes max_width = 110 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_queued" alwaystransparent = yes
+			}
+			widget = {
+				size = { 118 34 }
+				visible = "[GetScriptedGui('day_gp_ui_manage_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 369 0 }
+				tab_button = {
+					size = { 118 34 }
+					tooltip = "day_gp_ui_site_canal_tt"
+					datacontext = "[GetPlayer.MakeScope.Var('day_yl_site_canal').GetState.GetBuilding('building_day_yl_canal')]"
+					onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
+				}
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes
+				}
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_ready_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 266 0 } autoresize = yes max_width = 98 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_green" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_paused_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 266 0 } autoresize = yes max_width = 98 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_paused" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_filling_canal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 266 0 } autoresize = yes max_width = 98 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_time_canal" alwaystransparent = yes
+			}
+		}
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 3
 		visible = "[GetScriptedGui('day_gp_ui_offer_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 		widget = {
 			size = { 490 40 }
-			background = { using = dark_area }
 			visible = "[GetScriptedGui('day_gp_ui_start_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			tooltip = "day_gp_ui_start_4_tt"
-			textbox = { parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 165 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_title_4" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 181 0 } autoresize = yes max_width = 181 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_cost_4" alwaystransparent = yes }
+			background = { using = dark_area }
+			textbox = {
+				parentanchor = vcenter position = { 8 0 } autoresize = yes max_width = 154 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_4" alwaystransparent = yes
+			}
+			textbox = {
+				parentanchor = vcenter position = { 166 0 } autoresize = yes max_width = 198 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_cost_4" alwaystransparent = yes
+			}
 			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-
+				size = { 117 34 }
+				parentanchor = vcenter position = { 370 0 }
 				tab_button = {
-					size = { 117 35 }
+					size = { 117 34 }
 					tooltip = "day_gp_ui_start_4_tt"
 					onclick = "[GetScriptedGui('day_gp_ui_start_4').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_survey" alwaystransparent = yes }
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 107 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_survey" alwaystransparent = yes
+				}
 			}
 		}
 		widget = {
-			size = { 490 42 }
+			size = { 490 40 }
 			visible = "[Not(GetScriptedGui('day_gp_ui_start_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
 			tooltip = "[GetScriptedGui('day_gp_ui_start_4').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-			textbox = { parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 152 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_title_4" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 164 0 } autoresize = yes maximumsize = { 318 41 } multiline = yes fontsize = 14 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_lock_4" alwaystransparent = yes }
+			textbox = {
+				parentanchor = vcenter position = { 8 0 } autoresize = yes max_width = 154 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_4" alwaystransparent = yes
+			}
+			textbox = {
+				parentanchor = vcenter position = { 166 0 } autoresize = yes max_width = 314 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_lock_4" alwaystransparent = yes
+			}
 		}
 	}
 	widget = {
-		size = { 490 48 }
+		size = { 490 46 }
 		visible = "[GetScriptedGui('day_gp_ui_active_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-		background = { using = dark_area }
 		tooltip = "day_gp_ui_start_4_tt"
-		textbox = { parentanchor = vcenter position = { 9 -6 } autoresize = yes max_width = 200 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_title_4" alwaystransparent = yes }
-		textbox = { parentanchor = vcenter position = { 215 -6 } autoresize = yes max_width = 268 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_progress_4" alwaystransparent = yes }
+		background = { using = dark_area }
+		textbox = {
+			parentanchor = vcenter position = { 8 -6 } autoresize = yes max_width = 165 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_4" alwaystransparent = yes
+		}
+		textbox = {
+			parentanchor = vcenter position = { 175 -6 } autoresize = yes max_width = 306 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_progress_4" alwaystransparent = yes
+		}
 		progressbar = {
-			position = { 8 34 }
-			size = { 474 8 }
+			position = { 8 34 } size = { 474 8 }
 			value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('day_gp_ui_weeks_4'))]"
-			min = 0
-			max = 104
-			skip_initial_animation = yes
+			min = 0 max = 104 skip_initial_animation = yes
 			progresstexture = "gfx/interface/progressbar/progressbar_gold.dds"
 			noprogresstexture = "gfx/interface/progressbar/progressbar_empty.dds"
 			alwaystransparent = yes
@@ -446,147 +668,555 @@
 	}
 	flowcontainer = {
 		direction = vertical
-		spacing = 2
+		ignoreinvisible = yes
+		spacing = 3
 		visible = "[GetScriptedGui('day_gp_ui_planned_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 		widget = {
-			size = { 490 38 }
-			background = { using = dark_area }
+			size = { 490 40 }
+			visible = "[GetScriptedGui('day_gp_ui_visible_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 			tooltip = "day_gp_ui_site_power_tt"
-			icon = { parentanchor = vcenter position = { 7 0 } size = { 26 26 } texture = "[GetBuildingType('building_day_yl_power').GetIcon]" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 39 0 } autoresize = yes max_width = 326 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_site_power" alwaystransparent = yes }
+			background = { using = dark_area }
+			icon = { parentanchor = vcenter position = { 5 0 } size = { 32 32 } texture = "[GetBuildingType('building_day_yl_power').GetIcon]" alwaystransparent = yes }
+			textbox = {
+				parentanchor = vcenter position = { 41 0 } autoresize = yes max_width = 222 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_site_power" alwaystransparent = yes
+			}
 			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-				visible = "[Not(Or(GetScriptedGui('day_gp_ui_done_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('day_gp_ui_building_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				size = { 118 34 }
+				visible = "[And(Not(GetScriptedGui('day_gp_ui_queued_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), GetScriptedGui('day_gp_ui_allowed_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 369 0 }
 				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_build_tt"
+					size = { 118 34 }
+					tooltip = "day_yl_order_power_tt"
 					onclick = "[GetBuildingType('building_day_yl_power').ActivateExpansionLens]"
 				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_build" alwaystransparent = yes }
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_build" alwaystransparent = yes
+				}
 			}
-			textbox = { visible = "[And(Not(GetScriptedGui('day_gp_ui_done_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), GetScriptedGui('day_gp_ui_building_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_queued" alwaystransparent = yes }
-			textbox = { visible = "[And(GetScriptedGui('day_gp_ui_done_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('day_gp_ui_manage_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_completed" alwaystransparent = yes }
+			textbox = {
+				visible = "[Not(Or(GetScriptedGui('day_gp_ui_queued_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('day_gp_ui_allowed_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				parentanchor = vcenter position = { 375 0 } autoresize = yes max_width = 110 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_wait" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[And(GetScriptedGui('day_gp_ui_queued_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('day_gp_ui_manage_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				parentanchor = vcenter position = { 375 0 } autoresize = yes max_width = 110 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_queued" alwaystransparent = yes
+			}
 			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
+				size = { 118 34 }
 				visible = "[GetScriptedGui('day_gp_ui_manage_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 369 0 }
 				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_manage_tt"
+					size = { 118 34 }
+					tooltip = "day_gp_ui_site_power_tt"
 					datacontext = "[GetPlayer.MakeScope.Var('day_yl_site_power').GetState.GetBuilding('building_day_yl_power')]"
 					onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
 				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes }
-			}
-		}
-		widget = {
-			size = { 490 38 }
-			background = { using = dark_area }
-			tooltip = "day_gp_ui_site_west_tt"
-			icon = { parentanchor = vcenter position = { 7 0 } size = { 26 26 } texture = "[GetBuildingType('building_day_yl_west').GetIcon]" alwaystransparent = yes }
-			textbox = { parentanchor = vcenter position = { 39 0 } autoresize = yes max_width = 326 fontsize = 16 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_site_west" alwaystransparent = yes }
-			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-				visible = "[Not(Or(GetScriptedGui('day_gp_ui_done_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('day_gp_ui_building_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
-				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_build_tt"
-					onclick = "[GetBuildingType('building_day_yl_west').ActivateExpansionLens]"
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes
 				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_build" alwaystransparent = yes }
 			}
-			textbox = { visible = "[And(Not(GetScriptedGui('day_gp_ui_done_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), GetScriptedGui('day_gp_ui_building_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_queued" alwaystransparent = yes }
-			textbox = { visible = "[And(GetScriptedGui('day_gp_ui_done_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('day_gp_ui_manage_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" parentanchor = vcenter position = { 394 0 } autoresize = yes max_width = 88 fontsize = 15 fontsize_min = 11 align = left|nobaseline text = "day_gp_ui_completed" alwaystransparent = yes }
-			widget = {
-				size = { 117 35 }
-				position = { 371 0 }
-				parentanchor = vcenter
-				visible = "[GetScriptedGui('day_gp_ui_manage_west').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-				tab_button = {
-					size = { 117 35 }
-					tooltip = "day_gp_ui_manage_tt"
-					datacontext = "[GetPlayer.MakeScope.Var('day_yl_site_west').GetState.GetBuilding('building_day_yl_west')]"
-					onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
-				}
-				textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 106 fontsize = 16 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes }
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_ready_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 266 0 } autoresize = yes max_width = 98 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_green" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_paused_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 266 0 } autoresize = yes max_width = 98 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_paused" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_filling_power').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 266 0 } autoresize = yes max_width = 98 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_time_power" alwaystransparent = yes
 			}
 		}
 	}
 	widget = {
 		size = { 490 36 }
-		icon = { size = { 490 36 } texture = "gfx/interface/day_chart/register_fret.dds" alwaystransparent = yes }
-		textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 152 fontsize = 18 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_future" alwaystransparent = yes }
+		visible = "[GetScriptedGui('day_gp_ui_await_nantang').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		tooltip = "day_gp_lake_nantang_tt"
+		background = { using = dark_area }
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_pending" alwaystransparent = yes
+		}
 	}
-	widget = { size = { 490 28 } textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 478 fontsize = 15 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_notice" alwaystransparent = yes } }
-	flowcontainer = {
-		spacing = 2
-		widget = {
-			size = { 96 30 }
-			tooltip = "day_gp_ui_preview_0_tt"
-			background = { using = dark_area }
-			textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 91 fontsize = 15 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_preview_0" alwaystransparent = yes }
-		}
-		widget = {
-			size = { 96 30 }
-			tooltip = "day_gp_ui_preview_1_tt"
-			background = { using = dark_area }
-			textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 91 fontsize = 15 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_preview_1" alwaystransparent = yes }
-		}
-		widget = {
-			size = { 96 30 }
-			tooltip = "day_gp_ui_preview_2_tt"
-			background = { using = dark_area }
-			textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 91 fontsize = 15 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_preview_2" alwaystransparent = yes }
-		}
-		widget = {
-			size = { 96 30 }
-			tooltip = "day_gp_ui_preview_3_tt"
-			background = { using = dark_area }
-			textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 91 fontsize = 15 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_preview_3" alwaystransparent = yes }
-		}
-		widget = {
-			size = { 96 30 }
-			tooltip = "day_gp_ui_preview_4_tt"
-			background = { using = dark_area }
-			textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 91 fontsize = 15 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_preview_4" alwaystransparent = yes }
+}
+flowcontainer = {
+	direction = vertical
+	ignoreinvisible = yes
+	spacing = 3
+	visible = "[GetScriptedGui('day_gp_ui_rail').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	icon = {
+		size = { 488 122 }
+		texture = "gfx/interface/day_yl/kunpeng_banner.dds"
+		alwaystransparent = yes
+	}
+	widget = {
+		size = { 490 32 }
+		tooltip = "day_gp_rail_tt"
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 480 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_rail_summary" alwaystransparent = yes
 		}
 	}
 	flowcontainer = {
-		spacing = 2
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[GetScriptedGui('day_gp_ui_offer_kp1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 		widget = {
-			size = { 96 30 }
-			tooltip = "day_gp_ui_preview_5_tt"
+			size = { 490 40 }
+			visible = "[GetScriptedGui('day_gp_ui_start_kp1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			tooltip = "day_gp_ui_start_kp1_tt"
 			background = { using = dark_area }
-			textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 91 fontsize = 15 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_preview_5" alwaystransparent = yes }
+			textbox = {
+				parentanchor = vcenter position = { 8 0 } autoresize = yes max_width = 154 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_kp1" alwaystransparent = yes
+			}
+			textbox = {
+				parentanchor = vcenter position = { 166 0 } autoresize = yes max_width = 198 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_cost_kp1" alwaystransparent = yes
+			}
+			widget = {
+				size = { 117 34 }
+				parentanchor = vcenter position = { 370 0 }
+				tab_button = {
+					size = { 117 34 }
+					tooltip = "day_gp_ui_start_kp1_tt"
+					onclick = "[GetScriptedGui('day_gp_ui_start_kp1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 107 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_survey" alwaystransparent = yes
+				}
+			}
 		}
 		widget = {
-			size = { 96 30 }
-			tooltip = "day_gp_ui_preview_6_tt"
-			background = { using = dark_area }
-			textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 91 fontsize = 15 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_preview_6" alwaystransparent = yes }
-		}
-		widget = {
-			size = { 96 30 }
-			tooltip = "day_gp_ui_preview_7_tt"
-			background = { using = dark_area }
-			textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 91 fontsize = 15 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_preview_7" alwaystransparent = yes }
-		}
-		widget = {
-			size = { 96 30 }
-			tooltip = "day_gp_ui_preview_8_tt"
-			background = { using = dark_area }
-			textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 91 fontsize = 15 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_preview_8" alwaystransparent = yes }
-		}
-		widget = {
-			size = { 96 30 }
-			tooltip = "day_gp_ui_preview_9_tt"
-			background = { using = dark_area }
-			textbox = { parentanchor = center position = { 0 0 } autoresize = yes max_width = 91 fontsize = 15 fontsize_min = 11 align = center|nobaseline text = "day_gp_ui_preview_9" alwaystransparent = yes }
+			size = { 490 40 }
+			visible = "[Not(GetScriptedGui('day_gp_ui_start_kp1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+			tooltip = "[GetScriptedGui('day_gp_ui_start_kp1').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = {
+				parentanchor = vcenter position = { 8 0 } autoresize = yes max_width = 154 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_kp1" alwaystransparent = yes
+			}
+			textbox = {
+				parentanchor = vcenter position = { 166 0 } autoresize = yes max_width = 314 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_lock_kp1" alwaystransparent = yes
+			}
 		}
 	}
+	widget = {
+		size = { 490 46 }
+		visible = "[GetScriptedGui('day_gp_ui_active_kp1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		tooltip = "day_gp_ui_start_kp1_tt"
+		background = { using = dark_area }
+		textbox = {
+			parentanchor = vcenter position = { 8 -6 } autoresize = yes max_width = 165 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_kp1" alwaystransparent = yes
+		}
+		textbox = {
+			parentanchor = vcenter position = { 175 -6 } autoresize = yes max_width = 306 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_progress_kp1" alwaystransparent = yes
+		}
+		progressbar = {
+			position = { 8 34 } size = { 474 8 }
+			value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('day_gp_ui_weeks_kp1'))]"
+			min = 0 max = 26 skip_initial_animation = yes
+			progresstexture = "gfx/interface/progressbar/progressbar_gold.dds"
+			noprogresstexture = "gfx/interface/progressbar/progressbar_empty.dds"
+			alwaystransparent = yes
+		}
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[GetScriptedGui('day_gp_ui_planned_kp1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		widget = {
+			size = { 490 33 }
+			tooltip = "day_gp_rail_tt"
+			background = { using = dark_area }
+			textbox = {
+				parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 348 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_rail_HUIJING" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_rail_HUIJING').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_pass" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('day_gp_ui_rail_HUIJING').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_fail" alwaystransparent = yes
+			}
+		}
+		widget = {
+			size = { 490 33 }
+			tooltip = "day_gp_rail_tt"
+			background = { using = dark_area }
+			textbox = {
+				parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 348 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_rail_VICTORIA" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_rail_VICTORIA').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_pass" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('day_gp_ui_rail_VICTORIA').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_fail" alwaystransparent = yes
+			}
+		}
+		widget = {
+			size = { 490 33 }
+			tooltip = "day_gp_rail_tt"
+			background = { using = dark_area }
+			textbox = {
+				parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 348 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_rail_XUNBEI" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_rail_XUNBEI').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_pass" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('day_gp_ui_rail_XUNBEI').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_fail" alwaystransparent = yes
+			}
+		}
+		widget = {
+			size = { 490 33 }
+			tooltip = "day_gp_rail_tt"
+			background = { using = dark_area }
+			textbox = {
+				parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 348 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_rail_QIANXI" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_rail_QIANXI').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_pass" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('day_gp_ui_rail_QIANXI').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_fail" alwaystransparent = yes
+			}
+		}
+		widget = {
+			size = { 490 33 }
+			tooltip = "day_gp_rail_tt"
+			background = { using = dark_area }
+			textbox = {
+				parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 348 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_rail_SUNAN" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_rail_SUNAN').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_pass" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('day_gp_ui_rail_SUNAN').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_fail" alwaystransparent = yes
+			}
+		}
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[GetScriptedGui('day_gp_ui_offer_kp2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		widget = {
+			size = { 490 40 }
+			visible = "[GetScriptedGui('day_gp_ui_start_kp2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			tooltip = "day_gp_ui_start_kp2_tt"
+			background = { using = dark_area }
+			textbox = {
+				parentanchor = vcenter position = { 8 0 } autoresize = yes max_width = 154 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_kp2" alwaystransparent = yes
+			}
+			textbox = {
+				parentanchor = vcenter position = { 166 0 } autoresize = yes max_width = 198 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_cost_kp2" alwaystransparent = yes
+			}
+			widget = {
+				size = { 117 34 }
+				parentanchor = vcenter position = { 370 0 }
+				tab_button = {
+					size = { 117 34 }
+					tooltip = "day_gp_ui_start_kp2_tt"
+					onclick = "[GetScriptedGui('day_gp_ui_start_kp2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 107 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_survey" alwaystransparent = yes
+				}
+			}
+		}
+		widget = {
+			size = { 490 40 }
+			visible = "[Not(GetScriptedGui('day_gp_ui_start_kp2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+			tooltip = "[GetScriptedGui('day_gp_ui_start_kp2').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+			textbox = {
+				parentanchor = vcenter position = { 8 0 } autoresize = yes max_width = 154 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_kp2" alwaystransparent = yes
+			}
+			textbox = {
+				parentanchor = vcenter position = { 166 0 } autoresize = yes max_width = 314 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_lock_kp2" alwaystransparent = yes
+			}
+		}
+	}
+	widget = {
+		size = { 490 46 }
+		visible = "[GetScriptedGui('day_gp_ui_active_kp2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		tooltip = "day_gp_ui_start_kp2_tt"
+		background = { using = dark_area }
+		textbox = {
+			parentanchor = vcenter position = { 8 -6 } autoresize = yes max_width = 165 fontsize = 16 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_title_kp2" alwaystransparent = yes
+		}
+		textbox = {
+			parentanchor = vcenter position = { 175 -6 } autoresize = yes max_width = 306 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_progress_kp2" alwaystransparent = yes
+		}
+		progressbar = {
+			position = { 8 34 } size = { 474 8 }
+			value = "[FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('day_gp_ui_weeks_kp2'))]"
+			min = 0 max = 52 skip_initial_animation = yes
+			progresstexture = "gfx/interface/progressbar/progressbar_gold.dds"
+			noprogresstexture = "gfx/interface/progressbar/progressbar_empty.dds"
+			alwaystransparent = yes
+		}
+	}
+	flowcontainer = {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[GetScriptedGui('day_gp_ui_planned_kp2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		widget = {
+			size = { 490 33 }
+			tooltip = "day_gp_rail_tt"
+			background = { using = dark_area }
+			textbox = {
+				parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 348 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_rail_NORTHERN_TERRITORY" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_rail_NORTHERN_TERRITORY').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_pass" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('day_gp_ui_rail_NORTHERN_TERRITORY').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_fail" alwaystransparent = yes
+			}
+		}
+		widget = {
+			size = { 490 33 }
+			tooltip = "day_gp_rail_tt"
+			background = { using = dark_area }
+			textbox = {
+				parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 348 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_rail_JINSHA" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_rail_JINSHA').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_pass" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('day_gp_ui_rail_JINSHA').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_fail" alwaystransparent = yes
+			}
+		}
+		widget = {
+			size = { 490 33 }
+			tooltip = "day_gp_rail_tt"
+			background = { using = dark_area }
+			textbox = {
+				parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 348 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_rail_WESTERN_AUSTRALIA" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_rail_WESTERN_AUSTRALIA').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_pass" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('day_gp_ui_rail_WESTERN_AUSTRALIA').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_fail" alwaystransparent = yes
+			}
+		}
+		widget = {
+			size = { 490 40 }
+			tooltip = "day_gp_ui_site_terminal_tt"
+			background = { using = dark_area }
+			icon = { parentanchor = vcenter position = { 5 0 } size = { 32 32 } texture = "[GetBuildingType('building_day_kp_terminal').GetIcon]" alwaystransparent = yes }
+			textbox = {
+				parentanchor = vcenter position = { 41 0 } autoresize = yes max_width = 222 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_site_terminal" alwaystransparent = yes
+			}
+			widget = {
+				size = { 118 34 }
+				visible = "[And(Not(GetScriptedGui('day_gp_ui_queued_terminal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), GetScriptedGui('day_gp_ui_allowed_terminal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 369 0 }
+				tab_button = {
+					size = { 118 34 }
+					tooltip = "day_kp_terminal_tt"
+					onclick = "[GetBuildingType('building_day_kp_terminal').ActivateExpansionLens]"
+				}
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_build" alwaystransparent = yes
+				}
+			}
+			textbox = {
+				visible = "[Not(Or(GetScriptedGui('day_gp_ui_queued_terminal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('day_gp_ui_allowed_terminal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				parentanchor = vcenter position = { 375 0 } autoresize = yes max_width = 110 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_wait" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[And(GetScriptedGui('day_gp_ui_queued_terminal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('day_gp_ui_manage_terminal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				parentanchor = vcenter position = { 375 0 } autoresize = yes max_width = 110 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_queued" alwaystransparent = yes
+			}
+			widget = {
+				size = { 118 34 }
+				visible = "[GetScriptedGui('day_gp_ui_manage_terminal').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 369 0 }
+				tab_button = {
+					size = { 118 34 }
+					tooltip = "day_gp_ui_site_terminal_tt"
+					datacontext = "[GetPlayer.MakeScope.Var('day_yl_site_terminal').GetState.GetBuilding('building_day_kp_terminal')]"
+					onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
+				}
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes
+				}
+			}
+		}
+		widget = {
+			size = { 490 40 }
+			tooltip = "day_gp_ui_site_bridge_tt"
+			background = { using = dark_area }
+			icon = { parentanchor = vcenter position = { 5 0 } size = { 32 32 } texture = "[GetBuildingType('haijiao_Bridge').GetIcon]" alwaystransparent = yes }
+			textbox = {
+				parentanchor = vcenter position = { 41 0 } autoresize = yes max_width = 222 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_site_bridge" alwaystransparent = yes
+			}
+			widget = {
+				size = { 118 34 }
+				visible = "[And(Not(GetScriptedGui('day_gp_ui_queued_bridge').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)), GetScriptedGui('day_gp_ui_allowed_bridge').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 369 0 }
+				tab_button = {
+					size = { 118 34 }
+					tooltip = "day_capital_wonder_hongqiao_tt"
+					onclick = "[GetBuildingType('haijiao_Bridge').ActivateExpansionLens]"
+				}
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_build" alwaystransparent = yes
+				}
+			}
+			textbox = {
+				visible = "[Not(Or(GetScriptedGui('day_gp_ui_queued_bridge').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetScriptedGui('day_gp_ui_allowed_bridge').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				parentanchor = vcenter position = { 375 0 } autoresize = yes max_width = 110 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_wait" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[And(GetScriptedGui('day_gp_ui_queued_bridge').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('day_gp_ui_manage_bridge').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+				parentanchor = vcenter position = { 375 0 } autoresize = yes max_width = 110 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_ui_queued" alwaystransparent = yes
+			}
+			widget = {
+				size = { 118 34 }
+				visible = "[GetScriptedGui('day_gp_ui_manage_bridge').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 369 0 }
+				tab_button = {
+					size = { 118 34 }
+					tooltip = "day_gp_ui_site_bridge_tt"
+					datacontext = "[GetPlayer.MakeScope.Var('day_yl_site_bridge').GetState.GetBuilding('haijiao_Bridge')]"
+					onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]"
+				}
+				textbox = {
+					parentanchor = center position = { 0 0 } autoresize = yes max_width = 108 fontsize = 16 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_manage" alwaystransparent = yes
+				}
+			}
+		}
+		widget = {
+			size = { 490 33 }
+			tooltip = "day_gp_rail_tt"
+			background = { using = dark_area }
+			textbox = {
+				parentanchor = vcenter position = { 9 0 } autoresize = yes max_width = 348 fontsize = 15 fontsize_min = 10 align = left|nobaseline text = "day_gp_crossing" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[GetScriptedGui('day_gp_ui_crossing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_pass" alwaystransparent = yes
+			}
+			textbox = {
+				visible = "[Not(GetScriptedGui('day_gp_ui_crossing').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+				parentanchor = vcenter position = { 370 0 } autoresize = yes max_width = 110 fontsize = 14 fontsize_min = 10 align = left|nobaseline text = "day_gp_fail" alwaystransparent = yes
+			}
+		}
+	}
+}
+widget = {
+	size = { 490 32 }
+	textbox = {
+		parentanchor = center position = { 0 0 } autoresize = yes max_width = 482 fontsize = 15 fontsize_min = 10 align = center|nobaseline text = "day_gp_future" alwaystransparent = yes
+	}
+}
+widget = {
+	size = { 490 31 }
+	widget = {
+		size = { 161 30 }
+		tooltip = "day_gp_ui_preview_1_tt"
+		background = { using = dark_area }
+		position = { 0 0 }
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 155 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_preview_1" alwaystransparent = yes
+		}
+	}
+	widget = {
+		size = { 161 30 }
+		tooltip = "day_gp_ui_preview_2_tt"
+		background = { using = dark_area }
+		position = { 164 0 }
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 155 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_preview_2" alwaystransparent = yes
+		}
+	}
+	widget = {
+		size = { 161 30 }
+		tooltip = "day_gp_ui_preview_3_tt"
+		background = { using = dark_area }
+		position = { 328 0 }
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 155 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_preview_3" alwaystransparent = yes
+		}
+	}
+}
+widget = {
+	size = { 490 31 }
+	widget = {
+		size = { 161 30 }
+		tooltip = "day_gp_ui_preview_4_tt"
+		background = { using = dark_area }
+		position = { 0 0 }
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 155 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_preview_4" alwaystransparent = yes
+		}
+	}
+	widget = {
+		size = { 161 30 }
+		tooltip = "day_gp_ui_preview_5_tt"
+		background = { using = dark_area }
+		position = { 164 0 }
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 155 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_preview_5" alwaystransparent = yes
+		}
+	}
+	widget = {
+		size = { 161 30 }
+		tooltip = "day_gp_ui_preview_6_tt"
+		background = { using = dark_area }
+		position = { 328 0 }
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 155 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_preview_6" alwaystransparent = yes
+		}
+	}
+}
+widget = {
+	size = { 490 31 }
+	widget = {
+		size = { 161 30 }
+		tooltip = "day_gp_ui_preview_7_tt"
+		background = { using = dark_area }
+		position = { 0 0 }
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 155 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_preview_7" alwaystransparent = yes
+		}
+	}
+	widget = {
+		size = { 161 30 }
+		tooltip = "day_gp_ui_preview_8_tt"
+		background = { using = dark_area }
+		position = { 164 0 }
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 155 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_preview_8" alwaystransparent = yes
+		}
+	}
+	widget = {
+		size = { 161 30 }
+		tooltip = "day_gp_ui_preview_9_tt"
+		background = { using = dark_area }
+		position = { 328 0 }
+		textbox = {
+			parentanchor = center position = { 0 0 } autoresize = yes max_width = 155 fontsize = 14 fontsize_min = 10 align = center|nobaseline text = "day_gp_ui_preview_9" alwaystransparent = yes
+		}
+	}
+}
 }

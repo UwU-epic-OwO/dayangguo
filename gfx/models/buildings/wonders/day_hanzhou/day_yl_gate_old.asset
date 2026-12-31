@@ -27,46 +27,6 @@
         subpass = Water
     }
     meshsettings = {
-        name = "LOD_1|monument|monumentShape"
-        index = 0
-        texture_diffuse = "day_hanzhou_diffuse.dds"
-        texture_normal = "day_hanzhou_normal.dds"
-        texture_specular = "day_hanzhou_properties.dds"
-        shader = "standard"
-        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
-        shader_file = "gfx/FX/pdxmesh.shader"
-    }
-    meshsettings = {
-        name = "LOD_1|ylwater|ylwaterShape"
-        index = 0
-        texture_diffuse = "nodiffuse.dds"
-        texture_normal = "nonormal.dds"
-        texture_specular = "nospec.dds"
-        shader = "water_canal"
-        shader_file = "gfx/FX/pdxwater.shader"
-        subpass = Water
-    }
-    meshsettings = {
-        name = "LOD_2|monument|monumentShape"
-        index = 0
-        texture_diffuse = "day_hanzhou_diffuse.dds"
-        texture_normal = "day_hanzhou_normal.dds"
-        texture_specular = "day_hanzhou_properties.dds"
-        shader = "standard"
-        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
-        shader_file = "gfx/FX/pdxmesh.shader"
-    }
-    meshsettings = {
-        name = "LOD_2|ylwater|ylwaterShape"
-        index = 0
-        texture_diffuse = "nodiffuse.dds"
-        texture_normal = "nonormal.dds"
-        texture_specular = "nospec.dds"
-        shader = "water_canal"
-        shader_file = "gfx/FX/pdxwater.shader"
-        subpass = Water
-    }
-    meshsettings = {
         name = "LOD_0|ylbank|ylbankShape"
         index = 0
         texture_diffuse = "day_hanzhou_diffuse.dds"
@@ -78,6 +38,106 @@
     }
     meshsettings = {
         name = "LOD_0|ylribbon|ylribbonShape"
+        index = 0
+        texture_diffuse = "nodiffuse.dds"
+        texture_normal = "nonormal.dds"
+        texture_specular = "nospec.dds"
+        shader = "water_canal"
+        shader_file = "gfx/FX/pdxwater.shader"
+        subpass = Water
+    }
+    meshsettings = {
+        name = "LOD_0|south_monument|south_monumentShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_0|south_ylwater|south_ylwaterShape"
+        index = 0
+        texture_diffuse = "nodiffuse.dds"
+        texture_normal = "nonormal.dds"
+        texture_specular = "nospec.dds"
+        shader = "water_canal"
+        shader_file = "gfx/FX/pdxwater.shader"
+        subpass = Water
+    }
+    meshsettings = {
+        name = "LOD_0|south_ylbank|south_ylbankShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_0|south_ylribbon|south_ylribbonShape"
+        index = 0
+        texture_diffuse = "nodiffuse.dds"
+        texture_normal = "nonormal.dds"
+        texture_specular = "nospec.dds"
+        shader = "water_canal"
+        shader_file = "gfx/FX/pdxwater.shader"
+        subpass = Water
+    }
+    meshsettings = {
+        name = "LOD_0|east_monument|east_monumentShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_0|east_ylwater|east_ylwaterShape"
+        index = 0
+        texture_diffuse = "nodiffuse.dds"
+        texture_normal = "nonormal.dds"
+        texture_specular = "nospec.dds"
+        shader = "water_canal"
+        shader_file = "gfx/FX/pdxwater.shader"
+        subpass = Water
+    }
+    meshsettings = {
+        name = "LOD_0|east_ylbank|east_ylbankShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_0|east_ylribbon|east_ylribbonShape"
+        index = 0
+        texture_diffuse = "nodiffuse.dds"
+        texture_normal = "nonormal.dds"
+        texture_specular = "nospec.dds"
+        shader = "water_canal"
+        shader_file = "gfx/FX/pdxwater.shader"
+        subpass = Water
+    }
+    meshsettings = {
+        name = "LOD_1|monument|monumentShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_1|ylwater|ylwaterShape"
         index = 0
         texture_diffuse = "nodiffuse.dds"
         texture_normal = "nonormal.dds"
@@ -107,6 +167,106 @@
         subpass = Water
     }
     meshsettings = {
+        name = "LOD_1|south_monument|south_monumentShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_1|south_ylwater|south_ylwaterShape"
+        index = 0
+        texture_diffuse = "nodiffuse.dds"
+        texture_normal = "nonormal.dds"
+        texture_specular = "nospec.dds"
+        shader = "water_canal"
+        shader_file = "gfx/FX/pdxwater.shader"
+        subpass = Water
+    }
+    meshsettings = {
+        name = "LOD_1|south_ylbank|south_ylbankShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_1|south_ylribbon|south_ylribbonShape"
+        index = 0
+        texture_diffuse = "nodiffuse.dds"
+        texture_normal = "nonormal.dds"
+        texture_specular = "nospec.dds"
+        shader = "water_canal"
+        shader_file = "gfx/FX/pdxwater.shader"
+        subpass = Water
+    }
+    meshsettings = {
+        name = "LOD_1|east_monument|east_monumentShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_1|east_ylwater|east_ylwaterShape"
+        index = 0
+        texture_diffuse = "nodiffuse.dds"
+        texture_normal = "nonormal.dds"
+        texture_specular = "nospec.dds"
+        shader = "water_canal"
+        shader_file = "gfx/FX/pdxwater.shader"
+        subpass = Water
+    }
+    meshsettings = {
+        name = "LOD_1|east_ylbank|east_ylbankShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_1|east_ylribbon|east_ylribbonShape"
+        index = 0
+        texture_diffuse = "nodiffuse.dds"
+        texture_normal = "nonormal.dds"
+        texture_specular = "nospec.dds"
+        shader = "water_canal"
+        shader_file = "gfx/FX/pdxwater.shader"
+        subpass = Water
+    }
+    meshsettings = {
+        name = "LOD_2|monument|monumentShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_2|ylwater|ylwaterShape"
+        index = 0
+        texture_diffuse = "nodiffuse.dds"
+        texture_normal = "nonormal.dds"
+        texture_specular = "nospec.dds"
+        shader = "water_canal"
+        shader_file = "gfx/FX/pdxwater.shader"
+        subpass = Water
+    }
+    meshsettings = {
         name = "LOD_2|ylbank|ylbankShape"
         index = 0
         texture_diffuse = "day_hanzhou_diffuse.dds"
@@ -118,6 +278,86 @@
     }
     meshsettings = {
         name = "LOD_2|ylribbon|ylribbonShape"
+        index = 0
+        texture_diffuse = "nodiffuse.dds"
+        texture_normal = "nonormal.dds"
+        texture_specular = "nospec.dds"
+        shader = "water_canal"
+        shader_file = "gfx/FX/pdxwater.shader"
+        subpass = Water
+    }
+    meshsettings = {
+        name = "LOD_2|south_monument|south_monumentShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_2|south_ylwater|south_ylwaterShape"
+        index = 0
+        texture_diffuse = "nodiffuse.dds"
+        texture_normal = "nonormal.dds"
+        texture_specular = "nospec.dds"
+        shader = "water_canal"
+        shader_file = "gfx/FX/pdxwater.shader"
+        subpass = Water
+    }
+    meshsettings = {
+        name = "LOD_2|south_ylbank|south_ylbankShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_2|south_ylribbon|south_ylribbonShape"
+        index = 0
+        texture_diffuse = "nodiffuse.dds"
+        texture_normal = "nonormal.dds"
+        texture_specular = "nospec.dds"
+        shader = "water_canal"
+        shader_file = "gfx/FX/pdxwater.shader"
+        subpass = Water
+    }
+    meshsettings = {
+        name = "LOD_2|east_monument|east_monumentShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_2|east_ylwater|east_ylwaterShape"
+        index = 0
+        texture_diffuse = "nodiffuse.dds"
+        texture_normal = "nonormal.dds"
+        texture_specular = "nospec.dds"
+        shader = "water_canal"
+        shader_file = "gfx/FX/pdxwater.shader"
+        subpass = Water
+    }
+    meshsettings = {
+        name = "LOD_2|east_ylbank|east_ylbankShape"
+        index = 0
+        texture_diffuse = "day_hanzhou_diffuse.dds"
+        texture_normal = "day_hanzhou_normal.dds"
+        texture_specular = "day_hanzhou_properties.dds"
+        shader = "standard"
+        additional_shader_defines = { "PDX_MESH_SNAP_VERTICES_TO_TERRAIN" "EMISSIVE_NIGHT" "MAP_OBJECT_HIGHLIGHT" }
+        shader_file = "gfx/FX/pdxmesh.shader"
+    }
+    meshsettings = {
+        name = "LOD_2|east_ylribbon|east_ylribbonShape"
         index = 0
         texture_diffuse = "nodiffuse.dds"
         texture_normal = "nonormal.dds"

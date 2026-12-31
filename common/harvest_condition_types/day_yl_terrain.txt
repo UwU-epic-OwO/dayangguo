@@ -1,0 +1,13 @@
+﻿day_yl_signal = {
+ area_type = sea
+ trigger = { always = yes }
+ has_animation = no
+ range = { integer_range = { min = 0 max = 0 } }
+ duration = { fixed_range = { min = 12000 max = 12000 } }
+ modifier = { }
+ intensity = { fixed_range = { min = 0.1 max = 0.1 } }
+ chance = { value = 0 }
+ graphics = flood
+ color = { 112 178 213 }
+ icon = "gfx/interface/icons/sea_condition_icons/calm_waters.dds"
+}

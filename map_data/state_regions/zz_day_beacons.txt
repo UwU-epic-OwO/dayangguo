@@ -1,0 +1,215 @@
+﻿STATE_DAY_SOUTHERN_BEACON_01 = {
+    id = 3200
+    provinces = { "xFFFF30" }
+    impassable = { "xFFFF30" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_02 = {
+    id = 3201
+    provinces = { "xFFFF31" }
+    impassable = { "xFFFF31" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_03 = {
+    id = 3202
+    provinces = { "xFFFF32" }
+    impassable = { "xFFFF32" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_04 = {
+    id = 3203
+    provinces = { "xFFFF33" }
+    impassable = { "xFFFF33" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_05 = {
+    id = 3204
+    provinces = { "xFFFF34" }
+    impassable = { "xFFFF34" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_06 = {
+    id = 3205
+    provinces = { "xFFFF35" }
+    impassable = { "xFFFF35" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_07 = {
+    id = 3206
+    provinces = { "xFFFF36" }
+    impassable = { "xFFFF36" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_08 = {
+    id = 3207
+    provinces = { "xFFFF37" }
+    impassable = { "xFFFF37" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_09 = {
+    id = 3208
+    provinces = { "xFFFF38" }
+    impassable = { "xFFFF38" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_10 = {
+    id = 3209
+    provinces = { "xFFFF39" }
+    impassable = { "xFFFF39" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_11 = {
+    id = 3210
+    provinces = { "xFFFF3A" }
+    impassable = { "xFFFF3A" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_12 = {
+    id = 3211
+    provinces = { "xFFFF3B" }
+    impassable = { "xFFFF3B" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_13 = {
+    id = 3212
+    provinces = { "xFFFF3C" }
+    impassable = { "xFFFF3C" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_14 = {
+    id = 3213
+    provinces = { "xFFFF3D" }
+    impassable = { "xFFFF3D" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_15 = {
+    id = 3214
+    provinces = { "xFFFF3E" }
+    impassable = { "xFFFF3E" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_16 = {
+    id = 3215
+    provinces = { "xFFFF3F" }
+    impassable = { "xFFFF3F" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_17 = {
+    id = 3216
+    provinces = { "xFFFF40" }
+    impassable = { "xFFFF40" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_18 = {
+    id = 3217
+    provinces = { "xFFFF41" }
+    impassable = { "xFFFF41" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_19 = {
+    id = 3218
+    provinces = { "xFFFF42" }
+    impassable = { "xFFFF42" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_20 = {
+    id = 3219
+    provinces = { "xFFFF43" }
+    impassable = { "xFFFF43" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_21 = {
+    id = 3220
+    provinces = { "xFFFF44" }
+    impassable = { "xFFFF44" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_22 = {
+    id = 3221
+    provinces = { "xFFFF45" }
+    impassable = { "xFFFF45" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_23 = {
+    id = 3222
+    provinces = { "xFFFF46" }
+    impassable = { "xFFFF46" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_24 = {
+    id = 3223
+    provinces = { "xFFFF47" }
+    impassable = { "xFFFF47" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_25 = {
+    id = 3224
+    provinces = { "xFFFF48" }
+    impassable = { "xFFFF48" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_26 = {
+    id = 3225
+    provinces = { "xFFFF49" }
+    impassable = { "xFFFF49" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}
+
+STATE_DAY_SOUTHERN_BEACON_27 = {
+    id = 3226
+    provinces = { "xFFFF4A" }
+    impassable = { "xFFFF4A" }
+    min_cold_effect = 0.35
+    max_cold_effect = 0.70
+}

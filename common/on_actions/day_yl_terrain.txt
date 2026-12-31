@@ -1,0 +1,2 @@
+﻿on_monthly_pulse = { on_actions = { day_yl_terrain_monthly } }
+day_yl_terrain_monthly = { effect = { day_yl_sync_map = yes } }
